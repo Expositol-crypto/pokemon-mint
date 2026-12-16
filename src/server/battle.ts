@@ -44,6 +44,8 @@ export interface BattleMeta {
   noCatch: string[];
   /** Objetos gastados en el último turno (el servidor los descuenta de la Mochila de su dueño). */
   usedItems: ItemUse[];
+  /** Mensajes que esperan al final del combate (evoluciones, como en los juegos). */
+  after?: string[];
 }
 
 export interface ItemUse { owner: string; item: string }
@@ -157,7 +159,7 @@ function monView(b: Battle, sideIdx: number, slot: number, meta: BattleMeta): Mo
     types: p.getTypes(),
     moves: p.moveSlots.map((m) => {
       const mv = Dex.moves.get(m.id);
-      return { id: m.id, pp: m.pp, maxpp: m.maxpp, target: mv.target, type: mv.type, disabled: !!m.disabled };
+      return { id: m.id, pp: m.pp, maxpp: m.maxpp, target: mv.target, type: mv.type, disabled: !!m.disabled, power: mv.basePower, category: mv.category };
     }),
   };
 }
@@ -533,3 +535,36 @@ export function allyResults(b: Battle): { uid: string; hp: number; maxhp: number
 }
 
 export { ENCOUNTERS };
+
+const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
+
+/**
+ * Aplica al Pokémon del simulador lo que ha cambiado en el guardado al subir de nivel en mitad
+ * del combate: nivel, características, PS máximos y movimientos nuevos (si tiene hueco).
+ * Devuelve las características antes y después para mostrarlas, o null si no está en el combate.
+ */
+export function growInBattle(b: Battle, uid: string, level: number, moves: { id: string; pp: number }[]) {
+  const p = b.sides[0].pokemon.find((x) => uidOf(x) === uid);
+  if (!p) return null;
+  const before = STAT_KEYS.map((k) => (k === 'hp' ? p.maxhp : p.baseStoredStats[k]));
+  p.set.level = level;
+  (p as { level: number }).level = level;
+  const stats = b.spreadModify(p.species.baseStats, p.set);
+  if (!p.transformed) {
+    p.baseStoredStats = stats;
+    for (const k of STAT_KEYS) if (k !== 'hp') p.storedStats[k] = stats[k];
+  }
+  const newMax = stats.hp;
+  if (p.hp > 0) p.hp = Math.max(1, Math.min(newMax, p.hp + newMax - p.maxhp));
+  p.baseMaxhp = newMax;
+  p.maxhp = newMax;
+  for (const mv of moves) {
+    if (p.baseMoveSlots.length >= 4 || p.baseMoveSlots.some((x) => x.id === mv.id)) continue;
+    const d = Dex.moves.get(mv.id);
+    const slot = { move: d.name, id: d.id, pp: mv.pp, maxpp: mv.pp, target: d.target, disabled: false, used: false };
+    p.baseMoveSlots.push(slot);
+    if (!p.transformed && p.moveSlots.length < 4) p.moveSlots.push(slot);
+  }
+  const after = STAT_KEYS.map((k) => (k === 'hp' ? p.maxhp : p.baseStoredStats[k]));
+  return { hp: p.hp, maxhp: p.maxhp, before, after };
+}

@@ -3,6 +3,9 @@
 import game from '../../content/game.json';
 import pueblo from '../../content/maps/pueblo-barajas.json';
 import ruta1 from '../../content/maps/ruta-1.json';
+import centroBarajas from '../../content/maps/centro-barajas.json';
+import casaBarajas1 from '../../content/maps/casa-barajas-1.json';
+import casaBarajas2 from '../../content/maps/casa-barajas-2.json';
 import rutaPrueba from '../../content/encounters/ruta-prueba.json';
 import encRuta1 from '../../content/encounters/ruta-1.json';
 import starters from '../../content/species/starters.json';
@@ -17,7 +20,10 @@ export interface TrainerMon { species: string; level: number; moves?: string[] }
 export type MapEvent =
   | { type: 'sign'; x: number; y: number; text: string }
   | { type: 'npc'; x: number; y: number; dir: Dir; sprite: string; name: string; text: string }
-  | { type: 'heal' | 'shop' | 'pc'; x: number; y: number; text: string }
+  /** Enfermera, dependiente o PC. Si tiene sprite, se dibuja a la persona en esa casilla. */
+  | { type: 'heal' | 'shop' | 'pc'; x: number; y: number; text: string; sprite?: string; dir?: Dir }
+  /** Persona que regala un objeto o una MT una vez a cada jugador; después dice `after`. */
+  | { type: 'gift'; id: string; x: number; y: number; dir: Dir; sprite: string; name: string; text: string; item: string; qty: number; after: string }
   | { type: 'item'; id: string; x: number; y: number; item: string; qty: number }
   | {
     type: 'trainer'; id: string; x: number; y: number; dir: Dir; sight: number; sprite: string; name: string;
@@ -31,8 +37,12 @@ export interface MapData {
   legend: Record<string, string>;
   solid: string[];
   encounterTile: string;
+  /** Tabla de encuentros ("" en interiores). */
   encounters: string;
   encounterRate?: number;
+  /** Interiores: imagen ya dibujada (public/assets/bw/<image>.png y <image>-hi.png por encima). */
+  image?: string;
+  interior?: boolean;
   spawn: { x: number; y: number }[];
   /** Objetos grandes (casas...) dibujados encima del suelo; x, y es su casilla superior izquierda. */
   objects?: { sprite: string; x: number; y: number }[];
@@ -55,16 +65,23 @@ export interface EncounterSlot { species: string; weight: number; moves?: string
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
-export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash';
+export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare';
 export interface ItemDef {
-  kind: ItemKind; price: number; pocket: 'balls' | 'medicine' | 'items' | 'key';
+  kind: ItemKind; price: number; pocket: 'balls' | 'medicine' | 'items' | 'tms' | 'key';
   mult?: number; hp?: number; cure?: boolean; list?: string[]; fraction?: number; pp?: number; all?: boolean; nature?: string;
+  /** MT: movimiento que enseña y su número. */
+  move?: string; num?: number;
+  /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
+  infinite?: boolean;
 }
 
 export const GAME = game;
 export const MAPS: Record<string, MapData> = {
   [pueblo.id]: pueblo as unknown as MapData,
   [ruta1.id]: ruta1 as unknown as MapData,
+  [centroBarajas.id]: centroBarajas as unknown as MapData,
+  [casaBarajas1.id]: casaBarajas1 as unknown as MapData,
+  [casaBarajas2.id]: casaBarajas2 as unknown as MapData,
 };
 export const ENCOUNTERS: Record<string, EncounterTable> = {
   [rutaPrueba.id]: rutaPrueba as EncounterTable,
@@ -74,6 +91,10 @@ export const STARTERS = starters as { level: number; starters: StarterDef[]; sol
 export const ITEMS = items.items as Record<string, ItemDef>;
 export const SHOP = items.shop as string[];
 export const STARTING_BAG = items.startingBag as Record<string, number>;
+/** Objetos infinitos: se ponen en la Mochila de todos (partidas nuevas y antiguas). */
+export function ensureInfinite(bag: Record<string, number>) {
+  for (const [id, d] of Object.entries(ITEMS)) if (d.infinite && !(bag[id] > 0)) bag[id] = 1;
+}
 export const STARTING_MONEY = items.startingMoney;
 export const PROGRESSION = progression as {
   levelCaps: number[]; vialUses: number[]; shinyOdds: number; expShareFraction: number; trainerExpMult: number;
@@ -131,6 +152,44 @@ export function isBlocked(map: MapData, x: number, y: number, flags: Record<stri
   return true;
 }
 
+/** Saltos (bordillos): solo se cruzan hacia abajo, y desde uno solo se puede seguir bajando. */
+export const LEDGE = 'ledge';
+
+/** ¿Se puede pasar de (fx,fy) a la casilla vecina (x,y)? Tiene en cuenta los saltos. */
+export function canEnter(map: MapData, fx: number, fy: number, x: number, y: number, flags: Record<string, boolean> = {}): boolean {
+  if (isBlocked(map, x, y, flags)) return false;
+  const down = x === fx && y === fy + 1;
+  if (tileAt(map, x, y) === LEDGE && !down) return false;
+  if (tileAt(map, fx, fy) === LEDGE && !down) return false;
+  return true;
+}
+
+/**
+ * Con quién se habla mirando en una dirección: la casilla de delante o, si es un mostrador,
+ * lo que haya detrás (como la enfermera o el dependiente). Devuelve null si no hay nadie.
+ */
+export function reachEvent(map: MapData, x: number, y: number, dir: Dir): MapEvent | null {
+  const [dx, dy] = DIRS[dir];
+  for (let i = 1; i <= 3; i++) {
+    const tx = x + dx * i, ty = y + dy * i;
+    const e = eventAt(map, tx, ty);
+    if (e) return e;
+    if (tileAt(map, tx, ty) !== 'counter') return null;
+  }
+  return null;
+}
+
+/** ¿Se puede hablar desde (x, y) con lo que hay en (tx, ty)? Al lado o al otro lado de un mostrador. */
+export function canReach(map: MapData, x: number, y: number, tx: number, ty: number): boolean {
+  const dx = Math.sign(tx - x), dy = Math.sign(ty - y);
+  if (dx && dy) return false;
+  const dir = (dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up') as Dir;
+  const e = reachEvent(map, x, y, dir);
+  return !!e && e.x === tx && e.y === ty;
+}
+
+export const DIRS: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
 export function warpAt(map: MapData, x: number, y: number) {
   return map.warps?.find((w) => w.x === x && w.y === y);
 }
@@ -139,7 +198,7 @@ export function warpAt(map: MapData, x: number, y: number) {
 export function whereFound(species: string): string[] {
   const out: string[] = [];
   for (const map of Object.values(MAPS)) {
-    const t = ENCOUNTERS[map.encounters];
+    const t = map.encounters ? ENCOUNTERS[map.encounters] : undefined;
     if (t?.slots.some((s) => s.species === species)) out.push(map.name);
   }
   return out;
@@ -147,7 +206,11 @@ export function whereFound(species: string): string[] {
 
 export const speciesName = (id: string) => NAMES.species[id] ?? id;
 export const moveName = (id: string) => NAMES.moves[id] ?? id;
-export const itemName = (id: string) => NAMES.items[id] ?? id;
+export const itemName = (id: string) => {
+  const d = ITEMS[id];
+  if (d?.kind === 'tm' && d.move) return `MT${String(d.num ?? 0).padStart(2, '0')} ${moveName(d.move)}`;
+  return NAMES.items[id] ?? id;
+};
 export const typeName = (t: string) => NAMES.types[t] ?? t;
 export const natureName = (n: string) => NAMES.natures[n] ?? n;
 export const abilityName = (a: string) => NAMES.abilities[a] ?? a;

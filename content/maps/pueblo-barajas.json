@@ -15,8 +15,7 @@
  "solid": [
   "tree",
   "water",
-  "house",
-  "door"
+  "house"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-prueba",
@@ -83,35 +82,38 @@
    "y": 0,
    "to": "map.ruta-1",
    "tx": 13,
-   "ty": 22
+   "ty": 44
   },
   {
    "x": 14,
    "y": 0,
    "to": "map.ruta-1",
    "tx": 14,
-   "ty": 22
+   "ty": 44
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "to": "map.centro-barajas",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 14,
+   "to": "map.casa-barajas-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 14,
+   "to": "map.casa-barajas-2",
+   "tx": 3,
+   "ty": 9
   }
  ],
  "events": [
-  {
-   "type": "heal",
-   "x": 3,
-   "y": 6,
-   "text": "Centro Pokémon\n¡Hola! Vamos a curar a tus Pokémon y a rellenar el Pokévial..."
-  },
-  {
-   "type": "shop",
-   "x": 7,
-   "y": 14,
-   "text": "Tienda Pokémon\n¡Bienvenido! ¿Qué te hace falta?"
-  },
-  {
-   "type": "pc",
-   "x": 20,
-   "y": 14,
-   "text": "Casa de la Caja\nAquí puedes ordenar tus Pokémon entre el equipo y la Caja."
-  },
   {
    "type": "sign",
    "x": 12,
@@ -119,13 +121,17 @@
    "text": "PUEBLO BARAJAS\nDonde empiezan las partidas."
   },
   {
-   "type": "npc",
+   "type": "gift",
    "x": 17,
    "y": 4,
    "dir": "down",
    "sprite": "heroine",
    "name": "Profesora Menta",
-   "text": "¡Hola! Pulsa Enter o Esc para abrir el menú: equipo, Mochila, Pokédex, Pokévial, mapa y opciones.\nLa Ruta 1 está al norte. ¡Cuidado con los entrenadores!"
+   "text": "¡Hola! Soy la Profesora Menta. Pulsa Enter para abrir el menú: Pokédex, Pokémon, Mochila, Pokévial...\nToma, unas Poké Balls para que empieces tu colección.",
+   "id": "gift.menta.balls",
+   "item": "pokeball",
+   "qty": 5,
+   "after": "Entra en las casas: la gente del pueblo a veces regala objetos y MT.\nLa Ruta 1 está al norte. ¡Cuidado con los entrenadores!"
   },
   {
    "type": "item",
@@ -134,7 +140,49 @@
    "y": 17,
    "item": "potion",
    "qty": 2
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 7,
+   "text": "CENTRO POKÉMON\nCuramos a tus Pokémon. Tienda y PC dentro."
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 8,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Vecino",
+   "text": "El Centro Pokémon es el edificio de arriba a la izquierda.\nDentro está la enfermera, la tienda y el PC para tu Caja."
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 17,
+   "dir": "left",
+   "sprite": "npc-abuelo",
+   "name": "Anciano",
+   "text": "Cuentan que en lo más alto de la región duerme un Pokémon que hace brotar la menta de la que toma nombre la isla.\nHace muchos años que nadie lo ve... Ojalá vuelva algún día."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 3,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Últimamente se ven tipos con capas grises rondando la Ruta 1.\nDicen que son del Equipo Niebla y que buscan algo en la región... ¡Ten cuidado!"
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Algún día quiero ser como la Líder Hoja!\nSu gimnasio está al final de la Ruta 1, pero antes hay que ganar a los entrenadores del camino."
   }
  ],
- "encounterRate": 0.18
+ "encounterRate": 0.09
 }

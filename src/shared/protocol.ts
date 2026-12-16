@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 4;
+export const PROTOCOL_VERSION = 5;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -34,6 +34,8 @@ export interface Stats { hp: number; atk: number; def: number; spa: number; spd:
 /** Un Pokémon del jugador (equipo, Caja o cementerio del Nuzlocke), tal como lo ve su dueño. */
 export interface PokemonView {
   uid: string;
+  /** MT de la Mochila que puede aprender ahora (ids de objeto). */
+  tmOk?: string[];
   species: string;
   num: number;
   level: number;
@@ -94,7 +96,7 @@ export interface MonView {
   shiny: boolean;
   gender: string;
   types: string[];
-  moves: { id: string; pp: number; maxpp: number; target: string; type: string; disabled: boolean }[];
+  moves: { id: string; pp: number; maxpp: number; target: string; type: string; disabled: boolean; power?: number; category?: string }[];
 }
 
 export interface BattleView {

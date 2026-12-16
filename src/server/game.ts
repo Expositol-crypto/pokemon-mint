@@ -2,13 +2,13 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
+  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, canReach, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
   speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
 import type { Dir, PlayerState, WorldView } from '../shared/protocol';
 import type { BattleMeta } from './battle';
 import {
-  createMon, currentHp, evolve, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
+  canLearnByTM, createMon, currentHp, evolve, expRatio, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
   type GrowthEvent, type Mon,
 } from './pokemon';
 import type { RoomSave, SavedPlayer } from './save';
@@ -22,9 +22,11 @@ export function worldView(save: RoomSave): WorldView {
 
 export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
   const cap = levelCap(save.medals);
+  const tms = Object.keys(p.bag).filter((id) => ITEMS[id]?.kind === 'tm' && p.bag[id] > 0);
+  const view = (m: Mon) => ({ ...toView(m, cap), tmOk: tms.filter((id) => tmCompat(m, id) === 'si') });
   return {
-    team: p.team.map((m) => toView(m, cap)),
-    box: p.box.map((m) => toView(m, cap)),
+    team: p.team.map(view),
+    box: p.box.map(view),
     graveyard: p.graveyard.map((m) => toView(m, cap)),
     bag: p.bag,
     money: p.money,
@@ -81,6 +83,8 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   if (!found) return no('Ese Pokémon no está.');
   const m = found.mon;
   const name = nameOf(m);
+  if (def.kind === 'tm') return teachTM(p, m, item, arg);
+  if (def.kind === 'expshare') return no('Actívalo o desactívalo desde la Mochila.');
   if (def.kind === 'sacredash') {
     if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
     m.dead = false;
@@ -139,7 +143,33 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   }
 }
 
+/** Enseña el movimiento de una MT. Las MT no se gastan (como desde Negro/Blanco). `replace`: hueco a olvidar. */
+function teachTM(p: SavedPlayer, m: Mon, item: string, replace?: number): Result {
+  const move = ITEMS[item].move!;
+  const name = nameOf(m);
+  if (m.dead) return no(`${name} ya no puede luchar (Nuzlocke).`);
+  if (!canLearnByTM(m.species, move)) return no(`${name} no puede aprender ${moveName(move)}.`);
+  if (m.moves.some((x) => x.id === move)) return no(`${name} ya conoce ${moveName(move)}.`);
+  if (m.moves.length < 4) {
+    m.moves.push({ id: move, pp: maxPP(move) });
+    return { ok: true, lines: [`¡${name} ha aprendido ${moveName(move)}!`] };
+  }
+  if (replace === undefined || replace < 0 || replace > 3) return no('Elige qué movimiento olvidar.');
+  const old = m.moves[replace].id;
+  m.moves[replace] = { id: move, pp: maxPP(move) };
+  return { ok: true, lines: [`1, 2 y... ¡Puf! ${name} ha olvidado ${moveName(old)}.`, `¡Y ha aprendido ${moveName(move)}!`] };
+}
+
+/** ¿Puede aprender la MT? (para marcarlo en la pantalla del equipo). */
+export function tmCompat(m: Mon, item: string): 'si' | 'no' | 'ya' {
+  const move = ITEMS[item]?.move;
+  if (!move) return 'no';
+  if (m.moves.some((x) => x.id === move)) return 'ya';
+  return canLearnByTM(m.species, move) ? 'si' : 'no';
+}
+
 function consume(p: SavedPlayer, item: string, lines: string[]): Result {
+  if (ITEMS[item]?.infinite) return { ok: true, lines };
   p.bag[item] = (p.bag[item] ?? 0) - 1;
   if (p.bag[item] <= 0) delete p.bag[item];
   return { ok: true, lines };
@@ -236,15 +266,25 @@ export interface Interaction { lines: string[]; open?: 'shop' | 'pc'; trainer?: 
 /** Hablar con alguien, leer un cartel, entrar en el Centro o recoger un objeto. */
 export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): Interaction | null {
   const map = MAPS[p.map];
-  if (!map || Math.abs(p.x - x) + Math.abs(p.y - y) !== 1) return null;
+  if (!map || !canReach(map, p.x, p.y, x, y)) return null;
   const e = eventAt(map, x, y);
   if (!e) return null;
   switch (e.type) {
     case 'sign': return { lines: e.text.split('\n') };
-    case 'npc': return { lines: [`${e.name}:`, ...e.text.split('\n')] };
+    case 'npc': return { lines: e.text.split('\n') };
+    case 'gift': {
+      // Cada jugador recibe el regalo una vez (en cooperativo, los dos).
+      const flag = `${e.id}.${p.id}`;
+      if (save.flags[flag]) return { lines: e.after.split('\n') };
+      save.flags[flag] = true;
+      p.bag[e.item] = (p.bag[e.item] ?? 0) + e.qty;
+      const what = `${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}`;
+      const pocket = ITEMS[e.item]?.kind === 'tm' ? 'el bolsillo de MT' : 'la Mochila';
+      return { lines: [...e.text.split('\n'), `¡${p.name} ha recibido ${what}!`, `${p.name} ha guardado ${what} en ${pocket}.`, ...e.after.split('\n')], changed: true };
+    }
     case 'heal':
       healAtCenter(save, p, map);
-      return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!', ...[candyJar(save, p)].filter((x): x is string => !!x)], changed: true };
+      return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!'], changed: true };
     case 'shop': return { lines: e.text.split('\n'), open: 'shop' };
     case 'pc': return { lines: e.text.split('\n'), open: 'pc' };
     case 'item': {
@@ -256,19 +296,11 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
       return { lines: [`¡${who} ${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}!`], changed: true };
     }
     case 'trainer':
-      if (save.flags[e.id]) return { lines: [`${e.name}:`, e.defeat] };
-      return { lines: [`${e.name}:`, e.intro], trainer: e };
+      if (save.flags[e.id]) return { lines: [e.defeat] };
+      return { lines: [e.intro], trainer: e };
   }
 }
 
-/** Tarro de Caramelos Raros del Centro: uno por jugador cada vez que se consigue una medalla. */
-export function candyJar(save: RoomSave, p: SavedPlayer): string | null {
-  const flag = `jar.${p.id}.${save.medals}`;
-  if (save.flags[flag]) return null;
-  save.flags[flag] = true;
-  p.bag.rarecandy = (p.bag.rarecandy ?? 0) + 1;
-  return '¡Has cogido un Caramelo Raro del tarro del mostrador! (uno por medalla)';
-}
 
 export function trainerTeam(save: RoomSave, t: Trainer, rand = Math.random): Mon[] {
   const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
@@ -279,27 +311,55 @@ export function trainerTeam(save: RoomSave, t: Trainer, rand = Math.random): Mon
 
 // ---------------------------------------------------------------- experiencia y final de combate
 
-/** Reparte experiencia por rivales derrotados (participantes completos; Repartir Experiencia a la mitad). */
-export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: string; species: string; level: number }[], faintedAllies: Set<string>): string[] {
+/** Lo que awardExp necesita del combate en marcha para subir de nivel dentro de él. */
+export type GrowHook = (uid: string, level: number, moves: { id: string; pp: number }[]) => { hp: number; maxhp: number; before: number[]; after: number[] } | null;
+
+/**
+ * Reparte experiencia por rivales derrotados (participantes completos; Repartir Experiencia a una
+ * parte). Con `grow` (combate en marcha) devuelve líneas del registro: la barra de experiencia se
+ * llena, el Pokémon sube de nivel en el propio combate con sus nuevas características, y las
+ * evoluciones esperan al final del combate como en los juegos.
+ */
+export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: string; species: string; level: number }[], faintedAllies: Set<string>, grow?: GrowHook): string[] {
   const lines: string[] = [];
+  const msg = (t: string) => lines.push(grow ? `|-message|${t}` : t);
   const cap = levelCap(save.medals);
   const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
   for (const d of defeated) {
     const share = new Map<string, number>();
     for (const u of meta.participants[d.uid] ?? []) if (!faintedAllies.has(u)) share.set(u, 1);
+    let shared = false;
     for (const p of involved) {
       if (!p.expShare) continue;
-      for (const m of p.team) if (!share.has(m.uid) && !faintedAllies.has(m.uid) && isAble(m)) share.set(m.uid, PROGRESSION.expShareFraction);
+      for (const m of p.team) if (!share.has(m.uid) && !faintedAllies.has(m.uid) && isAble(m)) { share.set(m.uid, PROGRESSION.expShareFraction); shared = true; }
     }
+    let sharedSaid = false;
     for (const [uid, frac] of share) {
       const found = findMonAnywhere(save, uid);
       if (!found || found.mon.dead) continue;
       const m = found.mon;
+      if (frac < 1 && !sharedSaid && shared) { msg('¡El resto del equipo recibe experiencia gracias al Repartir Experiencia!'); sharedSaid = true; }
       const amount = Math.max(1, Math.floor(expYield(d.species, d.level, m.level, meta.kind === 'trainer') * frac));
+      let ratio = expRatio(m);
       const { gained, events } = gainExp(m, amount, cap);
-      if (gained > 0) lines.push(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
-      else if (frac === 1 && m.level >= cap) lines.push(`${nameOf(m)} está en el tope de nivel (${cap}).`);
-      lines.push(...growthLines(m, events));
+      if (gained > 0) msg(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
+      else if (frac === 1 && m.level >= cap) msg(`${nameOf(m)} está en el tope de nivel (${cap}).`);
+      if (!grow) { lines.push(...growthLines(m, events)); continue; }
+      for (const e of events) {
+        if (e.kind === 'level') {
+          lines.push(`|mint-exp|${uid}|${ratio}|1`);
+          ratio = 0;
+          const g = grow(uid, e.level, m.moves);
+          if (g) lines.push(`|mint-level|${uid}|${e.level}|${g.hp}|${g.maxhp}|${g.before.join(',')}|${g.after.join(',')}`);
+          msg(`¡${nameOf(m)} ha subido al nivel ${e.level}!`);
+        } else if (e.kind === 'evolve') {
+          (meta.after ??= []).push(...growthLines(m, [e]));
+        } else {
+          if (e.kind === 'learn') grow(uid, m.level, m.moves);
+          msg(growthLines(m, [e])[0]);
+        }
+      }
+      if (gained > 0) lines.push(`|mint-exp|${uid}|${ratio}|${expRatio(m)}`);
     }
   }
   return lines;
@@ -313,7 +373,8 @@ export interface EndInfo {
 
 /** Aplica el resultado del combate al guardado. Devuelve los mensajes para mostrar. */
 export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): string[] {
-  const lines: string[] = [];
+  const lines: string[] = [...(meta.after ?? [])];
+  meta.after = [];
   const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
   const caughtBefore = new Map(involved.map((p) => [p.id, new Set(p.caught)]));
 

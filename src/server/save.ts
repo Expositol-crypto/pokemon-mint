@@ -1,6 +1,6 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
-import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, vialUses } from '../shared/content';
+import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, vialUses } from '../shared/content';
 import { DEFAULT_SETTINGS, type Dir, type GameSettings, type RoomMode } from '../shared/protocol';
 import { createMon, type Mon } from './pokemon';
 
@@ -53,12 +53,14 @@ export function startingTeam(starter: string, solo: boolean): Mon[] {
 /** Completa un jugador con lo que añadió la v4 (Pokémon, Mochila, dinero...). */
 export function withV4Fields(p: Partial<SavedPlayer> & { id: string; starter: string }, solo: boolean): SavedPlayer {
   const team = p.team ?? startingTeam(p.starter, solo);
+  const bag = p.bag ?? { ...STARTING_BAG };
+  ensureInfinite(bag);
   return {
     ...(p as SavedPlayer),
     team,
     box: p.box ?? [],
     graveyard: p.graveyard ?? [],
-    bag: p.bag ?? { ...STARTING_BAG },
+    bag,
     money: p.money ?? STARTING_MONEY,
     seen: p.seen ?? team.map((m) => m.species),
     caught: p.caught ?? team.map((m) => m.species),

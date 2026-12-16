@@ -2,7 +2,11 @@
 
 Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en solitario o en cooperativo para 2 jugadores conectados a la vez. Este repositorio contiene el **prototipo jugable**:
 
-- Pueblo Barajas (Centro Pokémon, Tienda, Casa de la Caja) y la Ruta 1 con entrenadores, objetos en el suelo y un gimnasio provisional que da la primera medalla.
+- Pueblo Barajas y la Ruta 1 con entrenadores, objetos en el suelo y un gimnasio provisional que da la primera medalla.
+- **Se puede entrar en los edificios**: el Centro Pokémon (enfermera, tienda y PC de la Caja, como en Negro/Blanco) y dos casas. La gente del pueblo **regala objetos y MT** (una vez a cada jugador).
+- **MT** reutilizables (como desde Negro/Blanco): se enseñan desde la Mochila, que marca qué Pokémon son APTOS.
+- Aspecto de los juegos clásicos: pantalla de 512×384 como Essentials, mundo al doble, letra de los juegos, ventanas blancas, equipo en paneles azules y combate con fichas de datos y menú LUCHA / MOCHILA / POKÉMON / HUIR.
+- **Movimiento casilla a casilla** como en los juegos: un toque en otra dirección solo gira, mantener anda sin pararse y mantener X (o Mayús) corre.
 - Combates con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)): individuales en solitario y dobles en cooperativo (un Pokémon de cada jugador). Luchar, Mochila (Pociones, Poké Balls...), cambiar de Pokémon y huir.
 - Estilo Pokémon Añil: menú con Pokédex completa (1025), equipo y datos, Mochila, **Pokévial**, mapa con viaje rápido, Caja, Radar y Opciones; **tope de nivel por medallas**; Recordador de movimientos gratis; experiencia, subidas de nivel y evoluciones (por nivel, piedras y Cordón Unión); mentas y chapas.
 - Entrenadores con IA (normal, difícil o experta), recompensas en dinero y medallas.
@@ -19,7 +23,7 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 3. Si es una partida nueva, abre *Opciones de partida nueva* (Nuzlocke, aleatorio, Soul Link, dificultad).
 4. **Jugar solo**: empiezas con tu inicial y un Lillipup.
    **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el código de 6 dígitos. Tu amigo lo escribe y pulsa *Unirse*. Cada uno tiene su equipo, su Mochila y su Pokédex; las medallas son de los dos.
-5. Controles: flechas o WASD (Mayús para correr), Z o Espacio para hablar y aceptar, X o Esc para cancelar, Enter para el menú, Q para el avance rápido. También con mando.
+5. Controles: flechas o WASD para andar (un toque gira), mantener X o Mayús para correr, Z o Espacio para hablar y aceptar, X o Esc para cancelar, Enter para el menú, Q para el avance rápido. También con mando.
 6. *Tus partidas en la nube* lista tus partidas: la de solitario y una por cada compañero con el que hayas jugado.
 
 ## App de Windows y guardado en la nube

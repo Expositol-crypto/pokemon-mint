@@ -1,6 +1,8 @@
+/* Letra de los juegos (Power Clear, de Pokémon Essentials; créditos en CREDITOS.md). */
+@font-face { font-family: "Power Clear"; src: url("/fonts/power-clear.ttf") format("truetype"); font-display: block; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #10241e; color: #eafff5; font-family: system-ui, sans-serif; }
-#game { width: 100vw; height: 100vh; display: none; }
+#game { width: 100vw; height: 100vh; display: none; background: #000; }
 #game canvas { image-rendering: pixelated; }
 #lobby { max-width: 420px; margin: 6vh auto; padding: 24px; background: #183a30; border-radius: 12px; box-shadow: 0 8px 30px #0008; }
 #lobby h1 { margin: 0; font-size: 34px; }

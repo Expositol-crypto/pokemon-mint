@@ -2,15 +2,24 @@ import Phaser from 'phaser';
 import { OBJECT_SPRITES, tileAt, type MapData } from '../shared/content';
 
 // Gráficos del mundo estilo Pokémon Negro/Blanco, del kit libre "Pokémon Essentials BW"
-// (créditos en CREDITOS.md). Están en public/assets/bw a la resolución de DS: casillas de 16 px.
+// (créditos en CREDITOS.md). Están en public/assets/bw a la resolución de DS (casillas de 16 px)
+// y se dibujan al doble (S), como en Essentials: casillas de 32 px en una pantalla de 512x384.
 export const T = 16;
+export const S = 2;
+/** Tamaño de una casilla en pantalla. */
+export const TS = T * S;
 const BASE = 'assets/bw/';
+
+export const NPC_SPRITES = ['npc-enfermera', 'npc-dependiente', 'npc-chica', 'npc-montanero', 'npc-senora', 'npc-abuelo', 'npc-chico', 'npc-joven', 'npc-nino'];
+const INTERIORS = ['int-centro', 'int-casa'];
 
 /** Carga los gráficos del mundo. Llamar desde preload(). */
 export function loadWorldAssets(scene: Phaser.Scene) {
   for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'house-small']) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of INTERIORS) { scene.load.image(`bw.${k}`, `${BASE}${k}.png`); scene.load.image(`bw.${k}-hi`, `${BASE}${k}-hi.png`); }
   scene.load.spritesheet('bw.flowers', `${BASE}flowers.png`, { frameWidth: 16, frameHeight: 16 });
   for (const k of ['hero', 'heroine']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
+  for (const k of NPC_SPRITES) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 34, frameHeight: 36 });
 }
 
 const img = (scene: Phaser.Scene, key: string) => scene.textures.get(key).getSourceImage() as HTMLImageElement;
@@ -39,11 +48,26 @@ function layer(scene: Phaser.Scene, key: string, map: MapData, draw: (g: CanvasR
   const tex = scene.textures.createCanvas(key, map.rows[0].length * T, map.rows.length * T)!;
   draw(tex.getContext());
   tex.refresh();
-  return scene.add.image(0, 0, key).setOrigin(0);
+  return scene.add.image(0, 0, key).setOrigin(0).setScale(S).setDepth(-1);
+}
+
+/**
+ * Interiores: la imagen del kit y, por encima, su capa alta cortada en filas para que cada fila
+ * tape a los personajes que están detrás (la enfermera detrás del mostrador, por ejemplo).
+ */
+function drawInterior(scene: Phaser.Scene, map: MapData) {
+  const key = `bw.${map.image}`;
+  scene.add.image(0, 0, key).setOrigin(0).setScale(S).setDepth(-1);
+  const hi = `${key}-hi`;
+  if (!scene.textures.exists(hi)) return;
+  for (let r = 0; r < map.rows.length; r++) {
+    scene.add.image(0, 0, hi).setOrigin(0).setScale(S).setCrop(0, r * T, map.rows[0].length * T, T).setDepth((r + 1) * TS + 0.6);
+  }
 }
 
 /** Dibuja el mapa: suelo, agua y flores animadas, árboles y casas (ordenados por profundidad). */
 export function drawMap(scene: Phaser.Scene, map: MapData) {
+  if (map.image) return drawInterior(scene, map);
   const w = map.rows[0].length, h = map.rows.length;
   const cells = (want: string[], f: (x: number, y: number) => void) => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (want.includes(tileAt(map, x, y))) f(x, y);
@@ -59,6 +83,18 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     cells(['path'], (x, y) => drawAutotile(g, path, 0, x * T, y * T, (dx, dy) => isAt(['path', 'door'], x + dx, y + dy, true)));
     const tall = img(scene, 'bw.tallgrass');
     cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
+    // Bordillos (saltos hacia abajo): un escalón de hierba con su sombra.
+    cells(['ledge'], (x, y) => {
+      const l = isAt(['ledge'], x - 1, y, false) ? 0 : 2, r = isAt(['ledge'], x + 1, y, false) ? 0 : 2;
+      const X = x * T + l, Wd = T - l - r, Y = y * T;
+      const band = (yy: number, hh: number, c: string) => { g.fillStyle = c; g.fillRect(X, Y + yy, Wd, hh); };
+      band(4, 2, '#a8f0e0');   // borde iluminado
+      band(6, 7, '#409080');   // cara del escalón
+      band(7, 1, '#60b0a0');
+      band(10, 1, '#387868');
+      band(13, 1, '#205048');  // línea de abajo
+      band(14, 2, 'rgba(16,64,56,0.4)'); // sombra en la hierba
+    });
   });
 
   // Agua (8 fotogramas) y flores (4 fotogramas): una capa por fotograma.
@@ -90,14 +126,14 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     const lastRow = y + (tall ? 1 : 0);
     // En el borde de abajo del mapa el árbol baja un poco más para no tapar tanto el camino.
     const bottom = (lastRow + 1) * T + (lastRow === h - 1 ? 14 : 4);
-    scene.add.image(cx, bottom, 'bw.tree').setOrigin(0.5, 1).setDepth(bottom);
+    scene.add.image(cx * S, bottom * S, 'bw.tree').setOrigin(0.5, 1).setScale(S).setDepth(bottom * S);
   }
 
   // Casas y otros objetos grandes: su posición es la casilla superior izquierda.
   for (const o of map.objects ?? []) {
     const def = OBJECT_SPRITES[o.sprite];
-    const bottom = (o.y + def.h) * T;
-    scene.add.image(o.x * T + def.offsetX, o.y * T, `bw.${o.sprite}`).setOrigin(0).setDepth(bottom);
+    const bottom = (o.y + def.h) * TS;
+    scene.add.image((o.x * T + def.offsetX) * S, o.y * TS, `bw.${o.sprite}`).setOrigin(0).setScale(S).setDepth(bottom);
   }
 }
 

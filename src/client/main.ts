@@ -7,6 +7,8 @@ import { MenuScene } from './scenes/MenuScene';
 import { WorldScene } from './scenes/WorldScene';
 import { loadDex } from './dex';
 import { session } from './session';
+import { FONT_FAMILY, GH, GW } from './ui/kit';
+import { HudScene } from './scenes/HudScene';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const KEY = 'mint.playerId';
@@ -25,7 +27,7 @@ function mySettings(): GameSettings {
   const nuzlocke = $<HTMLInputElement>('opt-nuzlocke').checked;
   return {
     nuzlocke,
-    randomEncounters: $<HTMLInputElement>('opt-random').checked,
+    randomEncounters: true, // siempre: puede salir cualquier Pokémon salvaje
     difficulty: $<HTMLSelectElement>('opt-difficulty').value as GameSettings['difficulty'],
     soulLink: nuzlocke && $<HTMLInputElement>('opt-soullink').checked,
   };
@@ -65,20 +67,28 @@ function enter(room: string) {
     off();
     $('lobby').style.display = 'none';
     $('game').style.display = 'block';
+    // La letra de los juegos tiene que estar cargada antes de escribir nada en el canvas.
+    void document.fonts.load(`24px ${FONT_FAMILY}`).catch(() => undefined).finally(startGame);
+  });
+  net.connect();
+}
+
+function startGame() {
     game ??= new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'game',
-      width: 480,
-      height: 320,
+      width: GW,
+      height: GH,
       pixelArt: true,
-      backgroundColor: '#10241e',
+      roundPixels: true,
+      backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       input: { gamepad: true },
       loader: { crossOrigin: 'anonymous' },
-      scene: [WorldScene, BattleScene, MenuScene],
+      scene: [WorldScene, HudScene, BattleScene, MenuScene],
     });
-  });
-  net.connect();
+    // Para las pruebas automáticas en el navegador (?debug): estado de la partida a la vista.
+    if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { mint: { session, game } });
 }
 
 /** Mantiene al día el estado compartido entre escenas (equipo, Mochila, posiciones...). */

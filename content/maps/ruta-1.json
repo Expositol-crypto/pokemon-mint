@@ -8,7 +8,8 @@
   "\"": "tallgrass",
   "T": "tree",
   "~": "water",
-  "F": "flowers"
+  "F": "flowers",
+  "_": "ledge"
  },
  "solid": [
   "tree",
@@ -18,32 +19,32 @@
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-1",
- "encounterRate": 0.15,
+ "encounterRate": 0.09,
  "spawn": [
   {
    "x": 13,
-   "y": 21
+   "y": 43
   },
   {
    "x": 14,
-   "y": 21
+   "y": 43
   }
  ],
  "flyPoint": {
   "x": 13,
-  "y": 20
+  "y": 42
  },
  "warps": [
   {
    "x": 13,
-   "y": 23,
+   "y": 45,
    "to": "map.pueblo-barajas",
    "tx": 13,
    "ty": 1
   },
   {
    "x": 14,
-   "y": 23,
+   "y": 45,
    "to": "map.pueblo-barajas",
    "tx": 14,
    "ty": 1
@@ -53,7 +54,7 @@
   {
    "type": "sign",
    "x": 12,
-   "y": 21,
+   "y": 39,
    "text": "RUTA 1\nPueblo Barajas al sur · Gimnasio provisional al norte."
   },
   {
@@ -65,16 +66,16 @@
   {
    "type": "item",
    "id": "item.ruta1.pocion",
-   "x": 4,
-   "y": 11,
+   "x": 3,
+   "y": 13,
    "item": "superpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta1.caramelo",
-   "x": 27,
-   "y": 20,
+   "x": 28,
+   "y": 40,
    "item": "rarecandy",
    "qty": 1
   },
@@ -82,26 +83,26 @@
    "type": "item",
    "id": "item.ruta1.piedra",
    "x": 2,
-   "y": 21,
+   "y": 29,
    "item": "leafstone",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta1.ball",
-   "x": 27,
-   "y": 2,
+   "x": 29,
+   "y": 3,
    "item": "greatball",
    "qty": 3
   },
   {
    "type": "trainer",
    "id": "trainer.ruta1.joven",
-   "x": 11,
-   "y": 8,
+   "x": 12,
+   "y": 41,
    "dir": "right",
-   "sight": 3,
-   "sprite": "hero",
+   "sight": 2,
+   "sprite": "npc-nino",
    "name": "Joven Pablo",
    "intro": "¡Eh! ¡Nuestras miradas se han cruzado! ¡Combate!",
    "defeat": "Vaya... sois buenos.",
@@ -120,11 +121,11 @@
   {
    "type": "trainer",
    "id": "trainer.ruta1.chica",
-   "x": 16,
-   "y": 14,
+   "x": 9,
+   "y": 21,
    "dir": "left",
    "sight": 3,
-   "sprite": "heroine",
+   "sprite": "npc-joven",
    "name": "Chica Lucía",
    "intro": "¡Mis Pokémon han entrenado mucho en esta hierba!",
    "defeat": "¡Oh, no! Tendré que entrenar más.",
@@ -143,11 +144,11 @@
   {
    "type": "trainer",
    "id": "trainer.ruta1.campista",
-   "x": 11,
-   "y": 18,
+   "x": 13,
+   "y": 6,
    "dir": "right",
-   "sight": 3,
-   "sprite": "hero",
+   "sight": 2,
+   "sprite": "npc-chico",
    "name": "Campista Dani",
    "intro": "¡Veamos de qué sois capaces!",
    "defeat": "¡Increíble!",
@@ -169,12 +170,35 @@
   },
   {
    "type": "trainer",
+   "id": "trainer.ruta1.dominguera",
+   "x": 27,
+   "y": 27,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-senora",
+   "name": "Dominguera Sara",
+   "intro": "¡Qué bonito está el estanque! ¿Un combate para celebrarlo?",
+   "defeat": "Has sido más fuerte que la corriente...",
+   "reward": 260,
+   "team": [
+    {
+     "species": "panpour",
+     "level": 8
+    },
+    {
+     "species": "azurill",
+     "level": 8
+    }
+   ]
+  },
+  {
+   "type": "trainer",
    "id": "trainer.lider.hoja",
    "x": 14,
    "y": 1,
    "dir": "down",
    "sight": 0,
-   "sprite": "heroine",
+   "sprite": "npc-chica",
    "name": "Líder Hoja",
    "leader": true,
    "medal": 0,
@@ -195,32 +219,72 @@
      "level": 14
     }
    ]
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 12,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Excursionista",
+   "text": "La Profesora Menta me ha pedido que vigile la ruta.\nSe han visto Pokémon que no son de esta isla... Nadie sabe de dónde salen."
+  },
+  {
+   "type": "npc",
+   "x": 4,
+   "y": 24,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Anoche vi una luz extraña cerca del estanque.\nCuando me acerqué solo quedaba niebla. ¿Tendrá algo que ver con el Equipo Niebla?"
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.,,...TTTTTTTTTTTT",
-  "T\"\"\"\"\"\"\"\"\"..,,,,.............T",
-  "T\"\"\"\"\"\"\"\"\"..,,,,...~~~~~~~...T",
-  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
-  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
-  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
-  "T..F.........,,...........F..T",
-  "T............,,..............T",
-  "TTTT.........,,........TTTTTTT",
-  "TTTT..F......,,........TTTTTTT",
-  "T............,,..............T",
-  "T...TT.......,,......\"\"\"\"\"\"\"\"T",
-  "T...TT.......,,......\"\"\"\"\"\"\"\"T",
-  "T............,,......\"\"\"\"\"\"\"\"T",
-  "T............,,......\"\"\"\"\"\"\"\"T",
-  "T\"\"\"\"\"\"\".....,,......\"\"\"\"\"\"\"\"T",
-  "T\"\"\"\"\"\"\".....,,.............FT",
-  "T\"\"\"\"\"\"\".....,,..............T",
-  "T\"\"\"\"\"\"\".....,,..............T",
-  "T\"\"\"\"\"\"\".....,,........TT....T",
-  "T............,,........TT....T",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT...TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.....TTTTTTTTTTTTTT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.......F....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"T.,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT_________.TT,,TT..........F.TT",
+  "TT..........TT,,TT........\"\"\"\"TT",
+  "TT.F..........,,TTTTTTTT..\"\"\"\"TT",
+  "TT....,,,,,,,,,,TTTTTTTT..\"\"\"\"TT",
+  "TT....,,,,,,,,,,..........TTTTTT",
+  "TT....,,................TTTTTTTT",
+  "TT\"\"\".,,.\"\"\"\"\".TTTTTT...TTTTTTTT",
+  "TT\"\"\".,,.\"\"\"\"\".TTTTTT...TTTTTTTT",
+  "TT\"\"\".,,.\"\"\"\"\".TT....___......TT",
+  "TT\"\"\".,,.\"\"\"\"\".TT.\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\".,,.\"\"\"\"\".TT.\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\".,,.\"\"\"\"\".TT.\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\".,,.......TT.\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\".,,..........\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TTTTT.,,,,,,,,,,,,,,,,,,......TT",
+  "TTTTT.,,,,,,,,,,,,,,,,,,......TT",
+  "TT....................,,______TT",
+  "TTTTTT_______....F....,,......TT",
+  "TTTTTT..\"\"\"\"\".........,,...F..TT",
+  "TTTTTT..\"\"\"\"\".........,,......TT",
+  "TTTTTT..\"\"\"\"\".~~~~~~TT,,......TT",
+  "TT......\"\"\"\"\".~~~~~~TT,,......TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"~~~~~~~..,,..\"\"\"\"TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"~~~~~~~..,,..\"\"\"\"TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"~~~~~~~..,,..\"\"\"\"TT",
+  "TT\"\"\"\"\"\"....F.~~~~~~..,,..\"\"\"\"TT",
+  "TT..\"\"\"\"\"\"\"\"...~~~~...,,..\"\"\"\"TT",
+  "TT..\"\"\"\"\"\"\"\"..........,,..\"\"\"\"TT",
+  "TT..\"\"\"\"\"\"\"\"........F.,,\"\"\"\"\"\"TT",
+  "TT..\"\"\"\"\"\"\"\"..........,,\"\"\"\"\"\"TT",
+  "TT..F........,,,,,,,,,,,\"\"\"\"\"\"TT",
+  "TT...........,,,,,,,,,,,\"\"\"\"\"\"TT",
+  "TTTTTTTTTTTTT,,TTT............TT",
+  "TTTTTTTTTTTT.,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT"
  ]
 }
