@@ -1,0 +1,10 @@
+{
+  "saveVersion": 1,
+  "mode": "coop",
+  "createdAt": 1797400000000,
+  "players": [
+    { "id": "aaaaaaaa-0000-4000-8000-000000000001", "name": "Juan", "starter": "starter.planta", "color": 14698331, "x": 20, "y": 3, "dir": "up", "map": "map.pueblo-barajas" },
+    { "id": "bbbbbbbb-0000-4000-8000-000000000002", "name": "Amigo", "starter": "starter.fuego", "color": 3898840, "x": 20, "y": 3, "dir": "down", "map": "map.pueblo-barajas" }
+  ],
+  "flags": {}
+}

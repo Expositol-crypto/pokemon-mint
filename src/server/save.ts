@@ -42,3 +42,17 @@ export function newSave(mode: RoomMode, members: string[]): RoomSave {
 
 /** Cada cuánto se guarda solo la partida mientras hay alguien jugando. */
 export const AUTOSAVE_MS = 5 * 60 * 1000;
+
+/**
+ * Convierte una sala de la versión 1 (guardada por código de sala, con las claves secretas
+ * como ids) al sistema actual: ids públicos, una partida por pareja o una en solitario.
+ * Devuelve null si no se puede asignar a una partida (p. ej. un cooperativo al que nunca entró nadie más).
+ */
+export async function convertLegacyRoom(raw: any, toPublic: (key: string) => Promise<string>): Promise<RoomSave | null> {
+  if (!raw || raw.saveVersion !== 1 || !Array.isArray(raw.players) || raw.players.length === 0) return null;
+  const players: SavedPlayer[] = [];
+  for (const p of raw.players as SavedPlayer[]) players.push({ ...p, id: await toPublic(p.id) });
+  const mode: RoomMode = raw.mode === 'coop' && players.length === 2 ? 'coop' : 'solo';
+  const kept = mode === 'solo' ? players.slice(0, 1) : players.slice(0, 2);
+  return migrate({ ...raw, mode, players: kept });
+}

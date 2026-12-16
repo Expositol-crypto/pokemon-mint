@@ -19,11 +19,11 @@ function playerId(): string {
 const myName = () => $<HTMLInputElement>('name').value.trim() || 'Entrenador';
 const myStarter = () => (document.querySelector('input[name=starter]:checked') as HTMLInputElement).value;
 
-async function api<T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise<T> {
+async function api<T>(path: string, method: 'GET' | 'POST' = 'GET', extra: Record<string, unknown> = {}): Promise<T> {
   const r = await fetch(`${SERVER}/api${path}`, {
     method,
     headers: { 'X-Player-Key': playerId(), 'Content-Type': 'application/json' },
-    body: method === 'POST' ? JSON.stringify({ name: myName() }) : undefined,
+    body: method === 'POST' ? JSON.stringify({ name: myName(), ...extra }) : undefined,
   });
   const data = await r.json();
   if (!r.ok) throw new Error(data.error ?? 'Error de conexión');
@@ -166,6 +166,44 @@ $('use-key').onclick = () => {
   $<HTMLInputElement>('my-key').value = k;
   $<HTMLInputElement>('other-key').value = '';
   $('lobby-error').textContent = '';
-  loadSaves();
+  /**
+ * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida
+ * se pasa al sistema actual en el servidor (nada se pierde) y después se olvida el código antiguo.
+ */
+async function importLegacy() {
+  const raw = localStorage.getItem('mint.lastRoom');
+  if (!raw) return;
+  try {
+    const { code } = JSON.parse(raw) as { code?: string };
+    const res = await api<{ imported: boolean; partner?: string | null }>('/legacy/import', 'POST', { code });
+    if (res.imported) {
+      $('lobby-error').textContent = res.partner
+        ? `Tu partida con ${res.partner} de la versión anterior se ha conservado.`
+        : 'Tu partida de la versión anterior se ha conservado.';
+    }
+    localStorage.removeItem('mint.lastRoom');
+  } catch { /* se reintenta la próxima vez */ }
+}
+
+importLegacy().finally(loadSaves);
 };
-loadSaves();
+/**
+ * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida
+ * se pasa al sistema actual en el servidor (nada se pierde) y después se olvida el código antiguo.
+ */
+async function importLegacy() {
+  const raw = localStorage.getItem('mint.lastRoom');
+  if (!raw) return;
+  try {
+    const { code } = JSON.parse(raw) as { code?: string };
+    const res = await api<{ imported: boolean; partner?: string | null }>('/legacy/import', 'POST', { code });
+    if (res.imported) {
+      $('lobby-error').textContent = res.partner
+        ? `Tu partida con ${res.partner} de la versión anterior se ha conservado.`
+        : 'Tu partida de la versión anterior se ha conservado.';
+    }
+    localStorage.removeItem('mint.lastRoom');
+  } catch { /* se reintenta la próxima vez */ }
+}
+
+importLegacy().finally(loadSaves);

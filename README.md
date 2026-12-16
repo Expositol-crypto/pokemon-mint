@@ -41,7 +41,8 @@ Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 ### Reglas para no romper partidas
 
 - Cada cosa tiene un id fijo (`map.pueblo-barajas`, `starter.planta`). El nombre visible se puede cambiar; el id, nunca.
-- Si cambias el formato del guardado, sube `saveVersion` en `content/game.json` y añade la migración en `src/server/save.ts`.
+- **Las partidas nunca se pierden con una actualización.** Si cambias el formato del guardado: sube `saveVersion` en `content/game.json`, añade la migración en `src/server/save.ts` y añade una partida de ejemplo de la nueva versión en `test/fixtures/saves/`. La CI comprueba que todas las partidas de ejemplo de todas las versiones se siguen cargando; si falta una migración, falla.
+- Las partidas de la versión 1 (salas por código) se pasan solas al sistema actual la primera vez que el jugador abre el juego en el mismo navegador: se conservan posición, nombre e inicial.
 - Si cambias los mensajes entre cliente y servidor, sube `PROTOCOL_VERSION` en `src/shared/protocol.ts`: los clientes viejos verán "recarga la página".
 
 ## Desarrollo local

@@ -3,7 +3,7 @@ import { ENCOUNTERS, GAME, MAPS, isSolid, tileAt } from '../shared/content';
 import { PROTOCOL_VERSION, type ClientMsg, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg } from '../shared/protocol';
 import { alliesFor, deserialize, drainLog, rollEncounter, serialize, startBattle, submitChoice, view, type BattleMeta } from './battle';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
-import { AUTOSAVE_MS, migrate, newSave, type RoomSave } from './save';
+import { AUTOSAVE_MS, convertLegacyRoom, migrate, newSave, type RoomSave } from './save';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -64,6 +64,33 @@ export default {
       return json({ error: 'No se ha podido crear el código. Prueba otra vez.' }, 503);
     }
 
+    // Partidas de la versión 1 (salas por código): se pasan al sistema actual sin perder nada.
+    if (path === '/api/legacy/import' && req.method === 'POST') {
+      const code = String((body as { code?: string }).code ?? '').toUpperCase();
+      if (!/^[A-Z0-9]{4,8}$/.test(code)) return json({ error: 'Código antiguo no válido.' }, 400);
+      const old = env.ROOM.get(env.ROOM.idFromName(code));
+      const raw = await old.exportLegacy(key);
+      if (!raw) return json({ imported: false });
+      const converted = await convertLegacyRoom(raw, publicId);
+      if (!converted) return json({ imported: false });
+      const name = converted.mode === 'solo' ? await soloRoom(converted.members[0]) : await pairRoom(converted.members[0], converted.members[1]);
+      const created = await env.ROOM.get(env.ROOM.idFromName(name)).importLegacy(name, converted);
+      await old.finishLegacy();
+      // Se apunta en la lista de partidas de cada jugador de la sala antigua (sus claves estaban en ella).
+      const oldKeys = (raw as { players: { id: string }[] }).players.map((p) => p.id);
+      for (const k of oldKeys) {
+        const pub = await publicId(k);
+        if (!converted.members.includes(pub)) continue;
+        const other = converted.players.find((p) => p.id !== pub);
+        await env.PLAYER.get(env.PLAYER.idFromName(await indexName(k))).record({
+          room: name, mode: converted.mode, players: converted.players.map((p) => p.name),
+          partner: other?.name ?? null, lastPlayed: Date.now(), savedAt: converted.savedAt,
+        });
+      }
+      const partner = converted.players.find((p) => p.id !== me);
+      return json({ imported: true, created, room: name, mode: converted.mode, partner: partner?.name ?? null });
+    }
+
     const lobby = path.match(/^\/api\/lobby\/([0-9]{6})(\/join)?$/);
     if (lobby && CODE_RE.test(lobby[1])) {
       const stub = env.LOBBY.get(env.LOBBY.idFromName(lobby[1]));
@@ -101,6 +128,24 @@ export class Room extends DurableObject<Env> {
     if (await this.ctx.storage.get('save')) return;
     const save = newSave(mode, members);
     await this.ctx.storage.put('save', save);
+  }
+
+  /** Versión 1: devuelve el guardado de una sala antigua si quien lo pide jugó en ella. */
+  async exportLegacy(key: string): Promise<unknown | null> {
+    const raw = await this.ctx.storage.get<{ saveVersion: number; players: { id: string }[] }>('save');
+    if (!raw || raw.saveVersion !== 1 || !raw.players.some((p) => p.id === key)) return null;
+    return raw;
+  }
+  /** Versión 1: tras copiarla, se borra la sala antigua (guardaba las claves secretas). */
+  async finishLegacy(): Promise<void> {
+    for (const ws of this.ctx.getWebSockets()) ws.close(4001, 'Partida actualizada');
+    await this.ctx.storage.deleteAll();
+  }
+  /** Recibe una partida antigua ya convertida. Si ya hay una partida nueva aquí, se conserva la nueva. */
+  async importLegacy(name: string, save: RoomSave): Promise<boolean> {
+    if (await this.ctx.storage.get('save')) return false;
+    await this.ctx.storage.put({ name, save });
+    return true;
   }
 
   async fetch(_req: Request): Promise<Response> {
