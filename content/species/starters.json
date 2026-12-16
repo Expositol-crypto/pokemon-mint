@@ -1,0 +1,9 @@
+{
+  "level": 6,
+  "starters": [
+    { "id": "starter.planta", "species": "snivy", "moves": ["tackle", "leer", "vinewhip"] },
+    { "id": "starter.fuego", "species": "tepig", "moves": ["tackle", "tailwhip", "ember"] },
+    { "id": "starter.agua", "species": "oshawott", "moves": ["tackle", "tailwhip", "watergun"] }
+  ],
+  "soloPartner": { "species": "lillipup", "moves": ["tackle", "leer", "bite"] }
+}
