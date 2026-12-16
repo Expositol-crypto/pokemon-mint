@@ -291,6 +291,13 @@ export class Room extends DurableObject<Env> {
       save.players.sort((a, b) => save.members.indexOf(a.id) - save.members.indexOf(b.id));
     } else {
       me.name = name;
+      // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...),
+      // el jugador vuelve a su punto de inicio para no quedarse atrapado.
+      const map = MAPS[me.map] ?? MAPS[GAME.startMap];
+      if (isSolid(map, me.x, me.y)) {
+        const spawn = map.spawn[save.members.indexOf(playerId)] ?? map.spawn[0];
+        me.x = spawn.x; me.y = spawn.y;
+      }
     }
     // Si el mismo jugador abre otra pestaña, cerramos la conexión anterior.
     for (const other of this.ctx.getWebSockets()) {
