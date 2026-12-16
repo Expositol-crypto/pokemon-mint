@@ -125,13 +125,13 @@
    "x": 17,
    "y": 4,
    "dir": "down",
-   "sprite": "heroine",
-   "name": "Profesora Menta",
-   "text": "¡Hola! Soy la Profesora Menta. Pulsa Enter para abrir el menú: Pokédex, Pokémon, Mochila, Pokévial...\nToma, unas Poké Balls para que empieces tu colección.",
+   "sprite": "npc-profesora",
+   "name": "Profesora Valeria",
+   "text": "¡Hola! Soy la Profesora Valeria Mazo. Estudio a los Pokémon... y la historia de las cartas de Naipa.\nPulsa Enter para abrir el menú: Pokédex, Pokémon, Mochila, Pokévial...\nToma, unas Poké Balls para que empieces tu colección.",
    "id": "gift.menta.balls",
    "item": "pokeball",
    "qty": 5,
-   "after": "Entra en las casas: la gente del pueblo a veces regala objetos y MT.\nLa Ruta 1 está al norte. ¡Cuidado con los entrenadores!"
+   "after": "Tu abuela Remedios sabe más de las Cartas Origen de lo que cuenta. Pregúntale en El Comodín.\nLa Ruta 1 está al norte. ¡Cuidado con los entrenadores!"
   },
   {
    "type": "item",
@@ -163,7 +163,7 @@
    "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Anciano",
-   "text": "Cuentan que en lo más alto de la región duerme un Pokémon que hace brotar la menta de la que toma nombre la isla.\nHace muchos años que nadie lo ve... Ojalá vuelva algún día."
+   "text": "Cuentan que hace siglos se imprimieron 18 cartas con tinta de las Tablas de Arceus: las Cartas Origen.\nJuntas, dicen, pueden llamar al mismísimo Arceus. Por eso la Liga las repartió entre los gimnasios."
   },
   {
    "type": "npc",
@@ -172,7 +172,7 @@
    "dir": "down",
    "sprite": "npc-senora",
    "name": "Señora",
-   "text": "Últimamente se ven tipos con capas grises rondando la Ruta 1.\nDicen que son del Equipo Niebla y que buscan algo en la región... ¡Ten cuidado!"
+   "text": "Últimamente se ven tipos con uniforme azul y rojo rondando la Ruta 1.\nDicen que son del Sindicato Holo y que roban cartas antiguas... ¡Ten cuidado!"
   },
   {
    "type": "npc",
@@ -181,7 +181,56 @@
    "dir": "left",
    "sprite": "npc-nino",
    "name": "Niño",
-   "text": "¡Algún día quiero ser como la Líder Hoja!\nSu gimnasio está al final de la Ruta 1, pero antes hay que ganar a los entrenadores del camino."
+   "text": "¡En Ciudad Sobre hay un gimnasio! Pero el líder, Tomás, es un Scalper: esconde los sobres nuevos y los revende carísimos.\n¡Alguien debería darle una lección!"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 1,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "if": {
+    "not": "story.robo"
+   },
+   "text": "¡Eh! ¿Aún no has pasado por El Comodín? Tu abuela te estaba buscando, parecía muy nerviosa.\nVe a verla antes de salir del pueblo."
+  },
+  {
+   "type": "npc",
+   "x": 14,
+   "y": 1,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Vecino",
+   "if": {
+    "not": "story.robo"
+   },
+   "text": "Ha pasado algo en El Comodín, la tienda de tu abuela. Será mejor que vayas a verla."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "if": {
+    "flag": "story.robo",
+    "not": "medal.1"
+   },
+   "text": "Así que el Sindicato Holo ha robado la carta de tu abuela...\nYo trabajo en Ciudad Sobre para un Scalper. Pagan muy bien, ¿sabes? No hagas preguntas y no te metas en líos."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "if": {
+    "flag": "trainer.liga.lacre"
+   },
+   "text": "¡Lo has conseguido! La Grading Company ha caído y las cartas vuelven a tener precios justos.\nY gracias a ti he recuperado mi carta... Estoy muy orgullosa de ti."
   }
  ],
  "encounterRate": 0.09

@@ -1,0 +1,240 @@
+{
+ "id": "map.gimnasio-cantera-relieve",
+ "name": "Gimnasio de Cantera Relieve",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.cantera-relieve",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.cantera-relieve",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.cantera-relieve",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.cantera-relieve",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym8.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l8",
+   "name": "Scalper Gonzalo",
+   "leader": true,
+   "medal": 7,
+   "doubles": true,
+   "intro": "Vendo sellos de autenticidad a quien pague más. Un sello mío convierte una falsa en auténtica.\n¿No te gusta? Pues rómpelo, si puedes.",
+   "defeat": "Has roto mis rocas... y mis sellos. Toma la Medalla Relieve y la Carta Origen de tipo Roca.\nCon ella podrás romper las rocas que cortan los caminos.",
+   "reward": 3800,
+   "prizes": [
+    {
+     "item": "tm.rockslide",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "solrock",
+     "level": 53,
+     "moves": [
+      "psychic",
+      "stoneedge",
+      "flareblitz",
+      "protect"
+     ]
+    },
+    {
+     "species": "armaldo",
+     "level": 54,
+     "moves": [
+      "stoneedge",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "crustle",
+     "level": 55,
+     "moves": [
+      "stoneedge",
+      "xscissor",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "golem",
+     "level": 53,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "garganacl",
+     "level": 54,
+     "moves": [
+      "powergem",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "archeops",
+     "level": 55,
+     "moves": [
+      "stoneedge",
+      "airslash",
+      "outrage",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Gonzalo",
+   "if": {
+    "not": "trainer.gym8.lider"
+   },
+   "text": "Combatimos juntos: Gonzalo y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Gonzalo",
+   "if": {
+    "flag": "trainer.gym8.lider"
+   },
+   "text": "Gonzalo ha destruido todos sus sellos falsos. Ahora talla estatuas de Pokémon."
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym8.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t1",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Gonzalo tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1160,
+   "team": [
+    {
+     "species": "omastar",
+     "level": 51
+    },
+    {
+     "species": "bastiodon",
+     "level": 52
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym8.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t2",
+   "name": "Aprendiz Vega",
+   "intro": "Gonzalo nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1180,
+   "team": [
+    {
+     "species": "solrock",
+     "level": 52
+    },
+    {
+     "species": "stonjourner",
+     "level": 53
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

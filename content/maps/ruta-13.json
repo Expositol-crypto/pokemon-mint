@@ -1,0 +1,330 @@
+{
+ "id": "map.ruta-13",
+ "name": "Ruta 13",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-13",
+ "encounterRate": 0.09,
+ "area": "map.ruta-13",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 44
+  },
+  {
+   "x": 12,
+   "y": 44
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 45,
+   "to": "map.ciudad-escarcha",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 45,
+   "to": "map.ciudad-escarcha",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "map.ciudad-gradua",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "to": "map.ciudad-gradua",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.o1",
+   "x": 11,
+   "y": 28,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Iván",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "hatterene",
+     "level": 81,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "powerwhip",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
+     "level": 82,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "espathra",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "bravebird",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.o2",
+   "x": 7,
+   "y": 13,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Esquiadora Rubén",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "solrock",
+     "level": 82,
+     "moves": [
+      "psychic",
+      "stoneedge",
+      "flareblitz",
+      "protect"
+     ]
+    },
+    {
+     "species": "starmie",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.1",
+   "x": 4,
+   "y": 24,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Óscar",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "indeedee",
+     "level": 82,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "farigiraf",
+     "level": 83,
+     "moves": [
+      "doubleedge",
+      "psychic",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.2",
+   "x": 4,
+   "y": 22,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Científica Elena",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "froslass",
+     "level": 82,
+     "moves": [
+      "poltergeist",
+      "icebeam",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "frosmoth",
+     "level": 83,
+     "moves": [
+      "bugbuzz",
+      "icebeam",
+      "playrough",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.1",
+   "x": 17,
+   "y": 22,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.2",
+   "x": 9,
+   "y": 39,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.3",
+   "x": 7,
+   "y": 5,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.escondido1",
+   "x": 4,
+   "y": 40,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 42,
+   "text": "RUTA 13\nCiudad Escarcha · Ciudad Gradua"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Escarcha no pueden pasar.",
+   "if": {
+    "not": "medal.12"
+   },
+   "x": 11,
+   "y": 43
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Escarcha no pueden pasar.",
+   "if": {
+    "not": "medal.12"
+   },
+   "x": 12,
+   "y": 43
+  }
+ ],
+ "rows": [
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TT...,,....F....TTTTTTTT",
+  "TTT..,,..TT.....TTTTTTTT",
+  "TT...,,..TT.\"\"\".TTTTTTTT",
+  "TT...,,.\"\"\"\"\"\"\".TTTTTTTT",
+  "TTT..,,.TT\"\"\"\"\"TTTTTTTTT",
+  "TTT..,,\"TT\"\"\"...TTTTTTTT",
+  "TT...,,\"\"\"\"\"\"...TTTTTTTT",
+  "TTT..,,........FTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTT,,.TTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTT.,,.............TTTT",
+  "TTTTT,,..\"\"\"....F..TTTTT",
+  "TTTTT,,..\"\"\"........TTTT",
+  "TTTTT,,.\"\"\"\"........TTTT",
+  "TTTT.,,.\"TT\".......TTTTT",
+  "TTTT.,,.\"TT\"........TTTT",
+  "TTTTT,,.............TTTT",
+  "TTTT.,,,,,,,,,___...TTTT",
+  "TTTT.,,,,,,,,,......TTTT",
+  "TTTT..\"\"\"...,,......TTTT",
+  "TTTTT.F.....,,......TTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTT.,,TTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTT.....,,......FTTT",
+  "TTTTTTTT\"\"\"\",,........TT",
+  "TTTTTTT.\"\"\"\",,..F....TTT",
+  "TTTTTTTT\"\"__,,_____TTTTT",
+  "TTTTTTT.\"\"\"\",,\"....TT.TT",
+  "TTTTTTTT\"\"\"\",,\".......TT",
+  "TTTTTTT.\"\"\"\",,........TT",
+  "TTTTTTT....,,,........TT",
+  "TTT...T....,,,........TT",
+  "TTT...R....,,........TTT",
+  "TTT...T....,,......F.TTT",
+  "TTTTTTT....,,........TTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

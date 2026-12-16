@@ -1,0 +1,216 @@
+{
+ "id": "map.ruta-2",
+ "name": "Ruta 2",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-2",
+ "encounterRate": 0.09,
+ "area": "map.ruta-2",
+ "spawn": [
+  {
+   "x": 26,
+   "y": 11
+  },
+  {
+   "x": 26,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 27,
+   "y": 11,
+   "to": "map.ciudad-sobre",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "to": "map.ciudad-sobre",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "to": "map.pueblo-brillo",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "to": "map.pueblo-brillo",
+   "tx": 30,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.o1",
+   "x": 14,
+   "y": 21,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Joven Elena",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 860,
+   "team": [
+    {
+     "species": "combee",
+     "level": 15
+    },
+    {
+     "species": "spinarak",
+     "level": 16
+    },
+    {
+     "species": "pineco",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.1",
+   "x": 5,
+   "y": 6,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Dominguera Elena",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 860,
+   "team": [
+    {
+     "species": "hoothoot",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.1",
+   "x": 5,
+   "y": 15,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.2",
+   "x": 23,
+   "y": 4,
+   "item": "greatball",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 24,
+   "y": 10,
+   "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.1"
+   },
+   "x": 25,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.1"
+   },
+   "x": 25,
+   "y": 12
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.dani1",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "doubles": true,
+   "intro": "¡Eh! ¿Así que vas detrás del Sindicato? Pues yo trabajo para los Scalpers.\nVeamos si eres tan fuerte como dicen. ¡Combate doble!",
+   "defeat": "Vale, vale... eres fuerte. Pero esto es un negocio, no es personal.",
+   "reward": 1020,
+   "team": [
+    {
+     "species": "pidove",
+     "level": 15
+    },
+    {
+     "species": "patrat",
+     "level": 16
+    },
+    {
+     "species": "lillipup",
+     "level": 17
+    }
+   ],
+   "x": 26,
+   "y": 10
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT.T.T.T..TTT",
+  "TTTTTTTTTTTTTTTTT........TTT",
+  "TTTTTTTTTTTTTTTTT....FTT.TTT",
+  "TTT...T.T...TTTTT..F..TT.TTT",
+  "TTT....\"\"\"..TTTTT....F...TTT",
+  "TTT.\"\".\"\"\"..TTTTT..\"\"\"...TTT",
+  ",,,,,,,,\"TT.TTTTT..\"\"\"...TTT",
+  ",,,,,,,,\"TT.TTTTT..\"\"\"...T.T",
+  "TTT.\"\",,.TT.TTTTT..,,,,,,,,,",
+  "TTT.\"\",,.TT.TTTTT..,,,,,,,,,",
+  "TTT...,,....TTTTT.\",,\"...TTT",
+  "TTT...,,..F.TTTTT.\",,TT..TTT",
+  "TTT...,,\"...TTTTT.\",,TT..TTT",
+  "TTT...,,\"...TTTTT.\",,\"...TTT",
+  "TTT...,,\"...TTTTT.\",,\"...TTT",
+  "TTTF..,,\"...TTTTT..,,....TTT",
+  "TTT...,,,,,,,,,,,,,,,....TTT",
+  "TTT...,,,,,,,,,,,,,,,....TTT",
+  "TTTT.T.T.T..TT.TT..T.....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

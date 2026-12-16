@@ -1,0 +1,119 @@
+{
+ "id": "map.casa-ciudad-calcomania-1",
+ "name": "Imprenta clandestina",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 4,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.historia.pliego",
+   "x": 12,
+   "y": 8,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-tasador",
+   "name": "Tasador Pliego",
+   "doubles": true,
+   "intro": "Así que tú eres quien va desmontando nuestro negocio. Soy Pliego, el falsificador del Sindicato Holo.\nAquí imprimimos cartas falsas que la Grading Company certifica como auténticas. ¿Sorprendido?",
+   "defeat": "Imposible... Está bien, la imprenta es tuya.\nPero esto no acaba aquí. El Sindicato solo obedece a la Grading Company. Y la Grading Company es dueña de la Liga.",
+   "reward": 3500,
+   "prizes": [
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    }
+   ],
+   "team": [
+    {
+     "species": "mrmime",
+     "level": 40
+    },
+    {
+     "species": "ditto",
+     "level": 40
+    },
+    {
+     "species": "zoroark",
+     "level": 41
+    },
+    {
+     "species": "smeargle",
+     "level": 41
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 8,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "Estas máquinas imprimen cartas falsas día y noche. ¡Nadie distingue una falsa de una auténtica!",
+   "if": {
+    "not": "trainer.historia.pliego"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 8,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-ejecutivo",
+   "name": "Impresor",
+   "text": "Hemos parado las máquinas. Las cartas falsas van a la basura.",
+   "if": {
+    "flag": "trainer.historia.pliego"
+   }
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

@@ -1,13 +1,8 @@
 // Todo el contenido del juego vive en /content como datos versionados.
 // Este módulo es el único punto de entrada: cliente y servidor leen de aquí.
 import game from '../../content/game.json';
-import pueblo from '../../content/maps/pueblo-barajas.json';
-import ruta1 from '../../content/maps/ruta-1.json';
-import centroBarajas from '../../content/maps/centro-barajas.json';
-import casaBarajas1 from '../../content/maps/casa-barajas-1.json';
-import casaBarajas2 from '../../content/maps/casa-barajas-2.json';
-import rutaPrueba from '../../content/encounters/ruta-prueba.json';
-import encRuta1 from '../../content/encounters/ruta-1.json';
+import { ENCOUNTER_FILES, MAP_FILES } from './maps.gen';
+import region from '../../content/region.json';
 import starters from '../../content/species/starters.json';
 import items from '../../content/items.json';
 import progression from '../../content/progression.json';
@@ -17,18 +12,33 @@ import experience from '../../content/data/experience.json';
 import type { Dir } from './protocol';
 
 export interface TrainerMon { species: string; level: number; moves?: string[] }
-export type MapEvent =
-  | { type: 'sign'; x: number; y: number; text: string }
-  | { type: 'npc'; x: number; y: number; dir: Dir; sprite: string; name: string; text: string }
+/**
+ * Condición de un evento: solo existe (se ve, ocupa su casilla y se puede hablar con él) si están
+ * todas las marcas de `flag` y ninguna de `not`. Las medallas son marcas: medal.1 ... medal.14.
+ */
+export interface Cond { flag?: string | string[]; not?: string | string[] }
+interface Base { x: number; y: number; if?: Cond; /** Marca que se pone al hablar con él (o al vencerle). */ sets?: string }
+export interface Prize { item: string; qty: number; nuzlocke?: boolean }
+export type MapEvent = Base & (
+  | { type: 'sign'; text: string }
+  | { type: 'npc'; dir: Dir; sprite: string; name: string; text: string }
   /** Enfermera, dependiente o PC. Si tiene sprite, se dibuja a la persona en esa casilla. */
-  | { type: 'heal' | 'shop' | 'pc'; x: number; y: number; text: string; sprite?: string; dir?: Dir }
+  | { type: 'heal' | 'shop' | 'pc'; text: string; sprite?: string; dir?: Dir }
   /** Persona que regala un objeto o una MT una vez a cada jugador; después dice `after`. */
-  | { type: 'gift'; id: string; x: number; y: number; dir: Dir; sprite: string; name: string; text: string; item: string; qty: number; after: string }
-  | { type: 'item'; id: string; x: number; y: number; item: string; qty: number }
+  | { type: 'gift'; id: string; dir: Dir; sprite: string; name: string; text: string; item: string; qty: number; after: string }
+  | { type: 'item'; id: string; item: string; qty: number }
+  /** Don Prodigio: cambia un Pokémon del equipo por la especie que se elija, al mismo nivel (una vez por jugador). */
+  | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
+  /** Pokémon legendario quieto en el mapa: se lucha contra él al hablarle y desaparece al capturarlo. */
+  | { type: 'legend'; id: string; species: string; level: number; text: string }
   | {
-    type: 'trainer'; id: string; x: number; y: number; dir: Dir; sight: number; sprite: string; name: string;
+    type: 'trainer'; id: string; dir: Dir; sight: number; sprite: string; name: string;
     intro: string; defeat: string; reward: number; team: TrainerMon[]; leader?: boolean; medal?: number;
-  };
+    /** Combate doble también en solitario (gimnasios, rival, Sindicato y Liga). */
+    doubles?: boolean;
+    /** Premios al vencerle, para cada jugador (MT, chapas; `nuzlocke`: solo en partidas Nuzlocke). */
+    prizes?: Prize[];
+  });
 
 export interface MapData {
   id: string;
@@ -53,12 +63,18 @@ export interface MapData {
   flyPoint?: { x: number; y: number };
   /** Delante del Centro Pokémon: aquí se vuelve al perder un combate. */
   healPoint?: { x: number; y: number };
+  /** Aspecto: 'cave' dibuja paredes de roca y suelo de cueva en vez de árboles y hierba. */
+  theme?: 'cave';
+  /** Para el mapa de la región: el lugar al que pertenece (las casas y Centros, su ciudad). */
+  area?: string;
   rows: string[];
 }
 
 /** Objetos de mapa que existen en public/assets/bw: casillas que ocupan y ajuste del dibujo en píxeles. */
 export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number }> = {
   'house-small': { w: 5, h: 6, offsetX: -3 },
+  'obj-center': { w: 7, h: 9, offsetX: 0 },
+  'obj-gym': { w: 7, h: 9, offsetX: 0 },
 };
 
 export interface EncounterSlot { species: string; weight: number; moves?: string[] }
@@ -76,17 +92,19 @@ export interface ItemDef {
 }
 
 export const GAME = game;
-export const MAPS: Record<string, MapData> = {
-  [pueblo.id]: pueblo as unknown as MapData,
-  [ruta1.id]: ruta1 as unknown as MapData,
-  [centroBarajas.id]: centroBarajas as unknown as MapData,
-  [casaBarajas1.id]: casaBarajas1 as unknown as MapData,
-  [casaBarajas2.id]: casaBarajas2 as unknown as MapData,
-};
-export const ENCOUNTERS: Record<string, EncounterTable> = {
-  [rutaPrueba.id]: rutaPrueba as EncounterTable,
-  [encRuta1.id]: encRuta1 as EncounterTable,
-};
+/** Todos los mapas (el índice lo genera scripts/world/build.ts). */
+export const MAPS: Record<string, MapData> = Object.fromEntries((MAP_FILES as MapData[]).map((m) => [m.id, m]));
+export const ENCOUNTERS: Record<string, EncounterTable> = Object.fromEntries((ENCOUNTER_FILES as EncounterTable[]).map((e) => [e.id, e]));
+/** Mapa de la región para el menú: lugares (con su posición en pantalla) y caminos. */
+export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][] };
+/** El lugar del mapa de la región al que pertenece un mapa (las casas y Centros, a su ciudad). */
+export function areaOf(mapId: string): string {
+  const m = MAPS[mapId];
+  if (!m) return mapId;
+  if (m.area) return m.area;
+  if (!m.interior) return m.id;
+  return Object.values(MAPS).find((o) => !o.interior && o.warps?.some((w) => w.to === mapId))?.id ?? mapId;
+}
 export const STARTERS = starters as { level: number; starters: StarterDef[]; soloPartner: { species: string; moves: string[] } };
 export const ITEMS = items.items as Record<string, ItemDef>;
 export const SHOP = items.shop as string[];
@@ -101,7 +119,9 @@ export const PROGRESSION = progression as {
   difficulty: Record<string, { levelBonus: number; ai: 'random' | 'basic' | 'expert'; extraMons: number }>;
 };
 /** id de especie -> [número, ratio de captura, experiencia base, curva de experiencia, ratio de género]. */
-export const RULES = rules as unknown as { species: Record<string, [number, number, number, number, number]>; randomPool: string[] };
+export const RULES = rules as unknown as { species: Record<string, [number, number, number, number, number]>; randomPool: string[]; legendary: string[] };
+/** Especies que puede dar Don Prodigio: todas menos legendarios y singulares. */
+export const canTradeFor = (species: string) => !!RULES.species[species] && !RULES.legendary.includes(species);
 export const NAMES = names as {
   species: Record<string, string>; moves: Record<string, string>; abilities: Record<string, string>;
   items: Record<string, string>; natures: Record<string, string>; types: Record<string, string>;
@@ -110,7 +130,28 @@ const EXP = experience as Record<string, number[]>;
 /** Compatibilidad con el contenido del prototipo. */
 export const ES = { species: NAMES.species, moves: NAMES.moves, types: NAMES.types };
 
-export const MEDALS = ['Medalla Brote', 'Medalla Ola', 'Medalla Chispa', 'Medalla Roca', 'Medalla Viento', 'Medalla Sombra', 'Medalla Hielo', 'Medalla Dragón'];
+export const MEDALS = [
+  'Medalla Sobre', 'Medalla Holo', 'Medalla Folio', 'Medalla Aduana', 'Medalla Tinta', 'Medalla Sello', 'Medalla Directo',
+  'Medalla Relieve', 'Medalla Torneo', 'Medalla Arcilla', 'Medalla Tóner', 'Medalla Escarcha', 'Medalla Gradua', 'Medalla Ilustre',
+];
+/** Marca de la medalla n (de 1 a 14). */
+export const medalFlag = (n: number) => `medal.${n}`;
+
+/** Obstáculos del campo y la medalla que permite cruzarlos (como las MO, pero sin enseñar nada). */
+export const FIELD: Record<string, { medal: number; name: string; verb: string }> = {
+  bush: { medal: 3, name: 'Tijeras', verb: 'cortar el arbusto' },
+  water: { medal: 4, name: 'Montura de surf', verb: 'nadar' },
+  rock: { medal: 8, name: 'Mazo', verb: 'romper la roca' },
+  climb: { medal: 10, name: 'Montura de escalada', verb: 'escalar la pared' },
+};
+export const fieldOpen = (tile: string, flags: Flags) => !!FIELD[tile] && !!flags[medalFlag(FIELD[tile].medal)];
+
+export type Flags = Record<string, boolean>;
+const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+export function condOk(c: Cond | undefined, flags: Flags): boolean {
+  if (!c) return true;
+  return list(c.flag).every((f) => flags[f]) && !list(c.not).some((f) => flags[f]);
+}
 
 export function levelCap(medals: number): number {
   const c = PROGRESSION.levelCaps;
@@ -135,18 +176,23 @@ export function tileAt(map: MapData, x: number, y: number): string {
   return map.legend[row[x]] ?? 'grass';
 }
 
-export function isSolid(map: MapData, x: number, y: number): boolean {
-  return map.solid.includes(tileAt(map, x, y));
+/** Sólido (sin contar personas). Los obstáculos del campo dejan de serlo con su medalla. */
+export function isSolid(map: MapData, x: number, y: number, flags: Flags = {}): boolean {
+  if (y < 0 || y >= map.rows.length || x < 0 || x >= map.rows[0].length) return true; // fuera del mapa
+  const t = tileAt(map, x, y);
+  if (fieldOpen(t, flags)) return false;
+  return map.solid.includes(t) || !!FIELD[t];
 }
 
-export function eventAt(map: MapData, x: number, y: number): MapEvent | undefined {
-  return map.events?.find((e) => e.x === x && e.y === y);
+/** El evento que hay ahora en una casilla (el primero cuya condición se cumple). */
+export function eventAt(map: MapData, x: number, y: number, flags: Flags = {}): MapEvent | undefined {
+  return map.events?.find((e) => e.x === x && e.y === y && condOk(e.if, flags));
 }
 
 /** Sólido teniendo en cuenta personas, carteles y objetos aún sin recoger. */
-export function isBlocked(map: MapData, x: number, y: number, flags: Record<string, boolean> = {}): boolean {
-  if (isSolid(map, x, y)) return true;
-  const e = eventAt(map, x, y);
+export function isBlocked(map: MapData, x: number, y: number, flags: Flags = {}): boolean {
+  if (isSolid(map, x, y, flags)) return true;
+  const e = eventAt(map, x, y, flags);
   if (!e) return false;
   if (e.type === 'item') return !flags[e.id];
   return true;
@@ -156,11 +202,13 @@ export function isBlocked(map: MapData, x: number, y: number, flags: Record<stri
 export const LEDGE = 'ledge';
 
 /** ¿Se puede pasar de (fx,fy) a la casilla vecina (x,y)? Tiene en cuenta los saltos. */
-export function canEnter(map: MapData, fx: number, fy: number, x: number, y: number, flags: Record<string, boolean> = {}): boolean {
+export function canEnter(map: MapData, fx: number, fy: number, x: number, y: number, flags: Flags = {}): boolean {
   if (isBlocked(map, x, y, flags)) return false;
   const down = x === fx && y === fy + 1;
   if (tileAt(map, x, y) === LEDGE && !down) return false;
   if (tileAt(map, fx, fy) === LEDGE && !down) return false;
+  // Las paredes de escalada se suben y se bajan en vertical.
+  if ((tileAt(map, x, y) === 'climb' || tileAt(map, fx, fy) === 'climb') && x !== fx) return false;
   return true;
 }
 
@@ -168,11 +216,11 @@ export function canEnter(map: MapData, fx: number, fy: number, x: number, y: num
  * Con quién se habla mirando en una dirección: la casilla de delante o, si es un mostrador,
  * lo que haya detrás (como la enfermera o el dependiente). Devuelve null si no hay nadie.
  */
-export function reachEvent(map: MapData, x: number, y: number, dir: Dir): MapEvent | null {
+export function reachEvent(map: MapData, x: number, y: number, dir: Dir, flags: Flags = {}): MapEvent | null {
   const [dx, dy] = DIRS[dir];
   for (let i = 1; i <= 3; i++) {
     const tx = x + dx * i, ty = y + dy * i;
-    const e = eventAt(map, tx, ty);
+    const e = eventAt(map, tx, ty, flags);
     if (e) return e;
     if (tileAt(map, tx, ty) !== 'counter') return null;
   }
@@ -180,11 +228,11 @@ export function reachEvent(map: MapData, x: number, y: number, dir: Dir): MapEve
 }
 
 /** ¿Se puede hablar desde (x, y) con lo que hay en (tx, ty)? Al lado o al otro lado de un mostrador. */
-export function canReach(map: MapData, x: number, y: number, tx: number, ty: number): boolean {
+export function canReach(map: MapData, x: number, y: number, tx: number, ty: number, flags: Flags = {}): boolean {
   const dx = Math.sign(tx - x), dy = Math.sign(ty - y);
   if (dx && dy) return false;
   const dir = (dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up') as Dir;
-  const e = reachEvent(map, x, y, dir);
+  const e = reachEvent(map, x, y, dir, flags);
   return !!e && e.x === tx && e.y === ty;
 }
 

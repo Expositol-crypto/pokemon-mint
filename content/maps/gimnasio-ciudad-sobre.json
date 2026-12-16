@@ -1,0 +1,207 @@
+{
+ "id": "map.gimnasio-ciudad-sobre",
+ "name": "Gimnasio de Ciudad Sobre",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-sobre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-sobre",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-sobre",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-sobre",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym1.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l1",
+   "name": "Scalper Tomás",
+   "leader": true,
+   "medal": 0,
+   "doubles": true,
+   "intro": "¿Vienes a comprar sobres? Están agotados. Bueno... para ti cuestan diez veces más.\n¿Que quieres mi medalla? ¡Gánatela, si puedes!",
+   "defeat": "Está bien, está bien... Los sobres volverán a las tiendas a su precio.\nToma la Medalla Sobre y la Carta Origen de tipo Normal. No le digas a la Grading Company que te la he dado.",
+   "reward": 1000,
+   "prizes": [
+    {
+     "item": "tm.facade",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "staravia",
+     "level": 12,
+     "moves": [
+      "wingattack",
+      "quickattack",
+      "tackle"
+     ]
+    },
+    {
+     "species": "dunsparce",
+     "level": 13,
+     "moves": [
+      "flail",
+      "rollout",
+      "mudslap"
+     ]
+    },
+    {
+     "species": "squawkabilly",
+     "level": 14,
+     "moves": [
+      "aerialace",
+      "quickattack",
+      "peck"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Tomás",
+   "if": {
+    "not": "trainer.gym1.lider"
+   },
+   "text": "Combatimos juntos: Tomás y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Tomás",
+   "if": {
+    "flag": "trainer.gym1.lider"
+   },
+   "text": "Tomás ha vuelto a poner los sobres en las estanterías. ¡Hasta parece contento!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym1.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t9",
+   "name": "Aprendiz Leo",
+   "intro": "¡Para llegar a Tomás tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 320,
+   "team": [
+    {
+     "species": "litleo",
+     "level": 10
+    },
+    {
+     "species": "bidoof",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym1.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t4",
+   "name": "Aprendiz Lola",
+   "intro": "Tomás nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 340,
+   "team": [
+    {
+     "species": "farfetchd",
+     "level": 11
+    },
+    {
+     "species": "squawkabilly",
+     "level": 12
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

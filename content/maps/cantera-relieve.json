@@ -1,0 +1,180 @@
+{
+ "id": "map.cantera-relieve",
+ "name": "Cantera Relieve",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.cantera-relieve",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-cantera-relieve",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-cantera-relieve",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-cantera-relieve-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-cantera-relieve-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.cueva-relieve",
+   "tx": 11,
+   "ty": 44
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.cueva-relieve",
+   "tx": 12,
+   "ty": 44
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-9",
+   "tx": 11,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-9",
+   "tx": 12,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CANTERA RELIEVE\nPiedra, sellos y polvo."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Anciano",
+   "text": "En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen."
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,..........F..TT",
+  "TT.............,,.........F...TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,..........F..TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HDHHH.HDHHH.,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

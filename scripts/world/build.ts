@@ -1,0 +1,655 @@
+// Genera la región de Naipa: ciudades, rutas, cuevas, Centros, gimnasios, la Liga y sus encuentros.
+// Los mapas hechos a mano (Pueblo Barajas, Ruta 1 y sus casas) no se tocan. El resultado son archivos
+// JSON normales en content/maps y content/encounters, más el índice src/shared/maps.gen.ts.
+// Es determinista (misma semilla, mismos mapas): se puede volver a ejecutar tras cambiar algo aquí.
+// Uso: npx tsx scripts/world/build.ts
+import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { Dex } from '@pkmn/sim';
+import names from '../../content/data/names.json';
+import progression from '../../content/progression.json';
+import { STORY, type CityStory } from './story';
+
+type Dir = 'up' | 'down' | 'left' | 'right';
+type Side = 'N' | 'S' | 'E' | 'W';
+interface Ev { [k: string]: unknown; type: string; x: number; y: number }
+interface Warp { x: number; y: number; to: string; tx: number; ty: number }
+interface MapOut {
+  id: string; name: string; tileSize: 16; legend: Record<string, string>; solid: string[]; encounterTile: string; encounters: string;
+  encounterRate?: number; image?: string; interior?: boolean; theme?: 'cave'; area?: string; spawn: { x: number; y: number }[];
+  objects?: { sprite: string; x: number; y: number }[]; warps: Warp[]; events: Ev[]; flyPoint?: { x: number; y: number };
+  healPoint?: { x: number; y: number }; rows: string[];
+}
+
+const CAPS = progression.levelCaps;
+const OUTDOOR_LEGEND = { '.': 'grass', ',': 'path', '"': 'tallgrass', T: 'tree', '~': 'water', F: 'flowers', _: 'ledge', H: 'house', D: 'door', B: 'bush', R: 'rock', C: 'climb' };
+const OUTDOOR_SOLID = ['tree', 'water', 'house'];
+const GENERATED: string[] = [];
+const maps: MapOut[] = [];
+const encounters: { id: string; name: string; count: number; levels: [number, number]; slots: { species: string; weight: number }[] }[] = [];
+
+// ------------------------------------------------------------------ azar con semilla
+let seed = 20261216;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const ri = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
+const pick = <T>(a: T[]) => a[Math.floor(rnd() * a.length)];
+
+// ------------------------------------------------------------------ equipos
+const ES_SPECIES = names.species as Record<string, string>;
+const ES_MOVES = names.moves as Record<string, string>;
+const BANNED = new Set(['dratini', 'larvitar', 'bagon', 'beldum', 'gible', 'deino', 'goomy', 'jangmoo', 'dreepy', 'frigibax']);
+function lineBase(id: string): string {
+  let sp = Dex.species.get(id);
+  while (sp.prevo) sp = Dex.species.get(sp.prevo);
+  return sp.id;
+}
+const POOL = Dex.species.all().filter((s) => s.num >= 1 && s.num <= 1025 && !s.forme && ES_SPECIES[s.id] && !s.tags.length
+  && !['Restricted Legendary', 'Sub-Legendary', 'Mythical'].some((t) => (s.tags as string[]).includes(t)));
+const stageOf = (id: string) => { let n = 1, sp = Dex.species.get(id); while (sp.prevo) { n++; sp = Dex.species.get(sp.prevo); } return n; };
+/** ¿Tiene sentido este Pokémon a este nivel? (ni demasiado evolucionado ni sin evolucionar). */
+function fits(id: string, level: number, allowPseudo: boolean): boolean {
+  const sp = Dex.species.get(id);
+  if (!allowPseudo && BANNED.has(lineBase(id))) return false;
+  const bst = Object.values(sp.baseStats).reduce((a, b) => a + b, 0);
+  if (sp.prevo) {
+    const need = sp.evoLevel ?? (stageOf(id) === 3 ? 40 : 28);
+    if (level < need) return false;
+  }
+  for (const e of sp.evos) {
+    const ev = Dex.species.get(e);
+    if (!ev.exists || ev.num > 1025) continue;
+    const at = ev.evoLevel ?? (stageOf(ev.id) === 3 ? 40 : 30);
+    if (level >= at + 6) return false;
+  }
+  if (level < 20 && bst > 430) return false;
+  if (level < 35 && bst > 500) return false;
+  return true;
+}
+function speciesFor(types: string[], level: number, n: number, allowPseudo = false, avoid: string[] = []): string[] {
+  const cands = POOL.filter((s) => (types.length === 0 || s.types.some((t) => types.includes(t))) && fits(s.id, level, allowPseudo) && !avoid.includes(s.id));
+  const out: string[] = [];
+  const bases = new Set<string>();
+  for (let tries = 0; out.length < n && tries < 400; tries++) {
+    const s = pick(cands.length ? cands : POOL);
+    if (bases.has(lineBase(s.id))) continue;
+    bases.add(lineBase(s.id));
+    out.push(s.id);
+  }
+  return out;
+}
+function learnset(id: string): Record<string, string[]> {
+  const sp = Dex.species.get(id);
+  return Dex.data.Learnsets[sp.id]?.learnset ?? (sp.changesFrom ? Dex.data.Learnsets[Dex.toID(sp.changesFrom)]?.learnset : undefined) ?? {};
+}
+/** Movimientos con cabeza: los dos mejores con STAB, el mejor de otro tipo y uno de apoyo. */
+function smartMoves(id: string, level: number, tms: boolean): string[] {
+  const sp = Dex.species.get(id);
+  const ls = learnset(id);
+  const ok: string[] = [];
+  for (const [move, how] of Object.entries(ls)) {
+    const m = Dex.moves.get(move);
+    if (!m.exists || m.isNonstandard || !ES_MOVES[m.id] || m.isZ || m.isMax) continue;
+    const byLevel = how.some((h) => { const r = h.match(/^\dL(\d+)$/); return r && Number(r[1]) <= level; });
+    const byTm = tms && how.some((h) => /^\dM/.test(h));
+    if (byLevel || byTm) ok.push(m.id);
+  }
+  const score = (mv: string) => {
+    const m = Dex.moves.get(mv);
+    if (m.category === 'Status') return 0;
+    const bad = ['selfdestruct', 'explosion', 'focuspunch', 'hyperbeam', 'gigaimpact', 'solarbeam', 'skyattack', 'futuresight', 'lastresort', 'dreameater', 'belch', 'steelbeam', 'mindblown'];
+    if (bad.includes(m.id) || m.flags.charge || m.flags.recharge) return 1;
+    const acc = m.accuracy === true ? 100 : m.accuracy;
+    return (m.basePower || 60) * (sp.types.includes(m.type) ? 1.5 : 1) * acc / 100 * (m.multihit ? 2 : 1);
+  };
+  const dmg = ok.filter((m) => score(m) > 1).sort((a, b) => score(b) - score(a));
+  const out: string[] = [];
+  const stab = dmg.filter((m) => sp.types.includes(Dex.moves.get(m).type));
+  for (const m of stab) { if (out.length >= 2) break; if (!out.some((o) => Dex.moves.get(o).type === Dex.moves.get(m).type && out.length === 1 && stab.length > 2)) out.push(m); }
+  for (const m of dmg) { if (out.length >= 3) break; if (!out.includes(m) && !out.some((o) => Dex.moves.get(o).type === Dex.moves.get(m).type)) out.push(m); }
+  const support = ['protect', 'swordsdance', 'nastyplot', 'calmmind', 'dragondance', 'bulkup', 'willowisp', 'thunderwave', 'toxic', 'recover', 'roost', 'quiverdance', 'shellsmash', 'tailwind', 'trickroom', 'leechseed', 'spore', 'sleeppowder', 'stealthrock'];
+  const sup = support.find((m) => ok.includes(m));
+  if (sup && out.length < 4) out.push(sup);
+  for (const m of dmg) { if (out.length >= 4) break; if (!out.includes(m)) out.push(m); }
+  if (!out.length) {
+    const lv = Object.entries(ls).filter(([, h]) => h.some((x) => /^\dL/.test(x))).map(([m]) => m).filter((m) => ES_MOVES[m] && Dex.moves.get(m).exists);
+    return lv.slice(-4);
+  }
+  return out.slice(0, 4);
+}
+type Mon = { species: string; level: number; moves?: string[] };
+function team(types: string[], levels: number[], opts: { smart?: boolean; tms?: boolean; pseudo?: boolean; fixed?: string[] } = {}): Mon[] {
+  const lvl = Math.max(...levels);
+  const sp = opts.fixed ?? speciesFor(types, lvl, levels.length, opts.pseudo);
+  return levels.map((level, i) => {
+    const s = sp[i % sp.length];
+    return opts.smart ? { species: s, level, moves: smartMoves(s, level, !!opts.tms) } : { species: s, level };
+  });
+}
+
+// ------------------------------------------------------------------ mapas: utilidades
+const grid = (w: number, h: number, ch = 'T') => Array.from({ length: h }, () => Array.from({ length: w }, () => ch));
+const rows = (g: string[][]) => g.map((r) => r.join(''));
+function rect(g: string[][], x0: number, y0: number, x1: number, y1: number, ch: string) {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (g[y]?.[x] !== undefined) g[y][x] = ch;
+}
+const OPP: Record<Side, Side> = { N: 'S', S: 'N', E: 'W', W: 'E' };
+
+// ------------------------------------------------------------------ interiores
+const CENTER_ROWS = JSON.parse(readFileSync('content/maps/centro-barajas.json', 'utf8')).rows as string[];
+const HOUSE_ROWS = JSON.parse(readFileSync('content/maps/casa-barajas-2.json', 'utf8')).rows as string[];
+const GYM_ROWS = [
+  '####################', '####################', '####################', '####################',
+  '#####..........#####', '#####...........####', '#####...........####', '#####...........####',
+  '#####...........####', '#####...........####', '#####..#....#..#####', '#####..#....#..#####',
+  '#########...########', '####################', '####################',
+];
+const LAB_ROWS = [
+  '########################', '########################', '########################',
+  '###############.########', '#######...#####.....####', '#.......#.#####.....####',
+  '#.......#.#####......###', '##.......##.##..#..#####', '#..........#....###.####',
+  '#................#..####', '#...................####', '#...................####',
+  '#######.################', '########################', '########################',
+];
+// Laboratorio: se ajustan las casillas que se ven sólidas en la imagen del kit.
+LAB_ROWS.splice(0, LAB_ROWS.length,
+  '########################', '########################', '########################',
+  '########################', '#######...#####....#####', '#####....#.#####.....###',
+  '#####....##.####.....###', '#####.....#.####..#..###', '#####.........#.###.####',
+  '#####............#..####', '#####...............####', '#####...............####',
+  '#######.################', '########################', '########################');
+
+function interior(id: string, name: string, image: string, base: string[], area: string, door: { x: number; y: number }[], back: { to: string; tx: number; ty: number }, events: Ev[], extra: Partial<MapOut> = {}): MapOut {
+  const m: MapOut = {
+    id, name, tileSize: 16, image, interior: true, area, legend: { '#': 'wall', '.': 'floor', C: 'counter' }, solid: ['wall', 'counter'],
+    encounterTile: 'none', encounters: '', spawn: [{ x: door[0].x, y: door[0].y - 1 }, { x: door[door.length - 1].x, y: door[0].y - 1 }],
+    warps: door.map((d) => ({ x: d.x, y: d.y, ...back })), events, rows: [...base], ...extra,
+  };
+  maps.push(m);
+  return m;
+}
+
+// ------------------------------------------------------------------ ciudades
+interface Town { id: string; slug: string; name: string; map: MapOut; exits: Partial<Record<Side, { x: number; y: number }[]>> }
+const TW = 32, TH = 26;
+/** Las dos casillas de cada salida de una ciudad (en el borde). */
+function townExit(side: Side) {
+  if (side === 'N') return [{ x: 15, y: 0 }, { x: 16, y: 0 }];
+  if (side === 'S') return [{ x: 15, y: TH - 1 }, { x: 16, y: TH - 1 }];
+  if (side === 'W') return [{ x: 0, y: 12 }, { x: 0, y: 13 }];
+  return [{ x: TW - 1, y: 12 }, { x: TW - 1, y: 13 }];
+}
+const inward = (side: Side, p: { x: number; y: number }) =>
+  side === 'N' ? { x: p.x, y: p.y + 1 } : side === 'S' ? { x: p.x, y: p.y - 1 } : side === 'W' ? { x: p.x + 1, y: p.y } : { x: p.x - 1, y: p.y };
+
+function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: number, w: number, h: number, doorDx: number) {
+  rect(g, x, y, x + w - 1, y + h - 1, 'H');
+  g[y + h - 1][x + doorDx] = 'D';
+  m.objects!.push({ sprite, x, y });
+  return { x: x + doorDx, y: y + h - 1 };
+}
+
+function buildTown(st: CityStory, index: number): Town {
+  const slug = st.slug, id = `map.${slug}`;
+  const g = grid(TW, TH);
+  rect(g, 2, 2, TW - 3, TH - 3, '.');
+  const m: MapOut = {
+    id, name: st.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? 'enc.ruta-1',
+    encounterRate: 0.09, area: id, spawn: [{ x: 15, y: 14 }, { x: 16, y: 14 }], objects: [], warps: [], events: [], flyPoint: { x: 15, y: 14 }, rows: [],
+  };
+  // Caminos: cruz central y calles de las puertas.
+  rect(g, 15, 2, 16, TH - 3, ',');
+  rect(g, 3, 12, TW - 4, 13, ',');
+  rect(g, 3, 22, TW - 4, 22, ',');
+  const flip = index % 2 === 1; // ciudades alternas, con el Centro y el gimnasio cambiados de lado
+  const cx = flip ? 21 : 4, gx = flip ? 4 : 21;
+  const centerDoor = placeObject(g, m, 'obj-center', cx, 3, 7, 9, 3);
+  const gymDoor = st.gym || st.league ? placeObject(g, m, 'obj-gym', gx, 3, 7, 9, 3) : null;
+  if (!gymDoor) {
+    // Sin gimnasio: un parque con estanque.
+    rect(g, gx + 1, 4, gx + 5, 8, '~'); rect(g, gx, 9, gx + 6, 10, 'F');
+  }
+  const houseSlots = [3, 9, 21].slice(0, st.houses.length);
+  const houseDoors = houseSlots.map((hx) => placeObject(g, m, 'house-small', hx, 16, 5, 6, 1));
+  // Decoración: flores, hierba alta y algún árbol suelto (sin tapar caminos ni puertas).
+  for (let k = 0; k < 10; k++) {
+    const x = ri(3, TW - 5), y = ri(3, TH - 5);
+    if (g[y][x] === '.' && g[y][x + 1] === '.') { g[y][x] = 'F'; }
+  }
+  if (st.tallgrass) { rect(g, 26, 15, 28, 20, '"'); rect(g, 22, 23, 28, 23, '"'); }
+  m.healPoint = { x: centerDoor.x, y: centerDoor.y + 1 };
+  // Salidas.
+  const exits: Town['exits'] = {};
+  for (const side of st.exits) {
+    const cells = townExit(side);
+    exits[side] = cells;
+    for (const c of cells) {
+      // Camino desde la salida hasta la cruz central.
+      if (side === 'N' || side === 'S') { const y0 = side === 'N' ? 0 : 13, y1 = side === 'N' ? 12 : TH - 1; rect(g, c.x, y0, c.x, y1, ','); }
+      else { const x0 = side === 'W' ? 0 : 16, x1 = side === 'W' ? 15 : TW - 1; rect(g, x0, c.y, x1, c.y, ','); }
+    }
+  }
+  // Interiores: Centro, gimnasio y casas.
+  const cid = `map.centro-${slug}`;
+  m.warps.push({ ...centerDoor, to: cid, tx: 6, ty: 16 });
+  interior(cid, 'Centro Pokémon', 'int-centro', CENTER_ROWS, id, [5, 6, 7].map((x) => ({ x, y: 17 })), { to: id, tx: centerDoor.x, ty: centerDoor.y + 1 }, [
+    { type: 'heal', x: 6, y: 8, dir: 'down', sprite: 'npc-enfermera', text: '¡Hola! ¡Bienvenido al Centro Pokémon!\nVamos a curar a tus Pokémon y a rellenar el Pokévial...' },
+    { type: 'pc', x: 4, y: 10, text: 'Has encendido el PC.\nSe ha conectado al sistema de almacenamiento de Pokémon.' },
+    { type: 'shop', x: 10, y: 14, dir: 'left', sprite: 'npc-dependiente', text: '¡Hola! ¿En qué puedo ayudarte?' },
+    ...st.centerNpcs.map((n, i) => ({ type: 'npc', x: [2, 3][i] ?? 2, y: [12, 15][i] ?? 12, dir: 'right', ...n })),
+  ], { healPoint: { x: 6, y: 11 } });
+  if (st.gym && gymDoor) {
+    const gid = `map.gimnasio-${slug}`;
+    m.warps.push({ ...gymDoor, to: gid, tx: 10, ty: 11 });
+    if (st.gymLock) m.events.push({ ...st.gymLock, x: gymDoor.x, y: gymDoor.y + 1 } as Ev);
+    buildGym(st, gid, id, { x: gymDoor.x, y: gymDoor.y + 1 }, index);
+  }
+  st.houses.forEach((h, i) => {
+    const hid = `map.casa-${slug}-${i + 1}`;
+    const d = houseDoors[i];
+    m.warps.push({ ...d, to: hid, tx: 3, ty: 9 });
+    const lab = h.lab;
+    if (lab) interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, h.events, {});
+    else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, h.events);
+    if (lab) { const w = m.warps[m.warps.length - 1]; w.tx = 7; w.ty = 11; }
+  });
+  // Cartel y gente del pueblo.
+  m.events.push({ type: 'sign', x: 14, y: 15, text: `${st.name.toUpperCase()}\n${st.motto}` });
+  for (const e of st.npcs) m.events.push(e as Ev);
+  m.rows = rows(g);
+  maps.push(m);
+  return { id, slug, name: st.name, map: m, exits };
+}
+
+function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y: number }, index: number) {
+  const gym = st.gym!;
+  const n = gym.medal; // 1..14
+  const cap = CAPS[n - 1];
+  const lead = cap - 1;
+  const size = Math.min(6, 2 + Math.ceil(n / 2.5));
+  const levels = Array.from({ length: size }, (_, i) => lead - (size - 1 - i) % 3);
+  const types = [gym.type];
+  const leaderTeam = team(types, levels, { smart: true, tms: n >= 4, pseudo: n >= 12 });
+  const trainerLvl = cap - 4;
+  const events: Ev[] = [
+    {
+      type: 'trainer', id: `trainer.gym${n}.lider`, x: 10, y: 5, dir: 'down', sight: 0, sprite: gym.sprite, name: `Scalper ${gym.leader}`,
+      leader: true, medal: n - 1, doubles: true, intro: gym.intro, defeat: gym.defeat, reward: 600 + n * 400,
+      prizes: [{ item: `tm.${gym.tm}`, qty: 1 }, { item: n % 3 === 0 ? 'goldbottlecap' : 'bottlecap', qty: n % 3 === 0 ? 1 : 2 }, { item: 'sacredash', qty: 1, nuzlocke: true }],
+      team: leaderTeam,
+    },
+    { type: 'npc', x: 12, y: 4, dir: 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { not: `trainer.gym${n}.lider` },
+      text: `Combatimos juntos: ${gym.leader} y yo contra ti. ¡Los combates de gimnasio son dobles!` },
+    { type: 'npc', x: 12, y: 4, dir: 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { flag: `trainer.gym${n}.lider` },
+      text: gym.after },
+    {
+      type: 'trainer', id: `trainer.gym${n}.a`, x: 5, y: 9, dir: 'right', sight: 10, sprite: pick(['npc-t1', 'npc-t3', 'npc-t5', 'npc-t9']), name: `Aprendiz ${pick(['Leo', 'Marta', 'Iker', 'Noa', 'Hugo', 'Alba'])}`,
+      intro: `¡Para llegar a ${gym.leader} tendrás que pasar por encima de mí!`, defeat: 'Uf... Ve, el líder te espera.', reward: 200 + n * 120,
+      team: team(types, [trainerLvl - 1, trainerLvl]),
+    },
+    {
+      type: 'trainer', id: `trainer.gym${n}.b`, x: 15, y: 6, dir: 'left', sight: 10, sprite: pick(['npc-t2', 'npc-t4', 'npc-t6', 'npc-t10']), name: `Aprendiz ${pick(['Sara', 'Pol', 'Vega', 'Unai', 'Lola', 'Bruno'])}`,
+      intro: `${gym.leader} nos enseñó que todo tiene un precio. ¡Hasta este combate!`, defeat: 'Hmpf. Ese precio lo has pagado tú.', reward: 220 + n * 120,
+      team: team(types, [trainerLvl, trainerLvl + 1]),
+    },
+    { type: 'sign', x: 9, y: 3, text: `GIMNASIO DE ${st.name.toUpperCase()}\nLíder: Scalper ${gym.leader} · Tipo ${gym.typeEs}.` },
+  ];
+  interior(gid, `Gimnasio de ${st.name}`, 'int-gym', GYM_ROWS, town, [9, 10, 11].map((x) => ({ x, y: 12 })), { to: town, tx: out.x, ty: out.y }, events);
+  void index;
+}
+
+// ------------------------------------------------------------------ rutas
+interface RouteDef {
+  slug: string; name: string; from: Town; side: Side; to: Town;
+  rooms: number; level: number; gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[];
+  mandatory: number; optional: number; theme?: 'cave'; trainerTypes?: string[]; events?: Ev[]; flavor?: string;
+  /** Eventos de historia en la entrada (bloqueos con condición, rival...): se colocan en el primer cuello. */
+  story?: Ev[];
+}
+const ROUTE_NAMES = ['Joven', 'Chica', 'Campista', 'Dominguera', 'Montañero', 'Pescador', 'Bella', 'Karateka', 'Científica', 'Ornitólogo', 'Esquiadora', 'Coleccionista', 'Ases', 'Guitarrista'];
+const FIRST = ['Lucas', 'Paula', 'Mario', 'Irene', 'Álex', 'Nerea', 'Óscar', 'Elena', 'Rubén', 'Clara', 'Diego', 'Julia', 'Adrián', 'Celia', 'Gael', 'Nora', 'Samuel', 'Vera', 'Iván', 'Luna'];
+const QUOTES: [string, string][] = [
+  ['¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!', '¡Vaya paliza! Tenía que haber entrenado más.'],
+  ['¿Coleccionas cartas? Yo sí... ¡y Pokémon también!', 'Me has ganado. Al menos mis cartas siguen intactas.'],
+  ['¡Alto ahí! Nadie cruza este camino sin combatir.', 'Está bien, puedes pasar.'],
+  ['Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?', 'No volveré a bromear con eso.'],
+  ['¡Este es mi sitio favorito para entrenar!', 'Hoy no era mi día.'],
+  ['Mi abuelo me regaló su primera carta. ¡Por ella lucharé!', '¡Qué fuerte eres!'],
+  ['¡Un combate rápido antes de seguir!', 'Demasiado rápido para mí...'],
+];
+
+function buildRoute(r: RouteDef) {
+  const vertical = r.side === 'N' || r.side === 'S';
+  const Wc = 24; // anchura (de lado a lado)
+  // Habitaciones y cuellos a lo largo del recorrido (v = distancia desde la entrada).
+  type Room = { v0: number; v1: number; u0: number; u1: number; lake?: boolean };
+  type Neck = { v0: number; v1: number; u: number; w: number; gate?: string };
+  const roomsL: Room[] = [];
+  const necks: Neck[] = [];
+  let v = 0;
+  let u = 11;
+  necks.push({ v0: 0, v1: 2, u, w: 2 });
+  v = 3;
+  for (let i = 0; i < r.rooms; i++) {
+    const len = ri(8, 12);
+    const width = ri(12, 19);
+    let u0 = Math.max(2, Math.min(Wc - 2 - width, u - ri(2, width - 4)));
+    const room: Room = { v0: v, v1: v + len - 1, u0, u1: u0 + width - 1 };
+    if (r.gates?.includes('water') && i === Math.floor(r.rooms / 2)) room.lake = true;
+    roomsL.push(room);
+    v += len;
+    const nu = ri(room.u0 + 1, room.u1 - 2);
+    const nlen = i === r.rooms - 1 ? 3 : ri(3, 5);
+    necks.push({ v0: v, v1: v + nlen - 1, u: nu, w: 2 });
+    u = nu;
+    v += nlen;
+  }
+  const Lc = v;
+  const c = grid(Wc, Lc);
+  for (const room of roomsL) {
+    rect(c, room.u0, room.v0, room.u1, room.v1, '.');
+    // Bordes irregulares.
+    for (let vv = room.v0; vv <= room.v1; vv++) {
+      if (rnd() < 0.35) c[vv][room.u0] = 'T';
+      if (rnd() < 0.35) c[vv][room.u1] = 'T';
+    }
+  }
+  for (const nk of necks) rect(c, nk.u, nk.v0, nk.u + nk.w - 1, nk.v1, ',');
+  // Camino principal: de cada cuello al siguiente (en L) para orientarse.
+  for (let i = 0; i < roomsL.length; i++) {
+    const a = necks[i], b = necks[i + 1], room = roomsL[i];
+    const mid = ri(room.v0 + 2, room.v1 - 2);
+    rect(c, a.u, room.v0, a.u + 1, mid, ',');
+    rect(c, Math.min(a.u, b.u), mid, Math.max(a.u, b.u) + 1, mid + 1, ',');
+    rect(c, b.u, mid, b.u + 1, room.v1, ',');
+    if (room.lake) {
+      // Lago: toda la habitación es agua salvo las orillas de los cuellos (hay que hacer surf).
+      rect(c, room.u0, room.v0 + 1, room.u1, room.v1 - 1, '~');
+      rect(c, a.u - 1, room.v0, a.u + 2, room.v0, '.');
+      rect(c, b.u - 1, room.v1, b.u + 2, room.v1, '.');
+      const iu = ri(room.u0 + 2, room.u1 - 4), iv = ri(room.v0 + 3, room.v1 - 3);
+      rect(c, iu, iv, iu + 2, iv + 1, '.');
+      c[iv][iu + 1] = 'I'; // islita con un objeto
+      continue;
+    }
+    // Hierba alta (manchas) y flores.
+    for (let k = 0; k < 3; k++) {
+      const pw = ri(3, 6), pl = ri(2, 4);
+      const pu = ri(room.u0 + 1, Math.max(room.u0 + 1, room.u1 - pw)), pv = ri(room.v0 + 1, Math.max(room.v0 + 1, room.v1 - pl));
+      for (let vv = pv; vv < pv + pl; vv++) for (let uu = pu; uu < pu + pw; uu++) if (c[vv]?.[uu] === '.') c[vv][uu] = '"';
+    }
+    for (let k = 0; k < 4; k++) { const uu = ri(room.u0, room.u1), vv = ri(room.v0, room.v1); if (c[vv][uu] === '.') c[vv][uu] = 'F'; }
+    // Algún árbol suelto (2x2) dentro, sin cortar el camino.
+    for (let k = 0; k < 2; k++) {
+      const uu = ri(room.u0 + 1, room.u1 - 2), vv = ri(room.v0 + 1, room.v1 - 2);
+      if ([c[vv][uu], c[vv][uu + 1], c[vv + 1][uu], c[vv + 1][uu + 1]].every((x) => x === '.' || x === '"')) rect(c, uu, vv, uu + 1, vv + 1, 'T');
+    }
+  }
+  // Obstáculos de la ruta (en cuellos del recorrido principal, repartidos).
+  const landGates = (r.gates ?? []).filter((x) => x !== 'water');
+  landGates.forEach((gate, k) => {
+    const nk = necks[1 + Math.floor(((k + 0.5) * (necks.length - 2)) / landGates.length)];
+    const ch = gate === 'bush' ? 'B' : gate === 'rock' ? 'R' : 'C';
+    if (gate === 'climb') rect(c, nk.u, nk.v0, nk.u + 1, nk.v1, 'C');
+    else rect(c, nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, ch);
+    nk.gate = gate;
+  });
+  // Rincones escondidos tras un obstáculo, con un buen objeto.
+  const pockets: { u: number; v: number }[] = [];
+  for (const kind of r.pockets ?? []) {
+    const room = pick(roomsL.filter((x) => !x.lake));
+    if (!room) continue;
+    const left = room.u0 > 6, right = room.u1 < Wc - 7;
+    if (!left && !right) continue;
+    const vv = ri(room.v0 + 1, room.v1 - 3);
+    const dirL = left && (!right || rnd() < 0.5);
+    const gateU = dirL ? room.u0 - 1 : room.u1 + 1;
+    const pu0 = dirL ? gateU - 3 : gateU + 1;
+    rect(c, pu0, vv, pu0 + 2, vv + 2, '.');
+    const ch = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
+    c[vv + 1][gateU] = ch;
+    if (dirL) c[vv + 1][gateU + 1] = c[vv + 1][gateU + 1] === 'T' ? '.' : c[vv + 1][gateU + 1];
+    else c[vv + 1][gateU - 1] = c[vv + 1][gateU - 1] === 'T' ? '.' : c[vv + 1][gateU - 1];
+    pockets.push({ u: pu0 + 1, v: vv + 1 });
+  }
+
+  // De coordenadas de recorrido (u, v) a casillas del mapa.
+  const W = vertical ? Wc : Lc, H = vertical ? Lc : Wc;
+  const toXY = (uu: number, vv: number) => {
+    if (r.side === 'N') return { x: uu, y: Lc - 1 - vv };
+    if (r.side === 'S') return { x: uu, y: vv };
+    if (r.side === 'E') return { x: vv, y: uu };
+    return { x: Lc - 1 - vv, y: uu };
+  };
+  const fwd: Dir = r.side === 'N' ? 'up' : r.side === 'S' ? 'down' : r.side === 'E' ? 'right' : 'left';
+  const sideDir = (positive: boolean): Dir => (vertical ? (positive ? 'right' : 'left') : (positive ? 'down' : 'up'));
+  void fwd;
+  const g = grid(W, H);
+  for (let vv = 0; vv < Lc; vv++) for (let uu = 0; uu < Wc; uu++) { const p = toXY(uu, vv); g[p.y][p.x] = c[vv][uu]; }
+
+  const id = `map.${r.slug}`;
+  const encId = `enc.${r.slug}`;
+  const lo = Math.max(2, r.level - 5), hi = Math.max(lo + 1, r.level - 1);
+  encounters.push({ id: encId, name: `Encuentros de ${r.name}`, count: 2, levels: [lo, hi], slots: [{ species: 'rattata', weight: 1 }] });
+  const m: MapOut = {
+    id, name: r.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: encId,
+    encounterRate: r.theme === 'cave' ? 0.07 : 0.09, area: id, spawn: [], warps: [], events: [], rows: [], ...(r.theme ? { theme: r.theme } : {}),
+  };
+  if (r.theme === 'cave') {
+    // En las cuevas, grava oscura en vez de hierba alta y nada de flores.
+    for (const row of g) for (let x = 0; x < row.length; x++) if (row[x] === 'F') row[x] = '.';
+  }
+  // Islita con objeto (lago).
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'I') { g[y][x] = '.'; m.events.push({ type: 'item', id: `item.${r.slug}.isla`, x, y, item: pick(['ultraball', 'revive', 'hyperpotion', 'elixir']), qty: 1 }); }
+
+  // Entrada (v = 0) y salida (v = Lc - 1).
+  const n0 = necks[0], nl = necks[necks.length - 1];
+  const entry = [toXY(n0.u, 0), toXY(n0.u + 1, 0)];
+  const exit = [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
+  const from = r.from.exits[r.side]!;
+  entry.forEach((p, i) => m.warps.push({ ...p, to: r.from.id, tx: inward(r.side, from[i]).x, ty: inward(r.side, from[i]).y }));
+  const fromMap = r.from.map;
+  from.forEach((p, i) => { const q = toXY([n0.u, n0.u + 1][i], 1); fromMap.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
+  const target = { id: r.to.id, arrive: r.to.exits[OPP[r.side]]!.map((p) => inward(OPP[r.side], p)), exit: r.to.exits[OPP[r.side]]!, map: r.to.map };
+  exit.forEach((p, i) => m.warps.push({ ...p, to: target.id, tx: target.arrive[i].x, ty: target.arrive[i].y }));
+  target.exit.forEach((p, i) => { const q = toXY([nl.u, nl.u + 1][i], Lc - 2); target.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
+  m.spawn = [toXY(n0.u, 1), toXY(n0.u + 1, 1)];
+
+  // Entrenadores obligatorios: junto a un cuello, mirando a través de él (no se pueden esquivar).
+  const free = (x: number, y: number) => g[y]?.[x] !== undefined && !m.events.some((e) => e.x === x && e.y === y);
+  const usable = necks.slice(1, -1).filter((nk) => !nk.gate && nk.v1 - nk.v0 >= 2);
+  const trainerTypes = r.trainerTypes ?? [];
+  let made = 0;
+  const lvl = r.level;
+  const mkTrainer = (x: number, y: number, dir: Dir, sight: number, tag: string, strong: boolean): Ev => {
+    const [intro, defeat] = pick(QUOTES);
+    const size = strong ? ri(2, 3) : ri(1, 2) + (lvl > 50 ? 1 : 0);
+    const levels = Array.from({ length: size }, (_, i) => Math.max(2, lvl - 2 - (size - 1 - i)));
+    const types = trainerTypes.length ? [pick(trainerTypes)] : [];
+    return {
+      type: 'trainer', id: `trainer.${r.slug}.${tag}`, x, y, dir, sight, sprite: pick(['npc-t1', 'npc-t2', 'npc-t3', 'npc-t4', 'npc-t5', 'npc-t6', 'npc-t7', 'npc-t8', 'npc-t9', 'npc-t10', 'npc-chico', 'npc-joven', 'npc-montanero']),
+      name: `${pick(ROUTE_NAMES)} ${pick(FIRST)}`, intro, defeat, reward: 40 * lvl + 100, team: team(types, levels, { smart: lvl >= 40, tms: lvl >= 60 }),
+    };
+  };
+  for (const nk of usable) {
+    if (made >= r.mandatory) break;
+    const vv = Math.floor((nk.v0 + nk.v1) / 2);
+    const leftSide = rnd() < 0.5;
+    const su = leftSide ? nk.u - 1 : nk.u + 2;
+    if (c[vv][su] !== 'T') continue;
+    const p = toXY(su, vv);
+    if (!free(p.x, p.y)) continue;
+    g[p.y][p.x] = '.';
+    // Mira hacia el cuello: si está a la izquierda (u menor), mira hacia u creciente.
+    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 2, `o${made + 1}`, true));
+    made++;
+  }
+  // Entrenadores opcionales: en el borde de una habitación, mirando hacia dentro.
+  let opt = 0;
+  for (let tries = 0; opt < r.optional && tries < 60; tries++) {
+    const room = pick(roomsL.filter((x) => !x.lake));
+    if (!room) break;
+    const vv = ri(room.v0 + 1, room.v1 - 1);
+    const leftSide = rnd() < 0.5;
+    const uu = leftSide ? room.u0 : room.u1;
+    if (c[vv][uu] !== '.' && c[vv][uu] !== '"') continue;
+    const p = toXY(uu, vv);
+    if (!free(p.x, p.y) || m.warps.some((w) => w.x === p.x && w.y === p.y)) continue;
+    g[p.y][p.x] = '.';
+    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 3, `${opt + 1}`, false));
+    opt++;
+  }
+  // Objetos por las habitaciones y en los rincones escondidos.
+  const goodies = lvl < 30 ? ['potion', 'superpotion', 'greatball', 'antidote', 'ether'] : lvl < 60 ? ['superpotion', 'hyperpotion', 'greatball', 'ultraball', 'revive', 'elixir'] : ['hyperpotion', 'fullrestore', 'ultraball', 'maxrevive', 'elixir'];
+  const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
+  let items = 0;
+  for (let tries = 0; items < Math.max(2, r.rooms) && tries < 80; tries++) {
+    const room = pick(roomsL.filter((x) => !x.lake));
+    if (!room) break;
+    const uu = ri(room.u0 + 1, room.u1 - 1), vv = ri(room.v0 + 1, room.v1 - 1);
+    if (c[vv][uu] !== '.') continue;
+    const p = toXY(uu, vv);
+    if (!free(p.x, p.y) || g[p.y][p.x] !== '.') continue;
+    m.events.push({ type: 'item', id: `item.${r.slug}.${items + 1}`, x: p.x, y: p.y, item: pick(goodies), qty: 1 });
+    items++;
+  }
+  pockets.forEach((pk, i) => { const p = toXY(pk.u, pk.v); m.events.push({ type: 'item', id: `item.${r.slug}.escondido${i + 1}`, x: p.x, y: p.y, item: pick(rare), qty: 1 }); });
+  // Cartel en la entrada.
+  const sp = toXY(n0.u - 1, 3);
+  if (g[sp.y]?.[sp.x] !== undefined) { g[sp.y][sp.x] = '.'; m.events.push({ type: 'sign', x: sp.x, y: sp.y, text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.from.name} · ${r.to.name}`}` }); }
+  // Historia en la entrada: en el segundo cuello o al principio del primero.
+  for (const e of r.story ?? []) {
+    const where = e.at as string | undefined;
+    const nk = necks[0];
+    let p: { x: number; y: number };
+    if (where === 'block0') p = toXY(nk.u, 2);
+    else if (where === 'block1') p = toXY(nk.u + 1, 2);
+    else if (where === 'side') { const pu = nk.u - 1; const q = toXY(pu, 1); g[q.y][q.x] = '.'; p = q; }
+    else p = toXY(nk.u, 2);
+    const { at: _a, ...rest } = e;
+    void _a;
+    m.events.push({ ...rest, x: p.x, y: p.y } as Ev);
+  }
+  for (const e of r.events ?? []) m.events.push(e);
+  // Saltos (solo bajando): franjas dentro de las habitaciones de las rutas verticales, con huecos a los lados.
+  if (vertical) {
+    for (const room of roomsL) {
+      if (room.lake || rnd() < 0.4) continue;
+      const a = toXY(room.u0, room.v0), b = toXY(room.u1, room.v1);
+      const y0 = Math.min(a.y, b.y) + 3, y1 = Math.max(a.y, b.y) - 3;
+      if (y1 <= y0) continue;
+      const y = ri(y0, y1);
+      const xa = Math.min(a.x, b.x) + 3, xb = Math.max(a.x, b.x) - 3;
+      const soft = (ch: string) => ch === '.' || ch === '"' || ch === 'F' || ch === ',';
+      for (let x = xa; x <= xb; x++) if ((g[y][x] === '.' || g[y][x] === '"' || g[y][x] === 'F') && soft(g[y - 1][x]) && soft(g[y + 1][x])) { if (!m.events.some((e) => e.x === x && (e.y === y || e.y === y - 1 || e.y === y + 1))) g[y][x] = '_'; }
+    }
+  }
+  // Si algún salto deja a alguien sin vuelta atrás, se quitan los saltos de esta ruta.
+  if (ledgeTrap(g, m.events, m.spawn[0])) for (const row of g) for (let x = 0; x < row.length; x++) if (row[x] === '_') row[x] = '.';
+  m.rows = rows(g);
+  maps.push(m);
+  return m;
+}
+
+/** ¿Hay alguna casilla a la que se llega pero desde la que no se puede volver? (con todo desbloqueado) */
+function ledgeTrap(g: string[][], events: Ev[], start: { x: number; y: number }): boolean {
+  const H = g.length, W = g[0].length;
+  const open = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && g[y][x] !== 'T' && !events.some((e) => e.x === x && e.y === y && e.type !== 'item' && !e.if);
+  const can = (fx: number, fy: number, x: number, y: number) => {
+    if (!open(x, y) || !open(fx, fy)) return false;
+    const down = x === fx && y === fy + 1;
+    if ((g[y][x] === '_' || g[fy][fx] === '_') && !down) return false;
+    if ((g[y][x] === 'C' || g[fy][fx] === 'C') && x !== fx) return false;
+    return true;
+  };
+  const walk = (rev: boolean) => {
+    const seen = new Set([`${start.x},${start.y}`]);
+    const q = [[start.x, start.y]];
+    for (let i = 0; i < q.length; i++) {
+      const [x, y] = q[i];
+      for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+        const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+        if (seen.has(k) || !(rev ? can(nx, ny, x, y) : can(x, y, nx, ny))) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  const there = walk(false), back = walk(true);
+  return [...there].some((k) => !back.has(k));
+}
+
+// ------------------------------------------------------------------ la Liga (sede de la Grading Company)
+function buildLeague(meseta: Town, door: { x: number; y: number }) {
+  const rooms = STORY.league;
+  rooms.forEach((boss, i) => {
+    const id = `map.liga-${i + 1}`;
+    const prev = i === 0 ? meseta.id : `map.liga-${i}`;
+    const back = i === 0 ? { to: prev, tx: door.x, ty: door.y + 1 } : { to: prev, tx: 10, ty: 5 };
+    const events: Ev[] = [
+      {
+        type: 'trainer', id: boss.id, x: 15, y: 5, dir: 'left', sight: 10, sprite: boss.sprite, name: boss.name, doubles: true,
+        intro: boss.intro, defeat: boss.defeat, reward: 10000 + i * 2000,
+        team: team(boss.types, [100, 100, 100, 100, 100, 100], { smart: true, tms: true, pseudo: true, fixed: boss.species }),
+      },
+      { type: 'sign', x: 9, y: 3, text: boss.sign },
+      ...(boss.extra ?? []),
+    ];
+    const m = interior(id, boss.room, 'int-gym', GYM_ROWS, meseta.id, [9, 10, 11].map((x) => ({ x, y: 12 })), back, events);
+    if (i < rooms.length - 1) m.warps.push({ x: 10, y: 4, to: `map.liga-${i + 2}`, tx: 10, ty: 11 });
+  });
+}
+
+// ------------------------------------------------------------------ todo junto
+function main() {
+  // Se borran los mapas generados antes (los hechos a mano se quedan).
+  const hand = new Set(['pueblo-barajas.json', 'ruta-1.json', 'centro-barajas.json', 'casa-barajas-1.json', 'casa-barajas-2.json']);
+  for (const f of readdirSync('content/maps')) if (!hand.has(f)) unlinkSync(`content/maps/${f}`);
+  for (const f of readdirSync('content/encounters')) if (!['ruta-1.json', 'ruta-prueba.json'].includes(f)) unlinkSync(`content/encounters/${f}`);
+
+  const towns = STORY.cities.map((c, i) => buildTown(c, i));
+  const T = Object.fromEntries(towns.map((t) => [t.slug, t]));
+  const ruta1 = JSON.parse(readFileSync('content/maps/ruta-1.json', 'utf8'));
+  // Ruta 1 -> Ciudad Sobre (la salida norte de la Ruta 1 ya está en su archivo).
+  T['ciudad-sobre'].map.warps.push(
+    { x: 15, y: TH - 1, to: 'map.ruta-1', tx: 14, ty: 1 },
+    { x: 16, y: TH - 1, to: 'map.ruta-1', tx: 15, ty: 1 },
+  );
+  void ruta1;
+  for (const r of STORY.routes) {
+    const from = T[r.from];
+    buildRoute({ ...r, from, to: T[r.to] } as RouteDef);
+  }
+  const meseta = T['meseta-baraja'];
+  const leagueDoor = meseta.map.objects!.find((o) => o.sprite === 'obj-gym')!;
+  const door = { x: leagueDoor.x + 3, y: leagueDoor.y + 8 };
+  meseta.map.warps.push({ ...door, to: 'map.liga-1', tx: 10, ty: 11 });
+  if (STORY.leagueLock) meseta.map.events.push({ ...STORY.leagueLock, x: door.x, y: door.y + 1 } as Ev);
+  buildLeague(meseta, door);
+
+  // Ajustes de historia sobre los mapas generados.
+  for (const fix of STORY.patches) {
+    const m = maps.find((x) => x.id === fix.map);
+    if (!m) throw new Error(`No existe ${fix.map}`);
+    fix.apply(m as never);
+  }
+
+  for (const m of maps) { writeFileSync(`content/maps/${m.id.slice(4)}.json`, JSON.stringify(m, null, 1) + '\n'); GENERATED.push(m.id.slice(4)); }
+  for (const e of encounters) writeFileSync(`content/encounters/${e.id.slice(4)}.json`, JSON.stringify(e, null, 1) + '\n');
+
+  // Índice de mapas y encuentros (importaciones estáticas para el cliente y el servidor).
+  const allMaps = readdirSync('content/maps').filter((f) => f.endsWith('.json')).sort();
+  const allEnc = readdirSync('content/encounters').filter((f) => f.endsWith('.json')).sort();
+  const v = (f: string) => 'm_' + f.replace(/\.json$/, '').replace(/[^a-z0-9]/g, '_');
+  const w = (f: string) => 'e_' + f.replace(/\.json$/, '').replace(/[^a-z0-9]/g, '_');
+  const ts = [
+    '// Generado por scripts/world/build.ts: no editar a mano.',
+    ...allMaps.map((f) => `import ${v(f)} from '../../content/maps/${f}';`),
+    ...allEnc.map((f) => `import ${w(f)} from '../../content/encounters/${f}';`),
+    `export const MAP_FILES: unknown[] = [${allMaps.map(v).join(', ')}];`,
+    `export const ENCOUNTER_FILES: unknown[] = [${allEnc.map(w).join(', ')}];`,
+    '',
+  ].join('\n');
+  writeFileSync('src/shared/maps.gen.ts', ts);
+  writeFileSync('content/region.json', JSON.stringify(STORY.region, null, 1) + '\n');
+  console.log(`✓ ${maps.length} mapas generados, ${encounters.length} tablas de encuentros, ${allMaps.length} mapas en total.`);
+}
+main();

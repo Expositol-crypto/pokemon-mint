@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-puerto-mazo-1",
+ "name": "Puerto Mazo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 4,
+   "ty": 22
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 4,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Marinero",
+   "text": "Por las noches llegan barcas sin bandera. Descargan cajas con el logo azul y rojo."
+  },
+  {
+   "type": "gift",
+   "id": "gift.mazo.mt-hidropulso",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "item": "tm.waterpulse",
+   "qty": 1,
+   "text": "¡Hola! A mí también me encanta el agua. Toma esta MT.",
+   "after": "Hidropulso a veces confunde al rival."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

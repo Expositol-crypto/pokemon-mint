@@ -2,7 +2,7 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, canReach, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
+  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, canReach, canTradeFor, condOk, eventAt, isBlocked, itemName, levelCap, medalFlag, moveName, natureName,
   speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
 import type { Dir, PlayerState, WorldView } from '../shared/protocol';
@@ -14,6 +14,7 @@ import {
 import type { RoomSave, SavedPlayer } from './save';
 
 export type Trainer = Extract<MapEvent, { type: 'trainer' }>;
+export type Legend = Extract<MapEvent, { type: 'legend' }>;
 export const MAX_TEAM = 6;
 
 export function worldView(save: RoomSave): WorldView {
@@ -250,7 +251,7 @@ export function canTravel(p: SavedPlayer, mapId: string): boolean {
 export function spottedBy(save: RoomSave, p: SavedPlayer): Trainer | null {
   const map = MAPS[p.map];
   for (const e of map?.events ?? []) {
-    if (e.type !== 'trainer' || e.sight <= 0 || save.flags[e.id]) continue;
+    if (e.type !== 'trainer' || e.sight <= 0 || save.flags[e.id] || !condOk(e.if, save.flags)) continue;
     const [dx, dy] = DELTA[e.dir];
     for (let i = 1; i <= e.sight; i++) {
       const x = e.x + dx * i, y = e.y + dy * i;
@@ -261,17 +262,33 @@ export function spottedBy(save: RoomSave, p: SavedPlayer): Trainer | null {
   return null;
 }
 
-export interface Interaction { lines: string[]; open?: 'shop' | 'pc'; trainer?: Trainer; changed?: boolean }
+export interface Interaction { lines: string[]; open?: 'shop' | 'pc' | 'trade'; trainer?: Trainer; legend?: Legend; changed?: boolean }
+
+/** Medallas conseguidas: el número y una marca por medalla (las condiciones de los mapas usan las marcas). */
+export function setMedals(save: RoomSave, n: number) {
+  save.medals = Math.max(save.medals, n);
+  for (let i = 1; i <= save.medals; i++) save.flags[medalFlag(i)] = true;
+}
 
 /** Hablar con alguien, leer un cartel, entrar en el Centro o recoger un objeto. */
 export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): Interaction | null {
   const map = MAPS[p.map];
-  if (!map || !canReach(map, p.x, p.y, x, y)) return null;
-  const e = eventAt(map, x, y);
+  if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return null;
+  const e = eventAt(map, x, y, save.flags);
   if (!e) return null;
+  // Hablar con alguien puede hacer avanzar la historia.
+  let changed = false;
+  if (e.sets && e.type !== 'trainer' && !save.flags[e.sets]) { save.flags[e.sets] = true; changed = true; }
   switch (e.type) {
-    case 'sign': return { lines: e.text.split('\n') };
-    case 'npc': return { lines: e.text.split('\n') };
+    case 'sign': return { lines: e.text.split('\n'), changed };
+    case 'npc': return { lines: e.text.split('\n'), changed };
+    case 'trade': {
+      if (save.flags[`${e.id}.${p.id}`]) return { lines: e.after.split('\n'), changed };
+      return { lines: e.text.split('\n'), open: 'trade', changed };
+    }
+    case 'legend':
+      if (save.flags[e.id]) return null;
+      return { lines: e.text.split('\n'), legend: e, changed };
     case 'gift': {
       // Cada jugador recibe el regalo una vez (en cooperativo, los dos).
       const flag = `${e.id}.${p.id}`;
@@ -285,8 +302,8 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
     case 'heal':
       healAtCenter(save, p, map);
       return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!'], changed: true };
-    case 'shop': return { lines: e.text.split('\n'), open: 'shop' };
-    case 'pc': return { lines: e.text.split('\n'), open: 'pc' };
+    case 'shop': return { lines: e.text.split('\n'), open: 'shop', changed };
+    case 'pc': return { lines: e.text.split('\n'), open: 'pc', changed };
     case 'item': {
       if (save.flags[e.id]) return null;
       save.flags[e.id] = true;
@@ -402,7 +419,7 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
 
   // Nuzlocke: el primer encuentro de cada zona (con cláusula de duplicados) y los Pokémon caídos.
   if (save.settings.nuzlocke) {
-    if (meta.kind === 'wild' && end.winner !== 'fled' || meta.caught.length) {
+    if (!meta.legend && (meta.kind === 'wild' && end.winner !== 'fled' || meta.caught.length)) {
       for (const p of involved) {
         const zones = (save.nuzlockeZones[p.id] ??= []);
         if (zones.includes(meta.zone)) continue;
@@ -437,12 +454,25 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     lines.push(`${meta.trainer.name}: ${meta.trainer.defeat}`);
     for (const p of involved) { p.money += meta.trainer.reward; }
     lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${meta.trainer.reward} ₽ por ganar.`);
+    if (meta.trainer.sets) save.flags[meta.trainer.sets] = true;
     if (meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal) {
-      save.medals = meta.trainer.medal + 1;
-      lines.push(`¡Habéis conseguido la ${MEDALS[meta.trainer.medal] ?? 'medalla'}! El tope de nivel sube a ${levelCap(save.medals)}.`);
-      lines.push(`El Pokévial ahora tiene ${vialUses(save.medals)} usos.`);
+      const before = vialUses(save.medals);
+      setMedals(save, meta.trainer.medal + 1);
+      const who = involved.length > 1 ? 'Habéis conseguido' : 'Has conseguido';
+      lines.push(`¡${who} la ${MEDALS[meta.trainer.medal] ?? 'medalla'} y su Carta Origen! El tope de nivel sube a ${levelCap(save.medals)}.`);
+      if (vialUses(save.medals) > before) {
+        lines.push(`¡Un Pokévial más! Ahora tienes ${vialUses(save.medals)}.`);
+        for (const p of involved) p.vial += vialUses(save.medals) - before;
+      }
+    }
+    for (const prize of meta.trainer.prizes ?? []) {
+      if (prize.nuzlocke && !save.settings.nuzlocke) continue;
+      for (const p of involved) p.bag[prize.item] = (p.bag[prize.item] ?? 0) + prize.qty;
+      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${prize.qty > 1 ? `${prize.qty} × ` : ''}${itemName(prize.item)}.`);
     }
   }
+  // Legendario: desaparece al capturarlo; si se le derrota o se huye, sigue esperando.
+  if (meta.legend && meta.caught.length) save.flags[meta.legend] = true;
   if (end.winner === 'wild') {
     for (const p of involved) {
       p.team.forEach(healFully);
@@ -467,6 +497,32 @@ function linkSouls(save: RoomSave, meta: BattleMeta, lines: string[]) {
       }
     }
   }
+}
+
+/**
+ * Don Prodigio: el jugador entrega un Pokémon de su equipo y recibe la especie que elija, al mismo
+ * nivel. Una vez por jugador y Don Prodigio. Conserva su identificador (y su vínculo del Soul Link).
+ */
+export function trade(save: RoomSave, p: SavedPlayer, x: number, y: number, uid: string, species: string, rand = Math.random): Result {
+  const map = MAPS[p.map];
+  if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return no('Aquí no hay nadie con quien cambiar.');
+  const e = eventAt(map, x, y, save.flags);
+  if (!e || e.type !== 'trade') return no('Aquí no hay nadie con quien cambiar.');
+  const flag = `${e.id}.${p.id}`;
+  if (save.flags[flag]) return no('Ya has hecho tu cambio con Don Prodigio.');
+  if (!canTradeFor(species)) return no('Don Prodigio no tiene ese Pokémon (ni legendarios ni singulares).');
+  const i = p.team.findIndex((m) => m.uid === uid);
+  if (i < 0) return no('Ese Pokémon no está en tu equipo.');
+  const old = p.team[i];
+  if (old.dead) return no('Ese Pokémon ya no puede luchar.');
+  const mon = createMon(species, old.level, rand, { zone: old.zone });
+  mon.uid = old.uid;
+  mon.linked = old.linked;
+  p.team[i] = mon;
+  save.flags[flag] = true;
+  addUnique(p.seen, species);
+  addUnique(p.caught, species);
+  return { ok: true, lines: [`¡${p.name} ha entregado a ${nameOf(old)} y ha recibido a ${nameOf(mon)} (nivel ${mon.level})!`, ...e.after.split('\n')] };
 }
 
 export function hasAble(p: SavedPlayer) {

@@ -1,0 +1,220 @@
+{
+ "id": "map.gimnasio-ciudad-calcomania",
+ "name": "Gimnasio de Ciudad Calcomanía",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym5.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l5",
+   "name": "Scalper Carmen",
+   "leader": true,
+   "medal": 4,
+   "doubles": true,
+   "intro": "¿Sabes qué pasa cuando quemas la mitad de una tirada? Que la otra mitad vale el doble.\n¡Y tú vas a arder como esas cartas!",
+   "defeat": "No... mis llamas se apagan. Toma la Medalla Tinta y la Carta Origen de tipo Fuego.\nNo volveré a quemar ni una carta. Te lo prometo.",
+   "reward": 2600,
+   "prizes": [
+    {
+     "item": "tm.flamethrower",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "slugma",
+     "level": 37,
+     "moves": [
+      "overheat",
+      "earthquake",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "fletchinder",
+     "level": 35,
+     "moves": [
+      "bravebird",
+      "flareblitz",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "cinderace",
+     "level": 36,
+     "moves": [
+      "flareblitz",
+      "doubleedge",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "turtonator",
+     "level": 37,
+     "moves": [
+      "outrage",
+      "overheat",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Carmen",
+   "if": {
+    "not": "trainer.gym5.lider"
+   },
+   "text": "Combatimos juntos: Carmen y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Carmen",
+   "if": {
+    "flag": "trainer.gym5.lider"
+   },
+   "text": "Carmen ahora imprime tiradas enteras. Los sobres de Naipa vuelven a estar llenos."
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym5.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t1",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Carmen tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 800,
+   "team": [
+    {
+     "species": "oricorio",
+     "level": 33
+    },
+    {
+     "species": "larvesta",
+     "level": 34
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym5.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t4",
+   "name": "Aprendiz Vega",
+   "intro": "Carmen nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 820,
+   "team": [
+    {
+     "species": "salazzle",
+     "level": 34
+    },
+    {
+     "species": "combusken",
+     "level": 35
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

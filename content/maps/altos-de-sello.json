@@ -1,0 +1,172 @@
+{
+ "id": "map.altos-de-sello",
+ "name": "Altos de Sello",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.altos-de-sello",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-altos-de-sello",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-altos-de-sello",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-altos-de-sello-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-6",
+   "tx": 14,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-6",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-7",
+   "tx": 1,
+   "ty": 11
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-7",
+   "tx": 1,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "ALTOS DE SELLO\nCorreo aéreo de toda la región."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Me han mandado vigilarte. Pero... ¿sabes qué he visto en la imprenta? Pokémon encerrados en jaulas, trabajando sin parar.\nNo sé si quiero seguir con esto.",
+   "if": {
+    "flag": "medal.5",
+    "not": "trainer.historia.dani3"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Desde aquí arriba se ve la Meseta Baraja, la sede de la Grading Company. Dicen que allí está la Liga."
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,.............TT",
+  "TT.............,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HDHHH.......,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.....\"\"\"\"\"\"\".TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

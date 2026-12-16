@@ -1,0 +1,240 @@
+{
+ "id": "map.gimnasio-ciudad-escarcha",
+ "name": "Gimnasio de Ciudad Escarcha",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-escarcha",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-escarcha",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-escarcha",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-escarcha",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym12.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l12",
+   "name": "Scalper Iván",
+   "leader": true,
+   "medal": 11,
+   "doubles": true,
+   "intro": "En mi cámara fría guardo las cartas que retiro del mercado. Cuantas menos hay, más valen.\nY tú te vas a quedar congelado aquí.",
+   "defeat": "El hielo se rompe... Toma la Medalla Escarcha y la Carta Origen de tipo Hielo.\nAbriré la cámara fría. Las cartas volverán a las tiendas.",
+   "reward": 5400,
+   "prizes": [
+    {
+     "item": "tm.icebeam",
+     "qty": 1
+    },
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "cetitan",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "avalugg",
+     "level": 79,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "baxcalibur",
+     "level": 77,
+     "moves": [
+      "glaiverush",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "vanilluxe",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "hypervoice",
+      "flashcannon",
+      "protect"
+     ]
+    },
+    {
+     "species": "glaceon",
+     "level": 79,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "alluringvoice",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Iván",
+   "if": {
+    "not": "trainer.gym12.lider"
+   },
+   "text": "Combatimos juntos: Iván y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Iván",
+   "if": {
+    "flag": "trainer.gym12.lider"
+   },
+   "text": "Iván ha vaciado su cámara fría. ¡Ha sido como una lluvia de sobres!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym12.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t1",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Iván tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1640,
+   "team": [
+    {
+     "species": "arctozolt",
+     "level": 75
+    },
+    {
+     "species": "weavile",
+     "level": 76
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym12.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t10",
+   "name": "Aprendiz Pol",
+   "intro": "Iván nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1660,
+   "team": [
+    {
+     "species": "beartic",
+     "level": 76
+    },
+    {
+     "species": "avalugg",
+     "level": 77
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD ESCARCHA\nLíder: Scalper Iván · Tipo Hielo."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

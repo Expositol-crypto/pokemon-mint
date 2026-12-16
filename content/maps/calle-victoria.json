@@ -1,0 +1,381 @@
+{
+ "id": "map.calle-victoria",
+ "name": "Calle Victoria",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.calle-victoria",
+ "encounterRate": 0.07,
+ "area": "map.calle-victoria",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 68
+  },
+  {
+   "x": 12,
+   "y": 68
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 69,
+   "to": "map.ciudad-ilustre",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 69,
+   "to": "map.ciudad-ilustre",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "to": "map.meseta-baraja",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "to": "map.meseta-baraja",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "item",
+   "id": "item.calle-victoria.isla",
+   "x": 14,
+   "y": 35,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.calle-victoria.o1",
+   "x": 8,
+   "y": 55,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Ornitólogo Diego",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 4020,
+   "team": [
+    {
+     "species": "drapion",
+     "level": 94,
+     "moves": [
+      "sludgebomb",
+      "crunch",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "bombirdier",
+     "level": 95,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "hypervoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "honchkrow",
+     "level": 96,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.calle-victoria.o2",
+   "x": 8,
+   "y": 28,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Esquiadora Diego",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 4020,
+   "team": [
+    {
+     "species": "sinistcha",
+     "level": 94,
+     "moves": [
+      "leafstorm",
+      "poltergeist",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "brambleghast",
+     "level": 95,
+     "moves": [
+      "leafstorm",
+      "poltergeist",
+      "terablast",
+      "protect"
+     ]
+    },
+    {
+     "species": "mimikyu",
+     "level": 96,
+     "moves": [
+      "playrough",
+      "shadowball",
+      "woodhammer",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.calle-victoria.1",
+   "x": 2,
+   "y": 24,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t5",
+   "name": "Ornitólogo Rubén",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 4020,
+   "team": [
+    {
+     "species": "dusknoir",
+     "level": 95,
+     "moves": [
+      "poltergeist",
+      "earthquake",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "sinistcha",
+     "level": 96,
+     "moves": [
+      "leafstorm",
+      "poltergeist",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.calle-victoria.2",
+   "x": 14,
+   "y": 4,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-montanero",
+   "name": "Montañero Álex",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 4020,
+   "team": [
+    {
+     "species": "gougingfire",
+     "level": 95,
+     "moves": [
+      "flareblitz",
+      "outrage",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "altaria",
+     "level": 96,
+     "moves": [
+      "bravebird",
+      "outrage",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.calle-victoria.1",
+   "x": 4,
+   "y": 21,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.calle-victoria.2",
+   "x": 11,
+   "y": 15,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.calle-victoria.3",
+   "x": 5,
+   "y": 8,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.calle-victoria.4",
+   "x": 8,
+   "y": 19,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.calle-victoria.5",
+   "x": 11,
+   "y": 4,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 66,
+   "text": "CALLE VICTORIA\nSolo para quien tenga las 14 medallas."
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Ilustre no pueden pasar.",
+   "if": {
+    "not": "medal.14"
+   },
+   "x": 11,
+   "y": 67
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Ilustre no pueden pasar.",
+   "if": {
+    "not": "medal.14"
+   },
+   "x": 12,
+   "y": 67
+  }
+ ],
+ "rows": [
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TT.......,,....TTTTTTTTT",
+  "TTT......,,....TTTTTTTTT",
+  "TT.\"\"\"\"\"\",,....TTTTTTTTT",
+  "TTT\"\"_,,,,,_...TTTTTTTTT",
+  "TT....,,,,,\"..TTTTTTTTTT",
+  "TTT...,,\"\".....TTTTTTTTT",
+  "TT....,,\"\".....TTTTTTTTT",
+  "TT....,,.......TTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTT",
+  "TTT...,,.........TTTTTTT",
+  "TT..TT,,\"\".......TTTTTTT",
+  "TTT.TT,,\"\"........TTTTTT",
+  "TTT...,,..........TTTTTT",
+  "TT....,,.........TTTTTTT",
+  "TTT...,,.........TTTTTTT",
+  "TT....,,..........TTTTTT",
+  "TT....,,\"\"\"\"\"\"\"\".TTTTTTT",
+  "TTT...,,\"\"\"\"\"\"\"\".TTTTTTT",
+  "TT....,,...\"\"\"\"\".TTTTTTT",
+  "TT....,,.........TTTTTTT",
+  "TTT...,,.........TTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,.TTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TT.................TTTTT",
+  "TT~~~~~~~~~~~~~~~~~~TTTT",
+  "TT~~~~~~~~~~~~~~~~~~TTTT",
+  "TT~~~~~~~~~~~...~~~~TTTT",
+  "TT~~~~~~~~~~~...~~~~TTTT",
+  "TT~~~~~~~~~~~~~~~~~~TTTT",
+  "TT~~~~~~~~~~~~~~~~~~TTTT",
+  "TT..................TTTT",
+  "TTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTRRTTTTTTTTTTTTTTTTTTT",
+  "TTT,,TTTTTTTTTTTTTTTTTTT",
+  "TT.,,.........TTTTTTTTTT",
+  "TTT,,,,,\"..TT.TTTTTTTTTT",
+  "TT.,,,,,\"..TTTTTTTTTTTTT",
+  "TT.\"\"\",,\".....TTTTTTTTTT",
+  "TT.\"\"\",,\"\"\"\"..TTTTTTTTTT",
+  "TTT...,,\"\"\"\"..TTTTTTTTTT",
+  "TT....,,TT\"\".TTTTTTTTTTT",
+  "TT....,,TT\"\".TTTTTTTTTTT",
+  "TT....,,......TTTTTTTTTT",
+  "TTT...,,.....TTTTTTTTTTT",
+  "TT....,,......TTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,.TTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTT..,,........TTTTTTTT",
+  "TTT...,,...\"\"\"\"..TTTTTTT",
+  "TTT...,,,,,,,\"\"..TTTTTTT",
+  "TTT...,,,,,,,\"\"..TTTTTTT",
+  "TTT..._____,,_..TTTTTTTT",
+  "TTT...\"\"\"\"\",,....TTTTTTT",
+  "TTT........,,....TTTTTTT",
+  "TTT........,,...TTTTTTTT",
+  "TTT........,,....TTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ],
+ "theme": "cave"
+}

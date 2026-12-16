@@ -1,0 +1,174 @@
+{
+ "id": "map.ciudad-ilustre",
+ "name": "Ciudad Ilustre",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-ilustre",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-ciudad-ilustre",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-ilustre",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-ciudad-ilustre-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-ciudad-ilustre-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-14",
+   "tx": 1,
+   "ty": 17
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-14",
+   "tx": 1,
+   "ty": 18
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.calle-victoria",
+   "tx": 11,
+   "ty": 68
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.calle-victoria",
+   "tx": 12,
+   "ty": 68
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD ILUSTRE\nArte, firmas y ediciones de lujo."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Todos los antiguos Scalpers están contigo. Ahora te toca a ti: cruza la Calle Victoria y llega a la Meseta Baraja.\n¡Yo cuidaré de la abuela Remedios!",
+   "if": {
+    "flag": "medal.13"
+   }
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH.F..,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.......F.....,,.............TT",
+  "TT.............,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.F.......\"\"\".TT",
+  "TT.HDHHH.HDHHH.,,F............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.....\"\"\"\"\"\"\".TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

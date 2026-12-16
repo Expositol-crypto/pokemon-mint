@@ -1,0 +1,230 @@
+{
+ "id": "map.gimnasio-ciudad-voltio",
+ "name": "Gimnasio de Ciudad Voltio",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-voltio",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-voltio",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-voltio",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym7.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l7",
+   "name": "Scalper Nerea",
+   "leader": true,
+   "medal": 6,
+   "doubles": true,
+   "intro": "¡Hola, chat! Hoy abrimos sobres en directo... y luego los vendemos al triple.\nOh, ¿un retador? ¡Esto va a dar muchas visitas!",
+   "defeat": "Mis seguidores están flipando... Vale, toma la Medalla Directo y la Carta Origen de tipo Eléctrico.\nA partir de hoy, los sobres que abra serán para sortearlos gratis.",
+   "reward": 3400,
+   "prizes": [
+    {
+     "item": "tm.thunderbolt",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "magnezone",
+     "level": 48,
+     "moves": [
+      "supercellslam",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "rotom",
+     "level": 49,
+     "moves": [
+      "poltergeist",
+      "thunderbolt",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "electivire",
+     "level": 47,
+     "moves": [
+      "supercellslam",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "bellibolt",
+     "level": 48,
+     "moves": [
+      "supercellslam",
+      "hypervoice",
+      "muddywater",
+      "protect"
+     ]
+    },
+    {
+     "species": "eelektross",
+     "level": 49,
+     "moves": [
+      "supercellslam",
+      "closecombat",
+      "outrage",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Nerea",
+   "if": {
+    "not": "trainer.gym7.lider"
+   },
+   "text": "Combatimos juntos: Nerea y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Nerea",
+   "if": {
+    "flag": "trainer.gym7.lider"
+   },
+   "text": "Nerea ahora sortea sus sobres en directo. ¡Tiene más seguidores que nunca!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym7.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t9",
+   "name": "Aprendiz Leo",
+   "intro": "¡Para llegar a Nerea tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1040,
+   "team": [
+    {
+     "species": "magnezone",
+     "level": 45
+    },
+    {
+     "species": "arctozolt",
+     "level": 46
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym7.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t2",
+   "name": "Aprendiz Bruno",
+   "intro": "Nerea nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1060,
+   "team": [
+    {
+     "species": "ampharos",
+     "level": 46
+    },
+    {
+     "species": "toxtricity",
+     "level": 47
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

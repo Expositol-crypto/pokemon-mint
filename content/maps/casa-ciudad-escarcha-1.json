@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-escarcha-1",
+ "name": "Ciudad Escarcha",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-escarcha",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-escarcha",
+   "tx": 4,
+   "ty": 22
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-escarcha",
+   "tx": 4,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Mi nieta busca una carta de Snorunt desde hace años. Iván tiene cien en su cámara."
+  },
+  {
+   "type": "gift",
+   "id": "gift.escarcha.cura",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "item": "fullrestore",
+   "qty": 2,
+   "text": "Hace un frío que pela. Toma, para que tus Pokémon entren en calor.",
+   "after": "Contra Hielo: Fuego, Lucha, Roca y Acero."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

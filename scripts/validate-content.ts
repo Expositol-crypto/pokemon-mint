@@ -3,8 +3,22 @@
 import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import {
-  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, canEnter, canReach, isSolid, tileAt, warpAt,
+  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, REGION, SHOP, STARTERS, STARTING_BAG, ES, canEnter, canReach, condOk, isSolid,
+  medalFlag, tileAt, warpAt, type Flags, type MapEvent,
 } from '../src/shared/content';
+import { simulateStory } from '../src/shared/progress';
+
+// Todas las marcas que aparecen en alguna condición (y las 14 medallas): el final de la partida.
+const ALL: Flags = {};
+for (let i = 1; i <= 14; i++) ALL[medalFlag(i)] = true;
+const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+for (const m of Object.values(MAPS)) for (const e of m.events ?? []) { list(e.if?.flag).forEach((f) => { ALL[f] = true; }); list(e.if?.not).forEach((f) => { ALL[f] = true; }); }
+/** Marcas con las que este evento existe (para comprobar que se puede hablar con él). */
+const flagsFor = (e: MapEvent): Flags => {
+  const f = { ...ALL };
+  list(e.if?.not).forEach((k) => { delete f[k]; });
+  return f;
+};
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -37,6 +51,7 @@ for (const map of Object.values(MAPS)) {
     }
   }
   map.spawn.forEach((s, i) => { if (isSolid(map, s.x, s.y)) err(`${map.id}: el punto de inicio ${i} está sobre una casilla sólida`); });
+  if (map.area && !MAPS[map.area]) err(`${map.id}: el área "${map.area}" no existe`);
   for (const w of map.warps ?? []) {
     const to = MAPS[w.to];
     if (!to) { err(`${map.id}: el paso a "${w.to}" lleva a un mapa que no existe`); continue; }
@@ -54,7 +69,8 @@ for (const map of Object.values(MAPS)) {
         const [x, y] = q.shift()!;
         for (const [nx, ny] of steps(x, y)) {
           const k = `${nx},${ny}`;
-          if (seenT.has(k) || !(rev ? canEnter(map, nx, ny, x, y) : canEnter(map, x, y, nx, ny))) continue;
+          // Con todo desbloqueado (todas las medallas y la historia terminada).
+          if (seenT.has(k) || !(rev ? canEnter(map, nx, ny, x, y, ALL) : canEnter(map, x, y, nx, ny, ALL))) continue;
           seenT.add(k); q.push([nx, ny]);
         }
       }
@@ -65,6 +81,7 @@ for (const map of Object.values(MAPS)) {
     for (const k of there) if (!back.has(k)) { err(`${map.id}: desde (${k}) no se puede volver al inicio (¿un salto sin salida?)`); break; }
     for (const w of map.warps ?? []) if (!there.has(`${w.x},${w.y}`)) err(`${map.id}: no se puede llegar al paso (${w.x},${w.y})`);
     for (const e of map.events ?? []) {
+      if (!condOk(e.if, flagsFor(e))) continue;
       const near = steps(e.x, e.y).some(([x, y]) => there.has(`${x},${y}`));
       if (!near && !(e.type === 'trainer' && e.sight > 0)) err(`${map.id} (${e.x},${e.y}): no se puede llegar hasta este evento`);
     }
@@ -72,8 +89,9 @@ for (const map of Object.values(MAPS)) {
   const seen = new Set<string>();
   for (const e of map.events ?? []) {
     const at = `${map.id} (${e.x},${e.y})`;
-    if (seen.has(`${e.x},${e.y}`)) err(`${at}: dos eventos en la misma casilla`);
-    seen.add(`${e.x},${e.y}`);
+    // Varios eventos en la misma casilla solo si tienen condiciones (la historia decide cuál está).
+    if (seen.has(`${e.x},${e.y}`) && !e.if) err(`${at}: dos eventos en la misma casilla`);
+    if (!e.if) seen.add(`${e.x},${e.y}`);
     if ((e.type === 'item' || e.type === 'gift') && !ITEMS[e.item]) err(`${at}: el objeto "${e.item}" no existe en content/items.json`);
     if ('sprite' in e && e.sprite && !existsSync(`public/assets/bw/${e.sprite}.png`)) err(`${at}: falta el sprite public/assets/bw/${e.sprite}.png`);
     if (e.type === 'trainer') {
@@ -81,11 +99,12 @@ for (const map of Object.values(MAPS)) {
       e.team.forEach((m, i) => { checkMon(`${at} Pokémon ${i}`, m.species, m.moves); if (m.level < 1 || m.level > 100) err(`${at}: nivel no válido`); });
     }
     // Se tiene que poder hablar con cada persona o cosa desde alguna casilla libre (de frente o por encima de un mostrador).
+    const fl = flagsFor(e);
     const reachable = (['up', 'down', 'left', 'right'] as const).some((d) => {
       const [dx, dy] = DIRS[d];
       for (let i = 1; i <= 3; i++) {
         const x = e.x - dx * i, y = e.y - dy * i;
-        if (!isSolid(map, x, y) && !map.events?.some((o) => o !== e && o.x === x && o.y === y && o.type !== 'item')) return canReach(map, x, y, e.x, e.y);
+        if (!isSolid(map, x, y, fl) && !map.events?.some((o) => o !== e && o.x === x && o.y === y && o.type !== 'item' && condOk(o.if, fl))) return canReach(map, x, y, e.x, e.y, fl);
         if (tileAt(map, x, y) !== 'counter') return false;
       }
       return false;
@@ -117,8 +136,17 @@ for (const s of STARTERS.starters) {
 }
 checkMon('soloPartner', STARTERS.soloPartner.species, STARTERS.soloPartner.moves);
 
+// Mapa de la región: cada lugar existe.
+for (const n of REGION.nodes) if (!MAPS[n.map]) err(`region.json: el lugar "${n.name}" apunta a ${n.map}, que no existe`);
+for (const [id, def] of Object.entries(ITEMS)) if (def.kind === 'tm' && Object.values(ITEMS).filter((d) => d.kind === 'tm' && d.num === def.num).length > 1) err(`items.json: número de MT repetido (${id})`);
+
+// La historia se puede terminar: desde el principio, con lo que se va consiguiendo, se llega a todo.
+const sim = simulateStory();
+for (const e of sim.errors) err(`historia: ${e}`);
+
 if (errors.length) {
   console.error(`✗ ${errors.length} error(es) en el contenido:\n` + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
 }
 console.log(`✓ Contenido válido (versión ${GAME.contentVersion}): ${Object.keys(MAPS).length} mapa(s), ${Object.keys(ENCOUNTERS).length} tabla(s) de encuentros.`);
+console.log(`✓ Historia completa: ${sim.order.length} pasos, de ${sim.order[0]} a ${sim.order[sim.order.length - 1]}.`);

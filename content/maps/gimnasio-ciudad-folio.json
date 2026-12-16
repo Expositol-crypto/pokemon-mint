@@ -1,0 +1,219 @@
+{
+ "id": "map.gimnasio-ciudad-folio",
+ "name": "Gimnasio de Ciudad Folio",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-folio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-folio",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-folio",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-folio",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym3.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l3",
+   "name": "Scalper Hortensia",
+   "leader": true,
+   "medal": 2,
+   "doubles": true,
+   "intro": "Sin mi papel no hay cartas, y sin cartas no hay negocio.\nYo decido cuánto papel sale de Folio. ¿Y tú quién eres para decirme nada?",
+   "defeat": "Tus Pokémon han crecido como enredaderas...\nToma la Medalla Folio y la Carta Origen de tipo Planta. Y esto: con unas Tijeras podrás cortar los arbustos del camino.",
+   "reward": 1800,
+   "prizes": [
+    {
+     "item": "tm.gigadrain",
+     "qty": 1
+    },
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "dolliv",
+     "level": 25,
+     "moves": [
+      "flail",
+      "razorleaf",
+      "megadrain",
+      "tackle"
+     ]
+    },
+    {
+     "species": "petilil",
+     "level": 23,
+     "moves": [
+      "gigadrain",
+      "leechseed",
+      "magicalleaf",
+      "megadrain"
+     ]
+    },
+    {
+     "species": "skiddo",
+     "level": 24,
+     "moves": [
+      "razorleaf",
+      "vinewhip",
+      "takedown",
+      "leechseed"
+     ]
+    },
+    {
+     "species": "bayleef",
+     "level": 25,
+     "moves": [
+      "magicalleaf",
+      "razorleaf",
+      "tackle"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Hortensia",
+   "if": {
+    "not": "trainer.gym3.lider"
+   },
+   "text": "Combatimos juntos: Hortensia y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Hortensia",
+   "if": {
+    "flag": "trainer.gym3.lider"
+   },
+   "text": "Las imprentas de Naipa vuelven a recibir papel. ¡Ya no hay excusa para las tiradas cortas!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym3.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t9",
+   "name": "Aprendiz Marta",
+   "intro": "¡Para llegar a Hortensia tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 560,
+   "team": [
+    {
+     "species": "capsakid",
+     "level": 21
+    },
+    {
+     "species": "cottonee",
+     "level": 22
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym3.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t10",
+   "name": "Aprendiz Lola",
+   "intro": "Hortensia nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 580,
+   "team": [
+    {
+     "species": "fomantis",
+     "level": 22
+    },
+    {
+     "species": "tropius",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "id": "map.ruta-11",
+ "name": "Ruta 11",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-11",
+ "encounterRate": 0.09,
+ "area": "map.ruta-11",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 45
+  },
+  {
+   "x": 12,
+   "y": 45
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 46,
+   "to": "map.villa-arcilla",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 46,
+   "to": "map.villa-arcilla",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.o1",
+   "x": 8,
+   "y": 32,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Bella Óscar",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "amoonguss",
+     "level": 69,
+     "moves": [
+      "leafstorm",
+      "sludgebomb",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "qwilfish",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "victreebel",
+     "level": 71,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.1",
+   "x": 18,
+   "y": 40,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Joven Lucas",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "golem",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gastrodon",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "surf",
+      "sludgewave",
+      "protect"
+     ]
+    },
+    {
+     "species": "sandslash",
+     "level": 71,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "gunkshot",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.1",
+   "x": 9,
+   "y": 38,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.2",
+   "x": 15,
+   "y": 22,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.3",
+   "x": 14,
+   "y": 22,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 43,
+   "text": "RUTA 11\nVilla Arcilla · Ciénaga Tóner"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Villa Arcilla no pueden pasar.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 11,
+   "y": 44
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Villa Arcilla no pueden pasar.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 12,
+   "y": 44
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTT,,TTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTT",
+  "TTTTTT...........F.,,TTT",
+  "TTTTTTT....\"\"\"\"\",,,,,.TT",
+  "TTTTTT.....\"\"\"\"\",,,,,.TT",
+  "TTTTTTT....\"\"\"\"\",,\"\"..TT",
+  "TTTTTT..._______,,_\"..TT",
+  "TTTTTT.F......\"\",,....TT",
+  "TTTTTTT.........,,...TTT",
+  "TTTTTT..........,,....TT",
+  "TTTTTT.......TT.,,.TTTTT",
+  "TTTTTT.......TT.,,.TT.TT",
+  "TTTTTT..........,,....TT",
+  "TTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTT........F.,,..TTTT",
+  "TTTTTT.\"\"\"\"\"\"\"..,,..TTTT",
+  "TTTTTTT\"\"\"\"\"\"\"..,,.TTTTT",
+  "TTTTTTTTT\"\"\"\"\"..,,.TTTTT",
+  "TTTTTT.TT,,,,,,,,,..TTTT",
+  "TTTTTT...,,,,,,,,,..TTTT",
+  "TTTTTT...,,.........TTTT",
+  "TTTTTTT..,,..FF.....TTTT",
+  "TTTTTT...,,....F....TTTT",
+  "TTTTTT...,,.........TTTT",
+  "TTTTTT...,,.........TTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTT.,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTT...,,.......TTTTTT",
+  "TTTTTT...,,,,......TTTTT",
+  "TTTTTTT..,,,,\"\"TT.TTTTTT",
+  "TTTTTT....\",,\"\"TT.TTTTTT",
+  "TTTTTTT...\",,__\"\"..TTTTT",
+  "TTTTTT...TT,,\"\"\"\"..TTTTT",
+  "TTTTTT...TT,,\".F..TTTTTT",
+  "TTTTTT.....,,.....TTTTTT",
+  "TTTTTT.....,,......TTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

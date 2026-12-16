@@ -10,12 +10,22 @@ export const S = 2;
 export const TS = T * S;
 const BASE = 'assets/bw/';
 
-export const NPC_SPRITES = ['npc-enfermera', 'npc-dependiente', 'npc-chica', 'npc-montanero', 'npc-senora', 'npc-abuelo', 'npc-chico', 'npc-joven', 'npc-nino'];
-const INTERIORS = ['int-centro', 'int-casa'];
+export const NPC_SPRITES = [
+  'npc-enfermera', 'npc-dependiente', 'npc-chica', 'npc-montanero', 'npc-senora', 'npc-abuelo', 'npc-chico', 'npc-joven', 'npc-nino',
+  'npc-abuela', 'npc-profesora', 'npc-rival', 'npc-holo', 'npc-holo2', 'npc-tasador', 'npc-lacre', 'npc-ambar', 'npc-ferrea', 'npc-velo',
+  'npc-umbria', 'npc-draco', 'npc-prodigio', 'npc-guardia', 'npc-ejecutivo',
+  ...Array.from({ length: 14 }, (_, i) => `npc-l${i + 1}`),
+  ...Array.from({ length: 10 }, (_, i) => `npc-t${i + 1}`),
+];
+const INTERIORS = ['int-centro', 'int-casa', 'int-gym', 'int-lab'];
+/** Obstáculos del campo: hojas de 4x4 fotogramas de 16 px (la primera fila, entero; el resto, rompiéndose). */
+export const FIELD_SPRITES: Record<string, string> = { bush: 'bw.obj-bush', rock: 'bw.obj-rock' };
 
 /** Carga los gráficos del mundo. Llamar desde preload(). */
 export function loadWorldAssets(scene: Phaser.Scene) {
-  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'house-small']) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'house-small', 'obj-center', 'obj-gym', 'cave']) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of ['obj-bush', 'obj-rock']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
+  for (const k of ['hero-surf', 'heroine-surf']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
   for (const k of INTERIORS) { scene.load.image(`bw.${k}`, `${BASE}${k}.png`); scene.load.image(`bw.${k}-hi`, `${BASE}${k}-hi.png`); }
   scene.load.spritesheet('bw.flowers', `${BASE}flowers.png`, { frameWidth: 16, frameHeight: 16 });
   for (const k of ['hero', 'heroine']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
@@ -75,14 +85,34 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   const isAt = (types: string[], x: number, y: number, edge: boolean) =>
     x < 0 || y < 0 || x >= w || y >= h ? edge : types.includes(tileAt(map, x, y));
 
-  // Suelo: hierba en todo el mapa, caminos y hierba alta encima.
+  const cave = map.theme === 'cave';
+  // Suelo: hierba en todo el mapa (o suelo de cueva), caminos y hierba alta encima.
   layer(scene, 'map.ground', map, (g) => {
     const grass = img(scene, 'bw.grass');
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g.drawImage(grass, (x % 3) * T, (y % 2) * T, T, T, x * T, y * T, T, T);
+    const rock = img(scene, 'bw.cave');
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (cave) g.drawImage(rock, 2 * T, 0, T, T, x * T, y * T, T, T);
+      else g.drawImage(grass, (x % 3) * T, (y % 2) * T, T, T, x * T, y * T, T, T);
+    }
+    if (cave) {
+      // Paredes de roca: la de abajo del todo con su borde.
+      cells(['tree'], (x, y) => g.drawImage(rock, isAt(['tree'], x, y + 1, true) ? 0 : T, 0, T, T, x * T, y * T, T, T));
+      // Zonas de grava oscura (donde salen Pokémon con más facilidad).
+      cells(['tallgrass'], (x, y) => { g.fillStyle = 'rgba(10,20,50,0.28)'; g.fillRect(x * T, y * T, T, T); });
+    }
+    // Paredes de escalada: roca con salientes donde agarrarse.
+    cells(['climb'], (x, y) => {
+      const X = x * T, Y = y * T;
+      g.fillStyle = cave ? '#3a4a78' : '#8a6a48'; g.fillRect(X, Y, T, T);
+      g.fillStyle = cave ? '#2a3660' : '#6a4c30';
+      for (const [a, b] of [[1, 3], [9, 1], [4, 9], [12, 11], [2, 14]]) g.fillRect(X + a, Y + b, 4, 2);
+      g.fillStyle = cave ? '#6a80b8' : '#c09a6a';
+      for (const [a, b] of [[1, 2], [9, 0], [4, 8], [12, 10], [2, 13]]) g.fillRect(X + a, Y + b, 4, 1);
+    });
     const path = img(scene, 'bw.path');
     cells(['path'], (x, y) => drawAutotile(g, path, 0, x * T, y * T, (dx, dy) => isAt(['path', 'door'], x + dx, y + dy, true)));
     const tall = img(scene, 'bw.tallgrass');
-    cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
+    if (!cave) cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
     // Bordillos (saltos hacia abajo): un escalón de hierba con su sombra.
     cells(['ledge'], (x, y) => {
       const l = isAt(['ledge'], x - 1, y, false) ? 0 : 2, r = isAt(['ledge'], x + 1, y, false) ? 0 : 2;
@@ -118,6 +148,7 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   const covered = new Set<string>();
   const tree = (x: number, y: number) => isAt(['tree'], x, y, false) && !covered.has(`${x},${y}`);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (cave) break;
     if (!tree(x, y)) continue;
     const wide = tree(x + 1, y);
     const tall = tree(x, y + 1) && (!wide || tree(x + 1, y + 1));
@@ -137,11 +168,22 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   }
 }
 
+/** Arbustos y rocas que se cortan o rompen: un sprite por casilla (se quitan al cruzarlos). */
+export function drawFieldObstacles(scene: Phaser.Scene, map: MapData): Map<string, Phaser.GameObjects.Sprite> {
+  const out = new Map<string, Phaser.GameObjects.Sprite>();
+  for (let y = 0; y < map.rows.length; y++) for (let x = 0; x < map.rows[0].length; x++) {
+    const key = FIELD_SPRITES[tileAt(map, x, y)];
+    if (!key) continue;
+    out.set(`${x},${y}`, scene.add.sprite(x * TS, (y + 1) * TS, key, 0).setOrigin(0, 1).setScale(S).setDepth((y + 1) * TS - 1));
+  }
+  return out;
+}
+
 /** Animaciones de caminar del personaje (hoja de 4x4: abajo, izquierda, derecha, arriba). */
 export const DIR_ROW = { down: 0, left: 1, right: 2, up: 3 } as const;
 
-export function characterKey(color: number) {
-  return color === 0x3b7dd8 ? 'bw.heroine' : 'bw.hero';
+export function characterKey(color: number, surf = false) {
+  return (color === 0x3b7dd8 ? 'bw.heroine' : 'bw.hero') + (surf ? '-surf' : '');
 }
 
 export function makeCharacterAnims(scene: Phaser.Scene, key: string) {

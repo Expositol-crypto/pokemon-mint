@@ -1,0 +1,162 @@
+{
+ "id": "map.ciudad-escarcha",
+ "name": "Ciudad Escarcha",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-escarcha",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-ciudad-escarcha",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-escarcha",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-ciudad-escarcha-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-12",
+   "tx": 1,
+   "ty": 6
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-12",
+   "tx": 1,
+   "ty": 7
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ruta-13",
+   "tx": 11,
+   "ty": 44
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.ruta-13",
+   "tx": 12,
+   "ty": 44
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD ESCARCHA\nLa ciudad más fría de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Los antiguos Scalpers nos están ayudando: Kira y Gonzalo vigilan Ciudad Gradua.\nLacre ha comprado ya casi todas las Cartas Origen... salvo las que tú has ganado.",
+   "if": {
+    "flag": "medal.11"
+   }
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,.............TT",
+  "TT...F.........,,.............TT",
+  "TT.HHHHH.......,,.............TT",
+  "TT.HHHHH.......,,.............TT",
+  "TT.HHHHH.......,,F............TT",
+  "TT.HHHHH.......,,.............TT",
+  "TT.HHHHH.......,,F............TT",
+  "TT.HDHHH.......,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

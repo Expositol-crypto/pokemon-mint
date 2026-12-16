@@ -1,0 +1,15 @@
+{
+ "id": "enc.ruta-7",
+ "name": "Encuentros de Ruta 7",
+ "count": 2,
+ "levels": [
+  44,
+  48
+ ],
+ "slots": [
+  {
+   "species": "rattata",
+   "weight": 1
+  }
+ ]
+}

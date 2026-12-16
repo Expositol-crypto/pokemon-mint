@@ -1,0 +1,186 @@
+{
+ "id": "map.cienaga-toner",
+ "name": "Ciénaga Tóner",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.cienaga-toner",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-cienaga-toner",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-cienaga-toner",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-cienaga-toner-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-cienaga-toner-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-11",
+   "tx": 19,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-11",
+   "tx": 20,
+   "ty": 1
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-12",
+   "tx": 60,
+   "ty": 11
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-12",
+   "tx": 60,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIÉNAGA TÓNER\nTinta, barro y secretos."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "Olga es nuestra mejor falsificadora. ¡No dejaremos que la convenzas de nada!",
+   "if": {
+    "not": "medal.11"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Olga se ha reformado. ¡Dicen que hasta ha llorado al despedirse de sus reclutas!",
+   "if": {
+    "flag": "medal.11"
+   }
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH.F..,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TT.............,,.....F...\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.HDHHH.HDHHH.,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.....\"\"\"\"\"\"\".TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

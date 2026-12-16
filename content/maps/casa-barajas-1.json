@@ -1,6 +1,6 @@
 {
  "id": "map.casa-barajas-1",
- "name": "Pueblo Barajas",
+ "name": "El Comodín",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -54,6 +54,44 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 5,
+   "y": 7,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "sets": "story.robo",
+   "if": {
+    "not": "medal.1"
+   },
+   "text": "¡Por fin llegas! Esta mañana han entrado en El Comodín y se han llevado mi carta más antigua.\nLlevaban el uniforme azul y rojo del Sindicato Holo... la gente de la Grading Company.\nEsa carta no es una carta cualquiera. Síguelos hacia el norte, por Ciudad Sobre. ¡Y ten mucho cuidado!"
+  },
+  {
+   "type": "npc",
+   "x": 5,
+   "y": 7,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "if": {
+    "flag": "medal.1",
+    "not": "trainer.liga.lacre"
+   },
+   "text": "Cada Scalper que vences recupera las tiendas de su ciudad. ¡Se habla de ti en todo Naipa!\nLa carta que me robaron sirve para leer las Cartas Origen... Quien la tenga puede reunirlas todas."
+  },
+  {
+   "type": "npc",
+   "x": 5,
+   "y": 7,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "if": {
+    "flag": "trainer.liga.lacre"
+   },
+   "text": "Mi carta vuelve a estar en su vitrina. Y El Comodín ya puede vender sobres a su precio de siempre.\n¡Gracias por todo, campeón!"
+  },
+  {
    "type": "gift",
    "id": "gift.casa1.pociones",
    "x": 2,
@@ -61,7 +99,7 @@
    "dir": "down",
    "sprite": "npc-senora",
    "name": "Señora",
-   "text": "¿Vas a salir de viaje? Entonces llévate esto, que en la Ruta 1 hay mucho entrenador.",
+   "text": "¡Soy la vecina de tu abuela! ¿Vas a salir de viaje? Llévate esto, que en la Ruta 1 hay mucho entrenador.",
    "item": "potion",
    "qty": 3,
    "after": "Si un Pokémon se debilita, llévalo al Centro Pokémon. ¡La enfermera lo cura gratis!"
@@ -83,7 +121,7 @@
    "type": "sign",
    "x": 6,
    "y": 2,
-   "text": "Es un cuadro de la Ruta 1. Se ve muy verde."
+   "text": "Una vitrina vacía. Aquí estaba la carta antigua de la Abuela Remedios."
   }
  ]
 }

@@ -1,0 +1,192 @@
+{
+ "id": "map.ciudad-calcomania",
+ "name": "Ciudad Calcomanía",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-calcomania",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-calcomania",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-calcomania",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-ciudad-calcomania-1",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-ciudad-calcomania-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-5",
+   "tx": 40,
+   "ty": 14
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-5",
+   "tx": 40,
+   "ty": 15
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ruta-6",
+   "tx": 11,
+   "ty": 29
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.ruta-6",
+   "tx": 12,
+   "ty": 29
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "if": {
+    "not": "trainer.historia.pliego"
+   },
+   "text": "El gimnasio está cerrado. Órdenes del Tasador Pliego.\nSi quieres entrar, ve a hablar con él a la imprenta clandestina... si te atreves.",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD CALCOMANÍA\nLa gran imprenta de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Impresor jubilado",
+   "text": "Carmen quema tiradas enteras para que las cartas valgan más. ¡Qué desperdicio!"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Dicen que en la casa del medio imprimen cartas falsas. ¡El Sindicato Holo tiene la llave!"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
+  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HDHHH.HDHHH.,,......F......TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

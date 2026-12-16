@@ -1,0 +1,240 @@
+{
+ "id": "map.gimnasio-ciudad-torneo",
+ "name": "Gimnasio de Ciudad Torneo",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-torneo",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-torneo",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-torneo",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym9.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l9",
+   "name": "Scalper Kira",
+   "leader": true,
+   "medal": 8,
+   "doubles": true,
+   "intro": "Soy jueza de torneos. Los premios siempre acaban en manos de quien yo quiero.\nHoy el premio es mi medalla... y no pienso perderla.",
+   "defeat": "Un combate limpio... hacía años que no veía uno. Toma la Medalla Torneo y la Carta Origen de tipo Lucha.\nTe diré un secreto: Marco Lacre, el presidente de la Grading Company, va a celebrar una gran subasta en Ciudad Gradua.",
+   "reward": 4200,
+   "prizes": [
+    {
+     "item": "tm.brickbreak",
+     "qty": 1
+    },
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "sneasler",
+     "level": 59,
+     "moves": [
+      "closecombat",
+      "gunkshot",
+      "shadowball",
+      "protect"
+     ]
+    },
+    {
+     "species": "sawk",
+     "level": 60,
+     "moves": [
+      "closecombat",
+      "earthquake",
+      "megakick",
+      "protect"
+     ]
+    },
+    {
+     "species": "blaziken",
+     "level": 61,
+     "moves": [
+      "closecombat",
+      "flareblitz",
+      "bravebird",
+      "protect"
+     ]
+    },
+    {
+     "species": "sirfetchd",
+     "level": 59,
+     "moves": [
+      "closecombat",
+      "bravebird",
+      "firstimpression",
+      "protect"
+     ]
+    },
+    {
+     "species": "conkeldurr",
+     "level": 60,
+     "moves": [
+      "closecombat",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "annihilape",
+     "level": 61,
+     "moves": [
+      "closecombat",
+      "shadowball",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Kira",
+   "if": {
+    "not": "trainer.gym9.lider"
+   },
+   "text": "Combatimos juntos: Kira y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Kira",
+   "if": {
+    "flag": "trainer.gym9.lider"
+   },
+   "text": "Kira ha devuelto los premios a los verdaderos ganadores de sus torneos."
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym9.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t3",
+   "name": "Aprendiz Noa",
+   "intro": "¡Para llegar a Kira tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1280,
+   "team": [
+    {
+     "species": "toxicroak",
+     "level": 57
+    },
+    {
+     "species": "falinks",
+     "level": 58
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym9.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t6",
+   "name": "Aprendiz Bruno",
+   "intro": "Kira nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1300,
+   "team": [
+    {
+     "species": "crabominable",
+     "level": 58
+    },
+    {
+     "species": "bewear",
+     "level": 59
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

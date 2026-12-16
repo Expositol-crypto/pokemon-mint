@@ -1,0 +1,184 @@
+{
+ "id": "map.puerto-mazo",
+ "name": "Puerto Mazo",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.puerto-mazo",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-puerto-mazo",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-puerto-mazo",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-puerto-mazo-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-puerto-mazo-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-4",
+   "tx": 55,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-4",
+   "tx": 55,
+   "ty": 14
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 11
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "PUERTO MAZO\nPuerto y aduana de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Pescador",
+   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Ganaste a Esquina... El Sindicato está furioso.\nYo... sigo trabajando para ellos. Necesito el dinero. No me mires así.",
+   "if": {
+    "flag": "medal.3",
+    "not": "medal.5"
+   }
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,..F.HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,..F..........TT",
+  "TT.............,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,........F....TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HDHHH.HDHHH.,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

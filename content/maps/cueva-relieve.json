@@ -1,0 +1,324 @@
+{
+ "id": "map.cueva-relieve",
+ "name": "Cueva Relieve",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.cueva-relieve",
+ "encounterRate": 0.07,
+ "area": "map.cueva-relieve",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 1
+  },
+  {
+   "x": 12,
+   "y": 1
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 16,
+   "ty": 24
+  },
+  {
+   "x": 11,
+   "y": 45,
+   "to": "map.cantera-relieve",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 45,
+   "to": "map.cantera-relieve",
+   "tx": 16,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.o1",
+   "x": 12,
+   "y": 16,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Pescador Nerea",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "aegislash",
+     "level": 52,
+     "moves": [
+      "ironhead",
+      "shadowsneak",
+      "headsmash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "bastiodon",
+     "level": 53,
+     "moves": [
+      "ironhead",
+      "ancientpower",
+      "takedown",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.o2",
+   "x": 10,
+   "y": 32,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t4",
+   "name": "Campista Nora",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "klang",
+     "level": 51,
+     "moves": [
+      "discharge",
+      "visegrip",
+      "zapcannon",
+      "chargebeam"
+     ]
+    },
+    {
+     "species": "klefki",
+     "level": 52,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "drainingkiss"
+     ]
+    },
+    {
+     "species": "gholdengo",
+     "level": 53,
+     "moves": [
+      "shadowball",
+      "powergem",
+      "tackle",
+      "recover"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.1",
+   "x": 4,
+   "y": 6,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-chico",
+   "name": "Joven Adrián",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "sudowoodo",
+     "level": 52,
+     "moves": [
+      "headsmash",
+      "doubleedge",
+      "woodhammer",
+      "stoneedge"
+     ]
+    },
+    {
+     "species": "lunatone",
+     "level": 53,
+     "moves": [
+      "psychic",
+      "powergem",
+      "moonblast",
+      "psyshock"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.1",
+   "x": 17,
+   "y": 13,
+   "item": "greatball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.2",
+   "x": 17,
+   "y": 21,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.3",
+   "x": 7,
+   "y": 38,
+   "item": "greatball",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 3,
+   "text": "CUEVA RELIEVE\nCiudad Voltio · Cantera Relieve"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.dani3",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "doubles": true,
+   "intro": "Una última vez. Si me ganas... lo dejo. Dejo el Sindicato.\n¡Dame todo lo que tengas!",
+   "defeat": "Se acabó. Ya no trabajo para ellos.\nTe espero en Cantera Relieve. Tengo algo para ti.",
+   "reward": 3240,
+   "team": [
+    {
+     "species": "unfezant",
+     "level": 50
+    },
+    {
+     "species": "stoutland",
+     "level": 51
+    },
+    {
+     "species": "liepard",
+     "level": 52
+    },
+    {
+     "species": "watchog",
+     "level": 53
+    },
+    {
+     "species": "braviary",
+     "level": 54
+    }
+   ],
+   "x": 10,
+   "y": 1
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTT.,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTT.......,,........TTT",
+  "TTTT.......,,........TTT",
+  "TTTT.......,,.........TT",
+  "TTTT.......,,.........TT",
+  "TTTT......,,,\"\"\"\"\"\"\"\".TT",
+  "TTTTT.....,,,\"\"\"\"\"\"\"\"TTT",
+  "TTTTT.....,,.\"\"\"\"\"\"\"\".TT",
+  "TTTT......,,.\"\"\"\"\"\"..TTT",
+  "TTTT......,,..........TT",
+  "TTTT......,,..........TT",
+  "TTTT......,,.........TTT",
+  "TTTTT.....,,..........TT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTT...,,.........TTT",
+  "TTTTTTT...,,.........TTT",
+  "TTTTTTT...,,.........TTT",
+  "TTTTTTTT..,,........TTTT",
+  "TTTTTTT...,,.\"\"\"\"....TTT",
+  "TTTTTTTT,,,,\"\"\"\"\".TTTTTT",
+  "TTTTTTTT,,,,\"\"\"\"\".TTTTTT",
+  "TTTTTTTT,,..\"\"\".....TTTT",
+  "TTTTTTT.,,..\"\"\"......TTT",
+  "TTTTTTT.,,...........TTT",
+  "TTTTTTT.,,..........TTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTT.....,,........TTTTTT",
+  "TTT.....,,TT.....TTTTTTT",
+  "TTT.TT..,,TT......TTTTTT",
+  "TTT.TT..,,\"\"......TTTTTT",
+  "TTT....\",,,,,.....TTTTTT",
+  "TTT.\"\"\"\",,,,,.....TTTTTT",
+  "TTT.\"\"\"\"\"\"\",,.....TTTTTT",
+  "TTT........,,.....TTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ],
+ "theme": "cave"
+}

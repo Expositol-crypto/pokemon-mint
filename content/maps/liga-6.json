@@ -1,0 +1,177 @@
+{
+ "id": "map.liga-6",
+ "name": "Liga: despacho del presidente",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.liga-5",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.liga-5",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.liga-5",
+   "tx": 10,
+   "ty": 5
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.lacre",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-lacre",
+   "name": "Presidente Lacre",
+   "doubles": true,
+   "intro": "Así que has llegado hasta aquí. Soy Marco Lacre, presidente de la Grading Company.\nCon la carta de tu abuela he leído las Cartas Origen. Solo me faltan las tuyas para llamar a Arceus.\n¡Dámelas!",
+   "defeat": "No... ¡NO! Las cartas... ¡están brillando!\nArceus ha respondido a la llamada, pero no a la mía... La Grading Company ha caído.",
+   "reward": 20000,
+   "team": [
+    {
+     "species": "kingambit",
+     "level": 100,
+     "moves": [
+      "foulplay",
+      "flashcannon",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "gholdengo",
+     "level": 100,
+     "moves": [
+      "makeitrain",
+      "poltergeist",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "hydreigon",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "crunch",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "metagross",
+     "level": 100,
+     "moves": [
+      "psychic",
+      "meteormash",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "dragonite",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "hurricane",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "hippowdon",
+     "level": 100,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "DESPACHO DEL PRESIDENTE\nMarco Lacre"
+  },
+  {
+   "type": "legend",
+   "id": "legend.arceus",
+   "x": 10,
+   "y": 4,
+   "species": "arceus",
+   "level": 80,
+   "if": {
+    "flag": "trainer.liga.lacre"
+   },
+   "text": "Las 18 Cartas Origen brillan a la vez...\n¡Arceus ha aparecido!"
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 8,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "text": "Has vencido a Lacre. Y mira: ¡mi carta! La tenía en su escritorio.\nLas Cartas Origen vuelven a estar a salvo, y la Grading Company ya no decide lo que vale cada carta.\nLos Scalpers serán líderes honrados a partir de hoy. ¡Gracias, de corazón! (FIN... de momento.)",
+   "if": {
+    "flag": "trainer.liga.lacre"
+   }
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -7,9 +7,10 @@ import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
-  awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trainerTeam,
-  useItem, useVial, worldView, type Trainer,
+  awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
+  useItem, useVial, worldView, type Legend, type Trainer,
 } from './game';
+import { createMon } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
 import { AUTOSAVE_MS, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
 
@@ -235,7 +236,7 @@ export class Room extends DurableObject<Env> {
     for (const p of this.live!.players) this.sendMe(p);
     this.broadcast({ t: 'world', world: worldView(this.live!) });
   }
-  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc') {
+  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade') {
     if (lines.length || open) this.send(ws, { t: 'dialog', lines, open });
   }
 
@@ -291,10 +292,11 @@ export class Room extends DurableObject<Env> {
         if (inBattle) return;
         const r = interact(save, me, msg.x, msg.y);
         if (!r) return;
-        if (r.trainer) {
+        if (r.trainer || r.legend) {
           if (this.paused()) return this.dialog(ws, ['Tu compañero no está conectado. Los combates esperan.']);
           if (!save.players.some(hasAble)) return this.dialog(ws, ['No tienes Pokémon en condiciones de luchar.']);
-          return this.beginTrainerBattle(me, r.trainer);
+          if (r.changed) await this.persistLive();
+          return r.trainer ? this.beginTrainerBattle(me, r.trainer) : this.beginLegendBattle(me, r.legend!);
         }
         this.dialog(ws, r.lines, r.open);
         if (r.changed) { await this.persistLive(); this.sendAllState(); }
@@ -323,6 +325,12 @@ export class Room extends DurableObject<Env> {
         if (cur.meta.kind === 'trainer') return this.dialog(ws, ['¡No puedes huir de un combate contra un entrenador!']);
         cur.meta.fled = true;
         return this.afterTurn(cur.battle, cur.meta, [`|-message|¡${me.name} ha escapado del combate!`]);
+      }
+      case 'trade': {
+        if (inBattle) return;
+        const r = trade(save, me, msg.x, msg.y, msg.uid, String(msg.species));
+        if (r.ok) { await this.persistLive(); this.sendAllState(); }
+        return this.dialog(ws, r.lines);
       }
       case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
@@ -449,15 +457,25 @@ export class Room extends DurableObject<Env> {
     const save = this.live!;
     const fighters = save.players.filter(hasAble);
     const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
-    const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal };
-    await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], [`${t.name}: ${t.intro}`], diff.ai);
+    const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal, sets: t.sets, prizes: t.prizes };
+    // Los líderes, el rival, el Sindicato y la Liga piensan siempre con la IA experta.
+    const ai = t.doubles ? 'expert' : diff.ai;
+    await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], t.intro.split('\n').map((l) => `${t.name}: ${l}`), ai, { doubles: t.doubles });
+  }
+
+  /** Un legendario del mapa: combate salvaje que se puede capturar (no gasta el encuentro del Nuzlocke). */
+  private async beginLegendBattle(by: SavedPlayer, e: Legend) {
+    const save = this.live!;
+    const fighters = save.players.filter(hasAble);
+    const foe = createMon(e.species, e.level, Math.random, { zone: by.map, shiny: false });
+    await this.beginBattle(by, fighters, [foe], 'wild', null, [], e.text.split('\n'), 'expert', { legend: e.id });
   }
 
   private async beginBattle(by: SavedPlayer, fighters: SavedPlayer[], foes: ReturnType<typeof rollEncounter>, kind: 'wild' | 'trainer',
-    trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random') {
+    trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random', extra: { doubles?: boolean; legend?: string } = {}) {
     const save = this.live!;
     if (!fighters.length) return;
-    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch });
+    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch, ...extra });
     const log = [...intro.map((l) => `|-message|${l}`), ...drainLog(battle, meta)];
     for (const p of fighters) for (const f of foes) if (!p.seen.includes(f.species)) p.seen.push(f.species);
     // Teletransporte del compañero: todos aparecen junto a quien ha empezado el combate.

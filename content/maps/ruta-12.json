@@ -1,0 +1,353 @@
+{
+ "id": "map.ruta-12",
+ "name": "Ruta 12",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-12",
+ "encounterRate": 0.09,
+ "area": "map.ruta-12",
+ "spawn": [
+  {
+   "x": 60,
+   "y": 11
+  },
+  {
+   "x": 60,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 61,
+   "y": 11,
+   "to": "map.cienaga-toner",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 61,
+   "y": 12,
+   "to": "map.cienaga-toner",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "to": "map.ciudad-escarcha",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "to": "map.ciudad-escarcha",
+   "tx": 30,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.o1",
+   "x": 48,
+   "y": 16,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Montañero Rubén",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "cryogonal",
+     "level": 76,
+     "moves": [
+      "icebeam",
+      "bodyslam",
+      "flashcannon",
+      "protect"
+     ]
+    },
+    {
+     "species": "jynx",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.o2",
+   "x": 32,
+   "y": 15,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Coleccionista Clara",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "toxapex",
+     "level": 76,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "lanturn",
+     "level": 77,
+     "moves": [
+      "surf",
+      "thunderbolt",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.o3",
+   "x": 17,
+   "y": 11,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Karateka Elena",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "delibird",
+     "level": 76,
+     "moves": [
+      "bravebird",
+      "icebeam",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "mamoswine",
+     "level": 77,
+     "moves": [
+      "earthquake",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.1",
+   "x": 52,
+   "y": 20,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t4",
+   "name": "Chica Gael",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "barraskewda",
+     "level": 75,
+     "moves": [
+      "surf",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "huntail",
+     "level": 76,
+     "moves": [
+      "surf",
+      "icebeam",
+      "crunch",
+      "protect"
+     ]
+    },
+    {
+     "species": "sharpedo",
+     "level": 77,
+     "moves": [
+      "surf",
+      "crunch",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.2",
+   "x": 36,
+   "y": 21,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Bella Diego",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "tentacruel",
+     "level": 75,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "dustox",
+     "level": 76,
+     "moves": [
+      "bugbuzz",
+      "sludgebomb",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "gengar",
+     "level": 77,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-12.1",
+   "x": 36,
+   "y": 13,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-12.2",
+   "x": 55,
+   "y": 10,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-12.3",
+   "x": 13,
+   "y": 19,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-12.4",
+   "x": 38,
+   "y": 11,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 58,
+   "y": 10,
+   "text": "RUTA 12\nCiénaga Tóner · Ciudad Escarcha"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciénaga Tóner. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 59,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciénaga Tóner. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 59,
+   "y": 12
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TT..T.TTT",
+  "TTTTTT..TTTT...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........TTT",
+  "TTT........\"\"F.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........TTT",
+  "TTT........\"\"..TTTTT..F......TTTTTTTTTTTTTTTTTTTTTT........TTT",
+  ",,,,,,,,,,,,,\".TTTT....F......TTTTTTTTTTTTTTTTTTTTT........TTT",
+  ",,,,,,,,,,,,,\".TTTT...........TTTTTTTTTTTTTTTTTTTTT........TTT",
+  "TTT.....\"\"\",,\".TTTT...........TTTTT.....T..T..TTTTT.\"\"\"....TTT",
+  "TTT........,,\".TTTT...F..TT...TTTTT...........TTTTT.\"\"\"....TTT",
+  "TTT........,,..TTTT......TT...TTTTT.........F.TTTTT.\"\"\"....TTT",
+  "TTT........,,..TT.T.\"\"\".......TTTTT...........TTTTT..\",,,,,,,,",
+  "TTT..TT....,,,,,,,,,,,,,,,,...TTTTT....F.F....TTTTT..\",,,,,,,,",
+  "TTT..TT....,,,,,,,,,,,,,,,,\"\".TTTTT...TT.\"\"\"..TTTTT..\",,\"\".TTT",
+  "TTT.TT.........TTTT.\"\"\"..,,\"\".TTTTT...TT.\"\"\"..TTTTT..\",,\"\"FTTT",
+  "TTT.TT.........TTTT.\"\"\"..,,\"\".TT.TT......\"\"\"..TTTTT...,,\"\".TTT",
+  "TTT....F.......TTTT.\"TT..,,,,,,,,,,,,,,,,.....TT.TT...,,...TTT",
+  "TTT............TTTT..TT\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT............TTTT...\"\"\"\"....TTTTT..\"\",,,,,,,,,,,,,,,,,...TTT",
+  "TTT............TTTT...\"\"\"\"....TTTTT..\"\"\"......TTTTT........TTT",
+  "TTT............TTTT...\"\"\"\"....TTTTT..\"\"\"......TTTTTT.....T.TTT",
+  "TTTT.T.T.TT.T.TTTTT.TT....T.TTTTTTTT...TTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

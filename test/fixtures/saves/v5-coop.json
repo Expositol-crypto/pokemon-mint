@@ -1,0 +1,229 @@
+{
+ "saveVersion": 5,
+ "mode": "coop",
+ "createdAt": 1797440000000,
+ "savedAt": 1797441000000,
+ "members": [
+  "p_1111111111111111",
+  "p_2222222222222222"
+ ],
+ "players": [
+  {
+   "id": "p_1111111111111111",
+   "name": "Juan",
+   "starter": "starter.planta",
+   "color": 14698331,
+   "x": 22,
+   "y": 2,
+   "dir": "up",
+   "map": "map.pueblo-barajas",
+   "team": [
+    {
+     "uid": "73a5f6804f02",
+     "species": "snivy",
+     "level": 6,
+     "exp": 179,
+     "nature": "Mild",
+     "ability": "overgrow",
+     "ivs": {
+      "hp": 2,
+      "atk": 22,
+      "def": 21,
+      "spa": 7,
+      "spd": 27,
+      "spe": 18
+     },
+     "evs": {
+      "hp": 0,
+      "atk": 0,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      {
+       "id": "tackle",
+       "pp": 56
+      },
+      {
+       "id": "leer",
+       "pp": 48
+      },
+      {
+       "id": "vinewhip",
+       "pp": 40
+      }
+     ],
+     "hp": -1,
+     "status": "",
+     "shiny": false,
+     "gender": "M",
+     "zone": null
+    }
+   ],
+   "box": [
+    {
+     "uid": "6f11c9f59af0",
+     "species": "pidove",
+     "level": 7,
+     "exp": 236,
+     "nature": "Hardy",
+     "ability": "superluck",
+     "ivs": {
+      "hp": 24,
+      "atk": 22,
+      "def": 14,
+      "spa": 25,
+      "spd": 31,
+      "spe": 3
+     },
+     "evs": {
+      "hp": 0,
+      "atk": 0,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      {
+       "id": "growl",
+       "pp": 64
+      },
+      {
+       "id": "gust",
+       "pp": 56
+      },
+      {
+       "id": "leer",
+       "pp": 48
+      }
+     ],
+     "hp": -1,
+     "status": "",
+     "shiny": false,
+     "gender": "M",
+     "zone": "map.ruta-1"
+    }
+   ],
+   "graveyard": [],
+   "bag": {
+    "pokeball": 10,
+    "potion": 5,
+    "antidote": 2,
+    "superpotion": 1
+   },
+   "money": 3000,
+   "seen": [
+    "snivy"
+   ],
+   "caught": [
+    "snivy"
+   ],
+   "vial": 1,
+   "expShare": true,
+   "visited": [
+    "map.pueblo-barajas"
+   ],
+   "lastHeal": {
+    "map": "map.pueblo-barajas",
+    "x": 3,
+    "y": 7
+   }
+  },
+  {
+   "id": "p_2222222222222222",
+   "name": "Amigo",
+   "starter": "starter.fuego",
+   "color": 3898840,
+   "x": 22,
+   "y": 2,
+   "dir": "up",
+   "map": "map.pueblo-barajas",
+   "team": [
+    {
+     "uid": "683d3e8a4b0b",
+     "species": "tepig",
+     "level": 9,
+     "exp": 179,
+     "nature": "Adamant",
+     "ability": "blaze",
+     "ivs": {
+      "hp": 11,
+      "atk": 2,
+      "def": 8,
+      "spa": 2,
+      "spd": 30,
+      "spe": 20
+     },
+     "evs": {
+      "hp": 0,
+      "atk": 0,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      {
+       "id": "tackle",
+       "pp": 56
+      },
+      {
+       "id": "tailwhip",
+       "pp": 48
+      },
+      {
+       "id": "ember",
+       "pp": 40
+      }
+     ],
+     "hp": -1,
+     "status": "",
+     "shiny": false,
+     "gender": "M",
+     "zone": null
+    }
+   ],
+   "box": [],
+   "graveyard": [],
+   "bag": {
+    "pokeball": 10,
+    "potion": 5,
+    "antidote": 2
+   },
+   "money": 3000,
+   "seen": [
+    "tepig"
+   ],
+   "caught": [
+    "tepig"
+   ],
+   "vial": 1,
+   "expShare": true,
+   "visited": [
+    "map.pueblo-barajas"
+   ],
+   "lastHeal": {
+    "map": "map.pueblo-barajas",
+    "x": 3,
+    "y": 7
+   }
+  }
+ ],
+ "flags": {
+  "trainer.ruta1.joven": true,
+  "medal.1": true,
+  "medal.2": true,
+  "story.robo": true
+ },
+ "medals": 2,
+ "settings": {
+  "nuzlocke": false,
+  "randomEncounters": false,
+  "difficulty": "normal",
+  "soulLink": false
+ },
+ "nuzlockeZones": {}
+}

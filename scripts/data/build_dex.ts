@@ -2,7 +2,7 @@
 //  - @pkmn/sim (motor de Showdown): tipos, estadísticas, habilidades, evoluciones, movimientos.
 //  - content/data/species.json y names-es.json (importados de PokéAPI con import_pokeapi.py).
 // Salida:
-//  - content/data/rules.json   (servidor y cliente): ratio de captura, experiencia base, curva y lista aleatoria.
+//  - content/data/rules.json   (servidor y cliente): ratio de captura, experiencia base, curva, lista aleatoria y legendarios.
 //  - content/data/names.json   (cliente): nombres en español.
 //  - public/data/dex.json      (cliente, se descarga al jugar): Pokédex completa.
 // Uso: npx tsx scripts/data/build_dex.ts
@@ -31,6 +31,8 @@ for (const s of Object.values(species)) {
   if (PSEUDO.includes(id) || ULTRA.includes(id)) banChains.add(s.chain);
 }
 const pool: string[] = [];
+/** Legendarios y singulares: no salen en estado salvaje ni se consiguen con Don Prodigio. */
+const legendary: string[] = [];
 
 for (const [numStr, s] of Object.entries(species)) {
   const num = Number(numStr);
@@ -40,6 +42,7 @@ for (const [numStr, s] of Object.entries(species)) {
   speciesNames[id] = s.name;
   rules[id] = [num, s.capture, s.baseExp, s.growth, s.genderRate];
   if (!s.evolvesFrom && !banChains.has(s.chain)) pool.push(id);
+  if (s.legendary || s.mythical) legendary.push(id);
 
   // Movimientos por nivel: se toma la generación más reciente que tenga ese movimiento por nivel.
   const ls = Dex.data.Learnsets[id]?.learnset ?? (sp.changesFrom ? Dex.data.Learnsets[toId(sp.changesFrom)]?.learnset : undefined) ?? {};
@@ -74,7 +77,7 @@ for (const m of Dex.moves.all()) {
 
 mkdirSync('public/data', { recursive: true });
 writeFileSync('public/data/dex.json', JSON.stringify({ species: dex, moves }));
-writeFileSync('content/data/rules.json', JSON.stringify({ species: rules, randomPool: pool }));
+writeFileSync('content/data/rules.json', JSON.stringify({ species: rules, randomPool: pool, legendary }));
 writeFileSync('content/data/names.json', JSON.stringify({
   species: speciesNames, moves: names.moves, abilities: names.abilities, items: names.items, natures: names.natures, types: names.types,
 }));

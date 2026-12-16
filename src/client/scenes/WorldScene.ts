@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
-import { DIRS, GAME, LEDGE, MAPS, canEnter, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
-import { DIR_ROW, S, TS, characterKey, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
+import { DIR_ROW, S, TS, characterKey, drawFieldObstacles, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 import { Controls } from '../ui/controls';
 import { C, Dialog, GH, GW, H, W, label, windowBox } from '../ui/kit';
 
@@ -16,7 +16,7 @@ const WALK_MS = 16000 / 60, RUN_MS = 8000 / 60;
 const TURN_MS = 110;
 const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
-interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number }
+interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number; color: number; surf: boolean }
 /** `hop`: 0 al subir al bordillo, 1 al bajar de él (el salto ocupa los dos pasos). */
 interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number; hop?: 0 | 1 }
 
@@ -27,7 +27,9 @@ const py = (y: number) => (y + 1) * TS;
 export class WorldScene extends Phaser.Scene {
   private map!: MapData;
   private avatars = new Map<string, Avatar>();
-  private eventObjs = new Map<string, Phaser.GameObjects.GameObject>();
+  private eventObjs = new Map<MapEvent, Phaser.GameObjects.GameObject>();
+  /** Arbustos y rocas que siguen en pie en esta visita al mapa. */
+  private obstacles = new Map<string, Phaser.GameObjects.Sprite>();
   private controls!: Controls;
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Container;
@@ -60,6 +62,7 @@ export class WorldScene extends Phaser.Scene {
     this.map = MAPS[me?.map ?? GAME.startMap] ?? MAPS[GAME.startMap];
     this.cameras.main.setBackgroundColor(this.map.interior ? '#000000' : '#10241e');
     drawMap(this, this.map);
+    this.obstacles = drawFieldObstacles(this, this.map);
     this.drawEvents();
     this.controls = new Controls(this);
     this.ui = this.scene.get('hud');
@@ -136,6 +139,7 @@ export class WorldScene extends Phaser.Scene {
       case 'dialog':
         this.dialog.show(m.lines, () => { if (m.open) this.openMenu(m.open); });
         if (!m.lines.length && m.open) this.openMenu(m.open);
+        this.refreshEvents();
         break;
       case 'battleStart': {
         if (mePlayer()?.map !== this.map.id) { this.scene.restart(); return; }
@@ -167,46 +171,57 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch('battle', { log });
   }
 
-  private openMenu(screen?: 'shop' | 'pc') {
+  private openMenu(screen?: 'shop' | 'pc' | 'trade') {
+    const at = screen === 'trade' ? this.eventAhead() : null;
     this.scene.pause();
-    this.scene.launch('menu', { screen });
+    this.scene.launch('menu', { screen, at: at ? { x: at.x, y: at.y } : undefined });
   }
 
   // ---- personas, carteles y objetos del mapa ----
   private drawEvents() {
     for (const e of this.map.events ?? []) {
-      const key = `${e.x},${e.y}`;
       const sprite = 'sprite' in e ? e.sprite : undefined;
       if (sprite) {
         const tex = `bw.${sprite}`;
         makeCharacterAnims(this, tex);
         const dir = ('dir' in e && e.dir) || 'down';
         const s = this.add.sprite(px(e.x), py(e.y), tex, DIR_ROW[dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(e.y) + 0.1);
-        this.eventObjs.set(key, s);
+        this.eventObjs.set(e, s);
       } else if (e.type === 'sign') {
         const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
         g.fillStyle(0x6b4a2b, 1); g.fillRect(7, 8, 2, 8);
         g.fillStyle(0xc8a060, 1); g.fillRect(2, 2, 12, 8);
         g.lineStyle(1, 0x6b4a2b, 1); g.strokeRect(2, 2, 12, 8);
         if (this.map.interior) g.setVisible(false); // en casa son cuadros de la pared
-        this.eventObjs.set(key, g);
+        this.eventObjs.set(e, g);
       } else if (e.type === 'item') {
         const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
         const cx = 8, cy = 9;
         g.fillStyle(0xffffff, 1); g.fillCircle(cx, cy, 5);
         g.fillStyle(0xe03030, 1); g.slice(cx, cy, 5, Math.PI, 0, false); g.fillPath();
         g.lineStyle(1, 0x202020, 1); g.strokeCircle(cx, cy, 5); g.lineBetween(cx - 5, cy, cx + 5, cy);
-        this.eventObjs.set(key, g);
+        this.eventObjs.set(e, g);
+      } else if (e.type === 'legend') {
+        // Un resplandor dorado que late: algo enorme espera ahí.
+        const g = this.add.graphics().setDepth(py(e.y)).setPosition(px(e.x), py(e.y) - TS / 2);
+        g.fillStyle(0xfff0a0, 0.35); g.fillCircle(0, 0, 26);
+        g.fillStyle(0xffe060, 0.7); g.fillCircle(0, 0, 15);
+        g.fillStyle(0xffffff, 1); g.fillCircle(0, 0, 7);
+        this.tweens.add({ targets: g, scale: 1.25, alpha: 0.75, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.inOut' });
+        this.eventObjs.set(e, g);
       }
     }
     this.refreshEvents();
   }
 
+  /** Quién está y quién no según la historia (condiciones), objetos recogidos y legendarios capturados. */
   private refreshEvents() {
     const flags = session.world.flags;
-    for (const e of this.map.events ?? []) {
-      if (e.type !== 'item') continue;
-      (this.eventObjs.get(`${e.x},${e.y}`) as Phaser.GameObjects.Graphics | undefined)?.setVisible(!flags[e.id]);
+    for (const [e, o] of this.eventObjs) {
+      let on = condOk(e.if, flags);
+      if ((e.type === 'item' || e.type === 'legend') && flags[e.id]) on = false;
+      if (e.type === 'sign' && this.map.interior) on = false;
+      (o as Phaser.GameObjects.Sprite).setVisible(on);
     }
   }
 
@@ -214,7 +229,7 @@ export class WorldScene extends Phaser.Scene {
     const me = this.avatars.get(session.you);
     const p = mePlayer();
     if (!me || !p) return null;
-    return reachEvent(this.map, me.x, me.y, p.dir);
+    return reachEvent(this.map, me.x, me.y, p.dir, session.world.flags);
   }
 
   // ---- jugadores ----
@@ -224,9 +239,10 @@ export class WorldScene extends Phaser.Scene {
       if (!a) {
         const key = characterKey(p.color);
         makeCharacterAnims(this, key);
+        makeCharacterAnims(this, characterKey(p.color, true));
         const sprite = this.add.sprite(0, 0, key, DIR_ROW[p.dir] * 4).setOrigin(0.5, 1).setScale(S);
         const lbl = label(this, 0, 0, p.name, 14, C.light, { backgroundColor: '#00000088', padding: { x: 4, y: 1 } }).setOrigin(0.5, 1).setDepth(99999);
-        a = { sprite, label: lbl, x: p.x, y: p.y };
+        a = { sprite, label: lbl, x: p.x, y: p.y, color: p.color, surf: false };
         this.avatars.set(p.id, a);
         if (p.id === session.you) this.cameras.main.startFollow(sprite, true, 1, 1, 0, TS / 2);
       }
@@ -242,10 +258,28 @@ export class WorldScene extends Phaser.Scene {
         this.idle(a, p.dir);
       }
       a.sprite.setAlpha(p.online ? 1 : 0.35);
+      if (here) this.updateSurf(a, p.dir);
       this.sortDepth(a, mine);
       a.label.setText(p.online ? p.name : `${p.name} (desconectado)`);
     }
     this.updateHud();
+  }
+
+  /** Sobre el agua, el personaje va montado en su Pokémon (surf). */
+  private updateSurf(a: Avatar, dir: Dir) {
+    const surf = tileAt(this.map, a.x, a.y) === 'water';
+    if (surf === a.surf) return;
+    a.surf = surf;
+    a.sprite.setTexture(characterKey(a.color, surf), DIR_ROW[dir] * 4);
+  }
+
+  /** Al cruzar un arbusto o una roca (con su medalla) se corta o se rompe, con su animación. */
+  private clearObstacle(x: number, y: number) {
+    const o = this.obstacles.get(`${x},${y}`);
+    if (!o) return;
+    this.obstacles.delete(`${x},${y}`);
+    let f = 0;
+    this.time.addEvent({ delay: 70, repeat: 3, callback: () => { f++; if (f < 4) o.setFrame(f * 4); else o.destroy(); } });
   }
 
   private idle(a: Avatar, dir: Dir) {
@@ -311,6 +345,8 @@ export class WorldScene extends Phaser.Scene {
   /** El compañero anda con una animación normal (llega su posición por la red). */
   private walkRemote(a: Avatar, x: number, y: number, dir: Dir) {
     a.x = x; a.y = y;
+    this.clearObstacle(x, y);
+    this.updateSurf(a, dir);
     const far = Math.abs(a.sprite.x - px(x)) + Math.abs(a.sprite.y - py(y)) > TS * 1.5;
     this.tweens.killTweensOf(a.sprite);
     if (far) { a.sprite.setPosition(px(x), py(y)); this.idle(a, dir); this.sortDepth(a, false); return; }
@@ -367,12 +403,14 @@ export class WorldScene extends Phaser.Scene {
     }
     p.dir = dir; p.x = nx; p.y = ny;
     session.net.send({ t: 'move', x: nx, y: ny, dir });
+    this.clearObstacle(nx, ny);
     this.parity = !this.parity;
     const onLedge = tileAt(this.map, me.x, me.y) === LEDGE, toLedge = tileAt(this.map, nx, ny) === LEDGE;
     const hop = toLedge ? 0 : onLedge ? 1 : undefined;
     const ms = hop !== undefined ? WALK_MS * 0.75 : this.running() ? RUN_MS : WALK_MS;
     this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms, hop };
     me.x = nx; me.y = ny;
+    if (tileAt(this.map, nx, ny) === 'water') this.updateSurf(me, dir);
     // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
     this.sortDepth(me, true, Math.max(ny, ny - dy));
     return true;
@@ -393,6 +431,7 @@ export class WorldScene extends Phaser.Scene {
     this.step = null;
     this.sortDepth(me, true);
     const { toX: x, toY: y } = s;
+    this.updateSurf(me, s.dir);
     if (warpAt(this.map, x, y)) {
       // El servidor manda al otro mapa; mientras, quieto (con un seguro por si no contesta).
       this.locked = true;
@@ -408,13 +447,26 @@ export class WorldScene extends Phaser.Scene {
 
   private interactAhead(time: number) {
     const e = this.eventAhead();
-    if (!e) return;
+    if (!e) { this.fieldHint(); return; }
     const p = mePlayer()!;
     // La persona se gira hacia ti al hablarle.
-    const obj = this.eventObjs.get(`${e.x},${e.y}`);
+    const obj = this.eventObjs.get(e);
     if (obj instanceof Phaser.GameObjects.Sprite && e.type !== 'heal' && e.type !== 'shop') obj.setFrame(DIR_ROW[OPPOSITE[p.dir]] * 4);
     session.net.send({ t: 'interact', x: e.x, y: e.y });
     this.busyUntil = time + 300;
+  }
+
+  /** Delante de un arbusto, una roca, agua o una pared: qué hace falta para pasar. */
+  private fieldHint() {
+    const me = this.avatars.get(session.you);
+    const p = mePlayer();
+    if (!me || !p) return;
+    const [dx, dy] = DIRS[p.dir];
+    const tile = tileAt(this.map, me.x + dx, me.y + dy);
+    const f = FIELD[tile];
+    if (!f || tileAt(this.map, me.x, me.y) === tile) return;
+    if (fieldOpen(tile, session.world.flags)) this.dialog.show([`Con la ${f.name} puedes ${f.verb}. ¡Camina hacia delante!`]);
+    else this.dialog.show([`Parece que aquí se podría ${f.verb}...`, `Hace falta la ${f.name}, que se consigue con la medalla ${f.medal}.`]);
   }
 
   update(time: number, delta: number) {

@@ -88,6 +88,14 @@ export const MIGRATIONS: Record<number, Migration> = {
     settings: { ...DEFAULT_SETTINGS },
     nuzlockeZones: {},
   }),
+  // v4 -> v5: las medallas pasan a ser también marcas (medal.1 ... medal.14) para las condiciones de los mapas
+  // (bloqueos, obstáculos del campo, historia). La antigua Líder Hoja de la Ruta 1 se retira: su medalla cuenta como la primera.
+  4: (s) => {
+    const flags = { ...(s.flags ?? {}) };
+    for (let i = 1; i <= (s.medals ?? 0); i++) flags[`medal.${i}`] = true;
+    if ((s.medals ?? 0) > 0) flags['story.robo'] = true;
+    return { ...s, saveVersion: 5, flags };
+  },
 };
 
 export function migrate(raw: any): RoomSave {

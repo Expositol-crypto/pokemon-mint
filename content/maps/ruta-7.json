@@ -1,0 +1,361 @@
+{
+ "id": "map.ruta-7",
+ "name": "Ruta 7",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-7",
+ "encounterRate": 0.09,
+ "area": "map.ruta-7",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 11
+  },
+  {
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 11,
+   "to": "map.altos-de-sello",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.altos-de-sello",
+   "tx": 30,
+   "ty": 13
+  },
+  {
+   "x": 56,
+   "y": 14,
+   "to": "map.ciudad-voltio",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 56,
+   "y": 15,
+   "to": "map.ciudad-voltio",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-7.o1",
+   "x": 12,
+   "y": 2,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Coleccionista Luna",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 2060,
+   "team": [
+    {
+     "species": "aerodactyl",
+     "level": 45,
+     "moves": [
+      "stoneedge",
+      "wingattack",
+      "crunch",
+      "rockslide"
+     ]
+    },
+    {
+     "species": "swellow",
+     "level": 46,
+     "moves": [
+      "bravebird",
+      "endeavor",
+      "airslash",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "sigilyph",
+     "level": 47,
+     "moves": [
+      "psychic",
+      "airslash",
+      "tailwind",
+      "psybeam"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-7.o2",
+   "x": 28,
+   "y": 7,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Coleccionista Diego",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2060,
+   "team": [
+    {
+     "species": "butterfree",
+     "level": 46,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "psybeam",
+      "quiverdance"
+     ]
+    },
+    {
+     "species": "xatu",
+     "level": 47,
+     "moves": [
+      "psychic",
+      "airslash",
+      "nightshade",
+      "tailwind"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-7.o3",
+   "x": 43,
+   "y": 8,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Ornitólogo Lucas",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 2060,
+   "team": [
+    {
+     "species": "skarmory",
+     "level": 45,
+     "moves": [
+      "drillpeck",
+      "steelwing",
+      "nightslash",
+      "airslash"
+     ]
+    },
+    {
+     "species": "revavroom",
+     "level": 46,
+     "moves": [
+      "ironhead",
+      "poisonjab",
+      "uproar",
+      "sludge"
+     ]
+    },
+    {
+     "species": "lairon",
+     "level": 47,
+     "moves": [
+      "ironhead",
+      "rockslide",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-7.1",
+   "x": 5,
+   "y": 15,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-montanero",
+   "name": "Campista Julia",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2060,
+   "team": [
+    {
+     "species": "arctozolt",
+     "level": 46,
+     "moves": [
+      "freezedry",
+      "thundershock",
+      "ancientpower",
+      "avalanche"
+     ]
+    },
+    {
+     "species": "boltund",
+     "level": 47,
+     "moves": [
+      "spark",
+      "nuzzle",
+      "crunch",
+      "bite"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-7.2",
+   "x": 17,
+   "y": 19,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-montanero",
+   "name": "Dominguera Mario",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 2060,
+   "team": [
+    {
+     "species": "honchkrow",
+     "level": 46,
+     "moves": [
+      "foulplay",
+      "wingattack",
+      "astonish",
+      "nastyplot"
+     ]
+    },
+    {
+     "species": "flamigo",
+     "level": 47,
+     "moves": [
+      "airslash",
+      "doublekick",
+      "megakick",
+      "roost"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-7.1",
+   "x": 21,
+   "y": 8,
+   "item": "revive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-7.2",
+   "x": 36,
+   "y": 6,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-7.3",
+   "x": 15,
+   "y": 8,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-7.4",
+   "x": 34,
+   "y": 4,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-7.escondido1",
+   "x": 37,
+   "y": 18,
+   "item": "icestone",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 10,
+   "text": "RUTA 7\nAltos de Sello · Ciudad Voltio"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Altos de Sello no pueden pasar.",
+   "if": {
+    "not": "medal.6"
+   },
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Altos de Sello no pueden pasar.",
+   "if": {
+    "not": "medal.6"
+   },
+   "x": 2,
+   "y": 12
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT.TT.T..T.TTT..TT..T..TTTTTT.T..TTT..TTTTTTTTTTTTTTTTT",
+  "TTT..TT\",,,,,,,,,,,.......TTTTT..........TTTTT....TFT.TTT",
+  "TTT..TT\",,,,,,,,,,,.......TTTTT..........TTTTT..\"\"\"\"..TTT",
+  "TTT...\"\",,.TTT...,,,,,,,,,,,,,,,,,,\".....TTTTT..\"\"\"\"..TTT",
+  "TTTF..\"\",,.TTT.F.,,,,,,,,,,,,,,,,,,\".....TTTTT..\"\"\"TT.TTT",
+  "TTT..\"\"\",,.TTT.F.\"\"\"\".....TT.TT..,,\".....TTTTT..\"\"\"TT.TTT",
+  "TTT..\"\"\",,.TTT...\"\"\"\".....TTTTT..,,\"\"\"\"..TT.TT..\"\"\"\"..TTT",
+  "TTT..\"\"\",,.TTT...\"\"\"\".....TTTTT..,,,,,,,,,,,,,,,,,\"\"..TTT",
+  "TTT.....,,.TTT...\"\"\"\".....TTTTT..,,,,,,,,,,,,,,,,,\"\"..TTT",
+  ",,,,,,,,,,.TTTF..\"\"\"\".....TTTTT....\"\"\"\"..TTTTT..,,\"\"..TTT",
+  ",,,,,,,,,,.TTT...\"\"\"......TTTTT....\"\"\"\"..TTTTT.F,,\"\"..TTT",
+  "TTT........TTT...\"\"\"\"\"\"\"..TTTTT.TT.\"\"\"\"..TTTTT..,,\"\"..TTT",
+  "TTT....F...TTT...\"\"\"\"\"\"\"..TTTTT.TTF\"\"\"\"..TTTTT..,,,,,,,,,",
+  "TTTT..T....TTT...\"\"\"\"\"\"\"..TTTTTT....T..T.TTTTT..,,,,,,,,,",
+  "TTTTTTTTTTTTTTF..\"\"\"\"\"\"\"..TTTTTTTTTTT~TTTTTTTT........TTT",
+  "TTTTTTTTTTTTTT............TTTTTTTTTT...TTTTTTT........TTT",
+  "TTTTTTTTTTTTTT............TTTTTTTTTT...TTTTTTT.T..TT..TTT",
+  "TTTTTTTTTTTTTT....T.......TTTTTTTTTT...TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

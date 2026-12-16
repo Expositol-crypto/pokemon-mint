@@ -1,0 +1,304 @@
+{
+ "id": "map.ruta-9",
+ "name": "Ruta 9",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-9",
+ "encounterRate": 0.09,
+ "area": "map.ruta-9",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 1
+  },
+  {
+   "x": 12,
+   "y": 1
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 0,
+   "to": "map.cantera-relieve",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "to": "map.cantera-relieve",
+   "tx": 16,
+   "ty": 24
+  },
+  {
+   "x": 6,
+   "y": 44,
+   "to": "map.ciudad-torneo",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 7,
+   "y": 44,
+   "to": "map.ciudad-torneo",
+   "tx": 16,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-9.o1",
+   "x": 16,
+   "y": 15,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Campista Vera",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "aggron",
+     "level": 57,
+     "moves": [
+      "flashcannon",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "carbink",
+     "level": 58,
+     "moves": [
+      "mistyexplosion",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "corsola",
+     "level": 59,
+     "moves": [
+      "surf",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-9.1",
+   "x": 7,
+   "y": 20,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-chico",
+   "name": "Campista Elena",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "carbink",
+     "level": 58,
+     "moves": [
+      "mistyexplosion",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "coalossal",
+     "level": 59,
+     "moves": [
+      "flareblitz",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-9.2",
+   "x": 5,
+   "y": 10,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Karateka Diego",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "hitmonlee",
+     "level": 57,
+     "moves": [
+      "closecombat",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "chesnaught",
+     "level": 58,
+     "moves": [
+      "closecombat",
+      "woodhammer",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "sneasler",
+     "level": 59,
+     "moves": [
+      "closecombat",
+      "gunkshot",
+      "shadowball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-9.1",
+   "x": 15,
+   "y": 8,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-9.2",
+   "x": 13,
+   "y": 33,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-9.3",
+   "x": 8,
+   "y": 6,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-9.escondido1",
+   "x": 4,
+   "y": 22,
+   "item": "goldbottlecap",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 3,
+   "text": "RUTA 9\nCantera Relieve · Ciudad Torneo"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Cantera Relieve no pueden pasar.",
+   "if": {
+    "not": "medal.8"
+   },
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Cantera Relieve no pueden pasar.",
+   "if": {
+    "not": "medal.8"
+   },
+   "x": 12,
+   "y": 2
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTT....F.,,.........TT",
+  "TTTTTT...F.,,\"\"\"\"\"\"...TT",
+  "TTTTT....TT,,\"\"\"\"\"\"...TT",
+  "TTTTT..F.TT,,\"\"\"\"\"\"...TT",
+  "TTTTT....\"\",,\"\"\"\".....TT",
+  "TTTTTT..___,,__.___..TTT",
+  "TTTTTT.....,,,,,,,,...TT",
+  "TTTTT......,,,,,,,,...TT",
+  "TTTTT............,,...TT",
+  "TTTTTT...........,,..TTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTT.........,,...TT",
+  "TTTTTTT........\"\",,...TT",
+  "TTTTTTT........\"\",,...TT",
+  "TTT...T....\"\"\"\"\"\",,...TT",
+  "TTT...R....\"\"\"\"\"\",,..TTT",
+  "TTT...TT...\"\"\"\"\"\",,...TT",
+  "TTTTTTT..F.\"\"\"\"..,,TT.TT",
+  "TTTTTTTT.........,,TTTTT",
+  "TTTTTTT..F.......,,.F.TT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTRRTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTT..............,,..TTT",
+  "TTT..............,,...TT",
+  "TTT....TT.F......,,..TTT",
+  "TTT....TT.F......,,...TT",
+  "TTTT..,,,,,,,,,,,,,...TT",
+  "TTT...,,,,,,,,,,,,,..TTT",
+  "TTT...,,......\"\"\"\"....TT",
+  "TTTT..,,F.....\"\"\"\"...TTT",
+  "TTTT..,,___________...TT",
+  "TTT...,,.............TTT",
+  "TTTT..,,...........F..TT",
+  "TTT...,,..............TT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT"
+ ]
+}

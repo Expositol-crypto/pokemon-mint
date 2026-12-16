@@ -1,0 +1,232 @@
+{
+ "id": "map.ruta-14",
+ "name": "Ruta 14",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-14",
+ "encounterRate": 0.09,
+ "area": "map.ruta-14",
+ "spawn": [
+  {
+   "x": 28,
+   "y": 11
+  },
+  {
+   "x": 28,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 29,
+   "y": 11,
+   "to": "map.ciudad-gradua",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 29,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 17,
+   "to": "map.ciudad-ilustre",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 18,
+   "to": "map.ciudad-ilustre",
+   "tx": 30,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-14.o1",
+   "x": 16,
+   "y": 14,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t4",
+   "name": "Pescador Irene",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 3740,
+   "team": [
+    {
+     "species": "sylveon",
+     "level": 87,
+     "moves": [
+      "mistyexplosion",
+      "doubleedge",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "carbink",
+     "level": 88,
+     "moves": [
+      "mistyexplosion",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "togekiss",
+     "level": 89,
+     "moves": [
+      "playrough",
+      "airslash",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-14.1",
+   "x": 20,
+   "y": 2,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Bella Adrián",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 3740,
+   "team": [
+    {
+     "species": "tatsugiri",
+     "level": 87,
+     "moves": [
+      "outrage",
+      "surf",
+      "lunge",
+      "protect"
+     ]
+    },
+    {
+     "species": "kingdra",
+     "level": 88,
+     "moves": [
+      "outrage",
+      "wavecrash",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "drampa",
+     "level": 89,
+     "moves": [
+      "outrage",
+      "hypervoice",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-14.1",
+   "x": 10,
+   "y": 18,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-14.2",
+   "x": 6,
+   "y": 12,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 26,
+   "y": 10,
+   "text": "RUTA 14\nCiudad Gradua · Ciudad Ilustre"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Gradua. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.13"
+   },
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Gradua. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.13"
+   },
+   "x": 27,
+   "y": 12
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.T..T..T.TTT",
+  "TTTTTTTTTTTTTTTTTT.........TTT",
+  "TTTTTTTTTTTTTTTTTT....\"\"\"F.TTT",
+  "TTTTTTTTTTTTTTTTTT....\"\"\"..TTT",
+  "TTTTTTTTTTTTTTTTTT....\"\"\"..TTT",
+  "TTT....T...T..TTTT.\"\".\"\"\"..TTT",
+  "TTT.........\"\".TTT.\"\"......TTT",
+  "TTT..F......\"\".TTT.\"\"..TT..TTT",
+  "TTT.........\"\".TTT.\"\"..TT..TTT",
+  "TTT.........\"\".TTT...,,,,,,,,,",
+  "TTT.........\"\".TTT...,,,,,,,,,",
+  "TTT.F..........TTT...,,\"\"\".TTT",
+  "TTT...\"\"\"\".....T.T...,,\"\"\".TTT",
+  "TTT...,,,,,,,,,,,,,,,,,\"\"\".TTT",
+  "TTT...,,,,,,,,,,,,,,,,,\"\"\".TTT",
+  ",,,,,,,,\"\".....TTT...F.....TTT",
+  ",,,,,,,,\"\".....TTT.TT.T..T.TTT",
+  "TTT...\"\"TT.....TTTTTTTTTTTTTTT",
+  "TTT...\"\"TT.....TTTTTTTTTTTTTTT",
+  "TTT......TT..TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

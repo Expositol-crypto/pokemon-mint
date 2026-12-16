@@ -1,0 +1,160 @@
+{
+ "id": "map.liga-5",
+ "name": "Liga: sala de la Campeona",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.liga-4",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.liga-4",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.liga-4",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "to": "map.liga-6",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.ambar",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-ambar",
+   "name": "Campeona Ámbar",
+   "doubles": true,
+   "intro": "Soy Ámbar, vicepresidenta de la Grading Company y Campeona de la Liga.\nHas llegado más lejos que nadie. Pero aquí termina tu viaje.",
+   "defeat": "Increíble... Eres más fuerte que la Campeona. Pero el presidente ya tiene casi todo listo.\nCorre. Lacre está intentando llamar a Arceus.",
+   "reward": 18000,
+   "team": [
+    {
+     "species": "garchomp",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gardevoir",
+     "level": 100,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "volcarona",
+     "level": 100,
+     "moves": [
+      "flareblitz",
+      "bugbuzz",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "lucario",
+     "level": 100,
+     "moves": [
+      "closecombat",
+      "meteormash",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "milotic",
+     "level": 100,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "togekiss",
+     "level": 100,
+     "moves": [
+      "playrough",
+      "airslash",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "SALA DE LA CAMPEONA\nVicepresidenta Ámbar"
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

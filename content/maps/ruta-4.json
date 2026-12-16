@@ -1,0 +1,286 @@
+{
+ "id": "map.ruta-4",
+ "name": "Ruta 4",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-4",
+ "encounterRate": 0.09,
+ "area": "map.ruta-4",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 11
+  },
+  {
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 11,
+   "to": "map.ciudad-folio",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ciudad-folio",
+   "tx": 30,
+   "ty": 13
+  },
+  {
+   "x": 56,
+   "y": 13,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 56,
+   "y": 14,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.o1",
+   "x": 15,
+   "y": 6,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Montañero Samuel",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 1340,
+   "team": [
+    {
+     "species": "hawlucha",
+     "level": 28
+    },
+    {
+     "species": "noctowl",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.o2",
+   "x": 42,
+   "y": 20,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Chica Clara",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 1340,
+   "team": [
+    {
+     "species": "ninjask",
+     "level": 28
+    },
+    {
+     "species": "natu",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.1",
+   "x": 35,
+   "y": 7,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t4",
+   "name": "Pescador Celia",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 1340,
+   "team": [
+    {
+     "species": "pidgeotto",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.2",
+   "x": 50,
+   "y": 21,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Montañero Adrián",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 1340,
+   "team": [
+    {
+     "species": "huntail",
+     "level": 28
+    },
+    {
+     "species": "pyukumuku",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.1",
+   "x": 5,
+   "y": 6,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.2",
+   "x": 11,
+   "y": 11,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.3",
+   "x": 52,
+   "y": 20,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.4",
+   "x": 21,
+   "y": 7,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.escondido1",
+   "x": 36,
+   "y": 4,
+   "item": "moonstone",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 10,
+   "text": "RUTA 4\nCiudad Folio · Puerto Mazo"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.3"
+   },
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.3"
+   },
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.esquina",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-tasador",
+   "name": "Tasador Esquina",
+   "doubles": true,
+   "intro": "Soy Esquina, el ladrón del Sindicato Holo. Yo me llevé la carta de tu abuela.\nPero ya no la tengo: la tiene alguien mucho más importante que yo. ¿Quieres saber quién? ¡Gánate la respuesta!",
+   "defeat": "Grr... Te lo diré: la carta está en manos de la Grading Company. Y esa gente no pierde nunca.",
+   "reward": 2320,
+   "team": [
+    {
+     "species": "murkrow",
+     "level": 28
+    },
+    {
+     "species": "sneasel",
+     "level": 29
+    },
+    {
+     "species": "purrloin",
+     "level": 28
+    },
+    {
+     "species": "scraggy",
+     "level": 29
+    }
+   ],
+   "x": 1,
+   "y": 10
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.TTT.TTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT...TTF.T.TTTTTT..F..\"\"\"\"...TTTTT...TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,,,,,,,,,,,,,,,,,,,,,,FTTTTT...TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,,,,,,,,,,,,,,,,,,,,,,.TTTTT...TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,\"....TT.TT.....\"\"\"\",,.TTTTTTBTTTTTTTT....T.T..TTT",
+  "TTT...,,\"....TTTTT.....\"\"\"\",,.TTTTT......TTTT..\"\"\"....TTT",
+  "TTTF\"\",,\"....TTTTT.........,,.TTT........TTTT..\"\"\"....TTT",
+  "TTT.\"\",,TT...TTTTT.\"\"\".....,,.TTT........TTTT..\"\"\"....TTT",
+  "T.T.\"\",,TT...TTTTT.\"\"\".....,,.TTT....\"\"F.TTTT..\"TT....TTT",
+  ",,,,,,,,\"....TTTTT.\"\"\"...\"\",,.TTT.\"\"\"\"\"..TTTT..\"TT....TTT",
+  ",,,,,,,,\"....TTTTT.\"\"TT..\"\",,.TTT.\"\"TT\"..TTTT..F......TTT",
+  "TTTF..\"\"\"....TTTTT...TT..\"\",,.TTT.\"\"TT\"..TTTT......,,,,,,",
+  "TTT..T..TT...TTTTT.......\"\",,,,B,,,,,\"\"..TTTT..\"\"..,,,,,,",
+  "TTTTTTTTTTTTTTTTTT.........,,,,B,,,,,\"...TTTTF.\"\"..,,.TTT",
+  "TTTTTTTTTTTTTTTTTT............TTT..,,\"...TTTT..\"\"..,,.TTT",
+  "TTTTTTTTTTTTTTTTTT..TT........TTT..,,\"...TTTT..\"\"..,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........T.TT..F......TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..FTT.T.TTTTT...T...TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

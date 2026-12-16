@@ -1,0 +1,154 @@
+{
+ "id": "map.meseta-baraja",
+ "name": "Meseta Baraja",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.meseta-baraja",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 21,
+   "y": 3
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-meseta-baraja",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.calle-victoria",
+   "tx": 9,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.calle-victoria",
+   "tx": 10,
+   "ty": 1
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.liga-1",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "MESETA BARAJA\nSede de la Grading Company y de la Liga Pokémon."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Empleado de la Grading Company",
+   "text": "Bienvenido a la sede. Aquí se decide cuánto vale cada carta de Naipa... y quién manda en la región."
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "La Liga es una sucesión de salas. No hay vuelta atrás: ¡prepara bien a tu equipo!"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia de la Liga",
+   "if": {
+    "not": "medal.14"
+   },
+   "text": "Solo los entrenadores con las 14 medallas pueden entrar en la Liga.",
+   "x": 24,
+   "y": 12
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,..F.HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.F...........,,.............TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

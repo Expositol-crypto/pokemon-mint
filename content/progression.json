@@ -1,7 +1,7 @@
 {
-  "_doc": "Progreso por medallas. levelCaps[n] = nivel máximo con n medallas. vialUses[n] = usos del Pokévial con n medallas. Ajustable sin tocar código.",
+  "_doc": "Progreso por medallas. levelCaps[n] = nivel máximo con n medallas. vialUses[n] = Pokéviales con n medallas (uno al empezar y otro tras las medallas 5, 9 y 13; hasta 4). Ajustable sin tocar código.",
   "levelCaps": [15, 20, 26, 32, 38, 44, 50, 56, 62, 68, 74, 80, 86, 92, 100],
-  "vialUses": [1, 2, 2, 5, 5, 5, 9, 9, 9, 13, 13, 13, 13, 13, 13],
+  "vialUses": [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4],
   "shinyOdds": 1000,
   "expShareFraction": 0.5,
   "trainerExpMult": 1.5,

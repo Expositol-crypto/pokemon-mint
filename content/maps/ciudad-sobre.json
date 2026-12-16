@@ -1,0 +1,204 @@
+{
+ "id": "map.ciudad-sobre",
+ "name": "Ciudad Sobre",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-sobre",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 9,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-sobre",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-sobre",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-ciudad-sobre-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "to": "map.casa-ciudad-sobre-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-1",
+   "tx": 14,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-1",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-2",
+   "tx": 26,
+   "ty": 11
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-2",
+   "tx": 26,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD SOBRE\nLa ciudad de los sobres... que nadie puede comprar."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Dicen que el gimnasio de Tomás solo admite combates dobles. ¡Lleva al menos dos Pokémon en forma!"
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 19,
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "Je, je... La carta que buscas ya va camino del oeste. ¡Nunca la alcanzarás!",
+   "if": {
+    "not": "medal.1"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 19,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El recluta del Sindicato salió corriendo hacia Pueblo Brillo cuando ganaste a Tomás.",
+   "if": {
+    "flag": "medal.1"
+   }
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,..F.HHHHHHH..TT",
+  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.F...........TT",
+  "TT....F.F......,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.HDHHH.HDHHH.,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

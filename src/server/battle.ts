@@ -8,7 +8,7 @@
 // - Capturar: el Pokémon salvaje se retira del combate (se debilita sin mostrarlo) y pasa al equipo.
 import { Battle, Dex, Teams } from '@pkmn/sim';
 import type { PokemonSet } from '@pkmn/sim';
-import { ENCOUNTERS, ITEMS, RULES, itemName, speciesName, type EncounterTable } from '../shared/content';
+import { ENCOUNTERS, ITEMS, RULES, itemName, speciesName, type EncounterTable, type Prize } from '../shared/content';
 import type { BattleAction, BattleView, MonView } from '../shared/protocol';
 import { createMon, currentHp, isAble, maxPP, tryCatch, type Mon, type Rand } from './pokemon';
 
@@ -24,7 +24,9 @@ export interface BattleMeta {
   id: string;
   kind: 'wild' | 'trainer';
   doubles: boolean;
-  trainer: { id: string; name: string; reward: number; defeat: string; medal?: number } | null;
+  trainer: { id: string; name: string; reward: number; defeat: string; medal?: number; sets?: string; prizes?: Prize[] } | null;
+  /** Combate contra un legendario del mapa: su marca (desaparece al capturarlo). */
+  legend?: string;
   ai: AiLevel;
   /** uid -> dueño (aliados). */
   owners: Record<string, string>;
@@ -104,11 +106,12 @@ export function alliesFor(players: { id: string; name?: string; team: Mon[] }[])
 
 export function startBattle(opts: {
   id: string; kind: 'wild' | 'trainer'; allies: Fighter[]; foes: Mon[]; zone: string;
-  trainer?: BattleMeta['trainer']; ai?: AiLevel; noCatch?: string[]; seed?: number[];
+  trainer?: BattleMeta['trainer']; ai?: AiLevel; noCatch?: string[]; seed?: number[]; doubles?: boolean; legend?: string;
 }): { battle: Battle; meta: BattleMeta } {
-  // Dobles solo en cooperativo (un Pokémon de cada jugador); en solitario, combates individuales.
+  // Dobles en cooperativo (un Pokémon de cada jugador) y en los combates importantes (`doubles`),
+  // donde en solitario se controlan dos Pokémon; si no, combates individuales.
   const owners = new Set(opts.allies.map((a) => a.owner));
-  const doubles = owners.size >= 2 && opts.allies.length >= 2 && opts.foes.length >= 2;
+  const doubles = (owners.size >= 2 || !!opts.doubles) && opts.allies.length >= 2 && opts.foes.length >= 2;
   const battle = new Battle({ formatid: (doubles ? DOUBLES : SINGLES) as any, seed: (opts.seed ?? randomSeed()) as any });
   battle.setPlayer('p1', { name: 'Jugadores', team: Teams.pack(opts.allies.map((a) => toSet(a.mon))) });
   // Vida, estado y PP que traen del mapa (antes de que empiece el combate).
@@ -126,6 +129,7 @@ export function startBattle(opts: {
     foes: opts.foes, pending: {}, logIndex: 0, fled: false, caught: [], endedByCatch: false,
     participants: {}, defeated: [], zone: opts.zone, noCatch: opts.noCatch ?? [], usedItems: [],
   };
+  if (opts.legend) meta.legend = opts.legend;
   trackParticipants(battle, meta);
   return { battle, meta };
 }

@@ -48,6 +48,20 @@
    "to": "map.pueblo-barajas",
    "tx": 14,
    "ty": 1
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "to": "map.ciudad-sobre",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ciudad-sobre",
+   "tx": 16,
+   "ty": 24
   }
  ],
  "events": [
@@ -55,13 +69,13 @@
    "type": "sign",
    "x": 12,
    "y": 39,
-   "text": "RUTA 1\nPueblo Barajas al sur · Gimnasio provisional al norte."
+   "text": "RUTA 1\nPueblo Barajas al sur · Ciudad Sobre al norte."
   },
   {
    "type": "sign",
    "x": 16,
    "y": 2,
-   "text": "GIMNASIO PROVISIONAL\nLíder Hoja. ¡Gana para conseguir tu primera medalla!"
+   "text": "RUTA 1\nCiudad Sobre al norte · Pueblo Barajas al sur."
   },
   {
    "type": "item",
@@ -149,7 +163,7 @@
    "dir": "right",
    "sight": 2,
    "sprite": "npc-chico",
-   "name": "Campista Dani",
+   "name": "Campista Raúl",
    "intro": "¡Veamos de qué sois capaces!",
    "defeat": "¡Increíble!",
    "reward": 300,
@@ -192,42 +206,13 @@
    ]
   },
   {
-   "type": "trainer",
-   "id": "trainer.lider.hoja",
-   "x": 14,
-   "y": 1,
-   "dir": "down",
-   "sight": 0,
-   "sprite": "npc-chica",
-   "name": "Líder Hoja",
-   "leader": true,
-   "medal": 0,
-   "intro": "Soy Hoja, líder de este gimnasio provisional. ¡Demostradme vuestra fuerza!",
-   "defeat": "¡Lo habéis conseguido! Tomad la Medalla Brote.",
-   "reward": 1200,
-   "team": [
-    {
-     "species": "pansage",
-     "level": 12
-    },
-    {
-     "species": "sewaddle",
-     "level": 12
-    },
-    {
-     "species": "servine",
-     "level": 14
-    }
-   ]
-  },
-  {
    "type": "npc",
    "x": 20,
    "y": 12,
    "dir": "down",
    "sprite": "npc-montanero",
    "name": "Excursionista",
-   "text": "La Profesora Menta me ha pedido que vigile la ruta.\nSe han visto Pokémon que no son de esta isla... Nadie sabe de dónde salen."
+   "text": "La Profesora Valeria me ha pedido que vigile la ruta.\nDicen que unos tipos de uniforme azul y rojo andan comprando todos los sobres de Ciudad Sobre..."
   },
   {
    "type": "npc",
@@ -236,13 +221,13 @@
    "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
-   "text": "Anoche vi una luz extraña cerca del estanque.\nCuando me acerqué solo quedaba niebla. ¿Tendrá algo que ver con el Equipo Niebla?"
+   "text": "Anoche vi a alguien con uniforme del Sindicato Holo corriendo hacia el norte con un paquete.\n¿No venía de la tienda de tu abuela?"
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT...TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT.....TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,.TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,..TTTTTTTTTTTTTT",
   "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.......F....TT",
   "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
   "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",

@@ -1,0 +1,159 @@
+{
+ "id": "map.villa-arcilla",
+ "name": "Villa Arcilla",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.09,
+ "area": "map.villa-arcilla",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "obj-center",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-villa-arcilla",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 4,
+   "y": 21,
+   "to": "map.casa-villa-arcilla-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-10",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-10",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ruta-11",
+   "tx": 11,
+   "ty": 45
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.ruta-11",
+   "tx": 12,
+   "ty": 45
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "VILLA ARCILLA\nExcavaciones y ruinas antiguas."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Escalador",
+   "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla."
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHHF...,,....HHHHHHH..TT",
+  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHDHHHF...,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,.............TT",
+  "TT.............,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.HHHHH....F..,,.........\"\"\".TT",
+  "TT.HDHHH.......,,.............TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.....\"\"\"\"\"\"\".TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

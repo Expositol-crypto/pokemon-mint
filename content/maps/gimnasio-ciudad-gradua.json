@@ -1,0 +1,240 @@
+{
+ "id": "map.gimnasio-ciudad-gradua",
+ "name": "Gimnasio de Ciudad Gradua",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym13.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l13",
+   "name": "Scalper Sabina",
+   "leader": true,
+   "medal": 12,
+   "doubles": true,
+   "intro": "Pongo las notas a las cartas. Un 10 o un 3, según lo que me pague la Grading Company.\nYa sé lo que vas a hacer antes de que lo hagas. ¡Es inútil!",
+   "defeat": "No lo vi venir... Toma la Medalla Gradua y la Carta Origen de tipo Psíquico.\nVolveré a tasar las cartas con honradez. Lacre ha ido a la Meseta Baraja: allí te espera.",
+   "reward": 5800,
+   "prizes": [
+    {
+     "item": "tm.psychic",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    },
+    {
+     "item": "sacredash",
+     "qty": 1,
+     "nuzlocke": true
+    }
+   ],
+   "team": [
+    {
+     "species": "gardevoir",
+     "level": 83,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrmime",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "dazzlinggleam",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "starmie",
+     "level": 85,
+     "moves": [
+      "psychic",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "veluza",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "slowbro",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "orbeetle",
+     "level": 85,
+     "moves": [
+      "bugbuzz",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Sabina",
+   "if": {
+    "not": "trainer.gym13.lider"
+   },
+   "text": "Combatimos juntos: Sabina y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Sabina",
+   "if": {
+    "flag": "trainer.gym13.lider"
+   },
+   "text": "Sabina vuelve a tasar las cartas con honradez. ¡Algunas han bajado de un 10 a un 4!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym13.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t3",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Sabina tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1760,
+   "team": [
+    {
+     "species": "indeedee",
+     "level": 81
+    },
+    {
+     "species": "beheeyem",
+     "level": 82
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym13.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t4",
+   "name": "Aprendiz Vega",
+   "intro": "Sabina nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1780,
+   "team": [
+    {
+     "species": "medicham",
+     "level": 82
+    },
+    {
+     "species": "rabsca",
+     "level": 83
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "id": "map.ruta-6",
+ "name": "Ruta 6",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-6",
+ "encounterRate": 0.09,
+ "area": "map.ruta-6",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 29
+  },
+  {
+   "x": 12,
+   "y": 29
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 30,
+   "to": "map.ciudad-calcomania",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 30,
+   "to": "map.ciudad-calcomania",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "to": "map.altos-de-sello",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.altos-de-sello",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.o1",
+   "x": 15,
+   "y": 15,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Guitarrista Irene",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "talonflame",
+     "level": 39,
+     "moves": [
+      "bravebird",
+      "flareblitz",
+      "flail",
+      "roost"
+     ]
+    },
+    {
+     "species": "camerupt",
+     "level": 40,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "takedown",
+      "earthpower"
+     ]
+    },
+    {
+     "species": "pyroar",
+     "level": 41,
+     "moves": [
+      "flamethrower",
+      "takedown",
+      "headbutt",
+      "firefang"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.1",
+   "x": 5,
+   "y": 11,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Montañero Rubén",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "amaura",
+     "level": 41,
+     "moves": [
+      "icebeam",
+      "ancientpower",
+      "takedown",
+      "thunderwave"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-6.1",
+   "x": 8,
+   "y": 18,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-6.2",
+   "x": 17,
+   "y": 20,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 27,
+   "text": "RUTA 6\nCiudad Calcomanía · Altos de Sello"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Calcomanía. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.5"
+   },
+   "x": 11,
+   "y": 28
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Calcomanía. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.5"
+   },
+   "x": 12,
+   "y": 28
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.dani2",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "doubles": true,
+   "intro": "Has cerrado la imprenta... El Sindicato me ha mandado detenerte.\nNo quiero hacerlo, pero... ¡no tengo elección!",
+   "defeat": "Has ganado otra vez. ¿Por qué no paras nunca? ...Quizá tengas razón.",
+   "reward": 2580,
+   "team": [
+    {
+     "species": "unfezant",
+     "level": 40
+    },
+    {
+     "species": "watchog",
+     "level": 41
+    },
+    {
+     "species": "herdier",
+     "level": 42
+    },
+    {
+     "species": "liepard",
+     "level": 43
+    }
+   ],
+   "x": 10,
+   "y": 29
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTT.........,,..TTTTTT",
+  "TTTTT.....\"\"\"\",,\"TTTTTTT",
+  "TTTTT.....\"\"\"\",,\".TTTTTT",
+  "TTTTT.....\"\"\"\",,\"TTTTTTT",
+  "TTTTT...______,,\".TTTTTT",
+  "TTTTTT...\"\"\"\"\",,.TTTTTTT",
+  "TTTTTTTT.\"\"\"\"\",,..TTTTTT",
+  "TTTTTTTT.\"\"\"\",,,..TTTTTT",
+  "TTTTT........,,,..TTTTTT",
+  "TTTTT......F.,,..FTTTTTT",
+  "TTTTTT.......,,...TTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTT...F.,,......TTT",
+  "TTTTTTT..F...,,.....TTTT",
+  "TTTTTTT......,,......TTT",
+  "TTTTTTT....,,,,\"\"...TTTT",
+  "TTTTTTT..TT,,,,\"\"....TTT",
+  "TTTTTTTT.TT,,\"\"\"\"....TTT",
+  "TTTTTTTT.F.,,\"TT\"....TTT",
+  "TTTTTTT.\"\"\",,\"TT\"....TTT",
+  "TTTTTTTT\"\"\",,\".......TTT",
+  "TTTTTTT....,,........TTT",
+  "TTTTTTTT...,,........TTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTT.,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

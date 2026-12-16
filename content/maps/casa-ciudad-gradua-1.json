@@ -1,0 +1,127 @@
+{
+ "id": "map.casa-ciudad-gradua-1",
+ "name": "Casa de subastas",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 4,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-lacre",
+   "name": "Marco Lacre",
+   "text": "Bienvenido a mi subasta. Soy Marco Lacre, presidente de la Grading Company.\nSí, el Sindicato es mío. Y la carta de tu abuela también: con ella puedo leer las Cartas Origen.\nEn la Meseta Baraja reuniré las 18 y Arceus me obedecerá. ¡Mis Tasadores se encargarán de ti!",
+   "if": {
+    "not": "trainer.historia.subasta"
+   }
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.subasta",
+   "x": 10,
+   "y": 9,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "npc-tasador",
+   "name": "Tasadores Esquina y Brillo",
+   "doubles": true,
+   "intro": "Nos volvemos a ver. Esta vez somos dos... y el presidente nos mira.",
+   "defeat": "Hemos perdido otra vez... El presidente ya se ha ido a la Meseta Baraja.\nNo podrás detenerlo: la Liga entera trabaja para él.",
+   "reward": 9000,
+   "prizes": [
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    }
+   ],
+   "team": [
+    {
+     "species": "honchkrow",
+     "level": 84
+    },
+    {
+     "species": "gyarados",
+     "level": 84
+    },
+    {
+     "species": "weavile",
+     "level": 85
+    },
+    {
+     "species": "kingdra",
+     "level": 85
+    },
+    {
+     "species": "sableye",
+     "level": 84
+    },
+    {
+     "species": "pelipper",
+     "level": 85
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "¡Lacre ha huido a la Meseta Baraja! Necesitas las 14 medallas para entrar en la Liga.\nYo iré avisando a todos los antiguos Scalpers. ¡Nos vemos allí!",
+   "if": {
+    "flag": "trainer.historia.subasta"
+   }
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "map.casa-ciudad-folio-1",
+ "name": "Almacén de papel",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-folio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-folio",
+   "tx": 4,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 8,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "Este almacén lo usamos para esconder lo que robamos. La carta de tu abuela pasó por aquí...\nPero ya se la ha llevado el Tasador Esquina hacia el este.",
+   "if": {
+    "not": "medal.3"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 8,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-ejecutivo",
+   "name": "Empleado",
+   "text": "El Sindicato ha abandonado el almacén. Se dejaron una caja de Revivir, ¡quédatela!",
+   "if": {
+    "flag": "medal.3"
+   }
+  },
+  {
+   "type": "item",
+   "id": "item.folio.almacen",
+   "x": 15,
+   "y": 9,
+   "item": "revive",
+   "qty": 2
+  },
+  {
+   "type": "gift",
+   "id": "gift.folio.tijeras",
+   "x": 6,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Jardinero",
+   "item": "tm.bulletseed",
+   "qty": 1,
+   "text": "Soy el jardinero de Hortensia. Toma esta MT de Recurrente.",
+   "after": "Con la medalla de Hortensia tendrás las Tijeras: los arbustos pequeños se cortan con solo caminar hacia ellos."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

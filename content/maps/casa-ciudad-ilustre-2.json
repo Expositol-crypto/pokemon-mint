@@ -1,0 +1,73 @@
+{
+ "id": "map.casa-ciudad-ilustre-2",
+ "name": "Ciudad Ilustre",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-ilustre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-ilustre",
+   "tx": 10,
+   "ty": 22
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-ilustre",
+   "tx": 10,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "gift",
+   "id": "gift.ilustre.caps",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Pintora",
+   "item": "goldbottlecap",
+   "qty": 1,
+   "text": "Una Chapa de Oro, ¡pintada por mí! Hace a un Pokémon más fuerte.",
+   "after": "Al norte está la Calle Victoria: una cueva con rocas, agua y paredes. Necesitarás todas tus herramientas."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}
