@@ -1,5 +1,5 @@
 import { wsUrl } from './config';
-import { PROTOCOL_VERSION, type ClientMsg, type RoomMode, type ServerMsg } from '../shared/protocol';
+import { PROTOCOL_VERSION, type ClientMsg, type ServerMsg } from '../shared/protocol';
 
 type Handler = (msg: ServerMsg) => void;
 
@@ -11,10 +11,10 @@ export class Net {
   private pingTimer = 0;
   status: 'connecting' | 'online' | 'offline' = 'connecting';
 
-  constructor(public code: string, private hello: { playerId: string; name: string; starter: string; mode: RoomMode }) {}
+  constructor(public room: string, private hello: { playerId: string; name: string; starter: string }) {}
 
   connect() {
-    const ws = (this.ws = new WebSocket(wsUrl(`/api/room/${this.code}`)));
+    const ws = (this.ws = new WebSocket(wsUrl(`/api/room/${this.room}`)));
     this.status = 'connecting';
     ws.onopen = () => {
       this.status = 'online';

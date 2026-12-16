@@ -47,6 +47,7 @@ export class WorldScene extends Phaser.Scene {
 
   private onMsg(m: ServerMsg) {
     switch (m.t) {
+      case 'saved': session.savedAt = m.at; this.updateHud(); this.flashSaved(); break;
       case 'players': session.players = m.players; session.paused = m.paused; this.syncPlayers(m.players); break;
       case 'moved': {
         const p = session.players.find((x) => x.id === m.id);
@@ -90,13 +91,20 @@ export class WorldScene extends Phaser.Scene {
 
   private updateHud() {
     const partner = session.players.find((p) => p.id !== session.you);
-    const mode = session.mode === 'coop' ? `Cooperativo · código ${session.code}` : 'Un jugador';
-    const status = session.mode === 'coop' ? (partner ? (partner.online ? ` · ${partner.name} conectado` : ` · ${partner.name} desconectado`) : ' · esperando compañero') : '';
-    this.hud.setText(`${mode}${status}`);
+    const mode = session.mode === 'coop' ? `Cooperativo con ${partner?.name ?? 'tu compañero'}` : 'Un jugador';
+    const status = session.mode === 'coop' ? (partner?.online ? ' · conectado' : ' · esperando') : '';
+    const saved = session.savedAt ? ` · guardado ${new Date(session.savedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}` : '';
+    this.hud.setText(`${mode}${status}${saved}`);
     const waiting = session.mode === 'coop' && session.paused;
-    this.banner.setVisible(waiting).setText(partner
-      ? `Partida en pausa\n${partner.name} se ha desconectado.\nPuedes moverte; los combates esperan.`
-      : `Comparte el código ${session.code}\ncon tu compañero para empezar.`);
+    this.banner.setVisible(waiting).setText(partner?.name
+      ? `Partida en pausa\nEsperando a ${partner.name}.\nPuedes moverte; los combates esperan.`
+      : 'Esperando a tu compañero...');
+  }
+
+  private flashSaved() {
+    const t = this.add.text(476, 316, 'Partida guardada', { fontFamily: 'monospace', fontSize: '10px', color: '#5ee6a8', backgroundColor: '#000a', padding: { x: 4, y: 2 }, resolution: 3 })
+      .setOrigin(1, 1).setDepth(12);
+    this.tweens.add({ targets: t, alpha: 0, delay: 1500, duration: 600, onComplete: () => t.destroy() });
   }
 
   private walk(a: Avatar, x: number, y: number, dir: Dir, ms: number, done?: () => void) {
