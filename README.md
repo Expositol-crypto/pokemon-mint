@@ -2,8 +2,12 @@
 
 Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en solitario o en cooperativo para 2 jugadores conectados a la vez. Este repositorio contiene el **prototipo jugable**:
 
-- Un mapa de prueba (Pueblo Barajas) con movimiento por casillas.
-- Combates dobles 2 contra 2 contra Pokémon salvajes en la hierba alta, con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)).
+- Pueblo Barajas (Centro Pokémon, Tienda, Casa de la Caja) y la Ruta 1 con entrenadores, objetos en el suelo y un gimnasio provisional que da la primera medalla.
+- Combates con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)): individuales en solitario y dobles en cooperativo (un Pokémon de cada jugador). Luchar, Mochila (Pociones, Poké Balls...), cambiar de Pokémon y huir.
+- Estilo Pokémon Añil: menú con Pokédex completa (1025), equipo y datos, Mochila, **Pokévial**, mapa con viaje rápido, Caja, Radar y Opciones; **tope de nivel por medallas**; Recordador de movimientos gratis; experiencia, subidas de nivel y evoluciones (por nivel, piedras y Cordón Unión); mentas y chapas.
+- Entrenadores con IA (normal, difícil o experta), recompensas en dinero y medallas.
+- Modo **Nuzlocke** opcional (un encuentro por zona con cláusula de duplicados, los caídos van al cementerio, Ceniza Sagrada), **Soul Link** en cooperativo y **encuentros aleatorios** sin legendarios, singulares ni pseudolegendarios.
+- Día y noche con la hora real, avance rápido (Q), teclas configurables y mando.
 - Cooperativo de 2 jugadores en Cloudflare: el creador recibe un **código de sala de 6 dígitos** y su compañero entra con él. Os veis moveros en tiempo real, el compañero se teletransporta al combate y cada uno elige solo por su Pokémon. Si uno se desconecta, la partida se pausa.
 - **Una partida por pareja**: si vuelves a jugar con la misma persona (con cualquier código nuevo), seguís desde vuestro último guardado; con otra persona, es otra partida.
 - **Autoguardado** cada 5 minutos y al terminar cada combate. Si todos salen, la partida vuelve al último punto de guardado.
@@ -12,10 +16,11 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 
 1. Abre la web del juego.
 2. Escribe tu nombre y elige inicial (Snivy, Tepig u Oshawott).
-3. **Jugar solo**: controlas a tu inicial y a un Lillipup compañero.
-   **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el código de 6 dígitos. Tu amigo lo escribe y pulsa *Unirse*.
-4. Muévete con las flechas o WASD (Mayús para correr). Entra en la hierba alta para encontrar Pokémon salvajes.
-5. *Tus partidas en la nube* lista tus partidas: la de solitario y una por cada compañero con el que hayas jugado.
+3. Si es una partida nueva, abre *Opciones de partida nueva* (Nuzlocke, aleatorio, Soul Link, dificultad).
+4. **Jugar solo**: empiezas con tu inicial y un Lillipup.
+   **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el código de 6 dígitos. Tu amigo lo escribe y pulsa *Unirse*. Cada uno tiene su equipo, su Mochila y su Pokédex; las medallas son de los dos.
+5. Controles: flechas o WASD (Mayús para correr), Z o Espacio para hablar y aceptar, X o Esc para cancelar, Enter para el menú, Q para el avance rápido. También con mando.
+6. *Tus partidas en la nube* lista tus partidas: la de solitario y una por cada compañero con el que hayas jugado.
 
 ## App de Windows y guardado en la nube
 
@@ -31,13 +36,14 @@ Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 | Carpeta | Qué hay |
 | --- | --- |
 | `public/assets/bw/` | Gráficos del mapa y de combate estilo Negro/Blanco (créditos en `CREDITOS.md`; se rehacen con `scripts/assets/extract_bw.py`). |
-| `content/` | Todo el contenido del juego como datos versionados: mapas, encuentros, iniciales, textos en español. Cambiar el juego es editar estos archivos. |
+| `content/` | Todo el contenido del juego como datos versionados: mapas (con entrenadores, carteles, objetos y pasos entre mapas), encuentros, iniciales, objetos y tienda (`items.json`), topes de nivel y dificultad (`progression.json`), datos de PokéAPI (`data/`). Cambiar el juego es editar estos archivos. |
+| `public/data/dex.json` | Pokédex completa para el menú (se genera con `npx tsx scripts/data/build_dex.ts`). |
 | `src/client/` | Cliente en TypeScript + [Phaser 4](https://phaser.io). |
 | `src/server/` | Worker de Cloudflare y sus Durable Objects: `Room` (una partida: combates, puntos de guardado, migraciones), `Lobby` (códigos de 6 dígitos) y `PlayerIndex` (lista de partidas de cada jugador). |
 | `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
 | `src-tauri/` | App de escritorio (Tauri). Usa el servidor indicado en `.env.app`. |
 | `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
-| `test/` | Pruebas del motor de combate. |
+| `test/` | Pruebas del combate (capturas, objetos, IA, experiencia), de las reglas (tope, evoluciones, Nuzlocke...) y de los guardados. |
 
 ### Reglas para no romper partidas
 

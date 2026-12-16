@@ -1,0 +1,19 @@
+{
+  "id": "enc.ruta-1",
+  "name": "Hierba alta de la Ruta 1",
+  "count": 2,
+  "levels": [5, 9],
+  "slots": [
+    { "species": "patrat", "weight": 20 },
+    { "species": "lillipup", "weight": 20 },
+    { "species": "pidove", "weight": 15 },
+    { "species": "sewaddle", "weight": 12 },
+    { "species": "venipede", "weight": 12 },
+    { "species": "pansage", "weight": 5 },
+    { "species": "pansear", "weight": 5 },
+    { "species": "panpour", "weight": 5 },
+    { "species": "azurill", "weight": 3 },
+    { "species": "riolu", "weight": 1 },
+    { "species": "eevee", "weight": 2 }
+  ]
+}

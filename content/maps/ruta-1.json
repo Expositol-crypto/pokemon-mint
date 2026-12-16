@@ -1,0 +1,226 @@
+{
+ "id": "map.ruta-1",
+ "name": "Ruta 1",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house",
+  "door"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-1",
+ "encounterRate": 0.15,
+ "spawn": [
+  {
+   "x": 13,
+   "y": 21
+  },
+  {
+   "x": 14,
+   "y": 21
+  }
+ ],
+ "flyPoint": {
+  "x": 13,
+  "y": 20
+ },
+ "warps": [
+  {
+   "x": 13,
+   "y": 23,
+   "to": "map.pueblo-barajas",
+   "tx": 13,
+   "ty": 1
+  },
+  {
+   "x": 14,
+   "y": 23,
+   "to": "map.pueblo-barajas",
+   "tx": 14,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 21,
+   "text": "RUTA 1\nPueblo Barajas al sur · Gimnasio provisional al norte."
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 2,
+   "text": "GIMNASIO PROVISIONAL\nLíder Hoja. ¡Gana para conseguir tu primera medalla!"
+  },
+  {
+   "type": "item",
+   "id": "item.ruta1.pocion",
+   "x": 4,
+   "y": 11,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta1.caramelo",
+   "x": 27,
+   "y": 20,
+   "item": "rarecandy",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta1.piedra",
+   "x": 2,
+   "y": 21,
+   "item": "leafstone",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta1.ball",
+   "x": 27,
+   "y": 2,
+   "item": "greatball",
+   "qty": 3
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta1.joven",
+   "x": 11,
+   "y": 8,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "hero",
+   "name": "Joven Pablo",
+   "intro": "¡Eh! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "Vaya... sois buenos.",
+   "reward": 240,
+   "team": [
+    {
+     "species": "patrat",
+     "level": 6
+    },
+    {
+     "species": "lillipup",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta1.chica",
+   "x": 16,
+   "y": 14,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "heroine",
+   "name": "Chica Lucía",
+   "intro": "¡Mis Pokémon han entrenado mucho en esta hierba!",
+   "defeat": "¡Oh, no! Tendré que entrenar más.",
+   "reward": 280,
+   "team": [
+    {
+     "species": "pidove",
+     "level": 7
+    },
+    {
+     "species": "sewaddle",
+     "level": 8
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta1.campista",
+   "x": 11,
+   "y": 18,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "hero",
+   "name": "Campista Dani",
+   "intro": "¡Veamos de qué sois capaces!",
+   "defeat": "¡Increíble!",
+   "reward": 300,
+   "team": [
+    {
+     "species": "purrloin",
+     "level": 8
+    },
+    {
+     "species": "venipede",
+     "level": 8
+    },
+    {
+     "species": "pansage",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.lider.hoja",
+   "x": 14,
+   "y": 1,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "heroine",
+   "name": "Líder Hoja",
+   "leader": true,
+   "medal": 0,
+   "intro": "Soy Hoja, líder de este gimnasio provisional. ¡Demostradme vuestra fuerza!",
+   "defeat": "¡Lo habéis conseguido! Tomad la Medalla Brote.",
+   "reward": 1200,
+   "team": [
+    {
+     "species": "pansage",
+     "level": 12
+    },
+    {
+     "species": "sewaddle",
+     "level": 12
+    },
+    {
+     "species": "servine",
+     "level": 14
+    }
+   ]
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.,,...TTTTTTTTTTTT",
+  "T\"\"\"\"\"\"\"\"\"..,,,,.............T",
+  "T\"\"\"\"\"\"\"\"\"..,,,,...~~~~~~~...T",
+  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
+  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
+  "T\"\"\"\"\"\"\"\"\"...,,....~~~~~~~...T",
+  "T..F.........,,...........F..T",
+  "T............,,..............T",
+  "TTTT.........,,........TTTTTTT",
+  "TTTT..F......,,........TTTTTTT",
+  "T............,,..............T",
+  "T...TT.......,,......\"\"\"\"\"\"\"\"T",
+  "T...TT.......,,......\"\"\"\"\"\"\"\"T",
+  "T............,,......\"\"\"\"\"\"\"\"T",
+  "T............,,......\"\"\"\"\"\"\"\"T",
+  "T\"\"\"\"\"\"\".....,,......\"\"\"\"\"\"\"\"T",
+  "T\"\"\"\"\"\"\".....,,.............FT",
+  "T\"\"\"\"\"\"\".....,,..............T",
+  "T\"\"\"\"\"\"\".....,,..............T",
+  "T\"\"\"\"\"\"\".....,,........TT....T",
+  "T............,,........TT....T",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ]
+}

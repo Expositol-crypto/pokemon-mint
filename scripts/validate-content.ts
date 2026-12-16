@@ -1,16 +1,16 @@
 // Valida /content antes de publicar: ids que existen en el simulador, mapas bien formados, etc.
 // Lo ejecuta GitHub Actions en cada cambio. Uso: npm run validate
 import { Dex } from '@pkmn/sim';
-import { ENCOUNTERS, GAME, MAPS, OBJECT_SPRITES, STARTERS, ES, isSolid } from '../src/shared/content';
+import { ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, isSolid } from '../src/shared/content';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
 
-function checkMon(where: string, species: string, moves: string[]) {
+function checkMon(where: string, species: string, moves: string[] = []) {
   const sp = Dex.species.get(species);
   if (!sp.exists) err(`${where}: la especie "${species}" no existe`);
-  if (!ES.species[species]) err(`${where}: falta el nombre en español de "${species}" en content/i18n-es.json`);
-  if (moves.length < 1 || moves.length > 4) err(`${where}: debe tener entre 1 y 4 movimientos`);
+  if (!ES.species[species]) err(`${where}: falta el nombre en español de "${species}" (content/data/names.json)`);
+  if (moves.length > 4) err(`${where}: como mucho 4 movimientos`);
   for (const m of moves) {
     if (!Dex.moves.get(m).exists) err(`${where}: el movimiento "${m}" no existe`);
     if (!ES.moves[m]) err(`${where}: falta el nombre en español de "${m}"`);
@@ -33,9 +33,32 @@ for (const map of Object.values(MAPS)) {
     }
   }
   map.spawn.forEach((s, i) => { if (isSolid(map, s.x, s.y)) err(`${map.id}: el punto de inicio ${i} está sobre una casilla sólida`); });
+  for (const w of map.warps ?? []) {
+    const to = MAPS[w.to];
+    if (!to) { err(`${map.id}: el paso a "${w.to}" lleva a un mapa que no existe`); continue; }
+    if (isSolid(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
+  }
+  const seen = new Set<string>();
+  for (const e of map.events ?? []) {
+    const at = `${map.id} (${e.x},${e.y})`;
+    if (seen.has(`${e.x},${e.y}`)) err(`${at}: dos eventos en la misma casilla`);
+    seen.add(`${e.x},${e.y}`);
+    if (e.type === 'item' && !ITEMS[e.item]) err(`${at}: el objeto "${e.item}" no existe en content/items.json`);
+    if (e.type === 'trainer') {
+      if (!e.team.length) err(`${at}: el entrenador no tiene Pokémon`);
+      e.team.forEach((m, i) => { checkMon(`${at} Pokémon ${i}`, m.species, m.moves); if (m.level < 1 || m.level > 100) err(`${at}: nivel no válido`); });
+    }
+    if ((e.type === 'heal' || e.type === 'shop' || e.type === 'pc') && map.legend[map.rows[e.y][e.x]] !== 'door') err(`${at}: ${e.type} debe estar en una puerta`);
+    if (e.type !== 'heal' && e.type !== 'shop' && e.type !== 'pc' && isSolid(map, e.x, e.y)) err(`${at}: el evento está sobre una casilla sólida`);
+  }
 }
+for (const [id, def] of Object.entries(ITEMS)) {
+  if (!NAMES.items[id]) err(`items.json: falta el nombre en español de "${id}"`);
+  if (def.kind === 'evolution' && id !== 'linkingcord' && !Dex.items.get(id).exists) err(`items.json: "${id}" no existe en el motor`);
+}
+for (const id of [...SHOP, ...Object.keys(STARTING_BAG)]) if (!ITEMS[id]) err(`items.json: "${id}" (tienda o Mochila inicial) no existe`);
+if (PROGRESSION.levelCaps.some((c, i, a) => i > 0 && c < a[i - 1])) err('progression.json: los topes de nivel deben ir subiendo');
 for (const t of Object.values(ENCOUNTERS)) {
-  if (t.count !== 2) err(`${t.id}: los combates dobles necesitan count = 2`);
   if (t.levels[0] > t.levels[1] || t.levels[0] < 1 || t.levels[1] > 100) err(`${t.id}: rango de niveles no válido`);
   t.slots.forEach((s, i) => checkMon(`${t.id} hueco ${i}`, s.species, s.moves));
 }

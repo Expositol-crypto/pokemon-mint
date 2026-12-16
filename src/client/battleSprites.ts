@@ -14,11 +14,11 @@ const pending = new Map<string, Promise<boolean>>();
  * Carga el sprite de combate de un Pokémon como textura de Phaser con su animación `key`.
  * Si no hay sprite animado (algunos Pokémon de 9.ª gen.), usa la imagen fija.
  */
-export function loadBattleSprite(scene: Phaser.Scene, key: string, num: number, back: boolean): Promise<boolean> {
+export function loadBattleSprite(scene: Phaser.Scene, key: string, num: number, back: boolean, shiny = false): Promise<boolean> {
   if (scene.textures.exists(key)) return Promise.resolve(true);
   let p = pending.get(key);
   if (!p) {
-    const dir = back ? 'back/' : '';
+    const dir = `${back ? 'back/' : ''}${shiny ? 'shiny/' : ''}`;
     p = loadGif(scene, key, `${ANIMATED}/${dir}${num}.gif`)
       .catch(() => loadStatic(scene, key, `${REPO}/${dir}${num}.png`))
       .catch(() => false)
@@ -87,8 +87,11 @@ function loadStatic(scene: Phaser.Scene, key: string, url: string): Promise<bool
 }
 
 /** Pone en `sprite` el sprite cargado y arranca su animación (si la tiene). */
-export function showBattleSprite(sprite: Phaser.GameObjects.Sprite, key: string) {
+export function showBattleSprite(sprite: Phaser.GameObjects.Sprite, key: string, animate = true) {
   if (!sprite.scene || !sprite.scene.textures.exists(key)) return;
   sprite.setTexture(key, sprite.scene.anims.exists(key) ? 0 : undefined).setVisible(true);
-  if (sprite.scene.anims.exists(key)) sprite.play(key);
+  if (animate && sprite.scene.anims.exists(key)) sprite.play(key);
 }
+
+/** Clave de textura del sprite de combate de un Pokémon. */
+export const spriteKey = (num: number, back: boolean, shiny = false) => `bs.${back ? 'back' : 'front'}${shiny ? '.shiny' : ''}.${num}`;

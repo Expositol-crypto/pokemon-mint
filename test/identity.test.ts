@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CODE_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from '../src/server/identity';
-import { migrate } from '../src/server/save';
+import { CURRENT_SAVE_VERSION, migrate } from '../src/server/save';
 
 const key = '6f1c2a90-1111-4c4c-9e9e-0123456789ab';
 
@@ -20,7 +20,7 @@ test('el índice de partidas usa un nombre distinto del id público', async () =
 
 test('un guardado v1 se migra a la versión actual', () => {
   const s = migrate({ saveVersion: 1, mode: 'coop', createdAt: 5, players: [{ id: 'p_a' }, { id: 'p_b' }], flags: {} });
-  assert.equal(s.saveVersion, 3);
+  assert.equal(s.saveVersion, CURRENT_SAVE_VERSION);
   assert.deepEqual(s.members, ['p_a', 'p_b']);
   assert.equal(s.savedAt, 5);
 });

@@ -1,0 +1,137 @@
+// Reglas fuera del combate: objetos, tope de nivel, evoluciones, tienda, Pokévial, entrenadores y Nuzlocke.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { alliesFor, allyResults, startBattle } from '../src/server/battle';
+import { buy, finishBattle, interact, learnMove, spottedBy, toggleBox, useItem, useVial } from '../src/server/game';
+import { createMon, currentHp, gainExp, levelEvolution } from '../src/server/pokemon';
+import { newSave, withV4Fields } from '../src/server/save';
+import { MAPS, levelCap } from '../src/shared/content';
+
+function solo() {
+  const save = newSave('solo', ['a']);
+  const p = withV4Fields({ id: 'a', name: 'Juan', starter: 'starter.planta', x: 14, y: 13, dir: 'down', map: 'map.pueblo-barajas' } as any, true);
+  save.players = [p];
+  return { save, p };
+}
+
+test('el Caramelo Raro respeta el tope de nivel', () => {
+  const { save, p } = solo();
+  p.bag.rarecandy = 3;
+  const m = p.team[0];
+  m.level = levelCap(0);
+  const r = useItem(save, p, 'rarecandy', m.uid);
+  assert.equal(r.ok, false);
+  assert.match(r.lines[0], /tope de nivel/);
+  assert.equal(p.bag.rarecandy, 3);
+});
+
+test('la experiencia se para en el tope de nivel', () => {
+  const m = createMon('snivy', 14);
+  gainExp(m, 999999, 15);
+  assert.equal(m.level, 15);
+  assert.equal(gainExp(m, 5000, 15).gained, 0);
+});
+
+test('evoluciona por nivel y con piedra', () => {
+  const m = createMon('snivy', 16);
+  const { events } = gainExp(m, 999999, 17);
+  assert.ok(events.some((e) => e.kind === 'evolve'));
+  assert.equal(m.species, 'servine');
+  const { save, p } = solo();
+  const eevee = createMon('eevee', 10);
+  p.team.push(eevee);
+  p.bag.waterstone = 1;
+  assert.ok(useItem(save, p, 'waterstone', eevee.uid).ok);
+  assert.equal(eevee.species, 'vaporeon');
+  assert.equal(levelEvolution(createMon('pidove', 5)), null);
+});
+
+test('Cordón Unión: evoluciones por intercambio', () => {
+  const { save, p } = solo();
+  const m = createMon('roggenrola', 25);
+  m.level = 25;
+  const boldore = createMon('boldore', 25);
+  p.team.push(boldore);
+  p.bag.linkingcord = 1;
+  assert.ok(useItem(save, p, 'linkingcord', boldore.uid).ok);
+  assert.equal(boldore.species, 'gigalith');
+});
+
+test('Poción, Revivir y el Pokévial', () => {
+  const { save, p } = solo();
+  const m = p.team[0];
+  m.hp = 3;
+  assert.ok(useItem(save, p, 'potion', m.uid).ok);
+  assert.ok(currentHp(m) > 3);
+  m.hp = 0;
+  assert.equal(useItem(save, p, 'potion', m.uid).ok, false);
+  p.bag.revive = 1;
+  assert.ok(useItem(save, p, 'revive', m.uid).ok);
+  assert.ok(currentHp(m) > 0);
+  m.hp = 1;
+  assert.ok(useVial(p).ok);
+  assert.equal(p.vial, 0);
+  assert.equal(useVial(p).ok, false);
+});
+
+test('Recordador de movimientos', () => {
+  const { p } = solo();
+  const m = p.team[0];
+  m.level = 10;
+  const r = learnMove(p, m.uid, 'wrap', -1);
+  assert.ok(r.ok, r.lines.join());
+  assert.ok(m.moves.some((x) => x.id === 'wrap'));
+  assert.equal(learnMove(p, m.uid, 'leafstorm', 0).ok, false, 'no puede recordar lo que aún no aprende');
+});
+
+test('tienda y Caja', () => {
+  const { p } = solo();
+  const money = p.money;
+  assert.ok(buy(p, 'greatball', 2).ok);
+  assert.equal(p.money, money - 1200);
+  assert.equal(buy(p, 'rarecandy', 1).ok, false, 'el Caramelo Raro no se vende');
+  assert.equal(buy(p, 'ultraball', 99).ok, false);
+  const second = p.team[1];
+  assert.ok(toggleBox(p, second.uid).ok);
+  assert.equal(p.box.length, 1);
+  assert.equal(toggleBox(p, p.team[0].uid).ok, false, 'siempre queda uno en el equipo');
+});
+
+test('los entrenadores ven al jugador en su línea de visión', () => {
+  const { save, p } = solo();
+  p.map = 'map.ruta-1';
+  p.x = 13; p.y = 8;
+  assert.equal(spottedBy(save, p)?.id, 'trainer.ruta1.joven');
+  save.flags['trainer.ruta1.joven'] = true;
+  assert.equal(spottedBy(save, p), null);
+});
+
+test('objetos del suelo: se recogen una vez y en cooperativo los recibe cada jugador', () => {
+  const save = newSave('coop', ['a', 'b']);
+  const a = withV4Fields({ id: 'a', name: 'Juan', starter: 'starter.planta', x: 26, y: 16, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
+  const b = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 0, y: 0, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
+  save.players = [a, b];
+  const r = interact(save, a, 26, 17);
+  assert.ok(r?.changed);
+  assert.equal(a.bag.potion, 7);
+  assert.equal(b.bag.potion, 7);
+  assert.equal(interact(save, a, 26, 17), null);
+  assert.ok(MAPS['map.pueblo-barajas']);
+});
+
+test('Nuzlocke: el Pokémon debilitado cae y la zona queda gastada', () => {
+  const { save, p } = solo();
+  save.settings.nuzlocke = true;
+  const foe = createMon('patrat', 3);
+  const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [foe], zone: 'map.ruta-1' });
+  battle.sides[0].pokemon[0].hp = 0;
+  battle.sides[0].pokemon[0].fainted = true;
+  const lines = finishBattle(save, meta, { winner: 'players', results: allyResults(battle), foeSpecies: ['patrat'] });
+  assert.equal(p.graveyard.length, 1);
+  assert.equal(p.team.length, 1);
+  assert.ok(save.nuzlockeZones.a.includes('map.ruta-1'));
+  assert.ok(lines.some((l) => l.includes('ha caído')));
+  p.bag.sacredash = 1;
+  assert.ok(useItem(save, p, 'sacredash', p.graveyard[0].uid).ok);
+  assert.equal(p.team.length, 2);
+});

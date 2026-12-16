@@ -26,3 +26,5 @@ summary { cursor: pointer; }
 input#my-key, input#other-key { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #2f6b58; background: #0d1f19; color: #fff; font-family: monospace; font-size: 12px; }
 #waiting { margin-top: 12px; padding: 12px; border: 1px dashed #5ee6a8; border-radius: 8px; text-align: center; }
 #room-code { font-size: 40px; letter-spacing: 8px; font-weight: 800; color: #5ee6a8; margin: 4px 0; font-family: monospace; }
+#new-game label { font-size: 14px; margin: 6px 0; }
+#new-game select { padding: 4px; border-radius: 6px; background: #0d1f19; color: #fff; border: 1px solid #2f6b58; }

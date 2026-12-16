@@ -1,9 +1,24 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
-import { GAME } from '../shared/content';
-import type { Dir, RoomMode } from '../shared/protocol';
+import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, vialUses } from '../shared/content';
+import { DEFAULT_SETTINGS, type Dir, type GameSettings, type RoomMode } from '../shared/protocol';
+import { createMon, type Mon } from './pokemon';
 
-export interface SavedPlayer { id: string; name: string; starter: string; color: number; x: number; y: number; dir: Dir; map: string }
+export interface SavedPlayer {
+  id: string; name: string; starter: string; color: number; x: number; y: number; dir: Dir; map: string;
+  // Desde la v4: cada jugador tiene sus Pokémon, su Mochila y su Pokédex.
+  team: Mon[];
+  box: Mon[];
+  graveyard: Mon[];
+  bag: Record<string, number>;
+  money: number;
+  seen: string[];
+  caught: string[];
+  vial: number;           // usos que le quedan al Pokévial
+  expShare: boolean;
+  visited: string[];      // mapas visitados (viaje rápido)
+  lastHeal: { map: string; x: number; y: number };
+}
 
 export interface RoomSave {
   saveVersion: number;
@@ -12,10 +27,47 @@ export interface RoomSave {
   savedAt: number;              // último punto de guardado
   members: string[];            // ids públicos que pueden entrar (1 en solitario, 2 en cooperativo)
   players: SavedPlayer[];       // se rellenan al entrar cada miembro por primera vez
-  flags: Record<string, boolean>; // progreso compartido de la historia (vacío en el prototipo)
+  flags: Record<string, boolean>; // progreso compartido: entrenadores vencidos, objetos recogidos...
+  medals: number;
+  settings: GameSettings;
+  /** Nuzlocke: zonas donde cada jugador ya tuvo su primer encuentro. */
+  nuzlockeZones: Record<string, string[]>;
 }
 
 export const CURRENT_SAVE_VERSION = GAME.saveVersion;
+
+function homeHeal() {
+  const start = MAPS[GAME.startMap];
+  const hp = start.healPoint ?? start.spawn[0];
+  return { map: start.id, x: hp.x, y: hp.y };
+}
+
+/** Los Pokémon con los que empieza un jugador: su inicial (y en solitario, el compañero de siempre). */
+export function startingTeam(starter: string, solo: boolean): Mon[] {
+  const def = STARTERS.starters.find((s) => s.id === starter) ?? STARTERS.starters[0];
+  const team = [createMon(def.species, STARTERS.level, Math.random, { moves: def.moves, shiny: false })];
+  if (solo) team.push(createMon(STARTERS.soloPartner.species, STARTERS.level, Math.random, { moves: STARTERS.soloPartner.moves, shiny: false }));
+  return team;
+}
+
+/** Completa un jugador con lo que añadió la v4 (Pokémon, Mochila, dinero...). */
+export function withV4Fields(p: Partial<SavedPlayer> & { id: string; starter: string }, solo: boolean): SavedPlayer {
+  const team = p.team ?? startingTeam(p.starter, solo);
+  return {
+    ...(p as SavedPlayer),
+    team,
+    box: p.box ?? [],
+    graveyard: p.graveyard ?? [],
+    bag: p.bag ?? { ...STARTING_BAG },
+    money: p.money ?? STARTING_MONEY,
+    seen: p.seen ?? team.map((m) => m.species),
+    caught: p.caught ?? team.map((m) => m.species),
+    vial: p.vial ?? vialUses(0),
+    expShare: p.expShare ?? true,
+    visited: p.visited ?? [GAME.startMap],
+    lastHeal: p.lastHeal ?? homeHeal(),
+  };
+}
 
 type Migration = (s: any) => any;
 export const MIGRATIONS: Record<number, Migration> = {
@@ -23,6 +75,17 @@ export const MIGRATIONS: Record<number, Migration> = {
   1: (s) => ({ ...s, saveVersion: 2 }),
   // v2 -> v3: lista de miembros (partida por pareja) y hora del último guardado.
   2: (s) => ({ ...s, saveVersion: 3, members: s.players.map((p: SavedPlayer) => p.id), savedAt: s.createdAt }),
+  // v3 -> v4: equipo, Caja, Mochila, dinero, Pokédex y Pokévial por jugador; medallas y opciones de partida.
+  // Cada jugador conserva su inicial (y en solitario, su compañero) a nivel 6, como en la versión anterior.
+  3: (s) => ({
+    ...s,
+    saveVersion: 4,
+    players: s.players.map((p: SavedPlayer) => withV4Fields(p, s.mode === 'solo')),
+    flags: s.flags ?? {},
+    medals: 0,
+    settings: { ...DEFAULT_SETTINGS },
+    nuzlockeZones: {},
+  }),
 };
 
 export function migrate(raw: any): RoomSave {
@@ -35,9 +98,23 @@ export function migrate(raw: any): RoomSave {
   return s as RoomSave;
 }
 
-export function newSave(mode: RoomMode, members: string[]): RoomSave {
+export function cleanSettings(raw: unknown): GameSettings {
+  const r = (raw ?? {}) as Partial<GameSettings>;
+  const nuzlocke = !!r.nuzlocke;
+  return {
+    nuzlocke,
+    randomEncounters: !!r.randomEncounters,
+    difficulty: r.difficulty === 'dificil' || r.difficulty === 'experta' ? r.difficulty : 'normal',
+    soulLink: nuzlocke && !!r.soulLink,
+  };
+}
+
+export function newSave(mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): RoomSave {
   const now = Date.now();
-  return { saveVersion: CURRENT_SAVE_VERSION, mode, createdAt: now, savedAt: now, members, players: [], flags: {} };
+  return {
+    saveVersion: CURRENT_SAVE_VERSION, mode, createdAt: now, savedAt: now, members, players: [], flags: {},
+    medals: 0, settings: { ...settings, soulLink: mode === 'coop' && settings.soulLink }, nuzlockeZones: {},
+  };
 }
 
 /** Cada cuánto se guarda solo la partida mientras hay alguien jugando. */

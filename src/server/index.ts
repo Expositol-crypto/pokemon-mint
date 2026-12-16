@@ -1,9 +1,17 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, MAPS, isSolid, tileAt } from '../shared/content';
-import { PROTOCOL_VERSION, type ClientMsg, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg } from '../shared/protocol';
-import { alliesFor, deserialize, drainLog, rollEncounter, serialize, startBattle, submitChoice, view, type BattleMeta } from './battle';
+import { ENCOUNTERS, GAME, MAPS, PROGRESSION, isBlocked, tileAt, warpAt } from '../shared/content';
+import {
+  DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
+} from '../shared/protocol';
+import {
+  allyResults, alliesFor, deserialize, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
+} from './battle';
+import {
+  awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trainerTeam,
+  useItem, useVial, worldView, type Trainer,
+} from './game';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
-import { AUTOSAVE_MS, convertLegacyRoom, migrate, newSave, type RoomSave } from './save';
+import { AUTOSAVE_MS, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -42,7 +50,7 @@ export default {
     const key = req.headers.get('X-Player-Key') ?? '';
     if (!KEY_RE.test(key)) return json({ error: 'Código de jugador no válido.' }, 400);
     const me = await publicId(key);
-    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string }) : {};
+    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string; settings?: unknown }) : {};
 
     if (path === '/api/me/rooms' && req.method === 'GET') {
       return json({ rooms: await env.PLAYER.get(env.PLAYER.idFromName(await indexName(key))).list() });
@@ -51,7 +59,7 @@ export default {
     // Partida en solitario: una por jugador.
     if (path === '/api/solo' && req.method === 'POST') {
       const name = await soloRoom(me);
-      await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'solo', [me]);
+      await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'solo', [me], cleanSettings(body.settings));
       return json({ room: name });
     }
 
@@ -59,7 +67,7 @@ export default {
     if (path === '/api/lobby' && req.method === 'POST') {
       for (let i = 0; i < 8; i++) {
         const code = randomCode();
-        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name))) return json({ code });
+        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name), cleanSettings(body.settings))) return json({ code });
       }
       return json({ error: 'No se ha podido crear el código. Prueba otra vez.' }, 503);
     }
@@ -101,7 +109,7 @@ export default {
         if (host.id === me) return json({ error: 'No puedes unirte a tu propio código.' }, 400);
         // La partida es de la pareja: si ya habíais jugado juntos, se retoma la misma.
         const name = await pairRoom(host.id, me);
-        await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'coop', [host.id, me]);
+        await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'coop', [host.id, me], host.settings);
         const res = await stub.join(me, cleanName(body.name), name);
         if ('error' in res) return json(res, 409);
         return json({ room: name, partner: host.name });
@@ -116,18 +124,17 @@ interface Attachment { playerId: string | null }
 /**
  * Una partida (en solitario, o de una pareja concreta en cooperativo).
  * - 'live': estado en curso mientras alguien juega.
- * - 'save': último punto de guardado. Se escribe cada 5 minutos y al acabar cada combate.
+ * - 'save': último punto de guardado. Se escribe cada 5 minutos, al acabar cada combate y al guardar desde el menú.
  *   Cuando todos se desconectan, la partida vuelve a este punto.
  */
 export class Room extends DurableObject<Env> {
   private live: RoomSave | null = null;
 
   /** Crea la partida si no existe (la llaman la API de solitario y la de códigos). */
-  async init(name: string, mode: RoomMode, members: string[]): Promise<void> {
+  async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): Promise<void> {
     if (!(await this.ctx.storage.get('name'))) await this.ctx.storage.put('name', name);
     if (await this.ctx.storage.get('save')) return;
-    const save = newSave(mode, members);
-    await this.ctx.storage.put('save', save);
+    await this.ctx.storage.put('save', newSave(mode, members, settings));
   }
 
   /** Versión 1: devuelve el guardado de una sala antigua si quien lo pide jugó en ella. */
@@ -166,7 +173,7 @@ export class Room extends DurableObject<Env> {
     if (this.live) await this.ctx.storage.put('live', this.live);
   }
   /** Punto de guardado: copia el estado en curso. */
-  private async checkpoint(reason: 'auto' | 'battle') {
+  private async checkpoint(reason: 'auto' | 'battle' | 'manual') {
     if (!this.live) return;
     this.live.savedAt = Date.now();
     await this.ctx.storage.put({ save: this.live, live: this.live });
@@ -191,7 +198,7 @@ export class Room extends DurableObject<Env> {
   }
   private playersView(): PlayerInfo[] {
     const online = this.onlineIds();
-    return (this.live?.players ?? []).map((p) => ({ id: p.id, name: p.name, starter: p.starter, color: p.color, online: online.has(p.id), x: p.x, y: p.y, dir: p.dir }));
+    return (this.live?.players ?? []).map((p) => ({ id: p.id, name: p.name, starter: p.starter, color: p.color, online: online.has(p.id), map: p.map, x: p.x, y: p.y, dir: p.dir }));
   }
   /** En cooperativo, la partida solo avanza con los dos dentro. */
   private paused(): boolean {
@@ -210,6 +217,23 @@ export class Room extends DurableObject<Env> {
       if (a?.playerId) try { ws.send(s); } catch { /* */ }
     }
   }
+  /** Envía a un jugador concreto (su equipo y su Mochila son solo suyos). */
+  private sendTo(playerId: string, msg: ServerMsg) {
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment() as Attachment;
+      if (a?.playerId === playerId) this.send(ws, msg);
+    }
+  }
+  private sendMe(p: SavedPlayer) {
+    this.sendTo(p.id, { t: 'me', me: playerState(this.live!, p) });
+  }
+  private sendAllState() {
+    for (const p of this.live!.players) this.sendMe(p);
+    this.broadcast({ t: 'world', world: worldView(this.live!) });
+  }
+  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc') {
+    if (lines.length || open) this.send(ws, { t: 'dialog', lines, open });
+  }
 
   // ---- mensajes ----
   async webSocketMessage(ws: WebSocket, data: string | ArrayBuffer) {
@@ -224,45 +248,100 @@ export class Room extends DurableObject<Env> {
     if (!save) return;
     const me = save.players.find((p) => p.id === att.playerId);
     if (!me) return;
+    const inBattle = !!(await this.ctx.storage.get('battle'));
 
     switch (msg.t) {
       case 'move': {
         const map = MAPS[me.map];
-        if (!map || isSolid(map, msg.x, msg.y)) return;
+        if (!map || inBattle) return;
+        if (Math.abs(msg.x - me.x) + Math.abs(msg.y - me.y) > 1) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+        if (isBlocked(map, msg.x, msg.y, save.flags)) return;
         me.x = msg.x; me.y = msg.y; me.dir = msg.dir;
-        this.broadcast({ t: 'moved', id: me.id, x: me.x, y: me.y, dir: me.dir }, ws);
+        const warp = warpAt(map, me.x, me.y);
+        if (warp && MAPS[warp.to]) {
+          me.map = warp.to; me.x = warp.tx; me.y = warp.ty;
+          if (!me.visited.includes(me.map)) me.visited.push(me.map);
+          this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+          this.sendMe(me);
+        } else {
+          this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir }, ws);
+        }
         await this.persistLive();
+        const trainer = !this.paused() ? spottedBy(save, me) : null;
+        if (trainer && save.players.some(hasAble)) await this.beginTrainerBattle(me, trainer);
         return;
       }
       case 'grass': {
         const map = MAPS[me.map];
-        if (!map || tileAt(map, msg.x, msg.y) !== map.encounterTile) return;
-        if (this.paused()) return;
-        if (await this.ctx.storage.get('battle')) return;
-        if (Math.random() >= GAME.encounterRate) return;
-        return this.beginWildBattle(me.id, map.encounters, msg.x, msg.y);
+        if (!map || me.x !== msg.x || me.y !== msg.y || tileAt(map, msg.x, msg.y) !== map.encounterTile) return;
+        if (this.paused() || inBattle || !hasAble(me)) return;
+        if (Math.random() >= (map.encounterRate ?? GAME.encounterRate)) return;
+        return this.beginWildBattle(me, map.encounters);
       }
-      case 'choice': {
+      case 'interact': {
+        if (inBattle) return;
+        const r = interact(save, me, msg.x, msg.y);
+        if (!r) return;
+        if (r.trainer) {
+          if (this.paused()) return this.dialog(ws, ['Tu compañero no está conectado. Los combates esperan.']);
+          if (!save.players.some(hasAble)) return this.dialog(ws, ['No tienes Pokémon en condiciones de luchar.']);
+          return this.beginTrainerBattle(me, r.trainer);
+        }
+        this.dialog(ws, r.lines, r.open);
+        if (r.changed) { await this.persistLive(); this.sendAllState(); }
+        return;
+      }
+      case 'action': {
         const cur = await this.loadBattle();
         if (!cur || this.paused()) return;
-        if (cur.meta.allyOwners[msg.slot] !== me.id) return; // cada uno elige solo por su Pokémon
-        const played = submitChoice(cur.battle, cur.meta, msg.slot, msg.move, msg.target);
-        const log = played ? drainLog(cur.battle, cur.meta) : [];
-        const v = view(cur.battle, cur.meta);
-        await this.storeBattle(cur.battle, cur.meta, v.ended);
-        this.broadcast({ t: 'battle', battle: v, log });
-        if (v.ended) await this.checkpoint('battle');
-        return;
+        const res = submitAction(cur.battle, cur.meta, { id: me.id, name: me.name, bag: me.bag }, msg.slot, msg.action);
+        if (!res.ok) return this.dialog(ws, [res.error ?? 'No se puede.']);
+        if (!res.played) {
+          await this.storeBattle(cur.battle, cur.meta, false);
+          return this.broadcast({ t: 'battle', battle: view(cur.battle, cur.meta), log: [] });
+        }
+        for (const u of cur.meta.usedItems) {
+          const p = save.players.find((x) => x.id === u.owner);
+          if (!p) continue;
+          p.bag[u.item] = (p.bag[u.item] ?? 1) - 1;
+          if (p.bag[u.item] <= 0) delete p.bag[u.item];
+        }
+        return this.afterTurn(cur.battle, cur.meta, res.log);
       }
       case 'run': {
         const cur = await this.loadBattle();
-        if (!cur || !cur.meta.allyOwners.includes(me.id)) return;
+        if (!cur || !Object.values(cur.meta.owners).includes(me.id)) return;
+        if (cur.meta.kind === 'trainer') return this.dialog(ws, ['¡No puedes huir de un combate contra un entrenador!']);
         cur.meta.fled = true;
-        const v = view(cur.battle, cur.meta);
-        await this.storeBattle(cur.battle, cur.meta, true);
-        this.broadcast({ t: 'battle', battle: v, log: [`|-message|¡${me.name} ha escapado del combate!`] });
-        await this.checkpoint('battle');
-        return;
+        return this.afterTurn(cur.battle, cur.meta, [`|-message|¡${me.name} ha escapado del combate!`]);
+      }
+      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': {
+        if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
+        let lines: string[] = [];
+        if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move).lines;
+        if (msg.t === 'learn') lines = learnMove(me, msg.uid, msg.move, msg.replace).lines;
+        if (msg.t === 'order') reorder(me, msg.from, msg.to);
+        if (msg.t === 'box') lines = toggleBox(me, msg.uid).lines;
+        if (msg.t === 'buy') lines = buy(me, msg.item, msg.qty).lines;
+        if (msg.t === 'vial') lines = useVial(me).lines;
+        if (msg.t === 'setting') me.expShare = !!msg.expShare;
+        await this.persistLive();
+        this.sendMe(me);
+        return this.dialog(ws, lines);
+      }
+      case 'travel': {
+        if (inBattle) return;
+        if (!canTravel(me, msg.map)) return this.dialog(ws, ['Aún no has visitado ese sitio.']);
+        const map = MAPS[msg.map];
+        // Viaje rápido: en cooperativo viajáis juntos.
+        save.players.forEach((p, i) => { p.map = map.id; p.x = map.flyPoint!.x + i; p.y = map.flyPoint!.y; p.dir = 'down'; });
+        await this.persistLive();
+        for (const p of save.players) this.broadcast({ t: 'moved', id: p.id, map: p.map, x: p.x, y: p.y, dir: p.dir });
+        return this.dialog(ws, [`Viaje rápido a ${map.name}.`]);
+      }
+      case 'save': {
+        if (inBattle) return this.dialog(ws, ['No se puede guardar en mitad de un combate.']);
+        return this.checkpoint('manual');
       }
     }
   }
@@ -286,15 +365,16 @@ export class Room extends DurableObject<Env> {
       const map = MAPS[GAME.startMap];
       const i = save.members.indexOf(playerId);
       const spawn = map.spawn[i] ?? map.spawn[0];
-      me = { id: playerId, name, starter: msg.starter, color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id };
+      me = withV4Fields({ id: playerId, name, starter: msg.starter, color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id }, save.mode === 'solo');
       save.players.push(me);
       save.players.sort((a, b) => save.members.indexOf(a.id) - save.members.indexOf(b.id));
     } else {
       me.name = name;
       // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...),
       // el jugador vuelve a su punto de inicio para no quedarse atrapado.
-      const map = MAPS[me.map] ?? MAPS[GAME.startMap];
-      if (isSolid(map, me.x, me.y)) {
+      if (!MAPS[me.map]) me.map = GAME.startMap;
+      const map = MAPS[me.map];
+      if (isBlocked(map, me.x, me.y, save.flags)) {
         const spawn = map.spawn[save.members.indexOf(playerId)] ?? map.spawn[0];
         me.x = spawn.x; me.y = spawn.y;
       }
@@ -313,6 +393,7 @@ export class Room extends DurableObject<Env> {
     this.send(ws, {
       t: 'welcome', you: playerId, mode: save.mode, players: this.playersView(),
       battle: cur ? view(cur.battle, cur.meta) : null, paused: this.paused(), contentVersion: GAME.contentVersion, savedAt: save.savedAt,
+      me: playerState(save, me), world: worldView(save),
     });
     this.broadcast({ t: 'players', players: this.playersView(), paused: this.paused() }, ws);
   }
@@ -343,18 +424,58 @@ export class Room extends DurableObject<Env> {
     } catch { /* el índice no es crítico para jugar */ }
   }
 
-  private async beginWildBattle(by: string, encounterId: string, x: number, y: number) {
+  // ---- combates ----
+  private async beginWildBattle(by: SavedPlayer, encounterId: string) {
     const save = this.live!;
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
-    const allies = alliesFor(save.players);
-    const { battle, meta } = startBattle(crypto.randomUUID(), allies, rollEncounter(table));
-    const log = drainLog(battle, meta);
+    const fighters = save.players.filter(hasAble);
+    const foes = rollEncounter(table, { count: fighters.length >= 2 ? 2 : 1, random: save.settings.randomEncounters, zone: by.map });
+    const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
+    await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
+  }
+
+  private async beginTrainerBattle(by: SavedPlayer, t: Trainer) {
+    const save = this.live!;
+    const fighters = save.players.filter(hasAble);
+    const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
+    const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal };
+    await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], [`${t.name}: ${t.intro}`], diff.ai);
+  }
+
+  private async beginBattle(by: SavedPlayer, fighters: SavedPlayer[], foes: ReturnType<typeof rollEncounter>, kind: 'wild' | 'trainer',
+    trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random') {
+    const save = this.live!;
+    if (!fighters.length) return;
+    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch });
+    const log = [...intro.map((l) => `|-message|${l}`), ...drainLog(battle, meta)];
+    for (const p of fighters) for (const f of foes) if (!p.seen.includes(f.species)) p.seen.push(f.species);
     // Teletransporte del compañero: todos aparecen junto a quien ha empezado el combate.
-    for (const p of save.players) if (p.id !== by) { p.x = x; p.y = y; }
+    for (const p of save.players) if (p.id !== by.id) { p.map = by.map; p.x = by.x; p.y = by.y; }
     await this.persistLive();
     await this.storeBattle(battle, meta, false);
-    this.broadcast({ t: 'battleStart', battle: view(battle, meta), at: { x, y }, by, log });
+    this.broadcast({ t: 'battleStart', battle: view(battle, meta), at: { map: by.map, x: by.x, y: by.y }, by: by.id, log });
+  }
+
+  /** Después de cada turno: experiencia, y si se ha acabado, el resultado y un punto de guardado. */
+  private async afterTurn(battle: ReturnType<typeof deserialize>, meta: BattleMeta, log: string[]) {
+    const save = this.live!;
+    const fainted = new Set(battle.sides[0].pokemon.filter((p) => p.fainted || p.hp <= 0).map((p) => p.set.name));
+    const exp = awardExp(save, meta, newlyDefeated(battle, meta), fainted);
+    log.push(...exp.map((l) => `|-message|${l}`));
+    const v = view(battle, meta);
+    if (v.ended) {
+      const end = finishBattle(save, meta, { winner: v.winner as 'players', results: allyResults(battle), foeSpecies: meta.foes.map((f) => f.species) });
+      log.push(...end.map((l) => `|-message|${l}`));
+    }
+    await this.storeBattle(battle, meta, v.ended);
+    await this.persistLive();
+    this.broadcast({ t: 'battle', battle: v, log });
+    if (exp.length || v.ended) this.sendAllState();
+    if (v.ended) {
+      this.broadcast({ t: 'players', players: this.playersView(), paused: this.paused() });
+      await this.checkpoint('battle');
+    }
   }
 
   private async storeBattle(battle: ReturnType<typeof deserialize>, meta: BattleMeta, ended: boolean) {
@@ -383,19 +504,19 @@ export class Room extends DurableObject<Env> {
 export class Lobby extends DurableObject<Env> {
   static TTL = 15 * 60 * 1000;
   private async get() {
-    const l = await this.ctx.storage.get<{ host: string; hostName: string; createdAt: number; guestName?: string; room?: string }>('lobby');
+    const l = await this.ctx.storage.get<{ host: string; hostName: string; createdAt: number; guestName?: string; room?: string; settings?: GameSettings }>('lobby');
     if (!l) return null;
     if (Date.now() - l.createdAt > Lobby.TTL) { await this.ctx.storage.deleteAll(); return null; }
     return l;
   }
-  async open(host: string, hostName: string): Promise<boolean> {
+  async open(host: string, hostName: string, settings: GameSettings): Promise<boolean> {
     if (await this.get()) return false; // código en uso
-    await this.ctx.storage.put('lobby', { host, hostName, createdAt: Date.now() });
+    await this.ctx.storage.put('lobby', { host, hostName, createdAt: Date.now(), settings });
     return true;
   }
-  async peek(): Promise<{ id: string; name: string } | null> {
+  async peek(): Promise<{ id: string; name: string; settings: GameSettings } | null> {
     const l = await this.get();
-    return l && !l.room ? { id: l.host, name: l.hostName } : null;
+    return l && !l.room ? { id: l.host, name: l.hostName, settings: l.settings ?? DEFAULT_SETTINGS } : null;
   }
   async join(guest: string, guestName: string, room: string): Promise<{ ok: true } | { error: string }> {
     const l = await this.get();

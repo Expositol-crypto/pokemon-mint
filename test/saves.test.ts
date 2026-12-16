@@ -59,3 +59,18 @@ test('un cooperativo v1 al que nunca entró el compañero se conserva como parti
   assert.equal(s.mode, 'solo');
   assert.equal(s.members.length, 1);
 });
+
+test('al pasar a la v4 cada jugador conserva su inicial (y en solitario, su compañero) y recibe Mochila', () => {
+  const coop = migrate(structuredClone(fixtures.find((x) => x.f === 'v3-coop.json')!.data));
+  assert.deepEqual(coop.players.map((p) => p.team.map((m) => m.species)), [['snivy'], ['tepig']]);
+  for (const p of coop.players) {
+    assert.equal(p.team[0].level, STARTERS.level);
+    assert.ok((p.bag.pokeball ?? 0) > 0);
+    assert.ok(p.money > 0);
+    assert.ok(p.vial > 0);
+  }
+  assert.equal(coop.medals, 0);
+  assert.equal(coop.settings.nuzlocke, false);
+  const solo = migrate(structuredClone(fixtures.find((x) => x.f === 'v1-solo.json')!.data));
+  assert.deepEqual(solo.players[0].team.map((m) => m.species), ['oshawott', STARTERS.soloPartner.species]);
+});
