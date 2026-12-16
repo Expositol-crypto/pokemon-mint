@@ -5,6 +5,9 @@
   "name": "pokemon-mint",
   "main": "src/server/index.ts",
   "compatibility_date": "2026-12-01",
+  // El juego se publica en pokemon-mint.<cuenta>.workers.dev y cada PR tiene su URL de preview.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS",
