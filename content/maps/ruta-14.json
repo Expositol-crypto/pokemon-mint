@@ -27,24 +27,24 @@
  "area": "map.ruta-14",
  "spawn": [
   {
-   "x": 28,
+   "x": 25,
    "y": 11
   },
   {
-   "x": 28,
+   "x": 25,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 29,
+   "x": 26,
    "y": 11,
    "to": "map.ciudad-gradua",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 29,
+   "x": 26,
    "y": 12,
    "to": "map.ciudad-gradua",
    "tx": 1,
@@ -52,14 +52,14 @@
   },
   {
    "x": 0,
-   "y": 17,
+   "y": 13,
    "to": "map.ciudad-ilustre",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 18,
+   "y": 14,
    "to": "map.ciudad-ilustre",
    "tx": 30,
    "ty": 13
@@ -69,43 +69,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-14.o1",
-   "x": 16,
-   "y": 14,
+   "x": 13,
+   "y": 8,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Pescador Irene",
+   "sprite": "npc-joven",
+   "name": "Ornitólogo Celia",
    "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
    "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
    "reward": 3740,
    "team": [
     {
-     "species": "sylveon",
+     "species": "gardevoir",
      "level": 87,
      "moves": [
       "mistyexplosion",
-      "doubleedge",
       "psychic",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "carbink",
+     "species": "slowking",
      "level": 88,
      "moves": [
-      "mistyexplosion",
-      "powergem",
-      "doubleedge",
+      "psychic",
+      "surf",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "togekiss",
+     "species": "ironboulder",
      "level": 89,
      "moves": [
-      "playrough",
-      "airslash",
-      "doubleedge",
+      "mightycleave",
+      "psychic",
+      "closecombat",
       "protect"
      ]
     }
@@ -114,43 +114,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-14.1",
-   "x": 20,
-   "y": 2,
+   "x": 6,
+   "y": 6,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-t10",
-   "name": "Bella Adrián",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "sprite": "npc-joven",
+   "name": "Científica Álex",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
    "reward": 3740,
    "team": [
     {
-     "species": "tatsugiri",
-     "level": 87,
-     "moves": [
-      "outrage",
-      "surf",
-      "lunge",
-      "protect"
-     ]
-    },
-    {
-     "species": "kingdra",
+     "species": "malamar",
      "level": 88,
      "moves": [
-      "outrage",
-      "wavecrash",
-      "doubleedge",
+      "foulplay",
+      "psychic",
+      "superpower",
       "protect"
      ]
     },
     {
-     "species": "drampa",
+     "species": "beheeyem",
      "level": 89,
      "moves": [
-      "outrage",
-      "hypervoice",
-      "superpower",
+      "psychic",
+      "energyball",
+      "thunderbolt",
       "protect"
      ]
     }
@@ -159,22 +149,22 @@
   {
    "type": "item",
    "id": "item.ruta-14.1",
-   "x": 10,
-   "y": 18,
-   "item": "hyperpotion",
+   "x": 16,
+   "y": 12,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-14.2",
-   "x": 6,
-   "y": 12,
-   "item": "fullrestore",
+   "x": 21,
+   "y": 8,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "sign",
-   "x": 26,
+   "x": 23,
    "y": 10,
    "text": "RUTA 14\nCiudad Gradua · Ciudad Ilustre"
   },
@@ -187,7 +177,7 @@
    "if": {
     "not": "medal.13"
    },
-   "x": 27,
+   "x": 24,
    "y": 11
   },
   {
@@ -199,34 +189,34 @@
    "if": {
     "not": "medal.13"
    },
-   "x": 27,
+   "x": 24,
    "y": 12
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT.T..T..T.TTT",
-  "TTTTTTTTTTTTTTTTTT.........TTT",
-  "TTTTTTTTTTTTTTTTTT....\"\"\"F.TTT",
-  "TTTTTTTTTTTTTTTTTT....\"\"\"..TTT",
-  "TTTTTTTTTTTTTTTTTT....\"\"\"..TTT",
-  "TTT....T...T..TTTT.\"\".\"\"\"..TTT",
-  "TTT.........\"\".TTT.\"\"......TTT",
-  "TTT..F......\"\".TTT.\"\"..TT..TTT",
-  "TTT.........\"\".TTT.\"\"..TT..TTT",
-  "TTT.........\"\".TTT...,,,,,,,,,",
-  "TTT.........\"\".TTT...,,,,,,,,,",
-  "TTT.F..........TTT...,,\"\"\".TTT",
-  "TTT...\"\"\"\".....T.T...,,\"\"\".TTT",
-  "TTT...,,,,,,,,,,,,,,,,,\"\"\".TTT",
-  "TTT...,,,,,,,,,,,,,,,,,\"\"\".TTT",
-  ",,,,,,,,\"\".....TTT...F.....TTT",
-  ",,,,,,,,\"\".....TTT.TT.T..T.TTT",
-  "TTT...\"\"TT.....TTTTTTTTTTTTTTT",
-  "TTT...\"\"TT.....TTTTTTTTTTTTTTT",
-  "TTT......TT..TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT.T.T.TT..TTT",
+  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
+  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
+  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
+  "TTTT.T..T..TTTTF\"\"\"\"\"\"..TTT",
+  "TTT......F.TTTT.\"\"......TTT",
+  "TTT....\"\"\".TT.T.\"\"......TTT",
+  "TTT..,,,,,,,,,,,,,,,,,..TTT",
+  "TTT..,,,,,,,,,,,,,,,,,\".TTT",
+  "TTT..,,TT\".TTTT....\",,,,,,,",
+  "TTT..,,TT\".TTTT...TT,,,,,,,",
+  ",,,,,,,\"\"..TTTT...TT....TTT",
+  ",,,,,,,....TTTT...F.....TTT",
+  "TTT.\"\".....TTTTT......TFTTT",
+  "TTT..TTF..FTTTTTTTTTTTTTTTT",
+  "TTT..TT....TTTTTTTTTTTTTTTT",
+  "TTTT..T..T.TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

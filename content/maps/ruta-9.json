@@ -51,15 +51,15 @@
    "ty": 24
   },
   {
-   "x": 6,
-   "y": 44,
+   "x": 16,
+   "y": 39,
    "to": "map.ciudad-torneo",
    "tx": 15,
    "ty": 1
   },
   {
-   "x": 7,
-   "y": 44,
+   "x": 17,
+   "y": 39,
    "to": "map.ciudad-torneo",
    "tx": 16,
    "ty": 1
@@ -70,32 +70,32 @@
    "type": "trainer",
    "id": "trainer.ruta-9.o1",
    "x": 16,
-   "y": 15,
-   "dir": "right",
+   "y": 13,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Campista Vera",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
+   "sprite": "npc-t3",
+   "name": "Pescador Nerea",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 2540,
    "team": [
     {
-     "species": "aggron",
+     "species": "solrock",
      "level": 57,
      "moves": [
-      "flashcannon",
+      "psychic",
       "stoneedge",
-      "doubleedge",
+      "flareblitz",
       "protect"
      ]
     },
     {
-     "species": "carbink",
+     "species": "tyrantrum",
      "level": 58,
      "moves": [
-      "mistyexplosion",
-      "powergem",
-      "doubleedge",
+      "headsmash",
+      "outrage",
+      "closecombat",
       "protect"
      ]
     },
@@ -114,53 +114,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-9.1",
-   "x": 7,
-   "y": 20,
-   "dir": "right",
+   "x": 21,
+   "y": 4,
+   "dir": "left",
    "sight": 3,
-   "sprite": "npc-chico",
-   "name": "Campista Elena",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
-   "reward": 2540,
-   "team": [
-    {
-     "species": "carbink",
-     "level": 58,
-     "moves": [
-      "mistyexplosion",
-      "powergem",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "coalossal",
-     "level": 59,
-     "moves": [
-      "flareblitz",
-      "powergem",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-9.2",
-   "x": 5,
-   "y": 10,
-   "dir": "right",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Karateka Diego",
+   "sprite": "npc-t10",
+   "name": "Esquiadora Elena",
    "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
    "defeat": "Está bien, puedes pasar.",
    "reward": 2540,
    "team": [
     {
-     "species": "hitmonlee",
+     "species": "hitmonchan",
      "level": 57,
      "moves": [
       "closecombat",
@@ -170,12 +135,12 @@
      ]
     },
     {
-     "species": "chesnaught",
+     "species": "blaziken",
      "level": 58,
      "moves": [
       "closecombat",
-      "woodhammer",
-      "doubleedge",
+      "flareblitz",
+      "bravebird",
       "protect"
      ]
     },
@@ -192,35 +157,80 @@
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.ruta-9.2",
+   "x": 8,
+   "y": 8,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Campista Rubén",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "quaquaval",
+     "level": 57,
+     "moves": [
+      "closecombat",
+      "surf",
+      "bravebird",
+      "protect"
+     ]
+    },
+    {
+     "species": "throh",
+     "level": 58,
+     "moves": [
+      "superpower",
+      "earthquake",
+      "megakick",
+      "protect"
+     ]
+    },
+    {
+     "species": "mienshao",
+     "level": 59,
+     "moves": [
+      "closecombat",
+      "doubleedge",
+      "icespinner",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
    "type": "item",
    "id": "item.ruta-9.1",
-   "x": 15,
+   "x": 19,
    "y": 8,
-   "item": "elixir",
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-9.2",
-   "x": 13,
-   "y": 33,
-   "item": "maxrevive",
+   "x": 14,
+   "y": 4,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-9.3",
-   "x": 8,
-   "y": 6,
-   "item": "maxrevive",
+   "x": 18,
+   "y": 5,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-9.escondido1",
-   "x": 4,
-   "y": 22,
-   "item": "goldbottlecap",
+   "x": 5,
+   "y": 7,
+   "item": "linkingcord",
    "qty": 1
   },
   {
@@ -258,47 +268,42 @@
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTT....F.,,.........TT",
-  "TTTTTT...F.,,\"\"\"\"\"\"...TT",
-  "TTTTT....TT,,\"\"\"\"\"\"...TT",
-  "TTTTT..F.TT,,\"\"\"\"\"\"...TT",
-  "TTTTT....\"\",,\"\"\"\".....TT",
-  "TTTTTT..___,,__.___..TTT",
-  "TTTTTT.....,,,,,,,,...TT",
-  "TTTTT......,,,,,,,,...TT",
-  "TTTTT............,,...TT",
-  "TTTTTT...........,,..TTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTT.,,TTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTT.........,,...TT",
-  "TTTTTTT........\"\",,...TT",
-  "TTTTTTT........\"\",,...TT",
-  "TTT...T....\"\"\"\"\"\",,...TT",
-  "TTT...R....\"\"\"\"\"\",,..TTT",
-  "TTT...TT...\"\"\"\"\"\",,...TT",
-  "TTTTTTT..F.\"\"\"\"..,,TT.TT",
-  "TTTTTTTT.........,,TTTTT",
-  "TTTTTTT..F.......,,.F.TT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTTRRTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTT..............,,..TTT",
-  "TTT..............,,...TT",
-  "TTT....TT.F......,,..TTT",
-  "TTT....TT.F......,,...TT",
-  "TTTT..,,,,,,,,,,,,,...TT",
-  "TTT...,,,,,,,,,,,,,..TTT",
-  "TTT...,,......\"\"\"\"....TT",
-  "TTTT..,,F.....\"\"\"\"...TTT",
-  "TTTT..,,___________...TT",
-  "TTT...,,.............TTT",
-  "TTTT..,,...........F..TT",
-  "TTT...,,..............TT",
+  "TTTTTTTT...,,.........TT",
+  "TTTTTTTTT..,,.........TT",
+  "TTTTTTTT...,,...TT...TTT",
+  "TTTT...T...,,,,,TT\"...TT",
+  "TTTT...R.\"\",,,,,\"\"\"F..TT",
+  "TTTT...T.\"\"\"TT,,......TT",
+  "TTTTTTTT.\"\"\"TT,,..F..TTT",
+  "TTTTTTTTT.....,,.....TTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTT,,.TTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTT",
+  "TT............,,....TTTT",
+  "TT..........\"\",,\"...TTTT",
+  "TT..\"\"\"\"\"\"..\"\",,\"..TTTTT",
+  "TTT.\"\",,,,,,,,,,...TTTTT",
+  "TT....,,,,,,,,,,....TTTT",
+  "TTF...,,..........F.TTTT",
+  "TT....,,............TTTT",
+  "TT....,,...........TTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTRRTTTTTTTTTTTTTTTT",
   "TTTTTT,,TTTTTTTTTTTTTTTT",
   "TTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTT,,TTTTTTTTTTTTTTTT"
+  "TTTT..,,............TTTT",
+  "TTT...,,........F....TTT",
+  "TTT...,,...\"\"\"\".....TTTT",
+  "TTTT..,,.TT\"\"\"\"......TTT",
+  "TTT..\",,_TT_______\"\".TTT",
+  "TTTT.\",,\"\"\"\"\"\"\"..\"\"\".TTT",
+  "TTT..\",,,,,,,,,,,,\"\".TTT",
+  "TTTT.\",,,,,,,,,,,,\"\".TTT",
+  "TTT.............,,..TTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTT"
  ]
 }

@@ -4,7 +4,7 @@
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
 import {
-  ENCOUNTERS, ITEMS, MAPS, MEDALS, SHOP, abilityName, itemName, moveName, natureName, speciesName, typeName, whereFound,
+  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
   type ItemDef,
 } from '../../shared/content';
 import type { PokemonView, ServerMsg } from '../../shared/protocol';
@@ -59,7 +59,7 @@ export class MenuScene extends Phaser.Scene {
 
   constructor() { super('menu'); }
 
-  create(data: { screen?: 'shop' | 'pc' }) {
+  create(data: { screen?: 'shop' | 'pc' | 'trade'; at?: { x: number; y: number } }) {
     uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
@@ -70,6 +70,7 @@ export class MenuScene extends Phaser.Scene {
     this.events.once('shutdown', () => { this.off?.(); this.dialog.close(); });
     if (data?.screen === 'shop') this.push(this.shopScreen(), true);
     else if (data?.screen === 'pc') this.push(this.boxScreen(), true);
+    else if (data?.screen === 'trade' && data.at) this.startTrade(data.at);
     else this.push(this.rootScreen());
   }
 
@@ -128,6 +129,7 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Mochila', go: () => this.push(this.bagScreen()) },
       { label: 'Pokévial', go: () => this.vial() },
       { label: 'Mapa', go: () => this.push(this.mapScreen()) },
+      { label: 'Medallas', go: () => this.push(this.medalsScreen()) },
       { label: 'Caja', go: () => this.push(this.boxScreen()) },
       { label: 'Opciones', go: () => this.push(this.optionsScreen()) },
       { label: 'Guardar', go: () => session.net.send({ t: 'save' }) },
@@ -871,19 +873,8 @@ export class MenuScene extends Phaser.Scene {
   private mapScreen(): Screen {
     const root = this.add.container(0, 0);
     type Node = { x: number; y: number; name: string; map?: string; town: boolean; fly?: boolean };
-    const nodes: Node[] = [
-      { x: 150, y: 286, name: 'Pueblo Barajas', map: 'map.pueblo-barajas', town: true, fly: true },
-      { x: 150, y: 228, name: 'Ruta 1', map: 'map.ruta-1', town: false, fly: true },
-      { x: 150, y: 168, name: 'Gimnasio provisional', map: 'map.ruta-1', town: true },
-      { x: 76, y: 120, name: '???', town: true },
-      { x: 236, y: 104, name: '???', town: true },
-      { x: 330, y: 74, name: '???', town: true },
-      { x: 410, y: 140, name: '???', town: true },
-      { x: 372, y: 236, name: '???', town: true },
-      { x: 262, y: 262, name: '???', town: true },
-      { x: 456, y: 222, name: '???', town: true },
-    ];
-    const roads: [number, number][] = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 9], [6, 7], [7, 8], [8, 0], [4, 8]];
+    const nodes: Node[] = REGION.nodes;
+    const roads = REGION.roads;
     // Mar, aguas poco profundas y la isla (con relieve hecho a mano y montañas).
     const g = this.add.graphics();
     g.fillStyle(0x183c78, 1); g.fillRect(0, 0, W, H);
@@ -909,18 +900,14 @@ export class MenuScene extends Phaser.Scene {
       if (!Phaser.Geom.Polygon.Contains(poly, x, y)) continue;
       g.fillStyle(rnd() < 0.5 ? 0x2c6028 : 0x4c8c44, 1); g.fillRect(Math.floor(x), Math.floor(y), 4, 4);
     }
-    for (const [mx, my] of [[96, 70], [120, 84], [300, 160], [318, 150], [440, 100]]) {
+    for (const [mx, my] of [[134, 36], [56, 40], [392, 26], [204, 64], [412, 196], [300, 230]]) {
       g.fillStyle(0x8c8c98, 1); g.fillTriangle(mx - 18, my + 14, mx + 18, my + 14, mx, my - 16);
       g.fillStyle(0xe8e8f0, 1); g.fillTriangle(mx - 6, my - 6, mx + 6, my - 6, mx, my - 16);
     }
-    g.fillStyle(0x3874b8, 1); g.fillEllipse(300, 200, 50, 22); // lago
+    g.fillStyle(0x3874b8, 1); g.fillEllipse(196, 172, 50, 22); // lago
     root.add(g);
     const visited = (n: Node) => !!n.map && session.me.visited.includes(n.map);
-    const here = (() => {
-      const id = mePlayer()?.map ?? '';
-      if (!MAPS[id]?.interior) return id;
-      return Object.values(MAPS).find((m) => !m.interior && m.warps?.some((w) => w.to === id))?.id ?? id;
-    })();
+    const here = areaOf(mePlayer()?.map ?? '');
     // Rutas y ciudades.
     const roadsG = this.add.graphics();
     for (const [a, b] of roads) {
@@ -963,7 +950,7 @@ export class MenuScene extends Phaser.Scene {
       bottom.add(label(this, 18, 336, name, 22, C.text));
       const canFly = n.fly && visited(n) && n.map !== here;
       bottom.add(label(this, W - 16, 344, canFly ? 'Aceptar: viajar aquí' : n.map === here ? 'Estás aquí' : '', 16, C.accent).setOrigin(1, 0));
-      bottom.add(label(this, W - 16, 8, 'Región Mint', 18, C.light, { stroke: '#183c78', strokeThickness: 4 }).setOrigin(1, 0));
+      bottom.add(label(this, W - 16, 8, REGION.name, 18, C.light, { stroke: '#183c78', strokeThickness: 4 }).setOrigin(1, 0));
     };
     draw();
     const move = (dx: number, dy: number) => {
@@ -996,6 +983,108 @@ export class MenuScene extends Phaser.Scene {
           this.push(this.confirmScreen(`¿Viajar a ${n.name}?${session.mode === 'coop' ? ' Tu compañero viajará contigo.' : ''}`, () => { session.net.send({ t: 'travel', map: m.id }); this.close(); }));
         }
       },
+    };
+  }
+
+  // ------------------------------------------------------------------ medallas y Cartas Origen
+  private medalsScreen(): Screen {
+    const root = this.page('Medallas y Cartas Origen');
+    const types = ['Normal', 'Bug', 'Grass', 'Water', 'Fire', 'Flying', 'Electric', 'Rock', 'Fighting', 'Ground', 'Poison', 'Ice', 'Psychic', 'Fairy'];
+    const elite = [['Steel', 'trainer.liga.ferrea'], ['Ghost', 'trainer.liga.velo'], ['Dark', 'trainer.liga.umbria'], ['Dragon', 'trainer.liga.draco']] as const;
+    root.add(windowBox(this, 4, 44, W - 8, 336));
+    const n = session.world.medals;
+    const g = this.add.graphics();
+    root.add(g);
+    types.forEach((t, i) => {
+      const x = 46 + (i % 7) * 70, y = 86 + Math.floor(i / 7) * 92;
+      const got = i < n;
+      g.fillStyle(0x303848, 1); g.fillCircle(x, y, 24);
+      g.fillStyle(got ? TYPE_COLORS[t] : 0x8890a0, 1); g.fillCircle(x, y, 20);
+      if (got) { g.fillStyle(0xffffff, 0.6); g.fillCircle(x - 7, y - 7, 5); }
+      root.add(label(this, x, y + 28, got ? MEDALS[i].replace('Medalla ', '') : '???', 13, got ? C.text : C.dim).setOrigin(0.5, 0));
+    });
+    root.add(label(this, 24, 264, 'Cartas Origen del Alto Mando', 18, C.text));
+    elite.forEach(([t, flag], i) => {
+      const x = 46 + i * 70, y = 316;
+      const got = !!session.world.flags[flag];
+      g.fillStyle(0x303848, 1); g.fillRect(x - 18, y - 24, 36, 48);
+      g.fillStyle(got ? TYPE_COLORS[t] : 0x8890a0, 1); g.fillRect(x - 15, y - 21, 30, 42);
+      root.add(label(this, x, y + 26, got ? typeName(t) : '???', 13, got ? C.text : C.dim).setOrigin(0.5, 0));
+    });
+    const cartas = n + elite.filter(([, f]) => session.world.flags[f]).length;
+    root.add(label(this, W - 24, 264, `Cartas Origen: ${cartas}/18`, 18, C.accent).setOrigin(1, 0));
+    root.add(label(this, W - 24, 290, `Tope de nivel: ${levelCap(n)}`, 18, C.text).setOrigin(1, 0));
+    return { root, update: () => { if (this.controls.pressed('back') || this.controls.pressed('ok')) this.pop(); } };
+  }
+
+  // ------------------------------------------------------------------ Don Prodigio
+  private startTrade(at: { x: number; y: number }) {
+    // Pantalla vacía de fondo: cuando se vuelve a ella (cambio hecho o cancelado), se cierra el menú.
+    this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
+    this.push(this.partyScreen({
+      title: '¿Qué Pokémon le das a Don Prodigio?',
+      onPick: (m) => this.push(this.tradeSpeciesScreen(at, m)),
+    }));
+  }
+
+  /** Lista de todas las especies (menos legendarios y singulares). Una letra salta a los que empiezan por ella. */
+  private tradeSpeciesScreen(at: { x: number; y: number }, give: PokemonView): Screen {
+    const root = this.page(`Cambiar a ${speciesName(give.species)} (Nv. ${give.level}) por...`);
+    root.add(windowBox(this, 4, 44, 236, 336));
+    root.add(windowBox(this, 244, 44, W - 248, 336));
+    const info = this.add.container(0, 0);
+    root.add(info);
+    root.add(label(this, 260, 340, 'Una letra: saltar a esa inicial · ←→: de 10 en 10', 14, C.dim));
+    let order: string[] = [];
+    const show = (i: number) => {
+      info.removeAll(true);
+      const id = order[i];
+      const d = id ? dex()?.species[id] : undefined;
+      if (!d) return;
+      const sprite = this.add.sprite(330, 190, '__DEFAULT').setOrigin(0.5, 1).setVisible(false);
+      info.add(sprite);
+      const key = spriteKey(d.num, false);
+      void loadBattleSprite(this, key, d.num, false).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
+      info.add(label(this, 260, 210, `${speciesName(id)}  ·  Nv. ${give.level}`, 22));
+      info.add(label(this, 260, 240, d.types.map(typeName).join(' / '), 18, C.dim));
+      const st = d.stats;
+      info.add(label(this, 260, 268, `PS ${st.hp} · Atq ${st.atk} · Def ${st.def}\nAtE ${st.spa} · DfE ${st.spd} · Vel ${st.spe}`, 16, C.text));
+    };
+    const list = new ListMenu(this, { x: 16, y: 58, w: 212, rows: 10, rowH: 31, size: 20 }, [], {
+      move: show, back: () => this.pop(),
+      pick: (i) => {
+        const id = order[i];
+        if (!id) return;
+        this.push(this.confirmScreen(`¿Dar a ${speciesName(give.species)} y recibir a ${speciesName(id)} al nivel ${give.level}? Solo puedes hacer un cambio con este Don Prodigio.`, () => {
+          session.net.send({ t: 'trade', x: at.x, y: at.y, uid: give.uid, species: id });
+          this.close();
+        }));
+      },
+    });
+    root.add(list.container);
+    const onKey = (ev: KeyboardEvent) => {
+      if (this.top()?.root !== root || !/^[a-zñ]$/i.test(ev.key)) return;
+      // Las teclas de aceptar, cancelar y avance rápido no saltan (Z, X y Q por defecto).
+      if (Object.values(options.keys).includes(ev.key.toUpperCase())) return;
+      const k = ev.key.toLowerCase();
+      const j = order.findIndex((id) => speciesName(id).toLowerCase().startsWith(k));
+      if (j >= 0) { list.index = j; list.render(); show(j); }
+    };
+    this.input.keyboard?.on('keydown', onKey);
+    void loadDex().then((d) => {
+      order = dexOrder(d).filter((id) => canTradeFor(id));
+      list.setItems(order.map((id) => ({ label: `${String(d.species[id].num).padStart(4, '0')} ${speciesName(id)}` })), false);
+      show(0);
+    });
+    return {
+      root,
+      update: (t) => {
+        const c = this.controls;
+        if (c.repeat('right', t) && order.length) { list.index = Math.min(order.length - 1, list.index + 10); list.render(); show(list.index); return; }
+        if (c.repeat('left', t) && order.length) { list.index = Math.max(0, list.index - 10); list.render(); show(list.index); return; }
+        list.update(c, t);
+      },
+      destroy: () => { this.input.keyboard?.off('keydown', onKey); },
     };
   }
 

@@ -27,24 +27,24 @@
  "area": "map.ruta-10",
  "spawn": [
   {
-   "x": 25,
+   "x": 27,
    "y": 11
   },
   {
-   "x": 25,
+   "x": 27,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 26,
+   "x": 28,
    "y": 11,
    "to": "map.ciudad-torneo",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 26,
+   "x": 28,
    "y": 12,
    "to": "map.ciudad-torneo",
    "tx": 1,
@@ -52,14 +52,14 @@
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 15,
    "to": "map.villa-arcilla",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 16,
    "to": "map.villa-arcilla",
    "tx": 30,
    "ty": 13
@@ -69,33 +69,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.o1",
-   "x": 14,
-   "y": 13,
-   "dir": "up",
+   "x": 16,
+   "y": 2,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Bella Luna",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
+   "sprite": "npc-t3",
+   "name": "Karateka Luna",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
    "reward": 2780,
    "team": [
     {
-     "species": "hitmonchan",
-     "level": 64,
+     "species": "emboar",
+     "level": 63,
      "moves": [
       "closecombat",
+      "flareblitz",
       "doubleedge",
-      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "throh",
+     "species": "sneasler",
+     "level": 64,
+     "moves": [
+      "closecombat",
+      "gunkshot",
+      "shadowball",
+      "protect"
+     ]
+    },
+    {
+     "species": "pangoro",
      "level": 65,
      "moves": [
-      "superpower",
-      "earthquake",
-      "megakick",
+      "closecombat",
+      "foulplay",
+      "outrage",
       "protect"
      ]
     }
@@ -104,43 +114,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.1",
-   "x": 19,
+   "x": 7,
    "y": 20,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-t5",
-   "name": "Campista Álex",
-   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
-   "defeat": "No volveré a bromear con eso.",
+   "sprite": "npc-t2",
+   "name": "Esquiadora Óscar",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
    "reward": 2780,
    "team": [
     {
-     "species": "runerigus",
-     "level": 63,
-     "moves": [
-      "earthquake",
-      "shadowball",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "seismitoad",
+     "species": "rhyperior",
      "level": 64,
      "moves": [
       "earthquake",
-      "surf",
-      "powerwhip",
+      "stoneedge",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "toedscruel",
+     "species": "nidoking",
      "level": 65,
      "moves": [
-      "leafstorm",
-      "earthpower",
-      "foulplay",
+      "earthquake",
+      "sludgewave",
+      "outrage",
       "protect"
      ]
     }
@@ -149,43 +149,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.2",
-   "x": 7,
-   "y": 20,
-   "dir": "up",
+   "x": 23,
+   "y": 2,
+   "dir": "down",
    "sight": 3,
-   "sprite": "npc-t7",
-   "name": "Coleccionista Adrián",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
+   "sprite": "npc-t2",
+   "name": "Campista Adrián",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
    "reward": 2780,
    "team": [
     {
-     "species": "toxicroak",
-     "level": 63,
-     "moves": [
-      "closecombat",
-      "gunkshot",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "conkeldurr",
+     "species": "quaquaval",
      "level": 64,
      "moves": [
       "closecombat",
-      "doubleedge",
-      "earthquake",
+      "wavecrash",
+      "bravebird",
       "protect"
      ]
     },
     {
-     "species": "gallade",
+     "species": "scrafty",
      "level": 65,
      "moves": [
       "closecombat",
-      "psychic",
-      "earthquake",
+      "foulplay",
+      "doubleedge",
       "protect"
      ]
     }
@@ -194,22 +184,22 @@
   {
    "type": "item",
    "id": "item.ruta-10.1",
-   "x": 9,
-   "y": 9,
-   "item": "fullrestore",
+   "x": 19,
+   "y": 5,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-10.2",
    "x": 8,
-   "y": 7,
-   "item": "maxrevive",
+   "y": 13,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "sign",
-   "x": 23,
+   "x": 25,
    "y": 10,
    "text": "RUTA 10\nCiudad Torneo · Villa Arcilla"
   },
@@ -222,7 +212,7 @@
    "if": {
     "not": "medal.9"
    },
-   "x": 24,
+   "x": 26,
    "y": 11
   },
   {
@@ -234,7 +224,7 @@
    "if": {
     "not": "medal.9"
    },
-   "x": 24,
+   "x": 26,
    "y": 12
   },
   {
@@ -266,34 +256,34 @@
      "level": 65
     }
    ],
-   "x": 25,
+   "x": 27,
    "y": 10
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT...T.T...TTTTTTTTTTTTTTT",
-  "TTT..........TTTTTTTTTTTTTT",
-  "TTT........F.TTT..TTT..FTTT",
-  "TTT..........TTT........TTT",
-  "TTT..........TTT........TTT",
-  "TTT..........TTT........TTT",
-  "TTT.\"\"\"\".....TTT..TT....TTT",
-  "TTT.\"\"\"\"...F.TTT..TT.TT.TTT",
-  "TTT.\"\"\"\"\"\"...TTT....FTT.T.T",
-  "TTT.\"\"\"\"\",,,,,,,,,,,,,,,,,,",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  ",,,,,,,,,,,..T.T.\"\"\"\"\"\".TTT",
-  "TTT...\"\"\"\"\"..TTT.\"\"\"....TTT",
-  "TTT.....\"\"\"..TTT.\"\"\"....TTT",
-  "TTT.....\"\"\"..TTT.\"\"\"...FTTT",
-  "TTT...TT.....TTT.\"\"\"....TTT",
-  "TTT...TT.....TTT........TTT",
-  "TTT..........TTT........TTT",
-  "TTT..T.....TTTTTT...T..TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.T..T..T.T.TT.T.TTTT..TTTT",
+  "TTT.,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT.,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT.,,........TTTT...,,...TTT",
+  "TTT.,,........TTTT...,,...TTT",
+  "TTT.,,TT......TTTT...,,...TTT",
+  "TTT.,,TTF..TT.TTTT..\",,\"..TTT",
+  "TTT.,,.....TT.TTTT..\",,\".FTTT",
+  "TTTF,,....\"\"\".TTTT..\",,\"..T.T",
+  "TTT.,,\"\"..\"\"\".TTTT..\",,,,,,,,",
+  "TTT.,,\"\"..\"\"\".TTTT..\",,,,,,,,",
+  "TTT.,,\"\"......TTTTF.\"\"\"\"\".TTT",
+  "TTT.,,\"\"......TTTT....\"\"\".TTT",
+  ",,,,,,\"\"......TTTT....\"\"\".TTT",
+  ",,,,,,\"\".....FTTTT....\"\"\".TTT",
+  "TTT...........TTTTT..T....TTT",
+  "TTT...........TTTTTTTTTTTTTTT",
+  "TTT...........TTTTTTTTTTTTTTT",
+  "TTTTTT........TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

@@ -174,7 +174,8 @@ export function drawFieldObstacles(scene: Phaser.Scene, map: MapData): Map<strin
   for (let y = 0; y < map.rows.length; y++) for (let x = 0; x < map.rows[0].length; x++) {
     const key = FIELD_SPRITES[tileAt(map, x, y)];
     if (!key) continue;
-    out.set(`${x},${y}`, scene.add.sprite(x * TS, (y + 1) * TS, key, 0).setOrigin(0, 1).setScale(S).setDepth((y + 1) * TS - 1));
+    // Por encima de los árboles de alrededor (que se dibujan de 2x2 y lo taparían).
+    out.set(`${x},${y}`, scene.add.sprite(x * TS, (y + 1) * TS, key, 0).setOrigin(0, 1).setScale(S).setDepth((y + 3) * TS + 20));
   }
   return out;
 }

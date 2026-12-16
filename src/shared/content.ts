@@ -242,14 +242,9 @@ export function warpAt(map: MapData, x: number, y: number) {
   return map.warps?.find((w) => w.x === x && w.y === y);
 }
 
-/** Dónde se encuentra cada especie (para la Pokédex y el Radar). */
+/** Dónde se encuentra cada especie: los encuentros son siempre aleatorios (sin legendarios ni pseudolegendarios). */
 export function whereFound(species: string): string[] {
-  const out: string[] = [];
-  for (const map of Object.values(MAPS)) {
-    const t = map.encounters ? ENCOUNTERS[map.encounters] : undefined;
-    if (t?.slots.some((s) => s.species === species)) out.push(map.name);
-  }
-  return out;
+  return RULES.randomPool.includes(species) ? ['en cualquier hierba alta o cueva de Naipa, al azar'] : [];
 }
 
 export const speciesName = (id: string) => NAMES.species[id] ?? id;

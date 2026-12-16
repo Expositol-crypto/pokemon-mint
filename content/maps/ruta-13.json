@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 44
+   "y": 39
   },
   {
    "x": 12,
-   "y": 44
+   "y": 39
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 45,
+   "y": 40,
    "to": "map.ciudad-escarcha",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 45,
+   "y": 40,
    "to": "map.ciudad-escarcha",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 5,
+   "x": 12,
    "y": 0,
    "to": "map.ciudad-gradua",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 6,
+   "x": 13,
    "y": 0,
    "to": "map.ciudad-gradua",
    "tx": 16,
@@ -70,67 +70,32 @@
    "type": "trainer",
    "id": "trainer.ruta-13.o1",
    "x": 11,
-   "y": 28,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Ornitólogo Iván",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
-   "reward": 3500,
-   "team": [
-    {
-     "species": "hatterene",
-     "level": 81,
-     "moves": [
-      "mistyexplosion",
-      "psychic",
-      "powerwhip",
-      "protect"
-     ]
-    },
-    {
-     "species": "indeedee",
-     "level": 82,
-     "moves": [
-      "hypervoice",
-      "psychic",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "espathra",
-     "level": 83,
-     "moves": [
-      "psychic",
-      "bravebird",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-13.o2",
-   "x": 7,
-   "y": 13,
+   "y": 27,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Esquiadora Rubén",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t4",
+   "name": "Guitarrista Adrián",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
    "reward": 3500,
    "team": [
     {
-     "species": "solrock",
-     "level": 82,
+     "species": "mrmime",
+     "level": 81,
      "moves": [
       "psychic",
-      "stoneedge",
-      "flareblitz",
+      "dazzlinggleam",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironboulder",
+     "level": 82,
+     "moves": [
+      "mightycleave",
+      "psychic",
+      "closecombat",
       "protect"
      ]
     },
@@ -148,34 +113,69 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-13.1",
-   "x": 4,
-   "y": 24,
-   "dir": "right",
-   "sight": 3,
-   "sprite": "npc-chico",
-   "name": "Ornitólogo Óscar",
+   "id": "trainer.ruta-13.o2",
+   "x": 15,
+   "y": 13,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Montañero Diego",
    "intro": "¡Un combate rápido antes de seguir!",
    "defeat": "Demasiado rápido para mí...",
    "reward": 3500,
    "team": [
     {
-     "species": "indeedee",
+     "species": "probopass",
      "level": 82,
      "moves": [
-      "hypervoice",
-      "psychic",
-      "energyball",
+      "flashcannon",
+      "powergem",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "farigiraf",
+     "species": "klefki",
      "level": 83,
      "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.1",
+   "x": 9,
+   "y": 6,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Dominguera Samuel",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "perrserker",
+     "level": 82,
+     "moves": [
+      "flashcannon",
+      "closecombat",
       "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gholdengo",
+     "level": 83,
+     "moves": [
+      "makeitrain",
+      "poltergeist",
       "psychic",
-      "earthquake",
       "protect"
      ]
     }
@@ -184,33 +184,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-13.2",
-   "x": 4,
-   "y": 22,
-   "dir": "right",
+   "x": 21,
+   "y": 5,
+   "dir": "left",
    "sight": 3,
    "sprite": "npc-t3",
-   "name": "Científica Elena",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "name": "Chica Nora",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 3500,
    "team": [
     {
-     "species": "froslass",
+     "species": "mamoswine",
      "level": 82,
      "moves": [
-      "poltergeist",
+      "earthquake",
       "icebeam",
-      "psychic",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "frosmoth",
+     "species": "weavile",
      "level": 83,
      "moves": [
-      "bugbuzz",
+      "foulplay",
       "icebeam",
-      "playrough",
+      "megakick",
       "protect"
      ]
     }
@@ -219,39 +219,39 @@
   {
    "type": "item",
    "id": "item.ruta-13.1",
-   "x": 17,
-   "y": 22,
+   "x": 13,
+   "y": 32,
    "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-13.2",
-   "x": 9,
-   "y": 39,
-   "item": "maxrevive",
+   "x": 7,
+   "y": 21,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-13.3",
-   "x": 7,
-   "y": 5,
-   "item": "hyperpotion",
+   "x": 6,
+   "y": 24,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-13.escondido1",
-   "x": 4,
-   "y": 40,
+   "x": 19,
+   "y": 33,
    "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 42,
+   "y": 37,
    "text": "RUTA 13\nCiudad Escarcha · Ciudad Gradua"
   },
   {
@@ -264,7 +264,7 @@
     "not": "medal.12"
    },
    "x": 11,
-   "y": 43
+   "y": 38
   },
   {
    "type": "npc",
@@ -276,53 +276,48 @@
     "not": "medal.12"
    },
    "x": 12,
-   "y": 43
+   "y": 38
   }
  ],
  "rows": [
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TT...,,....F....TTTTTTTT",
-  "TTT..,,..TT.....TTTTTTTT",
-  "TT...,,..TT.\"\"\".TTTTTTTT",
-  "TT...,,.\"\"\"\"\"\"\".TTTTTTTT",
-  "TTT..,,.TT\"\"\"\"\"TTTTTTTTT",
-  "TTT..,,\"TT\"\"\"...TTTTTTTT",
-  "TT...,,\"\"\"\"\"\"...TTTTTTTT",
-  "TTT..,,........FTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTT,,.TTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTT.,,.............TTTT",
-  "TTTTT,,..\"\"\"....F..TTTTT",
-  "TTTTT,,..\"\"\"........TTTT",
-  "TTTTT,,.\"\"\"\"........TTTT",
-  "TTTT.,,.\"TT\".......TTTTT",
-  "TTTT.,,.\"TT\"........TTTT",
-  "TTTTT,,.............TTTT",
-  "TTTT.,,,,,,,,,___...TTTT",
-  "TTTT.,,,,,,,,,......TTTT",
-  "TTTT..\"\"\"...,,......TTTT",
-  "TTTTT.F.....,,......TTTT",
   "TTTTTTTTTTTT,,TTTTTTTTTT",
   "TTTTTTTTTTTT,,TTTTTTTTTT",
-  "TTTTTTTTTTT.,,TTTTTTTTTT",
   "TTTTTTTTTTTT,,TTTTTTTTTT",
-  "TTTTTTTTTTTT,,TTTTTTTTTT",
-  "TTTTTTT.....,,......FTTT",
-  "TTTTTTTT\"\"\"\",,........TT",
-  "TTTTTTT.\"\"\"\",,..F....TTT",
-  "TTTTTTTT\"\"__,,_____TTTTT",
-  "TTTTTTT.\"\"\"\",,\"....TT.TT",
-  "TTTTTTTT\"\"\"\",,\".......TT",
-  "TTTTTTT.\"\"\"\",,........TT",
-  "TTTTTTT....,,,........TT",
-  "TTT...T....,,,........TT",
-  "TTT...R....,,........TTT",
-  "TTT...T....,,......F.TTT",
-  "TTTTTTT....,,........TTT",
+  "TTTTTTTTT...,,.......TTT",
+  "TTTTTTTTTF..,,..TT....TT",
+  "TTTTT...TT..,,..TT....TT",
+  "TTTTT...R.\"\",,.....TT.TT",
+  "TTTTT...T.\"\",,,____TT.TT",
+  "TTTTTTTTT...,,,\"\"\"\"\"\".TT",
+  "TTTTTTTTTT...,,\"\"\"\"\"\".TT",
+  "TTTTTTTTT....,,......TTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTT.........,,...TTTTTT",
+  "TTT..........,,F.TTTTTTT",
+  "TTTT.....,,,,,,\"\"TTTTTTT",
+  "TTT.F....,,,,,,\"\"FTTTTTT",
+  "TTTT.....,,.......TTTTTT",
+  "TTT......,,\"\"\"\"...TTTTTT",
+  "TTT..._._,,_\"\"_...TTTTTT",
+  "TTT......,,.TT....TTTTTT",
+  "TTT......,,.TT...TTTTTTT",
+  "TTT......,,......TTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTT,,.TTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTT......,,.....TTTTTTTT",
+  "TTTT.....,,.....TTTTTTTT",
+  "TTTT.....,,.....TTTTTTTT",
+  "TTTT.....,,......T...TTT",
+  "TTT......,,,,\"\"\".B...TTT",
+  "TTT......,,,,\"\"\".T...TTT",
+  "TTTT.....\"\",,\"\"\".TTTTTTT",
+  "TTT......\"\",,\"\"\".TTTTTTT",
+  "TTT........,,....TTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT"

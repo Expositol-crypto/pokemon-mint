@@ -79,28 +79,28 @@
    "y": 12,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 6
+   "ty": 15
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 7
+   "ty": 16
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 11,
-   "ty": 44
+   "ty": 39
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 12,
-   "ty": 44
+   "ty": 39
   }
  ],
  "events": [
@@ -131,8 +131,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -143,15 +143,15 @@
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
-  "TT...F.........,,.............TT",
-  "TT.HHHHH.......,,.............TT",
+  "TT...F.........,,.........TT..TT",
+  "TT.HHHHH.......,,.........TT..TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.......,,F............TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.......,,F............TT",
   "TT.HDHHH.......,,.............TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,.............TT",
+  "TT.FFFFFFFFFF..,,.............TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

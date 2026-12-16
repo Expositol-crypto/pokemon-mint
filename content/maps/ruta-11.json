@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 45
+   "y": 46
   },
   {
    "x": 12,
-   "y": 45
+   "y": 46
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 46,
+   "y": 47,
    "to": "map.villa-arcilla",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 46,
+   "y": 47,
    "to": "map.villa-arcilla",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 19,
+   "x": 7,
    "y": 0,
    "to": "map.cienaga-toner",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 20,
+   "x": 8,
    "y": 0,
    "to": "map.cienaga-toner",
    "tx": 16,
@@ -69,43 +69,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.o1",
-   "x": 8,
-   "y": 32,
-   "dir": "right",
+   "x": 12,
+   "y": 30,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Bella Óscar",
+   "sprite": "npc-t9",
+   "name": "Karateka Nora",
    "intro": "¡Un combate rápido antes de seguir!",
    "defeat": "Demasiado rápido para mí...",
    "reward": 3020,
    "team": [
     {
-     "species": "amoonguss",
-     "level": 69,
-     "moves": [
-      "leafstorm",
-      "sludgebomb",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "qwilfish",
+     "species": "kleavor",
      "level": 70,
      "moves": [
-      "gunkshot",
-      "surf",
-      "doubleedge",
+      "bugbuzz",
+      "stoneedge",
+      "closecombat",
       "protect"
      ]
     },
     {
-     "species": "victreebel",
+     "species": "lycanroc",
      "level": 71,
      "moves": [
-      "leafstorm",
-      "sludgewave",
-      "bodyslam",
+      "stoneedge",
+      "closecombat",
+      "doubleedge",
       "protect"
      ]
     }
@@ -114,43 +104,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.1",
-   "x": 18,
-   "y": 40,
-   "dir": "left",
+   "x": 5,
+   "y": 10,
+   "dir": "right",
    "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Joven Lucas",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "sprite": "npc-t1",
+   "name": "Campista Clara",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
    "reward": 3020,
    "team": [
     {
-     "species": "golem",
+     "species": "cradily",
      "level": 69,
      "moves": [
-      "earthquake",
+      "powerwhip",
       "stoneedge",
-      "doubleedge",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "gastrodon",
+     "species": "carbink",
      "level": 70,
      "moves": [
-      "earthquake",
-      "surf",
-      "sludgewave",
+      "mistyexplosion",
+      "powergem",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "sandslash",
+     "species": "rampardos",
      "level": 71,
      "moves": [
-      "earthquake",
+      "headsmash",
       "doubleedge",
-      "gunkshot",
+      "outrage",
       "protect"
      ]
     }
@@ -159,31 +149,31 @@
   {
    "type": "item",
    "id": "item.ruta-11.1",
-   "x": 9,
-   "y": 38,
-   "item": "hyperpotion",
+   "x": 3,
+   "y": 40,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-11.2",
-   "x": 15,
-   "y": 22,
-   "item": "maxrevive",
+   "x": 6,
+   "y": 37,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-11.3",
-   "x": 14,
-   "y": 22,
+   "x": 7,
+   "y": 37,
    "item": "ultraball",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 43,
+   "y": 44,
    "text": "RUTA 11\nVilla Arcilla · Ciénaga Tóner"
   },
   {
@@ -196,7 +186,7 @@
     "not": "medal.10"
    },
    "x": 11,
-   "y": 44
+   "y": 45
   },
   {
    "type": "npc",
@@ -208,54 +198,55 @@
     "not": "medal.10"
    },
    "x": 12,
-   "y": 44
+   "y": 45
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTT...........F.,,TTT",
-  "TTTTTTT....\"\"\"\"\",,,,,.TT",
-  "TTTTTT.....\"\"\"\"\",,,,,.TT",
-  "TTTTTTT....\"\"\"\"\",,\"\"..TT",
-  "TTTTTT..._______,,_\"..TT",
-  "TTTTTT.F......\"\",,....TT",
-  "TTTTTTT.........,,...TTT",
-  "TTTTTT..........,,....TT",
-  "TTTTTT.......TT.,,.TTTTT",
-  "TTTTTT.......TT.,,.TT.TT",
-  "TTTTTT..........,,....TT",
-  "TTTTTTTTTTTTTTTTCCTTTTTT",
-  "TTTTTTTTTTTTTTTTCCTTTTTT",
-  "TTTTTTTTTTTTTTTTCCTTTTTT",
-  "TTTTTTTTTTTTTTTTCCTTTTTT",
-  "TTTTTTTTTTTTTTTTCCTTTTTT",
-  "TTTTTT........F.,,..TTTT",
-  "TTTTTT.\"\"\"\"\"\"\"..,,..TTTT",
-  "TTTTTTT\"\"\"\"\"\"\"..,,.TTTTT",
-  "TTTTTTTTT\"\"\"\"\"..,,.TTTTT",
-  "TTTTTT.TT,,,,,,,,,..TTTT",
-  "TTTTTT...,,,,,,,,,..TTTT",
-  "TTTTTT...,,.........TTTT",
-  "TTTTTTT..,,..FF.....TTTT",
-  "TTTTTT...,,....F....TTTT",
-  "TTTTTT...,,.........TTTT",
-  "TTTTTT...,,.........TTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTT.,,TTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTT...,,.......TTTTTT",
-  "TTTTTT...,,,,......TTTTT",
-  "TTTTTTT..,,,,\"\"TT.TTTTTT",
-  "TTTTTT....\",,\"\"TT.TTTTTT",
-  "TTTTTTT...\",,__\"\"..TTTTT",
-  "TTTTTT...TT,,\"\"\"\"..TTTTT",
-  "TTTTTT...TT,,\".F..TTTTTT",
-  "TTTTTT.....,,.....TTTTTT",
-  "TTTTTT.....,,......TTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTT..,,F....F....TTTTT",
+  "TTTTT..,,..TT..F...TTTTT",
+  "TTTTT..,,\"\"TT\".....TTTTT",
+  "TTTTT..,,\"\"\"\"\".\"\"\".TTTTT",
+  "TTTTTT.,,,,_____\"\"TTTTTT",
+  "TTTTTT.,,,,\"\"\"\"\"\"\"TTTTTT",
+  "TTTTT....,,\"\"\"\"\"...TTTTT",
+  "TTTTT....,,\"\"\"\"\"...TTTTT",
+  "TTTTT....,,...F....TTTTT",
+  "TTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTT....,,.......TTTTTT",
+  "TTTT....F,,.......TTTTTT",
+  "TTTT.TT.\",,\"TT\"...TTTTTT",
+  "TTTT.TT.\",,\"TT\"...TTTTTT",
+  "TTTT..F..,,,\"\"\"F.TTTTTTT",
+  "TTTT.....,,,\"\"\"...TTTTTT",
+  "TTTTT..___,,___..TTTTTTT",
+  "TTTT.....\",,\"\"...TTTTTTT",
+  "TTTTT...F.,,......TTTTTT",
+  "TTTT......,,......TTTTTT",
+  "TTTT......,,.....TTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TT........,,........TTTT",
+  "TT........,,..\"\"\"\"\"\".TTT",
+  "TT...F....,,..\"\"\"\"\"\".TTT",
+  "TT........,,,........TTT",
+  "TT......TT,,,........TTT",
+  "TT......TT\",,.......TTTT",
+  "TT.......\"\",,........TTT",
+  "TT...______,,_____..TTTT",
+  "TTT......\"\",,.......TTTT",
+  "TT........\",,........TTT",
+  "TT.F.......,,.......TTTT",
+  "TT.........,,.F......TTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTT"

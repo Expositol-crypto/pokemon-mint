@@ -8,7 +8,7 @@ import {
 } from './battle';
 import {
   awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
-  useItem, useVial, worldView, type Legend, type Trainer,
+  setMedals, useItem, useVial, worldView, type Legend, type Trainer,
 } from './game';
 import { createMon } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
@@ -19,6 +19,8 @@ export interface Env {
   PLAYER: DurableObjectNamespace<PlayerIndex>;
   LOBBY: DurableObjectNamespace<Lobby>;
   ASSETS: Fetcher;
+  /** Solo en desarrollo local (archivo .dev.vars, que no se sube): permite saltar a cualquier mapa para probar. */
+  DEV_TOOLS?: string;
 }
 
 // La app de escritorio se sirve desde otro origen, así que la API admite CORS.
@@ -248,6 +250,7 @@ export class Room extends DurableObject<Env> {
 
     if (msg.t === 'ping') return this.send(ws, { t: 'pong' });
     if (msg.t === 'hello') return this.hello(ws, msg);
+    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as { map: string; x: number; y: number; flags?: string[]; medals?: number });
     if (!att?.playerId) return;
     const save = await this.load();
     if (!save) return;
@@ -414,6 +417,21 @@ export class Room extends DurableObject<Env> {
       me: playerState(save, me), world: worldView(save),
     });
     this.broadcast({ t: 'players', players: this.playersView(), paused: this.paused() }, ws);
+  }
+
+  /** Desarrollo local: lleva al jugador a un mapa y pone marcas o medallas (para probar sin jugar horas). */
+  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number }) {
+    const att = ws.deserializeAttachment() as Attachment;
+    const save = await this.load();
+    const me = save?.players.find((p) => p.id === att?.playerId);
+    if (!save || !me || !MAPS[m.map]) return;
+    for (const f of m.flags ?? []) save.flags[f] = true;
+    if (m.medals) setMedals(save, m.medals);
+    me.map = m.map; me.x = m.x; me.y = m.y;
+    if (!me.visited.includes(m.map)) me.visited.push(m.map);
+    await this.persistLive();
+    this.sendAllState();
+    this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
   }
 
   /** Autoguardado cada 5 minutos mientras alguien juega. */

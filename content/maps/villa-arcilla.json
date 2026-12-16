@@ -79,28 +79,28 @@
    "y": 12,
    "to": "map.ruta-10",
    "tx": 1,
-   "ty": 12
+   "ty": 15
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-10",
    "tx": 1,
-   "ty": 13
+   "ty": 16
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.ruta-11",
    "tx": 11,
-   "ty": 45
+   "ty": 46
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-11",
    "tx": 12,
-   "ty": 45
+   "ty": 46
   }
  ],
  "events": [
@@ -128,8 +128,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
+  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -148,7 +148,7 @@
   "TT.HHHHH....F..,,.........\"\"\".TT",
   "TT.HDHHH.......,,.............TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,.....\"\"\"\"\"\"\".TT",
+  "TT.FFFFFFFFFF..,,.....\"\"\"\"\"\"\".TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

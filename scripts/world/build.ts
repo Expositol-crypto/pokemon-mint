@@ -215,6 +215,10 @@ function buildTown(st: CityStory, index: number): Town {
     if (g[y][x] === '.' && g[y][x + 1] === '.') { g[y][x] = 'F'; }
   }
   if (st.tallgrass) { rect(g, 26, 15, 28, 20, '"'); rect(g, 22, 23, 28, 23, '"'); }
+  // Arboledas y parterres entre los edificios.
+  rect(g, 11, 3, 12, 4, 'T'); rect(g, 19, 3, 20, 4, 'T');
+  rect(g, 3, 23, 12, 23, 'F');
+  if (!st.tallgrass) rect(g, 26, 15, 27, 16, 'T');
   m.healPoint = { x: centerDoor.x, y: centerDoor.y + 1 };
   // Salidas.
   const exits: Town['exits'] = {};
@@ -530,7 +534,7 @@ function buildRoute(r: RouteDef) {
   }
   for (const e of r.events ?? []) m.events.push(e);
   // Saltos (solo bajando): franjas dentro de las habitaciones de las rutas verticales, con huecos a los lados.
-  if (vertical) {
+  if (vertical && r.theme !== 'cave') {
     for (const room of roomsL) {
       if (room.lake || rnd() < 0.4) continue;
       const a = toXY(room.u0, room.v0), b = toXY(room.u1, room.v1);
@@ -544,6 +548,9 @@ function buildRoute(r: RouteDef) {
   }
   // Si algún salto deja a alguien sin vuelta atrás, se quitan los saltos de esta ruta.
   if (ledgeTrap(g, m.events, m.spawn[0])) for (const row of g) for (let x = 0; x < row.length; x++) if (row[x] === '_') row[x] = '.';
+  // Lo que haya quedado encerrado (un objeto entre árboles...) se quita.
+  const there = walkFrom(g, m.events, m.spawn[0], false);
+  m.events = m.events.filter((e) => e.if || (e.type === 'trainer' && (e.sight as number) > 0) || [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => there.has(`${e.x + dx},${e.y + dy}`)));
   m.rows = rows(g);
   maps.push(m);
   return m;
@@ -551,6 +558,12 @@ function buildRoute(r: RouteDef) {
 
 /** ¿Hay alguna casilla a la que se llega pero desde la que no se puede volver? (con todo desbloqueado) */
 function ledgeTrap(g: string[][], events: Ev[], start: { x: number; y: number }): boolean {
+  const there = walkFrom(g, events, start, false), back = walkFrom(g, events, start, true);
+  return [...there].some((k) => !back.has(k));
+}
+
+/** Casillas a las que se llega desde `start` (o desde las que se llega a `start`, con `rev`), con todo desbloqueado. */
+function walkFrom(g: string[][], events: Ev[], start: { x: number; y: number }, rev: boolean): Set<string> {
   const H = g.length, W = g[0].length;
   const open = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && g[y][x] !== 'T' && !events.some((e) => e.x === x && e.y === y && e.type !== 'item' && !e.if);
   const can = (fx: number, fy: number, x: number, y: number) => {
@@ -573,8 +586,7 @@ function ledgeTrap(g: string[][], events: Ev[], start: { x: number; y: number })
     }
     return seen;
   };
-  const there = walk(false), back = walk(true);
-  return [...there].some((k) => !back.has(k));
+  return walk(rev);
 }
 
 // ------------------------------------------------------------------ la Liga (sede de la Grading Company)
