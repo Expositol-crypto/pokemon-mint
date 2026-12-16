@@ -22,10 +22,33 @@
       <button id="create">Crear partida cooperativa</button>
     </div>
     <div class="join">
-      <input id="code" maxlength="8" placeholder="CÓDIGO" />
+      <input id="code" maxlength="6" inputmode="numeric" placeholder="Código de sala (6 dígitos)" />
       <button id="join">Unirse</button>
     </div>
+    <div id="waiting" hidden>
+      <p>Pásale este código a tu compañero:</p>
+      <p id="room-code"></p>
+      <p class="help" id="waiting-text">Esperando a que entre... El código caduca en 15 minutos.</p>
+      <button id="cancel-code">Cancelar</button>
+    </div>
     <p id="lobby-error"></p>
+    <p class="help">Cada pareja tiene su propia partida: si vuelves a jugar con la misma persona, seguís desde vuestro último guardado. El juego se guarda solo cada 5 minutos y al terminar cada combate.</p>
+    <section id="saves">
+      <h2>Tus partidas en la nube</h2>
+      <ul id="save-list"><li class="muted">Cargando...</li></ul>
+    </section>
+    <details id="account">
+      <summary>Código de jugador (para jugar en otro dispositivo)</summary>
+      <p class="help">Tus partidas se guardan en la nube con este código. Cópialo en la app o en otro navegador para seguir jugando. No lo compartas: quien lo tenga puede usar tus partidas.</p>
+      <div class="join">
+        <input id="my-key" readonly />
+        <button id="copy-key">Copiar</button>
+      </div>
+      <div class="join">
+        <input id="other-key" placeholder="Pega aquí un código de jugador" />
+        <button id="use-key">Usar este código</button>
+      </div>
+    </details>
     <p class="help">Flechas o WASD para moverte · Mayús para correr · entra en la hierba alta para encontrar Pokémon salvajes.</p>
   </div>
   <div id="game"></div>

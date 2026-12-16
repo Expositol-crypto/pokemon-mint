@@ -1,22 +1,33 @@
 import Phaser from 'phaser';
-import type { RoomMode } from '../shared/protocol';
+import type { RoomSummary } from '../shared/protocol';
+import { SERVER } from './config';
 import { Net } from './net';
 import { BattleScene } from './scenes/BattleScene';
 import { WorldScene } from './scenes/WorldScene';
 import { session } from './session';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const LAST = 'mint.lastRoom';
+const KEY = 'mint.playerId';
+const KEY_RE = /^[A-Za-z0-9-]{20,64}$/;
 
+/** Código de jugador secreto: identifica tus partidas en la nube. */
 function playerId(): string {
-  let id = localStorage.getItem('mint.playerId');
-  if (!id) { id = crypto.randomUUID(); localStorage.setItem('mint.playerId', id); }
+  let id = localStorage.getItem(KEY);
+  if (!id) { id = crypto.randomUUID(); localStorage.setItem(KEY, id); }
   return id;
 }
+const myName = () => $<HTMLInputElement>('name').value.trim() || 'Entrenador';
+const myStarter = () => (document.querySelector('input[name=starter]:checked') as HTMLInputElement).value;
 
-function randomCode(): string {
-  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => abc[n % abc.length]).join('');
+async function api<T>(path: string, method: 'GET' | 'POST' = 'GET', extra: Record<string, unknown> = {}): Promise<T> {
+  const r = await fetch(`${SERVER}/api${path}`, {
+    method,
+    headers: { 'X-Player-Key': playerId(), 'Content-Type': 'application/json' },
+    body: method === 'POST' ? JSON.stringify({ name: myName(), ...extra }) : undefined,
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error ?? 'Error de conexión');
+  return data as T;
 }
 
 function showError(msg: string) {
@@ -27,20 +38,18 @@ function showError(msg: string) {
 
 let game: Phaser.Game | null = null;
 
-function start(code: string, mode: RoomMode) {
-  const name = $<HTMLInputElement>('name').value.trim() || 'Entrenador';
-  const starter = (document.querySelector('input[name=starter]:checked') as HTMLInputElement).value;
-  localStorage.setItem('mint.name', name);
-  const net = new Net(code, { playerId: playerId(), name, starter, mode });
-  Object.assign(session, { net, code, mode, you: playerId() });
+/** Entra en una partida (en solitario o la de una pareja). */
+function enter(room: string) {
+  localStorage.setItem('mint.name', myName());
+  stopWaiting();
+  const net = new Net(room, { playerId: playerId(), name: myName(), starter: myStarter() });
+  Object.assign(session, { net, room, you: '' });
 
   const off = net.on((m) => {
-    if (m.t === 'error') { net.close(); showError(m.message); off(); if (m.code === 'full') localStorage.removeItem(LAST); return; }
+    if (m.t === 'error') { net.close(); showError(m.message); off(); return; }
     if (m.t !== 'welcome') return;
     off();
-    Object.assign(session, { you: m.you, mode: m.mode, players: m.players, paused: m.paused, battle: m.battle });
-    localStorage.setItem(LAST, JSON.stringify({ code, mode: m.mode }));
-    history.replaceState(null, '', m.mode === 'coop' ? `?sala=${code}` : location.pathname);
+    Object.assign(session, { you: m.you, mode: m.mode, players: m.players, paused: m.paused, battle: m.battle, savedAt: m.savedAt });
     $('lobby').style.display = 'none';
     $('game').style.display = 'block';
     game ??= new Phaser.Game({
@@ -57,24 +66,144 @@ function start(code: string, mode: RoomMode) {
   net.connect();
 }
 
-$<HTMLInputElement>('name').value = localStorage.getItem('mint.name') ?? '';
-const fromUrl = new URLSearchParams(location.search).get('sala');
-if (fromUrl) $<HTMLInputElement>('code').value = fromUrl.toUpperCase();
-
-$('solo').onclick = () => start(randomCode(), 'solo');
-$('create').onclick = () => start(randomCode(), 'coop');
-$('join').onclick = () => {
-  const code = $<HTMLInputElement>('code').value.trim().toUpperCase();
-  if (!/^[A-Z0-9]{4,8}$/.test(code)) return showError('Escribe el código que te ha pasado tu compañero.');
-  start(code, 'coop');
-};
-
-// Continuar la última partida de este navegador.
-const last = localStorage.getItem(LAST);
-if (last) {
-  const { code, mode } = JSON.parse(last);
-  const btn = document.createElement('button');
-  btn.textContent = `Continuar partida (${mode === 'coop' ? 'coop ' + code : 'un jugador'})`;
-  btn.onclick = () => start(code, mode);
-  $('lobby').querySelector('.buttons')!.before(btn);
+// ---- Código de sala de 6 dígitos ----
+let pollTimer = 0;
+function stopWaiting() {
+  clearInterval(pollTimer);
+  $('waiting').hidden = true;
 }
+
+async function createCode(partnerHint?: string) {
+  $('lobby-error').textContent = '';
+  try {
+    const { code } = await api<{ code: string }>('/lobby', 'POST');
+    $('room-code').textContent = code;
+    $('waiting-text').textContent = partnerHint
+      ? `Esperando a ${partnerHint}... Al entrar seguiréis vuestra partida. El código caduca en 15 minutos.`
+      : 'Esperando a que entre... El código caduca en 15 minutos.';
+    $('waiting').hidden = false;
+    clearInterval(pollTimer);
+    pollTimer = window.setInterval(async () => {
+      try {
+        const s = await api<{ status: string; room?: string }>(`/lobby/${code}`);
+        if (s.status === 'ready' && s.room) enter(s.room);
+        else if (s.status === 'expired') { stopWaiting(); showError('El código ha caducado. Crea otro.'); }
+      } catch { /* reintenta en el siguiente ciclo */ }
+    }, 2000);
+  } catch (e) {
+    showError((e as Error).message);
+  }
+}
+
+async function joinCode(code: string) {
+  if (!/^[0-9]{6}$/.test(code)) return showError('El código de sala tiene 6 dígitos.');
+  try {
+    const { room } = await api<{ room: string }>(`/lobby/${code}/join`, 'POST');
+    enter(room);
+  } catch (e) {
+    showError((e as Error).message);
+  }
+}
+
+async function playSolo() {
+  try {
+    const { room } = await api<{ room: string }>('/solo', 'POST');
+    enter(room);
+  } catch (e) {
+    showError((e as Error).message);
+  }
+}
+
+// ---- Partidas en la nube ----
+const fmt = (t: number) => new Date(t).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+
+async function loadSaves() {
+  const list = $('save-list');
+  try {
+    const { rooms } = await api<{ rooms: RoomSummary[] }>('/me/rooms');
+    list.innerHTML = '';
+    if (!rooms?.length) { list.innerHTML = '<li class="muted">Aún no tienes partidas.</li>'; return; }
+    for (const room of rooms) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      const who = room.mode === 'coop' ? `Con ${room.partner ?? 'tu compañero'}` : 'En solitario';
+      label.textContent = `${who} · guardada ${fmt(room.savedAt)}`;
+      const btn = document.createElement('button');
+      if (room.mode === 'solo') {
+        btn.textContent = 'Continuar';
+        btn.onclick = () => enter(room.room);
+      } else {
+        btn.textContent = 'Nuevo código';
+        btn.title = 'Crea un código y pásaselo a tu compañero para seguir vuestra partida';
+        btn.onclick = () => createCode(room.partner ?? undefined);
+      }
+      li.append(label, btn);
+      list.append(li);
+    }
+  } catch {
+    list.innerHTML = '<li class="muted">No se ha podido conectar con el servidor.</li>';
+  }
+}
+
+$<HTMLInputElement>('name').value = localStorage.getItem('mint.name') ?? '';
+const fromUrl = new URLSearchParams(location.search).get('codigo');
+if (fromUrl) $<HTMLInputElement>('code').value = fromUrl;
+
+$('solo').onclick = () => playSolo();
+$('create').onclick = () => createCode();
+$('cancel-code').onclick = () => stopWaiting();
+$('join').onclick = () => joinCode($<HTMLInputElement>('code').value.trim());
+
+$<HTMLInputElement>('my-key').value = playerId();
+$('copy-key').onclick = async () => {
+  await navigator.clipboard.writeText(playerId()).catch(() => $<HTMLInputElement>('my-key').select());
+  $('copy-key').textContent = '¡Copiado!';
+};
+$('use-key').onclick = () => {
+  const k = $<HTMLInputElement>('other-key').value.trim();
+  if (!KEY_RE.test(k)) return showError('Ese código de jugador no es válido.');
+  localStorage.setItem(KEY, k);
+  $<HTMLInputElement>('my-key').value = k;
+  $<HTMLInputElement>('other-key').value = '';
+  $('lobby-error').textContent = '';
+  /**
+ * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida
+ * se pasa al sistema actual en el servidor (nada se pierde) y después se olvida el código antiguo.
+ */
+async function importLegacy() {
+  const raw = localStorage.getItem('mint.lastRoom');
+  if (!raw) return;
+  try {
+    const { code } = JSON.parse(raw) as { code?: string };
+    const res = await api<{ imported: boolean; partner?: string | null }>('/legacy/import', 'POST', { code });
+    if (res.imported) {
+      $('lobby-error').textContent = res.partner
+        ? `Tu partida con ${res.partner} de la versión anterior se ha conservado.`
+        : 'Tu partida de la versión anterior se ha conservado.';
+    }
+    localStorage.removeItem('mint.lastRoom');
+  } catch { /* se reintenta la próxima vez */ }
+}
+
+importLegacy().finally(loadSaves);
+};
+/**
+ * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida
+ * se pasa al sistema actual en el servidor (nada se pierde) y después se olvida el código antiguo.
+ */
+async function importLegacy() {
+  const raw = localStorage.getItem('mint.lastRoom');
+  if (!raw) return;
+  try {
+    const { code } = JSON.parse(raw) as { code?: string };
+    const res = await api<{ imported: boolean; partner?: string | null }>('/legacy/import', 'POST', { code });
+    if (res.imported) {
+      $('lobby-error').textContent = res.partner
+        ? `Tu partida con ${res.partner} de la versión anterior se ha conservado.`
+        : 'Tu partida de la versión anterior se ha conservado.';
+    }
+    localStorage.removeItem('mint.lastRoom');
+  } catch { /* se reintenta la próxima vez */ }
+}
+
+importLegacy().finally(loadSaves);

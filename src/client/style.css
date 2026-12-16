@@ -15,3 +15,14 @@ button { flex: 1; padding: 10px; font-size: 15px; border: 0; border-radius: 6px;
 button:hover { background: #8ff3c6; }
 #lobby-error { color: #ff8a8a; min-height: 1em; }
 .help { font-size: 13px; opacity: .7; }
+#saves h2 { font-size: 16px; margin: 18px 0 6px; }
+#save-list { list-style: none; padding: 0; margin: 0; }
+#save-list li { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#save-list li span { flex: 2; font-size: 14px; }
+#save-list li button { flex: 1; }
+.muted { opacity: .6; font-size: 14px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; }
+input#my-key, input#other-key { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #2f6b58; background: #0d1f19; color: #fff; font-family: monospace; font-size: 12px; }
+#waiting { margin-top: 12px; padding: 12px; border: 1px dashed #5ee6a8; border-radius: 8px; text-align: center; }
+#room-code { font-size: 40px; letter-spacing: 8px; font-weight: 800; color: #5ee6a8; margin: 4px 0; font-family: monospace; }

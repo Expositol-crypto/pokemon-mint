@@ -1,0 +1,9 @@
+{
+  "saveVersion": 1,
+  "mode": "solo",
+  "createdAt": 1797400000000,
+  "players": [
+    { "id": "aaaaaaaa-0000-4000-8000-000000000001", "name": "Juan", "starter": "starter.agua", "color": 14698331, "x": 5, "y": 16, "dir": "left", "map": "map.pueblo-barajas" }
+  ],
+  "flags": {}
+}

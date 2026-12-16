@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 1;
+export const PROTOCOL_VERSION = 3;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -39,8 +39,12 @@ export interface BattleView {
   winner: 'players' | 'wild' | 'fled' | null;
 }
 
+/** Una partida en la lista del jugador. room es el id de la partida (una por pareja o una en solitario). */
+export interface RoomSummary { room: string; mode: RoomMode; players: string[]; partner: string | null; lastPlayed: number; savedAt: number }
+
 export type ClientMsg =
-  | { t: 'hello'; v: number; playerId: string; name: string; starter: string; mode: RoomMode }
+  // playerId es la clave secreta del jugador ("código de jugador"); el servidor nunca la reenvía.
+  | { t: 'hello'; v: number; playerId: string; name: string; starter: string }
   | { t: 'move'; x: number; y: number; dir: Dir }
   | { t: 'grass'; x: number; y: number }
   | { t: 'choice'; slot: number; move: number; target?: number }
@@ -48,10 +52,11 @@ export type ClientMsg =
   | { t: 'ping' };
 
 export type ServerMsg =
-  | { t: 'welcome'; you: string; mode: RoomMode; players: PlayerInfo[]; battle: BattleView | null; paused: boolean; contentVersion: number }
+  | { t: 'welcome'; you: string; mode: RoomMode; players: PlayerInfo[]; battle: BattleView | null; paused: boolean; contentVersion: number; savedAt: number }
+  | { t: 'saved'; at: number; reason: 'auto' | 'battle' }
   | { t: 'players'; players: PlayerInfo[]; paused: boolean }
   | { t: 'moved'; id: string; x: number; y: number; dir: Dir }
   | { t: 'battleStart'; battle: BattleView; at: { x: number; y: number }; by: string; log: string[] }
   | { t: 'battle'; battle: BattleView; log: string[] }
-  | { t: 'error'; code: 'full' | 'version' | 'bad'; message: string }
+  | { t: 'error'; code: 'full' | 'version' | 'bad' | 'notmember'; message: string }
   | { t: 'pong' };

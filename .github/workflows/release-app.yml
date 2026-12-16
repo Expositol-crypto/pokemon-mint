@@ -1,0 +1,42 @@
+# Publica el instalador de Windows en GitHub Releases cada vez que cambia el juego en main.
+# Gratis: el repositorio es público, así que GitHub Actions no tiene límite de minutos.
+name: Publicar app de Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'src-tauri/**', 'content/**', 'index.html', 'package.json', '.env.app']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-app
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: app-v__VERSION__-${{ github.run_number }}
+          releaseName: 'Pokémon Mint para Windows (versión ${{ github.run_number }})'
+          releaseBody: |
+            Descarga el archivo `.exe`, ábrelo e instala. Windows puede avisar de que la app no está firmada (firmarla cuesta dinero): pulsa "Más información" y "Ejecutar de todas formas".
+            Usa las mismas partidas en la nube que la web. Para seguir una partida de la web, copia tu código de jugador desde la web y pégalo en la app.
+          releaseDraft: false
+          prerelease: false

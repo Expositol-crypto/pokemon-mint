@@ -4,16 +4,27 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 
 - Un mapa de prueba (Pueblo Barajas) con movimiento por casillas.
 - Combates dobles 2 contra 2 contra Pokémon salvajes en la hierba alta, con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)).
-- Salas cooperativas de 2 jugadores en Cloudflare (un Durable Object por partida): os veis moveros en tiempo real, el compañero se teletransporta al combate y cada uno elige solo por su Pokémon. Si uno se desconecta, la partida se pausa.
+- Cooperativo de 2 jugadores en Cloudflare: el creador recibe un **código de sala de 6 dígitos** y su compañero entra con él. Os veis moveros en tiempo real, el compañero se teletransporta al combate y cada uno elige solo por su Pokémon. Si uno se desconecta, la partida se pausa.
+- **Una partida por pareja**: si vuelves a jugar con la misma persona (con cualquier código nuevo), seguís desde vuestro último guardado; con otra persona, es otra partida.
+- **Autoguardado** cada 5 minutos y al terminar cada combate. Si todos salen, la partida vuelve al último punto de guardado.
 
 ## Cómo jugar
 
 1. Abre la web del juego.
 2. Escribe tu nombre y elige inicial (Snivy, Tepig u Oshawott).
 3. **Jugar solo**: controlas a tu inicial y a un Lillipup compañero.
-   **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el enlace o el código de 6 letras que aparece arriba. Tu amigo pulsa *Unirse*.
+   **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el código de 6 dígitos. Tu amigo lo escribe y pulsa *Unirse*.
 4. Muévete con las flechas o WASD (Mayús para correr). Entra en la hierba alta para encontrar Pokémon salvajes.
-5. *Continuar partida* vuelve a la última sala desde el mismo navegador.
+5. *Tus partidas en la nube* lista tus partidas: la de solitario y una por cada compañero con el que hayas jugado.
+
+## App de Windows y guardado en la nube
+
+- **Descarga**: la última versión está en [Releases](https://github.com/Expositol-crypto/pokemon-mint/releases/latest). Descarga el `.exe` y ejecútalo. Windows avisa de que no está firmada (firmarla cuesta dinero): *Más información → Ejecutar de todas formas*.
+- La app es el mismo juego empaquetado con [Tauri](https://tauri.app) y se conecta al mismo servidor que la web, así que podéis jugar juntos aunque uno use la app y otro el navegador.
+- **Guardado en la nube sin registro**: cada jugador tiene un *código de jugador* secreto. Las partidas se guardan en Cloudflare con ese código. Para seguir en otro dispositivo, copia el código en *Código de jugador* y pégalo en el otro. Los demás jugadores nunca ven tu código, solo un id público derivado de él.
+- Cada cambio del juego en `main` publica sola una versión nueva de la app (`.github/workflows/release-app.yml`).
+
+Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 
 ## Estructura
 
@@ -21,15 +32,17 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 | --- | --- |
 | `content/` | Todo el contenido del juego como datos versionados: mapas, encuentros, iniciales, textos en español. Cambiar el juego es editar estos archivos. |
 | `src/client/` | Cliente en TypeScript + [Phaser 4](https://phaser.io). |
-| `src/server/` | Worker de Cloudflare y el Durable Object `Room` (salas, combates, guardado con versión y migraciones). |
+| `src/server/` | Worker de Cloudflare y sus Durable Objects: `Room` (una partida: combates, puntos de guardado, migraciones), `Lobby` (códigos de 6 dígitos) y `PlayerIndex` (lista de partidas de cada jugador). |
 | `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
+| `src-tauri/` | App de escritorio (Tauri). Usa el servidor indicado en `.env.app`. |
 | `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
 | `test/` | Pruebas del motor de combate. |
 
 ### Reglas para no romper partidas
 
 - Cada cosa tiene un id fijo (`map.pueblo-barajas`, `starter.planta`). El nombre visible se puede cambiar; el id, nunca.
-- Si cambias el formato del guardado, sube `saveVersion` en `content/game.json` y añade la migración en `src/server/save.ts`.
+- **Las partidas nunca se pierden con una actualización.** Si cambias el formato del guardado: sube `saveVersion` en `content/game.json`, añade la migración en `src/server/save.ts` y añade una partida de ejemplo de la nueva versión en `test/fixtures/saves/`. La CI comprueba que todas las partidas de ejemplo de todas las versiones se siguen cargando; si falta una migración, falla.
+- Las partidas de la versión 1 (salas por código) se pasan solas al sistema actual la primera vez que el jugador abre el juego en el mismo navegador: se conservan posición, nombre e inicial.
 - Si cambias los mensajes entre cliente y servidor, sube `PROTOCOL_VERSION` en `src/shared/protocol.ts`: los clientes viejos verán "recarga la página".
 
 ## Desarrollo local

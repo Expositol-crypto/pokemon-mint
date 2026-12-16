@@ -5,6 +5,9 @@
   "name": "pokemon-mint",
   "main": "src/server/index.ts",
   "compatibility_date": "2026-12-01",
+  // El juego se publica en pokemon-mint.<cuenta>.workers.dev y cada PR tiene su URL de preview.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS",
@@ -12,9 +15,27 @@
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "ROOM", "class_name": "Room" }]
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "PLAYER", "class_name": "PlayerIndex" },
+      { "name": "LOBBY", "class_name": "Lobby" }
+    ]
   },
   // El plan gratuito exige Durable Objects con SQLite.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room"] },
+    { "tag": "v2", "new_sqlite_classes": ["PlayerIndex"] },
+    { "tag": "v3", "new_sqlite_classes": ["Lobby"] }
+  ],
+  // Previews de cada PR: Cloudflare crea Durable Objects aislados para cada una.
+  "previews": {
+    "durable_objects": {
+      "bindings": [
+        { "name": "ROOM", "class_name": "Room" },
+        { "name": "PLAYER", "class_name": "PlayerIndex" },
+        { "name": "LOBBY", "class_name": "Lobby" }
+      ]
+    }
+  },
   "observability": { "enabled": true }
 }
