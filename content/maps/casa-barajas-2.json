@@ -1,0 +1,98 @@
+{
+ "id": "map.casa-barajas-2",
+ "name": "Pueblo Barajas",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "legend": {
+  "#": "wall",
+  ".": "floor"
+ },
+ "solid": [
+  "wall"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#......#.....",
+  ".......#.....",
+  ".............",
+  "#........####",
+  "###..########"
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.pueblo-barajas",
+   "tx": 20,
+   "ty": 15
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.pueblo-barajas",
+   "tx": 20,
+   "ty": 15
+  }
+ ],
+ "events": [
+  {
+   "type": "gift",
+   "id": "gift.casa2.mt-excavar",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "De joven fui entrenador, ¿sabes? Ya no la uso... Quédate con esta MT.",
+   "item": "tm.dig",
+   "qty": 1,
+   "after": "Excavar hace que tu Pokémon se esconda bajo tierra un turno y ataque al siguiente."
+  },
+  {
+   "type": "gift",
+   "id": "gift.casa2.mt-pulso-agua",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "¡Me encantan los Pokémon de agua! Toma, llévate esta MT.",
+   "item": "tm.waterpulse",
+   "qty": 1,
+   "after": "Hidropulso a veces confunde al rival. ¡Es mi favorito!"
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 8,
+   "dir": "up",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Si mantienes pulsada la tecla Cancelar (X) mientras andas, ¡corres el doble de rápido!\nY con Q activas el avance rápido."
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "Es un cuadro de la Ruta 1. Se ve muy verde."
+  }
+ ]
+}

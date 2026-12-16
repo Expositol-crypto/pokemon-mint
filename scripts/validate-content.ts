@@ -1,7 +1,10 @@
 // Valida /content antes de publicar: ids que existen en el simulador, mapas bien formados, etc.
 // Lo ejecuta GitHub Actions en cada cambio. Uso: npm run validate
+import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
-import { ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, isSolid } from '../src/shared/content';
+import {
+  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, canReach, isSolid, tileAt, warpAt,
+} from '../src/shared/content';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -22,7 +25,8 @@ for (const map of Object.values(MAPS)) {
   const w = map.rows[0]?.length ?? 0;
   map.rows.forEach((r, y) => { if (r.length !== w) err(`${map.id}: la fila ${y} mide ${r.length} y debería medir ${w}`); });
   for (const ch of new Set(map.rows.join(''))) if (!map.legend[ch]) err(`${map.id}: el carácter "${ch}" no está en la leyenda`);
-  if (!ENCOUNTERS[map.encounters]) err(`${map.id}: la tabla de encuentros "${map.encounters}" no existe`);
+  if (map.interior ? map.encounters !== '' : !ENCOUNTERS[map.encounters]) err(`${map.id}: la tabla de encuentros "${map.encounters}" no existe`);
+  if (map.image && !existsSync(`public/assets/bw/${map.image}.png`)) err(`${map.id}: falta la imagen public/assets/bw/${map.image}.png`);
   for (const o of map.objects ?? []) {
     const def = OBJECT_SPRITES[o.sprite];
     if (!def) { err(`${map.id}: el objeto "${o.sprite}" no existe`); continue; }
@@ -37,22 +41,40 @@ for (const map of Object.values(MAPS)) {
     const to = MAPS[w.to];
     if (!to) { err(`${map.id}: el paso a "${w.to}" lleva a un mapa que no existe`); continue; }
     if (isSolid(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
+    if (warpAt(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega encima de otro paso (${w.tx},${w.ty})`);
+    if (!(to.warps ?? []).some((b) => b.to === map.id)) err(`${map.id}: ${w.to} no tiene un paso de vuelta`);
   }
   const seen = new Set<string>();
   for (const e of map.events ?? []) {
     const at = `${map.id} (${e.x},${e.y})`;
     if (seen.has(`${e.x},${e.y}`)) err(`${at}: dos eventos en la misma casilla`);
     seen.add(`${e.x},${e.y}`);
-    if (e.type === 'item' && !ITEMS[e.item]) err(`${at}: el objeto "${e.item}" no existe en content/items.json`);
+    if ((e.type === 'item' || e.type === 'gift') && !ITEMS[e.item]) err(`${at}: el objeto "${e.item}" no existe en content/items.json`);
+    if ('sprite' in e && e.sprite && !existsSync(`public/assets/bw/${e.sprite}.png`)) err(`${at}: falta el sprite public/assets/bw/${e.sprite}.png`);
     if (e.type === 'trainer') {
       if (!e.team.length) err(`${at}: el entrenador no tiene Pokémon`);
       e.team.forEach((m, i) => { checkMon(`${at} Pokémon ${i}`, m.species, m.moves); if (m.level < 1 || m.level > 100) err(`${at}: nivel no válido`); });
     }
-    if ((e.type === 'heal' || e.type === 'shop' || e.type === 'pc') && map.legend[map.rows[e.y][e.x]] !== 'door') err(`${at}: ${e.type} debe estar en una puerta`);
-    if (e.type !== 'heal' && e.type !== 'shop' && e.type !== 'pc' && isSolid(map, e.x, e.y)) err(`${at}: el evento está sobre una casilla sólida`);
+    // Se tiene que poder hablar con cada persona o cosa desde alguna casilla libre (de frente o por encima de un mostrador).
+    const reachable = (['up', 'down', 'left', 'right'] as const).some((d) => {
+      const [dx, dy] = DIRS[d];
+      for (let i = 1; i <= 3; i++) {
+        const x = e.x - dx * i, y = e.y - dy * i;
+        if (!isSolid(map, x, y) && !map.events?.some((o) => o !== e && o.x === x && o.y === y && o.type !== 'item')) return canReach(map, x, y, e.x, e.y);
+        if (tileAt(map, x, y) !== 'counter') return false;
+      }
+      return false;
+    });
+    if (!reachable && e.type !== 'trainer') err(`${at}: no se puede llegar a hablar con este evento`);
+    if (e.type === 'item' && isSolid(map, e.x, e.y)) err(`${at}: el objeto está sobre una casilla sólida`);
   }
 }
 for (const [id, def] of Object.entries(ITEMS)) {
+  if (def.kind === 'tm') {
+    if (!def.move || !Dex.moves.get(def.move).exists) err(`items.json: la MT "${id}" enseña un movimiento que no existe`);
+    else if (!NAMES.moves[def.move]) err(`items.json: falta el nombre en español de "${def.move}"`);
+    continue;
+  }
   if (!NAMES.items[id]) err(`items.json: falta el nombre en español de "${id}"`);
   if (def.kind === 'evolution' && id !== 'linkingcord' && !Dex.items.get(id).exists) err(`items.json: "${id}" no existe en el motor`);
 }

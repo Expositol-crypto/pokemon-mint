@@ -1,0 +1,89 @@
+{
+ "id": "map.casa-barajas-1",
+ "name": "Pueblo Barajas",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "legend": {
+  "#": "wall",
+  ".": "floor"
+ },
+ "solid": [
+  "wall"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#......#.....",
+  ".......#.....",
+  ".............",
+  "#........####",
+  "###..########"
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.pueblo-barajas",
+   "tx": 7,
+   "ty": 15
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.pueblo-barajas",
+   "tx": 7,
+   "ty": 15
+  }
+ ],
+ "events": [
+  {
+   "type": "gift",
+   "id": "gift.casa1.pociones",
+   "x": 2,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "¿Vas a salir de viaje? Entonces llévate esto, que en la Ruta 1 hay mucho entrenador.",
+   "item": "potion",
+   "qty": 3,
+   "after": "Si un Pokémon se debilita, llévalo al Centro Pokémon. ¡La enfermera lo cura gratis!"
+  },
+  {
+   "type": "gift",
+   "id": "gift.casa1.mt-golpe-aereo",
+   "x": 10,
+   "y": 6,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Mi hermano me regaló esta MT pero mi Pokémon no puede aprenderla! Toma, para ti.",
+   "item": "tm.aerialace",
+   "qty": 1,
+   "after": "Las MT no se gastan: puedes enseñar el movimiento a todos los Pokémon que quieras."
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "Es un cuadro de la Ruta 1. Se ve muy verde."
+  }
+ ]
+}

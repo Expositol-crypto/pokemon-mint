@@ -1,0 +1,121 @@
+{
+ "id": "map.centro-barajas",
+ "name": "Centro Pokémon",
+ "tileSize": 16,
+ "image": "int-centro",
+ "interior": true,
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 6,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "healPoint": {
+  "x": 6,
+  "y": 11
+ },
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "######C######",
+  "....#CCCCC...",
+  ".............",
+  "...........##",
+  ".........C###",
+  ".........C###",
+  ".........C###",
+  ".........C###",
+  "#####...#####"
+ ],
+ "warps": [
+  {
+   "x": 5,
+   "y": 17,
+   "to": "map.pueblo-barajas",
+   "tx": 3,
+   "ty": 7
+  },
+  {
+   "x": 6,
+   "y": 17,
+   "to": "map.pueblo-barajas",
+   "tx": 3,
+   "ty": 7
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "to": "map.pueblo-barajas",
+   "tx": 3,
+   "ty": 7
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 6,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-enfermera",
+   "text": "¡Hola! ¡Bienvenido al Centro Pokémon!\nVamos a curar a tus Pokémon y a rellenar el Pokévial..."
+  },
+  {
+   "type": "pc",
+   "x": 4,
+   "y": 10,
+   "text": "Has encendido el PC.\nSe ha conectado al sistema de almacenamiento de Pokémon."
+  },
+  {
+   "type": "shop",
+   "x": 10,
+   "y": 14,
+   "dir": "left",
+   "sprite": "npc-dependiente",
+   "text": "¡Hola! ¿En qué puedo ayudarte?"
+  },
+  {
+   "type": "npc",
+   "x": 2,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "La enfermera cura a tus Pokémon gratis.\nY si te has hecho con una medalla nueva, ¡mira el tarro de Caramelos Raros del mostrador!"
+  },
+  {
+   "type": "gift",
+   "id": "gift.centro.mt-proteccion",
+   "x": 4,
+   "y": 16,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "¡Hola! Llevo años recorriendo rutas y siempre llevo una MT de sobra.",
+   "item": "tm.protect",
+   "qty": 1,
+   "after": "Protección bloquea casi cualquier ataque durante un turno. ¡Viene genial en los combates dobles!"
+  }
+ ]
+}

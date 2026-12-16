@@ -5,7 +5,7 @@ import { alliesFor, allyResults, startBattle } from '../src/server/battle';
 import { buy, finishBattle, interact, learnMove, spottedBy, toggleBox, useItem, useVial } from '../src/server/game';
 import { createMon, currentHp, gainExp, levelEvolution } from '../src/server/pokemon';
 import { newSave, withV4Fields } from '../src/server/save';
-import { MAPS, levelCap } from '../src/shared/content';
+import { MAPS, STARTING_BAG, levelCap } from '../src/shared/content';
 
 function solo() {
   const save = newSave('solo', ['a']);
@@ -134,4 +134,77 @@ test('Nuzlocke: el Pokémon debilitado cae y la zona queda gastada', () => {
   p.bag.sacredash = 1;
   assert.ok(useItem(save, p, 'sacredash', p.graveyard[0].uid).ok);
   assert.equal(p.team.length, 2);
+});
+
+test('regalos: cada jugador recibe el objeto una vez y después oye otra frase', () => {
+  const { save, p } = solo();
+  p.map = 'map.casa-barajas-1'; p.x = 2; p.y = 5; // debajo de la señora (2,4)
+  const before = p.bag.potion ?? 0;
+  const r1 = interact(save, p, 2, 4)!;
+  assert.ok(r1.changed);
+  assert.equal(p.bag.potion, before + 3);
+  assert.ok(r1.lines.some((l) => /ha recibido 3 × Poción/.test(l)));
+  const r2 = interact(save, p, 2, 4)!;
+  assert.equal(p.bag.potion, before + 3);
+  assert.ok(!r2.changed);
+  assert.match(r2.lines[0], /Centro Pokémon/);
+  // En cooperativo el compañero también puede recibir el suyo.
+  const q = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 2, y: 5, dir: 'up', map: 'map.casa-barajas-1' } as any, false);
+  save.players.push(q);
+  const r3 = interact(save, q, 2, 4)!;
+  assert.ok(r3.changed);
+  assert.equal(q.bag.potion, STARTING_BAG.potion + 3);
+});
+
+test('Centro Pokémon: se habla con la enfermera y el dependiente por encima del mostrador', () => {
+  const { save, p } = solo();
+  p.map = 'map.centro-barajas'; p.x = 6; p.y = 11;
+  p.team[0].hp = 1;
+  const heal = interact(save, p, 6, 8)!;
+  assert.ok(heal.changed);
+  assert.equal(p.lastHeal?.map, 'map.centro-barajas');
+  p.x = 8; p.y = 14;
+  assert.equal(interact(save, p, 10, 14)?.open, 'shop');
+  p.x = 4; p.y = 11;
+  assert.equal(interact(save, p, 4, 10)?.open, 'pc');
+  // Desde lejos o en diagonal, no.
+  p.x = 2; p.y = 11;
+  assert.equal(interact(save, p, 6, 8), null);
+  assert.equal(interact(save, p, 4, 10), null);
+});
+
+test('MT: enseña el movimiento sin gastarse, comprueba si puede aprenderlo y deja elegir cuál olvidar', () => {
+  const { save, p } = solo();
+  const m = p.team[0];
+  p.bag['tm.bulletseed'] = 1;
+  p.bag['tm.waterpulse'] = 1;
+  const species = m.species;
+  const learns = useItem(save, p, 'tm.bulletseed', m.uid);
+  if (m.moves.length <= 4 && learns.ok) assert.ok(m.moves.some((x) => x.id === 'bulletseed'), species);
+  assert.equal(p.bag['tm.bulletseed'], 1, 'la MT no se gasta');
+  // Un Pokémon de fuego no aprende Hidropulso.
+  const fire = createMon('tepig', 10);
+  p.team.push(fire);
+  const no = useItem(save, p, 'tm.waterpulse', fire.uid);
+  assert.equal(no.ok, false);
+  // Con cuatro movimientos hay que elegir cuál olvidar.
+  const full = createMon('oshawott', 20);
+  while (full.moves.length < 4) full.moves.push({ id: ['tackle', 'growl', 'tailwhip', 'watergun'].find((x) => !full.moves.some((y) => y.id === x))!, pp: 10 });
+  p.team.push(full);
+  const ask = useItem(save, p, 'tm.waterpulse', full.uid);
+  assert.equal(ask.ok, false);
+  const ok = useItem(save, p, 'tm.waterpulse', full.uid, 0);
+  assert.ok(ok.ok, ok.lines.join(' '));
+  assert.equal(full.moves[0].id, 'waterpulse');
+  assert.equal(p.bag['tm.waterpulse'], 1);
+});
+
+test('las puertas del pueblo llevan dentro y las salidas devuelven delante de la puerta', () => {
+  const town = MAPS['map.pueblo-barajas'];
+  for (const [door, inside] of [[[3, 6], 'map.centro-barajas'], [[7, 14], 'map.casa-barajas-1'], [[20, 14], 'map.casa-barajas-2']] as const) {
+    const w = town.warps!.find((x) => x.x === door[0] && x.y === door[1]);
+    assert.equal(w?.to, inside);
+    const back = MAPS[inside].warps!.find((x) => x.to === town.id)!;
+    assert.deepEqual([back.tx, back.ty], [door[0], door[1] + 1]);
+  }
 });

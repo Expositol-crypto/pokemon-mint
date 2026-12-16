@@ -35,9 +35,13 @@ export function maxPP(move: string): number {
 }
 
 /** Movimientos que aprende por nivel hasta `level` (el nivel más alto de la generación más reciente). */
-export function levelMoves(species: string, upTo: number): { level: number; move: string }[] {
+function learnsetOf(species: string): Record<string, string[]> {
   const sp = Dex.species.get(species);
-  const ls = Dex.data.Learnsets[sp.id]?.learnset ?? (sp.changesFrom ? Dex.data.Learnsets[Dex.toID(sp.changesFrom)]?.learnset : undefined) ?? {};
+  return Dex.data.Learnsets[sp.id]?.learnset ?? (sp.changesFrom ? Dex.data.Learnsets[Dex.toID(sp.changesFrom)]?.learnset : undefined) ?? {};
+}
+
+export function levelMoves(species: string, upTo: number): { level: number; move: string }[] {
+  const ls = learnsetOf(species);
   const out: { level: number; move: string }[] = [];
   for (const [move, how] of Object.entries(ls)) {
     let best = -1, lvl = 0;
@@ -51,6 +55,12 @@ export function levelMoves(species: string, upTo: number): { level: number; move
 }
 
 /** Los cuatro últimos movimientos que habría aprendido a ese nivel (como un Pokémon salvaje). */
+/** ¿Puede aprender este movimiento con una MT? (de cualquier generación, como en los fangames). */
+export function canLearnByTM(species: string, move: string): boolean {
+  const ls = learnsetOf(species);
+  return (ls[move] ?? []).some((src) => /^\d+M/.test(src));
+}
+
 export function defaultMoves(species: string, level: number): string[] {
   const all = levelMoves(species, level).map((x) => x.move);
   const uniq = [...new Set(all.reverse())].slice(0, 4).reverse();

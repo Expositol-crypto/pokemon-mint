@@ -2,13 +2,13 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
+  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, canReach, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
   speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
 import type { Dir, PlayerState, WorldView } from '../shared/protocol';
 import type { BattleMeta } from './battle';
 import {
-  createMon, currentHp, evolve, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
+  canLearnByTM, createMon, currentHp, evolve, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
   type GrowthEvent, type Mon,
 } from './pokemon';
 import type { RoomSave, SavedPlayer } from './save';
@@ -22,9 +22,11 @@ export function worldView(save: RoomSave): WorldView {
 
 export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
   const cap = levelCap(save.medals);
+  const tms = Object.keys(p.bag).filter((id) => ITEMS[id]?.kind === 'tm' && p.bag[id] > 0);
+  const view = (m: Mon) => ({ ...toView(m, cap), tmOk: tms.filter((id) => tmCompat(m, id) === 'si') });
   return {
-    team: p.team.map((m) => toView(m, cap)),
-    box: p.box.map((m) => toView(m, cap)),
+    team: p.team.map(view),
+    box: p.box.map(view),
     graveyard: p.graveyard.map((m) => toView(m, cap)),
     bag: p.bag,
     money: p.money,
@@ -81,6 +83,7 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   if (!found) return no('Ese Pokémon no está.');
   const m = found.mon;
   const name = nameOf(m);
+  if (def.kind === 'tm') return teachTM(p, m, item, arg);
   if (def.kind === 'sacredash') {
     if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
     m.dead = false;
@@ -137,6 +140,31 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
     default:
       return no('Eso no se puede usar ahora.');
   }
+}
+
+/** Enseña el movimiento de una MT. Las MT no se gastan (como desde Negro/Blanco). `replace`: hueco a olvidar. */
+function teachTM(p: SavedPlayer, m: Mon, item: string, replace?: number): Result {
+  const move = ITEMS[item].move!;
+  const name = nameOf(m);
+  if (m.dead) return no(`${name} ya no puede luchar (Nuzlocke).`);
+  if (!canLearnByTM(m.species, move)) return no(`${name} no puede aprender ${moveName(move)}.`);
+  if (m.moves.some((x) => x.id === move)) return no(`${name} ya conoce ${moveName(move)}.`);
+  if (m.moves.length < 4) {
+    m.moves.push({ id: move, pp: maxPP(move) });
+    return { ok: true, lines: [`¡${name} ha aprendido ${moveName(move)}!`] };
+  }
+  if (replace === undefined || replace < 0 || replace > 3) return no('Elige qué movimiento olvidar.');
+  const old = m.moves[replace].id;
+  m.moves[replace] = { id: move, pp: maxPP(move) };
+  return { ok: true, lines: [`1, 2 y... ¡Puf! ${name} ha olvidado ${moveName(old)}.`, `¡Y ha aprendido ${moveName(move)}!`] };
+}
+
+/** ¿Puede aprender la MT? (para marcarlo en la pantalla del equipo). */
+export function tmCompat(m: Mon, item: string): 'si' | 'no' | 'ya' {
+  const move = ITEMS[item]?.move;
+  if (!move) return 'no';
+  if (m.moves.some((x) => x.id === move)) return 'ya';
+  return canLearnByTM(m.species, move) ? 'si' : 'no';
 }
 
 function consume(p: SavedPlayer, item: string, lines: string[]): Result {
@@ -236,12 +264,22 @@ export interface Interaction { lines: string[]; open?: 'shop' | 'pc'; trainer?: 
 /** Hablar con alguien, leer un cartel, entrar en el Centro o recoger un objeto. */
 export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): Interaction | null {
   const map = MAPS[p.map];
-  if (!map || Math.abs(p.x - x) + Math.abs(p.y - y) !== 1) return null;
+  if (!map || !canReach(map, p.x, p.y, x, y)) return null;
   const e = eventAt(map, x, y);
   if (!e) return null;
   switch (e.type) {
     case 'sign': return { lines: e.text.split('\n') };
-    case 'npc': return { lines: [`${e.name}:`, ...e.text.split('\n')] };
+    case 'npc': return { lines: e.text.split('\n') };
+    case 'gift': {
+      // Cada jugador recibe el regalo una vez (en cooperativo, los dos).
+      const flag = `${e.id}.${p.id}`;
+      if (save.flags[flag]) return { lines: e.after.split('\n') };
+      save.flags[flag] = true;
+      p.bag[e.item] = (p.bag[e.item] ?? 0) + e.qty;
+      const what = `${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}`;
+      const pocket = ITEMS[e.item]?.kind === 'tm' ? 'el bolsillo de MT' : 'la Mochila';
+      return { lines: [...e.text.split('\n'), `¡${p.name} ha recibido ${what}!`, `${p.name} ha guardado ${what} en ${pocket}.`, ...e.after.split('\n')], changed: true };
+    }
     case 'heal':
       healAtCenter(save, p, map);
       return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!', ...[candyJar(save, p)].filter((x): x is string => !!x)], changed: true };
@@ -256,8 +294,8 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
       return { lines: [`¡${who} ${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}!`], changed: true };
     }
     case 'trainer':
-      if (save.flags[e.id]) return { lines: [`${e.name}:`, e.defeat] };
-      return { lines: [`${e.name}:`, e.intro], trainer: e };
+      if (save.flags[e.id]) return { lines: [e.defeat] };
+      return { lines: [e.intro], trainer: e };
   }
 }
 

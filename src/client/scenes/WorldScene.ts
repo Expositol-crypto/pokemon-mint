@@ -1,28 +1,43 @@
 import Phaser from 'phaser';
-import { GAME, MAPS, isBlocked, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { DIRS, GAME, MAPS, isBlocked, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
-import { DIR_ROW, T, characterKey, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
+import { DIR_ROW, S, TS, characterKey, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 import { Controls } from '../ui/controls';
-import { C, Dialog, H, W, label } from '../ui/kit';
+import { C, Dialog, H, W, label, windowBox } from '../ui/kit';
 
-const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+/** Milisegundos por casilla andando y corriendo (como en Essentials). */
+const WALK_MS = 250, RUN_MS = 130;
+/** Un toque corto en otra dirección solo gira al personaje (como en los juegos). */
+const TURN_MS = 110;
+const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
 interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number }
+interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number }
+
+/** Posición en pantalla de los pies de alguien en la casilla (x, y). */
+const px = (x: number) => x * TS + TS / 2;
+const py = (y: number) => (y + 1) * TS;
 
 export class WorldScene extends Phaser.Scene {
   private map!: MapData;
   private avatars = new Map<string, Avatar>();
   private eventObjs = new Map<string, Phaser.GameObjects.GameObject>();
-  private moving = false;
   private controls!: Controls;
   private hud!: Phaser.GameObjects.Text;
-  private banner!: Phaser.GameObjects.Text;
+  private banner!: Phaser.GameObjects.Container;
   private night!: Phaser.GameObjects.Rectangle;
   private dialog!: Dialog;
   private off?: () => void;
   private busyUntil = 0;
+  // movimiento por casillas del jugador local
+  private step: Step | null = null;
+  private parity = false;
+  private locked = false;
+  private heldDir: Dir | null = null;
+  private heldSince = 0;
+  private turnedOnPress = false;
 
   constructor() { super('world'); }
 
@@ -31,9 +46,12 @@ export class WorldScene extends Phaser.Scene {
   create() {
     this.avatars.clear();
     this.eventObjs.clear();
-    this.moving = false;
+    this.step = null;
+    this.locked = false;
+    this.heldDir = null;
     const me = mePlayer();
     this.map = MAPS[me?.map ?? GAME.startMap] ?? MAPS[GAME.startMap];
+    this.cameras.main.setBackgroundColor(this.map.interior ? '#000000' : '#10241e');
     drawMap(this, this.map);
     this.drawEvents();
     this.controls = new Controls(this);
@@ -42,19 +60,20 @@ export class WorldScene extends Phaser.Scene {
     this.time.timeScale = options.gameSpeed;
 
     const cam = this.cameras.main;
-    const mw = this.map.rows[0].length * T, mh = this.map.rows.length * T;
+    const mw = this.map.rows[0].length * TS, mh = this.map.rows.length * TS;
     cam.setBounds(Math.min(0, (mw - W) / 2), Math.min(0, (mh - H) / 2), Math.max(mw, W), Math.max(mh, H));
+    cam.setRoundPixels(true);
+    cam.fadeIn(220, 0, 0, 0);
 
     this.night = this.add.rectangle(0, 0, W, H, 0x000000, 0).setOrigin(0).setScrollFactor(0).setDepth(99990);
-    this.hud = label(this, 4, 2, '', 10, '#fff', { backgroundColor: '#0008', padding: { x: 3, y: 2 } }).setScrollFactor(0).setDepth(100000);
-    this.banner = label(this, W / 2, 160, '', 12, '#fff', { backgroundColor: '#000c', padding: { x: 8, y: 6 }, align: 'center' })
-      .setOrigin(0.5).setDepth(100001).setVisible(false).setScrollFactor(0);
-    label(this, W - 4, H - 2, 'Enter: menú · Z: hablar · Q: velocidad', 8, '#ffffffaa').setOrigin(1, 1).setScrollFactor(0).setDepth(100000);
+    this.hud = label(this, 8, 6, '', 16, C.light, { backgroundColor: '#00000088', padding: { x: 6, y: 3 } }).setScrollFactor(0).setDepth(100000);
+    this.banner = this.add.container(0, 0).setScrollFactor(0).setDepth(100001).setVisible(false);
 
     this.syncPlayers(session.players);
     this.updateDayNight();
     this.time.addEvent({ delay: 60000, loop: true, callback: () => this.updateDayNight() });
-    this.showPlaceName();
+    if (!this.map.interior) this.showPlaceName();
+    this.showHelpOnce();
 
     this.off = session.net.on((m) => this.onMsg(m));
     this.events.once('shutdown', () => { this.off?.(); this.dialog.close(); });
@@ -66,6 +85,7 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.timeScale = options.gameSpeed;
     this.time.timeScale = options.gameSpeed;
     if (mePlayer()?.map !== this.map.id) { this.scene.restart(); return; }
+    this.step = null;
     this.syncPlayers(session.players);
     this.refreshEvents();
     this.updateDayNight();
@@ -73,43 +93,54 @@ export class WorldScene extends Phaser.Scene {
 
   private onMsg(m: ServerMsg) {
     switch (m.t) {
-      case 'saved': this.updateHud(); this.toast('Partida guardada', C.accent); break;
+      case 'saved': this.updateHud(); this.toast(m.reason === 'manual' ? 'Partida guardada' : 'Autoguardado'); break;
       case 'players': this.syncPlayers(m.players); break;
       case 'world': this.refreshEvents(); break;
       case 'moved': {
         if (m.id === session.you) {
-          if (m.map !== this.map.id) { this.scene.restart(); return; }
+          if (m.map !== this.map.id) { this.changeMap(); return; }
+          // Corrección del servidor: se coloca donde dice.
           const a = this.avatars.get(m.id);
-          if (a) { a.x = m.x; a.y = m.y; a.sprite.setPosition(m.x * T + T / 2, (m.y + 1) * T); this.moving = false; }
+          this.step = null;
+          if (a) { a.x = m.x; a.y = m.y; a.sprite.setPosition(px(m.x), py(m.y)); this.idle(a, m.dir); }
           return;
         }
         const a = this.avatars.get(m.id);
         const p = session.players.find((x) => x.id === m.id);
-        if (a && p && m.map === this.map.id && a.sprite.visible) this.walk(a, m.x, m.y, m.dir, 150);
+        if (a && p && m.map === this.map.id && a.sprite.visible) this.walkRemote(a, m.x, m.y, m.dir);
         else this.syncPlayers(session.players);
         break;
       }
       case 'dialog':
-        this.dialog.show(m.lines, () => {
-          if (m.open) this.openMenu(m.open);
-        });
+        this.dialog.show(m.lines, () => { if (m.open) this.openMenu(m.open); });
         if (!m.lines.length && m.open) this.openMenu(m.open);
         break;
       case 'battleStart': {
         if (mePlayer()?.map !== this.map.id) { this.scene.restart(); return; }
+        this.step = null;
         this.syncPlayers(session.players);
         const me = this.avatars.get(session.you);
         if (m.battle.kind === 'trainer' && me) {
-          const mark = label(this, me.sprite.x, me.sprite.y - 34, '!', 16, '#ff4040', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(100003);
-          this.time.delayedCall(600, () => { mark.destroy(); this.openBattle(m.log); });
+          const mark = this.add.container(me.sprite.x, me.sprite.y - 70).setDepth(100003);
+          mark.add(windowBox(this, -14, -16, 28, 34));
+          mark.add(label(this, 0, 1, '!', 24, C.bad).setOrigin(0.5));
+          this.time.delayedCall(650, () => { mark.destroy(); this.openBattle(m.log); });
         } else this.openBattle(m.log);
         break;
       }
     }
   }
 
+  /** Al cruzar una puerta o un camino: fundido a negro y se carga el otro mapa. */
+  private changeMap() {
+    this.locked = true;
+    this.cameras.main.fadeOut(160, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart());
+  }
+
   private openBattle(log: string[]) {
     this.dialog.close();
+    this.step = null;
     this.scene.pause();
     this.scene.launch('battle', { log });
   }
@@ -123,21 +154,23 @@ export class WorldScene extends Phaser.Scene {
   private drawEvents() {
     for (const e of this.map.events ?? []) {
       const key = `${e.x},${e.y}`;
-      if (e.type === 'npc' || e.type === 'trainer') {
-        const tex = `bw.${e.sprite}`;
+      const sprite = 'sprite' in e ? e.sprite : undefined;
+      if (sprite) {
+        const tex = `bw.${sprite}`;
         makeCharacterAnims(this, tex);
-        const s = this.add.sprite(e.x * T + T / 2, (e.y + 1) * T, tex, DIR_ROW[e.dir] * 4).setOrigin(0.5, 1).setDepth((e.y + 1) * T + 0.1);
-        if (e.type === 'trainer') s.setTint(e.leader ? 0xb8f0c0 : 0xffd8b0);
+        const dir = ('dir' in e && e.dir) || 'down';
+        const s = this.add.sprite(px(e.x), py(e.y), tex, DIR_ROW[dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(e.y) + 0.1);
         this.eventObjs.set(key, s);
       } else if (e.type === 'sign') {
-        const g = this.add.graphics().setDepth((e.y + 1) * T);
-        g.fillStyle(0x6b4a2b, 1); g.fillRect(e.x * T + 7, e.y * T + 8, 2, 8);
-        g.fillStyle(0xc8a060, 1); g.fillRect(e.x * T + 2, e.y * T + 2, 12, 8);
-        g.lineStyle(1, 0x6b4a2b, 1); g.strokeRect(e.x * T + 2, e.y * T + 2, 12, 8);
+        const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
+        g.fillStyle(0x6b4a2b, 1); g.fillRect(7, 8, 2, 8);
+        g.fillStyle(0xc8a060, 1); g.fillRect(2, 2, 12, 8);
+        g.lineStyle(1, 0x6b4a2b, 1); g.strokeRect(2, 2, 12, 8);
+        if (this.map.interior) g.setVisible(false); // en casa son cuadros de la pared
         this.eventObjs.set(key, g);
       } else if (e.type === 'item') {
-        const g = this.add.graphics().setDepth((e.y + 1) * T);
-        const cx = e.x * T + 8, cy = e.y * T + 9;
+        const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
+        const cx = 8, cy = 9;
         g.fillStyle(0xffffff, 1); g.fillCircle(cx, cy, 5);
         g.fillStyle(0xe03030, 1); g.slice(cx, cy, 5, Math.PI, 0, false); g.fillPath();
         g.lineStyle(1, 0x202020, 1); g.strokeCircle(cx, cy, 5); g.lineBetween(cx - 5, cy, cx + 5, cy);
@@ -155,12 +188,11 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  private eventAhead(): MapEvent | undefined {
+  private eventAhead(): MapEvent | null {
     const me = this.avatars.get(session.you);
     const p = mePlayer();
-    if (!me || !p) return;
-    const [dx, dy] = DELTA[p.dir];
-    return this.map.events?.find((e) => e.x === me.x + dx && e.y === me.y + dy);
+    if (!me || !p) return null;
+    return reachEvent(this.map, me.x, me.y, p.dir);
   }
 
   // ---- jugadores ----
@@ -170,84 +202,201 @@ export class WorldScene extends Phaser.Scene {
       if (!a) {
         const key = characterKey(p.color);
         makeCharacterAnims(this, key);
-        const sprite = this.add.sprite(0, 0, key, DIR_ROW[p.dir] * 4).setOrigin(0.5, 1);
-        const lbl = label(this, 0, 0, p.name, 8, '#fff', { backgroundColor: '#0006' }).setOrigin(0.5, 1).setDepth(99999);
+        const sprite = this.add.sprite(0, 0, key, DIR_ROW[p.dir] * 4).setOrigin(0.5, 1).setScale(S);
+        const lbl = label(this, 0, 0, p.name, 14, C.light, { backgroundColor: '#00000088', padding: { x: 4, y: 1 } }).setOrigin(0.5, 1).setDepth(99999);
         a = { sprite, label: lbl, x: p.x, y: p.y };
         this.avatars.set(p.id, a);
-        if (p.id === session.you) this.cameras.main.startFollow(sprite, true, 1, 1, 0, 8);
+        if (p.id === session.you) this.cameras.main.startFollow(sprite, true, 1, 1, 0, TS / 2);
       }
       const here = p.map === this.map.id;
+      const mine = p.id === session.you;
       a.sprite.setVisible(here);
-      a.label.setVisible(here);
+      // Los nombres solo hacen falta en cooperativo, sobre el compañero.
+      a.label.setVisible(here && !mine && session.mode === 'coop');
+      if (mine && this.step) continue;
       a.x = p.x; a.y = p.y;
       if (!this.tweens.isTweening(a.sprite)) {
-        a.sprite.anims.stop();
-        a.sprite.setPosition(p.x * T + T / 2, (p.y + 1) * T).setFrame(DIR_ROW[p.dir] * 4);
+        a.sprite.setPosition(px(p.x), py(p.y));
+        this.idle(a, p.dir);
       }
       a.sprite.setAlpha(p.online ? 1 : 0.35);
-      this.sortDepth(a, p.id === session.you);
+      this.sortDepth(a, mine);
       a.label.setText(p.online ? p.name : `${p.name} (desconectado)`);
     }
     this.updateHud();
   }
 
+  private idle(a: Avatar, dir: Dir) {
+    a.sprite.anims.stop();
+    a.sprite.setFrame(DIR_ROW[dir] * 4);
+  }
+
   private updateHud() {
     const partner = session.players.find((p) => p.id !== session.you);
-    const mode = session.mode === 'coop' ? `Con ${partner?.name ?? 'tu compañero'}${partner?.online ? '' : ' (esperando)'}` : 'Un jugador';
-    const saved = session.savedAt ? ` · guardado ${new Date(session.savedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}` : '';
-    const speed = options.gameSpeed > 1 ? ` · ×${options.gameSpeed}` : '';
-    const nz = session.world.settings.nuzlocke ? ' · Nuzlocke' : '';
-    this.hud.setText(`${mode}${nz}${saved}${speed}`);
+    const speed = options.gameSpeed > 1 ? `Avance ×${options.gameSpeed}` : '';
+    const coop = session.mode === 'coop' ? `Con ${partner?.name ?? 'tu compañero'}${partner?.online ? '' : ' (esperando)'}` : '';
+    const text = [coop, speed].filter(Boolean).join('  ·  ');
+    this.hud.setText(text).setVisible(!!text);
     const waiting = session.mode === 'coop' && session.paused;
-    this.banner.setVisible(waiting).setText(partner?.name
-      ? `Partida en pausa\nEsperando a ${partner.name}.\nPuedes moverte; los combates esperan.`
-      : 'Esperando a tu compañero...');
+    this.banner.removeAll(true).setVisible(waiting);
+    if (waiting) {
+      this.banner.add(windowBox(this, 56, 120, W - 112, 104));
+      this.banner.add(label(this, W / 2, 172, partner?.name
+        ? `Partida en pausa: esperando a ${partner.name}.\nPuedes moverte; los combates esperan.`
+        : 'Esperando a tu compañero...', 20, C.text, { align: 'center' }).setOrigin(0.5));
+    }
   }
 
-  private toast(text: string, color: string = C.text) {
-    const t = label(this, W - 4, 18, text, 10, color, { backgroundColor: '#000a', padding: { x: 4, y: 2 } }).setOrigin(1, 0).setDepth(100002).setScrollFactor(0);
-    this.tweens.add({ targets: t, alpha: 0, delay: 1500, duration: 600, onComplete: () => t.destroy() });
+  private toast(text: string) {
+    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(100002);
+    const t = label(this, W - 20, 18, text, 18, C.text).setOrigin(1, 0);
+    c.add(windowBox(this, W - t.width - 40, 6, t.width + 34, 40));
+    c.add(t);
+    this.tweens.add({ targets: c, alpha: 0, delay: 1600, duration: 500, onComplete: () => c.destroy() });
   }
 
+  /** Cartel con el nombre del sitio al llegar (como en los juegos). */
   private showPlaceName() {
-    const t = label(this, 8, 24, this.map.name, 12, '#fff', { backgroundColor: '#183a30', padding: { x: 8, y: 4 } }).setScrollFactor(0).setDepth(100002);
-    this.tweens.add({ targets: t, alpha: 0, delay: 1800, duration: 500, onComplete: () => t.destroy() });
+    const c = this.add.container(0, -60).setScrollFactor(0).setDepth(100002);
+    const t = label(this, 24, 14, this.map.name, 22, C.text);
+    c.add(windowBox(this, 6, 4, Math.max(180, t.width + 40), 46));
+    c.add(t);
+    this.tweens.add({ targets: c, y: 0, duration: 250, ease: 'Quad.out' });
+    this.tweens.add({ targets: c, y: -60, delay: 2200, duration: 250, ease: 'Quad.in', onComplete: () => c.destroy() });
   }
 
-  /** Día y noche según la hora real del dispositivo. */
+  private static helpShown = false;
+  private showHelpOnce() {
+    if (WorldScene.helpShown) return;
+    WorldScene.helpShown = true;
+    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(100002);
+    const keys = options.keys;
+    const t = label(this, W / 2, H - 30, `${keys.ok}: hablar  ·  ${keys.back} (mantener): correr  ·  ${keys.menu === 'ENTER' ? 'Enter' : keys.menu}: menú`, 16, C.light).setOrigin(0.5);
+    c.add(this.add.rectangle(W / 2, H - 30, t.width + 24, 30, 0x000000, 0.6));
+    c.add(t);
+    this.tweens.add({ targets: c, alpha: 0, delay: 7000, duration: 800, onComplete: () => c.destroy() });
+  }
+
+  /** Día y noche según la hora real del dispositivo (dentro de las casas, no). */
   private updateDayNight() {
     const h = new Date().getHours();
-    if (!options.dayNight || (h >= 7 && h < 19)) this.night.setFillStyle(0x000000, 0);
+    if (this.map.interior || !options.dayNight || (h >= 7 && h < 19)) this.night.setFillStyle(0x000000, 0);
     else if (h >= 19 && h < 21) this.night.setFillStyle(0xff8030, 0.12);
     else if (h >= 5 && h < 7) this.night.setFillStyle(0x6080ff, 0.12);
     else this.night.setFillStyle(0x101850, 0.38);
   }
 
-  private walk(a: Avatar, x: number, y: number, dir: Dir, ms: number, done?: () => void) {
+  /** El compañero anda con una animación normal (llega su posición por la red). */
+  private walkRemote(a: Avatar, x: number, y: number, dir: Dir) {
     a.x = x; a.y = y;
-    a.sprite.anims.play({ key: `${a.sprite.texture.key}.${dir}`, frameRate: 1000 / ms * 2 }, true);
-    // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
-    this.sortDepth(a, a === this.avatars.get(session.you), Math.max(y, Math.round(a.sprite.y / T) - 1));
+    const far = Math.abs(a.sprite.x - px(x)) + Math.abs(a.sprite.y - py(y)) > TS * 1.5;
+    this.tweens.killTweensOf(a.sprite);
+    if (far) { a.sprite.setPosition(px(x), py(y)); this.idle(a, dir); this.sortDepth(a, false); return; }
+    if (a.sprite.x === px(x) && a.sprite.y === py(y)) { this.idle(a, dir); return; }
+    a.sprite.anims.play({ key: `${a.sprite.texture.key}.${dir}`, frameRate: 8 }, true);
+    this.sortDepth(a, false, Math.max(y, Math.round(a.sprite.y / TS) - 1));
     this.tweens.add({
-      targets: a.sprite, x: x * T + T / 2, y: (y + 1) * T, duration: ms,
+      targets: a.sprite, x: px(x), y: py(y), duration: WALK_MS,
       onComplete: () => {
-        this.sortDepth(a, a === this.avatars.get(session.you));
-        // Si no sigue andando enseguida, se queda quieto mirando hacia donde iba.
-        this.time.delayedCall(40, () => { if (!this.tweens.isTweening(a.sprite)) a.sprite.anims.stop(); if (!a.sprite.anims.isPlaying) a.sprite.setFrame(DIR_ROW[dir] * 4); });
-        done?.();
+        this.sortDepth(a, false);
+        this.time.delayedCall(60, () => { if (!this.tweens.isTweening(a.sprite)) this.idle(a, dir); });
       },
     });
   }
 
   /** Profundidad según la fila: lo que está más abajo en pantalla se pinta delante (árboles, casas...). */
   private sortDepth(a: Avatar, mine: boolean, row = a.y) {
-    a.sprite.setDepth((row + 1) * T + (mine ? 0.5 : 0.25));
+    a.sprite.setDepth(py(row) + (mine ? 0.5 : 0.25));
   }
 
-  update(time: number) {
+  // ---- movimiento por casillas ----
+  private dirDown(): Dir | null {
+    const c = this.controls;
+    // La última dirección pulsada manda si hay dos a la vez.
+    if (this.heldDir && c.isDown(this.heldDir)) return this.heldDir;
+    return c.isDown('up') ? 'up' : c.isDown('down') ? 'down' : c.isDown('left') ? 'left' : c.isDown('right') ? 'right' : null;
+  }
+
+  private running() {
+    return this.controls.isDown('back') || this.input.keyboard!.checkDown(this.input.keyboard!.addKey('SHIFT', false));
+  }
+
+  private face(dir: Dir) {
+    const p = mePlayer()!;
+    const me = this.avatars.get(session.you)!;
+    if (p.dir !== dir) {
+      p.dir = dir;
+      session.net.send({ t: 'move', x: me.x, y: me.y, dir });
+    }
+    me.sprite.setFrame(DIR_ROW[dir] * 4);
+  }
+
+  /** Empieza a andar una casilla. `carry`: tiempo sobrante del paso anterior (para no dar tirones). */
+  private tryStep(dir: Dir, time: number, carry = 0): boolean {
+    const me = this.avatars.get(session.you)!;
+    const p = mePlayer()!;
+    const [dx, dy] = DIRS[dir];
+    const nx = me.x + dx, ny = me.y + dy;
+    if (isBlocked(this.map, nx, ny, session.world.flags)) {
+      this.face(dir);
+      // Andar contra una pared: pasos en el sitio, como en los juegos.
+      me.sprite.setFrame(DIR_ROW[dir] * 4 + (Math.floor(time / 220) % 2 ? 1 : 3));
+      return false;
+    }
+    p.dir = dir; p.x = nx; p.y = ny;
+    session.net.send({ t: 'move', x: nx, y: ny, dir });
+    this.parity = !this.parity;
+    const ms = this.running() ? RUN_MS : WALK_MS;
+    this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms };
+    me.x = nx; me.y = ny;
+    // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
+    this.sortDepth(me, true, Math.max(ny, ny - dy));
+    return true;
+  }
+
+  private advanceStep(delta: number, time: number) {
+    const me = this.avatars.get(session.you)!;
+    const s = this.step!;
+    s.t += (delta * options.gameSpeed) / s.ms;
+    const t = Math.min(1, s.t);
+    me.sprite.setPosition(px(s.fromX + (s.toX - s.fromX) * t), py(s.fromY + (s.toY - s.fromY) * t));
+    me.sprite.setFrame(DIR_ROW[s.dir] * 4 + (t < 0.55 ? (this.parity ? 1 : 3) : 0));
+    if (s.t < 1) return;
+    const carry = (s.t - 1) * s.ms;
+    this.step = null;
+    this.sortDepth(me, true);
+    const { toX: x, toY: y } = s;
+    if (warpAt(this.map, x, y)) {
+      // El servidor manda al otro mapa; mientras, quieto (con un seguro por si no contesta).
+      this.locked = true;
+      this.time.delayedCall(1500, () => { this.locked = false; });
+      return;
+    }
+    if (tileAt(this.map, x, y) === this.map.encounterTile) session.net.send({ t: 'grass', x, y });
+    const dir = this.dirDown();
+    if (dir && !this.dialog.open && this.tryStep(dir, time, carry)) return;
+    me.sprite.setFrame(DIR_ROW[mePlayer()!.dir] * 4);
+  }
+
+  private interactAhead(time: number) {
+    const e = this.eventAhead();
+    if (!e) return;
+    const p = mePlayer()!;
+    // La persona se gira hacia ti al hablarle.
+    const obj = this.eventObjs.get(`${e.x},${e.y}`);
+    if (obj instanceof Phaser.GameObjects.Sprite && e.type !== 'heal' && e.type !== 'shop') obj.setFrame(DIR_ROW[OPPOSITE[p.dir]] * 4);
+    session.net.send({ t: 'interact', x: e.x, y: e.y });
+    this.busyUntil = time + 300;
+  }
+
+  update(time: number, delta: number) {
     this.controls.poll();
-    for (const a of this.avatars.values()) a.label.setPosition(a.sprite.x, a.sprite.y - 30);
-    if (this.dialog.open) { this.dialog.update(this.controls); return; }
+    for (const a of this.avatars.values()) a.label.setPosition(a.sprite.x, a.sprite.y - 66);
+    if (this.dialog.open) {
+      this.dialog.update(this.controls);
+      if (this.step) this.advanceStep(delta, time);
+      return;
+    }
     if (this.controls.pressed('fast')) {
       options.gameSpeed = (options.gameSpeed % 3 + 1) as 1 | 2 | 3;
       saveOptions();
@@ -257,35 +406,26 @@ export class WorldScene extends Phaser.Scene {
       this.updateHud();
     }
     const me = this.avatars.get(session.you);
-    if (!me || this.moving || time < this.busyUntil) return;
+    if (!me || !mePlayer()) return;
+    if (this.step) { this.advanceStep(delta, time); return; }
+    if (this.locked || time < this.busyUntil) return;
     if (this.controls.pressed('menu')) { this.openMenu(); return; }
-    if (this.controls.pressed('ok')) {
-      const e = this.eventAhead();
-      if (e) { session.net.send({ t: 'interact', x: e.x, y: e.y }); this.busyUntil = time + 250; return; }
-    }
-    const c = this.controls;
-    const dir: Dir | null = c.isDown('up') ? 'up' : c.isDown('down') ? 'down' : c.isDown('left') ? 'left' : c.isDown('right') ? 'right' : null;
-    if (!dir) return;
-    const [dx, dy] = DELTA[dir];
-    const nx = me.x + dx, ny = me.y + dy;
-    const p = mePlayer()!;
-    const turned = p.dir !== dir;
-    p.dir = dir;
-    if (isBlocked(this.map, nx, ny, session.world.flags)) {
-      if (!me.sprite.anims.isPlaying) me.sprite.setFrame(DIR_ROW[dir] * 4);
-      // Chocar con una puerta es entrar (Centro, tienda, Caja).
-      if (tileAt(this.map, nx, ny) === 'door' && !turned) { session.net.send({ t: 'interact', x: nx, y: ny }); this.busyUntil = time + 400; }
-      else if (turned) session.net.send({ t: 'move', x: me.x, y: me.y, dir });
+    if (this.controls.pressed('ok')) { this.interactAhead(time); return; }
+
+    const dir = this.dirDown();
+    if (!dir) {
+      if (this.heldDir) me.sprite.setFrame(DIR_ROW[mePlayer()!.dir] * 4);
+      this.heldDir = null;
       return;
     }
-    this.moving = true;
-    p.x = nx; p.y = ny;
-    session.net.send({ t: 'move', x: nx, y: ny, dir });
-    const run = this.input.keyboard!.checkDown(this.input.keyboard!.addKey('SHIFT'));
-    this.walk(me, nx, ny, dir, run ? 90 : 170, () => {
-      this.moving = false;
-      if (warpAt(this.map, nx, ny)) { this.moving = true; this.time.delayedCall(800, () => { this.moving = false; }); return; }
-      if (tileAt(this.map, nx, ny) === this.map.encounterTile) session.net.send({ t: 'grass', x: nx, y: ny });
-    });
+    if (dir !== this.heldDir) {
+      // Nueva pulsación: si mira hacia otro lado, primero solo se gira.
+      this.heldDir = dir;
+      this.heldSince = time;
+      this.turnedOnPress = mePlayer()!.dir !== dir;
+      if (this.turnedOnPress) { this.face(dir); return; }
+    }
+    if (this.turnedOnPress && time - this.heldSince < TURN_MS) return;
+    this.tryStep(dir, time);
   }
 }

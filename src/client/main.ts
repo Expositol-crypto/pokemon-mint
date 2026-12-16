@@ -7,6 +7,7 @@ import { MenuScene } from './scenes/MenuScene';
 import { WorldScene } from './scenes/WorldScene';
 import { loadDex } from './dex';
 import { session } from './session';
+import { FONT_FAMILY, H, W } from './ui/kit';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const KEY = 'mint.playerId';
@@ -65,20 +66,28 @@ function enter(room: string) {
     off();
     $('lobby').style.display = 'none';
     $('game').style.display = 'block';
+    // La letra de los juegos tiene que estar cargada antes de escribir nada en el canvas.
+    void document.fonts.load(`24px ${FONT_FAMILY}`).catch(() => undefined).finally(startGame);
+  });
+  net.connect();
+}
+
+function startGame() {
     game ??= new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'game',
-      width: 480,
-      height: 320,
+      width: W,
+      height: H,
       pixelArt: true,
-      backgroundColor: '#10241e',
+      roundPixels: true,
+      backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       input: { gamepad: true },
       loader: { crossOrigin: 'anonymous' },
       scene: [WorldScene, BattleScene, MenuScene],
     });
-  });
-  net.connect();
+    // Para las pruebas automáticas en el navegador (?debug): estado de la partida a la vista.
+    if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { mint: { session, game } });
 }
 
 /** Mantiene al día el estado compartido entre escenas (equipo, Mochila, posiciones...). */
