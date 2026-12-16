@@ -94,5 +94,15 @@ def dump(name, data):
     print(name, len(data))
 
 dump('species.json', species)
+# Descripción de cada movimiento en español (la de la versión más reciente).
+move_ident = {r['id']: sid(r['identifier']) for r in rows('moves')}
+move_desc = {}
+for r in rows('move_flavor_text'):
+    if r['language_id'] == ES and r['move_id'] in move_ident:
+        k = move_ident[r['move_id']]
+        if k not in move_desc or int(r['version_group_id']) > move_desc[k][0]:
+            move_desc[k] = (int(r['version_group_id']), ' '.join(r['flavor_text'].split()))
+dump('move-desc-es.json', {k: v[1] for k, v in sorted(move_desc.items())})
+
 dump('names-es.json', {'moves': moves, 'abilities': abilities, 'items': items, 'natures': natures, 'types': types})
 dump('experience.json', exp)

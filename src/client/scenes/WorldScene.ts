@@ -385,7 +385,8 @@ export class WorldScene extends Phaser.Scene {
     const t = Math.min(1, s.t);
     // Salto de bordillo: un arco sobre los dos pasos.
     const lift = s.hop !== undefined ? Math.sin(((s.hop + t) / 2) * Math.PI) * TS * 0.6 : 0;
-    me.sprite.setPosition(px(s.fromX + (s.toX - s.fromX) * t), py(s.fromY + (s.toY - s.fromY) * t) - lift);
+    // Posiciones enteras: con la cámara siguiendo al personaje, así no tiembla ningún píxel.
+    me.sprite.setPosition(Math.round(px(s.fromX + (s.toX - s.fromX) * t)), Math.round(py(s.fromY + (s.toY - s.fromY) * t) - lift));
     me.sprite.setFrame(DIR_ROW[s.dir] * 4 + (t < 0.55 ? (this.parity ? 1 : 3) : 0));
     if (s.t < 1) return;
     const carry = (s.t - 1) * s.ms;

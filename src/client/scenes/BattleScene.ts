@@ -15,7 +15,10 @@ import { describeItem } from './MenuScene';
 // tu Pokémon de espaldas abajo a la izquierda con su ficha a la derecha, caja de texto abajo
 // y los menús LUCHAR / MOCHILA / POKÉMON / HUIR en cuadrícula.
 
-interface MonUi { sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Rectangle; barW: number; hpText?: Phaser.GameObjects.Text; box: Phaser.GameObjects.Container; uid: string; maxhp: number }
+interface MonUi {
+  sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Rectangle; barW: number; hpText?: Phaser.GameObjects.Text; box: Phaser.GameObjects.Container; uid: string; maxhp: number;
+  lv: Phaser.GameObjects.Text; exp?: Phaser.GameObjects.Rectangle; expW: number;
+}
 
 const BOX_Y = H - 96; // caja de texto
 const POS = {
@@ -188,7 +191,8 @@ export class BattleScene extends Phaser.Scene {
     box.add(name);
     const sex = mon.gender === 'M' ? '♂' : mon.gender === 'F' ? '♀' : '';
     if (sex) box.add(txt(nx + name.width + 4, 0, sex, 22, mon.gender === 'F' ? '#ff8080' : '#70b8ff'));
-    box.add(txt(w - 14, 2, `Nv${mon.level}`, 18).setOrigin(1, 0));
+    const lv = txt(w - 14, 2, `Nv${mon.level}`, 18).setOrigin(1, 0);
+    box.add(lv);
     // Franja con la barra de PS (con punta de flecha hacia el centro de la pantalla).
     const g = this.add.graphics();
     const y0 = 28, bh = 20;
@@ -222,6 +226,8 @@ export class BattleScene extends Phaser.Scene {
     const bar = this.add.rectangle(barX, y0 + 7, barW, 6, 0x58e070).setOrigin(0);
     box.add(bar);
     let hpText: Phaser.GameObjects.Text | undefined;
+    let exp: Phaser.GameObjects.Rectangle | undefined;
+    const expW = w - 32;
     if (full) {
       hpText = txt(w - 14, y0 + bh + 2, '', 22).setOrigin(1, 0);
       box.add(hpText);
@@ -229,11 +235,12 @@ export class BattleScene extends Phaser.Scene {
       const pv = session.me.team.find((m) => m.uid === mon.uid);
       const ratio = pv?.expNext ? (pv.exp - pv.expLevel) / (pv.expNext - pv.expLevel) : 0;
       box.add(this.add.rectangle(24, y0 + bh + 34, w - 30, 6, 0x303030).setOrigin(0));
-      box.add(this.add.rectangle(25, y0 + bh + 35, (w - 32) * Math.max(0, Math.min(1, ratio)), 4, 0x40a8f8).setOrigin(0));
+      exp = this.add.rectangle(25, y0 + bh + 35, expW * Math.max(0, Math.min(1, ratio)), 4, 0x40a8f8).setOrigin(0);
+      box.add(exp);
     }
     const owner = mon.owner && session.mode === 'coop' ? session.players.find((p) => p.id === mon.owner)?.name : null;
     if (owner && !full) box.add(txt(mine ? 30 : 8, y0 + bh + 2, owner, 14, '#d0d8e8'));
-    const ui: MonUi = { sprite, bar, barW, hpText, box, uid: mon.uid ?? '', maxhp: mon.maxhp };
+    const ui: MonUi = { sprite, bar, barW, hpText, box, uid: mon.uid ?? '', maxhp: mon.maxhp, lv, exp, expW };
     this.setHp(ui, hp, mon.maxhp, false);
     if (hp <= 0) { sprite.setAlpha(0); box.setVisible(false); }
     // Entrada: la ficha se desliza desde el borde.
@@ -262,6 +269,27 @@ export class BattleScene extends Phaser.Scene {
       c.add(g);
     }
     this.partyBalls = c;
+  }
+
+  private allyUi(uid: string): MonUi | undefined {
+    return this.ui[0].find((u) => u && u.uid === uid) ?? undefined;
+  }
+
+  /** Ventana de subida de nivel: cada característica con lo que ha subido, como en los juegos. */
+  private showStatGains(before: number[], after: number[]) {
+    const names = ['PS', 'Ataque', 'Defensa', 'At. Esp.', 'Def. Esp.', 'Velocidad'];
+    const x = W - 214, y = 120;
+    const c = this.add.container(0, 0).setDepth(40);
+    c.add(windowBox(this, x, y, 210, 6 * 26 + 22));
+    names.forEach((n, i) => {
+      c.add(label(this, x + 16, y + 12 + i * 26, n, 19, C.text));
+      c.add(label(this, x + 196, y + 12 + i * 26, `+${after[i] - before[i]}`, 19, C.text).setOrigin(1, 0));
+    });
+    // Primero lo que ha subido y después el total.
+    this.time.delayedCall(1300 / this.speed, () => {
+      c.list.filter((o, j) => j > 0 && j % 2 === 0).forEach((o, i) => (o as Phaser.GameObjects.Text).setText(String(after[i])));
+    });
+    this.time.delayedCall(2600 / this.speed, () => c.destroy());
   }
 
   private setHp(ui: MonUi, hp: number, max: number, animate = true) {
@@ -324,12 +352,31 @@ export class BattleScene extends Phaser.Scene {
         this.tweens.add({ targets: ui.sprite, y: ui.sprite.y + 40, alpha: 0, duration: 400 / this.speed });
         this.time.delayedCall(450 / this.speed, () => ui.box.setVisible(false));
       }
+    } else if (parts[0] === 'mint-exp') {
+      // La barra de experiencia se llena (y se vacía al subir de nivel).
+      const ui = this.allyUi(parts[1]);
+      if (ui?.exp) {
+        ui.exp.width = ui.expW * Number(parts[2]);
+        this.tweens.add({ targets: ui.exp, width: ui.expW * Number(parts[3]), duration: 700 / this.speed });
+        wait = 750;
+      }
+    } else if (parts[0] === 'mint-level') {
+      // Sube de nivel en el propio combate: nivel, PS y la ventana con las características nuevas.
+      const ui = this.allyUi(parts[1]);
+      if (ui) {
+        ui.lv.setText(`Nv${parts[2]}`);
+        ui.maxhp = Number(parts[4]);
+        this.setHp(ui, Number(parts[3]), ui.maxhp);
+        this.tweens.add({ targets: ui.sprite, scaleX: ui.sprite.scaleX * 1.08, scaleY: ui.sprite.scaleY * 1.08, yoyo: true, duration: 150 / this.speed });
+        this.showStatGains(parts[5].split(',').map(Number), parts[6].split(',').map(Number));
+        wait = 200;
+      }
     } else if (parts[0] === '-message' && /¡Ya está! ¡.+ atrapado!/.test(parts[1] ?? '')) {
       // Captura: el Pokémon salvaje desaparece en la Poké Ball.
       for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { this.tweens.add({ targets: ui.sprite, scale: 0, alpha: 0, duration: 300 }); ui.box.setVisible(false); }
     }
     const text = describe(line);
-    if (text) { this.logText.setText(text); wait = text === '...' ? 450 : 1100; }
+    if (text) { this.logText.setText(text); wait = text === '...' ? 450 : /ha subido al nivel/.test(text) ? 2500 : 1100; }
     // Mantener Aceptar acelera los mensajes.
     const fast = this.controls.isDown('ok') ? 3 : 1;
     this.time.delayedCall(wait / this.speed / fast, () => { this.playing = false; this.pump(); });

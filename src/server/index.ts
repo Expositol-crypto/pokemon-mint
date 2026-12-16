@@ -4,7 +4,7 @@ import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
 import {
-  allyResults, alliesFor, deserialize, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
+  allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
   awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trainerTeam,
@@ -440,7 +440,7 @@ export class Room extends DurableObject<Env> {
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
-    const foes = rollEncounter(table, { count: fighters.length >= 2 ? 2 : 1, random: save.settings.randomEncounters, zone: by.map });
+    const foes = rollEncounter(table, { count: fighters.length >= 2 ? 2 : 1, random: true, zone: by.map });
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
   }
@@ -471,8 +471,8 @@ export class Room extends DurableObject<Env> {
   private async afterTurn(battle: ReturnType<typeof deserialize>, meta: BattleMeta, log: string[]) {
     const save = this.live!;
     const fainted = new Set(battle.sides[0].pokemon.filter((p) => p.fainted || p.hp <= 0).map((p) => p.set.name));
-    const exp = awardExp(save, meta, newlyDefeated(battle, meta), fainted);
-    log.push(...exp.map((l) => `|-message|${l}`));
+    const exp = awardExp(save, meta, newlyDefeated(battle, meta), fainted, (uid, level, moves) => growInBattle(battle, uid, level, moves));
+    log.push(...exp);
     const v = view(battle, meta);
     if (v.ended) {
       const end = finishBattle(save, meta, { winner: v.winner as 'players', results: allyResults(battle), foeSpecies: meta.foes.map((f) => f.species) });

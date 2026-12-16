@@ -8,7 +8,7 @@ import {
 import type { Dir, PlayerState, WorldView } from '../shared/protocol';
 import type { BattleMeta } from './battle';
 import {
-  canLearnByTM, createMon, currentHp, evolve, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
+  canLearnByTM, createMon, currentHp, evolve, expRatio, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
   type GrowthEvent, type Mon,
 } from './pokemon';
 import type { RoomSave, SavedPlayer } from './save';
@@ -84,6 +84,7 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   const m = found.mon;
   const name = nameOf(m);
   if (def.kind === 'tm') return teachTM(p, m, item, arg);
+  if (def.kind === 'expshare') return no('Actívalo o desactívalo desde la Mochila.');
   if (def.kind === 'sacredash') {
     if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
     m.dead = false;
@@ -310,27 +311,55 @@ export function trainerTeam(save: RoomSave, t: Trainer, rand = Math.random): Mon
 
 // ---------------------------------------------------------------- experiencia y final de combate
 
-/** Reparte experiencia por rivales derrotados (participantes completos; Repartir Experiencia a la mitad). */
-export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: string; species: string; level: number }[], faintedAllies: Set<string>): string[] {
+/** Lo que awardExp necesita del combate en marcha para subir de nivel dentro de él. */
+export type GrowHook = (uid: string, level: number, moves: { id: string; pp: number }[]) => { hp: number; maxhp: number; before: number[]; after: number[] } | null;
+
+/**
+ * Reparte experiencia por rivales derrotados (participantes completos; Repartir Experiencia a una
+ * parte). Con `grow` (combate en marcha) devuelve líneas del registro: la barra de experiencia se
+ * llena, el Pokémon sube de nivel en el propio combate con sus nuevas características, y las
+ * evoluciones esperan al final del combate como en los juegos.
+ */
+export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: string; species: string; level: number }[], faintedAllies: Set<string>, grow?: GrowHook): string[] {
   const lines: string[] = [];
+  const msg = (t: string) => lines.push(grow ? `|-message|${t}` : t);
   const cap = levelCap(save.medals);
   const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
   for (const d of defeated) {
     const share = new Map<string, number>();
     for (const u of meta.participants[d.uid] ?? []) if (!faintedAllies.has(u)) share.set(u, 1);
+    let shared = false;
     for (const p of involved) {
       if (!p.expShare) continue;
-      for (const m of p.team) if (!share.has(m.uid) && !faintedAllies.has(m.uid) && isAble(m)) share.set(m.uid, PROGRESSION.expShareFraction);
+      for (const m of p.team) if (!share.has(m.uid) && !faintedAllies.has(m.uid) && isAble(m)) { share.set(m.uid, PROGRESSION.expShareFraction); shared = true; }
     }
+    let sharedSaid = false;
     for (const [uid, frac] of share) {
       const found = findMonAnywhere(save, uid);
       if (!found || found.mon.dead) continue;
       const m = found.mon;
+      if (frac < 1 && !sharedSaid && shared) { msg('¡El resto del equipo recibe experiencia gracias al Repartir Experiencia!'); sharedSaid = true; }
       const amount = Math.max(1, Math.floor(expYield(d.species, d.level, m.level, meta.kind === 'trainer') * frac));
+      let ratio = expRatio(m);
       const { gained, events } = gainExp(m, amount, cap);
-      if (gained > 0) lines.push(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
-      else if (frac === 1 && m.level >= cap) lines.push(`${nameOf(m)} está en el tope de nivel (${cap}).`);
-      lines.push(...growthLines(m, events));
+      if (gained > 0) msg(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
+      else if (frac === 1 && m.level >= cap) msg(`${nameOf(m)} está en el tope de nivel (${cap}).`);
+      if (!grow) { lines.push(...growthLines(m, events)); continue; }
+      for (const e of events) {
+        if (e.kind === 'level') {
+          lines.push(`|mint-exp|${uid}|${ratio}|1`);
+          ratio = 0;
+          const g = grow(uid, e.level, m.moves);
+          if (g) lines.push(`|mint-level|${uid}|${e.level}|${g.hp}|${g.maxhp}|${g.before.join(',')}|${g.after.join(',')}`);
+          msg(`¡${nameOf(m)} ha subido al nivel ${e.level}!`);
+        } else if (e.kind === 'evolve') {
+          (meta.after ??= []).push(...growthLines(m, [e]));
+        } else {
+          if (e.kind === 'learn') grow(uid, m.level, m.moves);
+          msg(growthLines(m, [e])[0]);
+        }
+      }
+      if (gained > 0) lines.push(`|mint-exp|${uid}|${ratio}|${expRatio(m)}`);
     }
   }
   return lines;
@@ -344,7 +373,8 @@ export interface EndInfo {
 
 /** Aplica el resultado del combate al guardado. Devuelve los mensajes para mostrar. */
 export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): string[] {
-  const lines: string[] = [];
+  const lines: string[] = [...(meta.after ?? [])];
+  meta.after = [];
   const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
   const caughtBefore = new Map(involved.map((p) => [p.id, new Set(p.caught)]));
 

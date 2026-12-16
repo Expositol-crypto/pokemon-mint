@@ -48,6 +48,32 @@ test('los saltos de la Ruta 1 solo se cruzan hacia abajo', () => {
   assert.ok(canEnter(map, lx, ly, lx, ly + 1));
 });
 
+test('Ruta 1: hay entrenadores que no se pueden esquivar antes del gimnasio', () => {
+  const { save, p } = solo();
+  const map = MAPS['map.ruta-1'];
+  p.map = map.id;
+  const reach = () => {
+    const seen = new Set([`${map.spawn[0].x},${map.spawn[0].y}`]);
+    const q = [[map.spawn[0].x, map.spawn[0].y]];
+    while (q.length) {
+      const [x, y] = q.shift()!;
+      for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+        const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+        if (seen.has(k) || !canEnter(map, x, y, nx, ny, save.flags)) continue;
+        p.x = nx; p.y = ny;
+        if (spottedBy(save, p)) continue; // te ve un entrenador: combate obligatorio
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen.has('14,2');
+  };
+  assert.equal(reach(), false, 'sin combatir no se llega al líder');
+  save.flags['trainer.ruta1.joven'] = true;
+  assert.equal(reach(), false, 'falta el Campista del pasillo norte');
+  save.flags['trainer.ruta1.campista'] = true;
+  assert.equal(reach(), true, 'con los dos obligatorios vencidos se llega');
+});
+
 test('la experiencia se para en el tope de nivel', () => {
   const m = createMon('snivy', 14);
   gainExp(m, 999999, 15);
@@ -123,7 +149,7 @@ test('tienda y Caja', () => {
 test('los entrenadores ven al jugador en su línea de visión', () => {
   const { save, p } = solo();
   p.map = 'map.ruta-1';
-  p.x = 13; p.y = 8;
+  p.x = 14; p.y = 41;
   assert.equal(spottedBy(save, p)?.id, 'trainer.ruta1.joven');
   save.flags['trainer.ruta1.joven'] = true;
   assert.equal(spottedBy(save, p), null);

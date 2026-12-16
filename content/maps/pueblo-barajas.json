@@ -155,6 +155,33 @@
    "sprite": "npc-montanero",
    "name": "Vecino",
    "text": "El Centro Pokémon es el edificio de arriba a la izquierda.\nDentro está la enfermera, la tienda y el PC para tu Caja."
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 17,
+   "dir": "left",
+   "sprite": "npc-abuelo",
+   "name": "Anciano",
+   "text": "Cuentan que en lo más alto de la región duerme un Pokémon que hace brotar la menta de la que toma nombre la isla.\nHace muchos años que nadie lo ve... Ojalá vuelva algún día."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 3,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Últimamente se ven tipos con capas grises rondando la Ruta 1.\nDicen que son del Equipo Niebla y que buscan algo en la región... ¡Ten cuidado!"
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Algún día quiero ser como la Líder Hoja!\nSu gimnasio está al final de la Ruta 1, pero antes hay que ganar a los entrenadores del camino."
   }
  ],
  "encounterRate": 0.09

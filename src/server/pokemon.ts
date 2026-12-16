@@ -177,6 +177,13 @@ export function gainExp(m: Mon, amount: number, cap: number): { gained: number; 
   return { gained: m.exp - before, events };
 }
 
+/** Parte de la barra de experiencia llena (0 a 1) dentro del nivel actual. */
+export function expRatio(m: Mon): number {
+  const g = growthOf(m.species);
+  const lo = expForLevel(g, m.level), hi = expForLevel(g, m.level + 1);
+  return m.level >= 100 || hi <= lo ? 0 : Math.round(Math.max(0, Math.min(1, (m.exp - lo) / (hi - lo))) * 1000) / 1000;
+}
+
 /** Sube un nivel (también lo usa el Caramelo Raro). */
 export function levelUp(m: Mon): GrowthEvent[] {
   const oldMax = maxHp(m);

@@ -65,7 +65,7 @@ export interface EncounterSlot { species: string; weight: number; moves?: string
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
-export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm';
+export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare';
 export interface ItemDef {
   kind: ItemKind; price: number; pocket: 'balls' | 'medicine' | 'items' | 'tms' | 'key';
   mult?: number; hp?: number; cure?: boolean; list?: string[]; fraction?: number; pp?: number; all?: boolean; nature?: string;

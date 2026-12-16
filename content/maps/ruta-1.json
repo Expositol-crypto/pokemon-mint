@@ -54,7 +54,7 @@
   {
    "type": "sign",
    "x": 12,
-   "y": 42,
+   "y": 39,
    "text": "RUTA 1\nPueblo Barajas al sur · Gimnasio provisional al norte."
   },
   {
@@ -98,10 +98,10 @@
   {
    "type": "trainer",
    "id": "trainer.ruta1.joven",
-   "x": 11,
-   "y": 8,
+   "x": 12,
+   "y": 41,
    "dir": "right",
-   "sight": 3,
+   "sight": 2,
    "sprite": "npc-nino",
    "name": "Joven Pablo",
    "intro": "¡Eh! ¡Nuestras miradas se han cruzado! ¡Combate!",
@@ -144,10 +144,10 @@
   {
    "type": "trainer",
    "id": "trainer.ruta1.campista",
-   "x": 21,
-   "y": 33,
+   "x": 13,
+   "y": 6,
    "dir": "right",
-   "sight": 3,
+   "sight": 2,
    "sprite": "npc-chico",
    "name": "Campista Dani",
    "intro": "¡Veamos de qué sois capaces!",
@@ -165,6 +165,29 @@
     {
      "species": "pansage",
      "level": 9
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta1.dominguera",
+   "x": 27,
+   "y": 27,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-senora",
+   "name": "Dominguera Sara",
+   "intro": "¡Qué bonito está el estanque! ¿Un combate para celebrarlo?",
+   "defeat": "Has sido más fuerte que la corriente...",
+   "reward": 260,
+   "team": [
+    {
+     "species": "panpour",
+     "level": 8
+    },
+    {
+     "species": "azurill",
+     "level": 8
     }
    ]
   },
@@ -196,22 +219,40 @@
      "level": 14
     }
    ]
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 12,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Excursionista",
+   "text": "La Profesora Menta me ha pedido que vigile la ruta.\nSe han visto Pokémon que no son de esta isla... Nadie sabe de dónde salen."
+  },
+  {
+   "type": "npc",
+   "x": 4,
+   "y": 24,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Anoche vi una luz extraña cerca del estanque.\nCuando me acerqué solo quedaba niebla. ¿Tendrá algo que ver con el Equipo Niebla?"
   }
  ],
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT...TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT......TTTTTTTTTTTTTT",
-  "TT\"\"\"\"\"\"\"\"\"\"..,,.........F....TT",
-  "TT\"\"\"\"\"\"\"\"\"\"..,,...~~~~~~.....TT",
-  "TT\"\"\"\"\"\"\"\"\"\"..,,...~~~~~~.....TT",
-  "TT\"\"\"\"\"\"\"\"\"\"..,,...~~~~~~.....TT",
-  "TT\"\"\"\"\"\"\"\"\"\"..,,...~~~~~~.....TT",
-  "TT_________...,,............F.TT",
-  "TT............,,..........\"\"\"\"TT",
+  "TTTTTTTTTTTTT.....TTTTTTTTTTTTTT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.......F....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"T.,,TT.~~~~~~.....TT",
+  "TT\"\"\"\"\"\"\"\"\"\"TT,,TT.~~~~~~.....TT",
+  "TT_________.TT,,TT..........F.TT",
+  "TT..........TT,,TT........\"\"\"\"TT",
   "TT.F..........,,TTTTTTTT..\"\"\"\"TT",
   "TT....,,,,,,,,,,TTTTTTTT..\"\"\"\"TT",
-  "TT....,,,,,,,,,,........TTTTTTTT",
+  "TT....,,,,,,,,,,..........TTTTTT",
   "TT....,,................TTTTTTTT",
   "TT\"\"\".,,.\"\"\"\"\".TTTTTT...TTTTTTTT",
   "TT\"\"\".,,.\"\"\"\"\".TTTTTT...TTTTTTTT",
@@ -239,10 +280,10 @@
   "TT..\"\"\"\"\"\"\"\"..........,,\"\"\"\"\"\"TT",
   "TT..F........,,,,,,,,,,,\"\"\"\"\"\"TT",
   "TT...........,,,,,,,,,,,\"\"\"\"\"\"TT",
-  "TTTTTTTTTT...,,...............TT",
-  "TTTTTTTTTT...,,...TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.,,.TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTT............TT",
+  "TTTTTTTTTTTT.,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT"
  ]

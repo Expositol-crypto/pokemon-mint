@@ -27,7 +27,7 @@ function mySettings(): GameSettings {
   const nuzlocke = $<HTMLInputElement>('opt-nuzlocke').checked;
   return {
     nuzlocke,
-    randomEncounters: $<HTMLInputElement>('opt-random').checked,
+    randomEncounters: true, // siempre: puede salir cualquier Pokémon salvaje
     difficulty: $<HTMLSelectElement>('opt-difficulty').value as GameSettings['difficulty'],
     soulLink: nuzlocke && $<HTMLInputElement>('opt-soullink').checked,
   };

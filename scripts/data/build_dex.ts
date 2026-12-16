@@ -14,6 +14,7 @@ const species = JSON.parse(readFileSync('content/data/species.json', 'utf8')) as
   legendary: boolean; mythical: boolean; evolvesFrom: number | null; chain: number; flavor: string;
 }>;
 const names = JSON.parse(readFileSync('content/data/names-es.json', 'utf8')) as Record<string, Record<string, string>>;
+const moveDesc = JSON.parse(readFileSync('content/data/move-desc-es.json', 'utf8')) as Record<string, string>;
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // Líneas que nunca salen en los encuentros aleatorios: pseudolegendarios y ultraentes (con sus preevoluciones).
@@ -68,7 +69,7 @@ for (const [numStr, s] of Object.entries(species)) {
 const moves: Record<string, unknown> = {};
 for (const m of Dex.moves.all()) {
   if (m.isNonstandard && m.isNonstandard !== 'Past') continue;
-  moves[m.id] = { name: names.moves[m.id] ?? m.name, type: m.type, cat: m.category, power: m.basePower, acc: m.accuracy === true ? 0 : m.accuracy, pp: m.pp, target: m.target, desc: m.shortDesc };
+  moves[m.id] = { name: names.moves[m.id] ?? m.name, type: m.type, cat: m.category, power: m.basePower, acc: m.accuracy === true ? 0 : m.accuracy, pp: m.pp, target: m.target, desc: moveDesc[m.id] ?? m.shortDesc };
 }
 
 mkdirSync('public/data', { recursive: true });

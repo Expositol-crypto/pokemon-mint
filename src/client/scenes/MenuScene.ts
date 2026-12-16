@@ -1,5 +1,5 @@
 // Menú de pausa y pantallas al estilo de los Pokémon clásicos (y del Añil, hecho con Essentials):
-// ventana blanca a la derecha con Pokédex, Pokémon, Mochila, Pokévial, Mapa, Caja, Radar, Opciones y Guardar;
+// ventana blanca a la derecha con Pokédex, Pokémon, Mochila, Pokévial, Mapa, Caja, Opciones y Guardar;
 // equipo en paneles azules (dos columnas de tres); Mochila, Tienda, Caja, Pokédex... en ventanas blancas.
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
@@ -13,6 +13,7 @@ import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
 import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
+import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
 import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
@@ -41,6 +42,7 @@ export function describeItem(id: string): string {
     case 'nature': return `Cambia la naturaleza a ${natureName(d.nature!)}.`;
     case 'iv': return d.all ? 'Lleva al máximo todas las características ocultas (IV).' : 'Lleva al máximo una característica oculta (IV).';
     case 'sacredash': return 'Nuzlocke: devuelve a la vida a un Pokémon caído.';
+    case 'expshare': return `Reparte experiencia entre todo el equipo, aunque no luche. Ahora está ${session.me.expShare ? 'ACTIVADO' : 'DESACTIVADO'}.`;
     case 'tm': {
       const mv = dex()?.moves[d.move!];
       const info = mv ? ` ${typeName(mv.type)} · ${mv.cat === 'Status' ? 'Estado' : `Potencia ${mv.power || '—'}`}.` : '';
@@ -127,7 +129,6 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Pokévial', go: () => this.vial() },
       { label: 'Mapa', go: () => this.push(this.mapScreen()) },
       { label: 'Caja', go: () => this.push(this.boxScreen()) },
-      ...(nuz ? [] : [{ label: 'Radar', go: () => this.push(this.radarScreen()) }]),
       { label: 'Opciones', go: () => this.push(this.optionsScreen()) },
       { label: 'Guardar', go: () => session.net.send({ t: 'save' }) },
       { label: 'Salir', go: () => this.close() },
@@ -145,7 +146,7 @@ export class MenuScene extends Phaser.Scene {
     const drawInfo = () => {
       info.removeAll(true);
       const me = session.me, w = session.world;
-      const tags = [w.settings.nuzlocke ? 'Nuzlocke' : '', w.settings.soulLink ? 'Soul Link' : '', w.settings.randomEncounters ? 'Aleatorio' : '',
+      const tags = [w.settings.nuzlocke ? 'Nuzlocke' : '', w.settings.soulLink ? 'Soul Link' : '', 
         w.settings.difficulty !== 'normal' ? (w.settings.difficulty === 'dificil' ? 'Difícil' : 'Experta') : ''].filter(Boolean).join(' · ');
       info.add(windowBox(this, 4, 4, 236, tags ? 176 : 150));
       info.add(label(this, 20, 16, mePlayer()?.name ?? '', 24));
@@ -299,7 +300,7 @@ export class MenuScene extends Phaser.Scene {
   /** Datos de un Pokémon: página 1 información y características, página 2 movimientos. */
   private summaryScreen(start: number): Screen {
     const root = this.add.container(0, 0);
-    let i = start, pageNo = 0;
+    let i = start, pageNo = 0, moveSel = -1;
     const body = this.add.container(0, 0);
     root.add(screenBg(this));
     root.add(body);
@@ -353,27 +354,40 @@ export class MenuScene extends Phaser.Scene {
           body.add(label(this, W - 24, y, String(m.evs[k]), 16, C.dim).setOrigin(1, 0));
         });
       } else {
-        body.add(label(this, x, 16, 'MOVIMIENTOS', 20, C.accent));
-        m.moves.forEach((mv, j) => {
-          const info = dex()?.moves[mv.id];
-          const y = 44 + j * 64;
-          body.add(this.add.rectangle(x, y, W - 20 - x, 58, info ? TYPE_COLORS[info.type] ?? 0x8090a0 : 0x8090a0, 0.25).setOrigin(0).setStrokeStyle(2, info ? TYPE_COLORS[info.type] ?? 0x8090a0 : 0x8090a0));
-          body.add(label(this, x + 8, y + 4, moveName(mv.id), 22));
-          body.add(label(this, W - 28, y + 6, `PP ${mv.pp}/${mv.maxpp}`, 18).setOrigin(1, 0));
-          if (info) body.add(label(this, x + 8, y + 32, `${typeName(info.type)} · ${info.cat === 'Status' ? 'Estado' : info.cat === 'Physical' ? 'Físico' : 'Especial'}${info.power ? ` · Pot. ${info.power}` : ''}${info.acc ? ` · Prec. ${info.acc}` : ''}`, 16, C.dim));
-        });
+        // Movimientos como en los juegos de DS: tarjetas con nombre, tipo y PP.
+        body.add(label(this, x, 14, 'MOVIMIENTOS', 20, C.accent));
+        for (let j = 0; j < 4; j++) body.add(moveCard(this, x - 4, 40 + j * 65, W - 18 - x + 4, 60, m.moves[j] ?? null, { sel: moveSel === j }));
+      }
+      if (pageNo === 1 && moveSel >= 0) {
+        // Datos del movimiento elegido abajo.
+        const mv = m.moves[moveSel];
+        const info = moveInfo(mv?.id);
+        body.add(windowBox(this, 4, 308, W - 8, 72));
+        body.add(catIcon(this, 18, 318, info.d?.cat));
+        body.add(label(this, 70, 318, `${catName(info.d?.cat)} · Potencia ${info.power} · Precisión ${info.acc}`, 16, C.text));
+        body.add(label(this, 18, 342, info.desc, 15, C.dim, { wordWrap: { width: W - 40 } }));
+        return;
       }
       // Abajo: descripción.
       body.add(windowBox(this, 4, 308, W - 8, 72));
       const flavor = m.linked ? 'Soul Link activo: unido al Pokémon de tu compañero de esta zona.' : d?.flavor ?? '';
       body.add(label(this, 20, 318, flavor, 16, C.text, { wordWrap: { width: W - 40 } }));
-      body.add(label(this, W - 16, 360, `◀ ▶ página ${pageNo + 1}/2 · ▲ ▼ Pokémon`, 14, C.dim).setOrigin(1, 0));
+      body.add(label(this, W - 16, 360, pageNo === 1 ? '◀ ▶ página 2/2 · ▲ ▼ Pokémon · Aceptar: ver movimientos' : `◀ ▶ página ${pageNo + 1}/2 · ▲ ▼ Pokémon`, 14, C.dim).setOrigin(1, 0));
     };
     draw();
+    void loadDex().then(() => { if (root.active) draw(); });
     return {
       root, refresh: draw,
       update: (t) => {
         const n = session.me.team.length;
+        if (moveSel >= 0) {
+          const k = session.me.team[i]?.moves.length ?? 0;
+          if (this.controls.repeat('down', t)) { moveSel = (moveSel + 1) % k; draw(); }
+          else if (this.controls.repeat('up', t)) { moveSel = (moveSel - 1 + k) % k; draw(); }
+          else if (this.controls.pressed('back') || this.controls.pressed('ok')) { moveSel = -1; draw(); }
+          return;
+        }
+        if (pageNo === 1 && this.controls.pressed('ok')) { moveSel = 0; draw(); return; }
         if (this.controls.repeat('right', t) || this.controls.repeat('left', t)) { pageNo = 1 - pageNo; draw(); }
         else if (this.controls.repeat('down', t)) { i = (i + 1) % n; draw(); }
         else if (this.controls.repeat('up', t)) { i = (i - 1 + n) % n; draw(); }
@@ -382,35 +396,143 @@ export class MenuScene extends Phaser.Scene {
     };
   }
 
-  /** Recordador de movimientos (gratis, como en el Añil): todos los que aprende por nivel hasta su nivel. */
+  /**
+   * Recordador de movimientos (gratis, como en el Añil), con la pantalla de "¿Qué movimiento quieres
+   * que aprenda?": a la izquierda los movimientos con su tipo y PP; a la derecha categoría, potencia,
+   * precisión y descripción. Después se elige qué movimiento olvidar.
+   */
   private relearnScreen(uid: string): Screen {
     const mon = () => [...session.me.team, ...session.me.box].find((m) => m.uid === uid);
-    const root = this.page(`Recordar movimientos · ${speciesName(mon()?.species ?? '')}`);
-    root.add(windowBox(this, 4, 44, 256, 336));
-    root.add(windowBox(this, 264, 44, W - 268, 336));
-    const info = label(this, 280, 58, '', 18, C.text, { wordWrap: { width: W - 300 }, lineSpacing: 2 });
-    root.add(info);
-    const items = (): ListItem[] => (mon()?.learnable ?? []).map((id) => ({ label: moveName(id) }));
-    const describe = (i: number) => {
-      const id = mon()?.learnable[i];
-      const d = id ? dex()?.moves[id] : undefined;
-      info.setText(id ? `${moveName(id)}\n${d ? `${typeName(d.type)} · ${d.cat === 'Status' ? 'Estado' : d.cat === 'Physical' ? 'Físico' : 'Especial'}\nPotencia ${d.power || '—'}\nPrecisión ${d.acc || '—'}\nPP ${d.pp}\n\n${d.desc}` : ''}` : 'No hay movimientos que recordar ahora.');
+    const root = this.add.container(0, 0);
+    const body = this.add.container(0, 0);
+    let sel = 0, top = 0;
+    const ROWS = 7, rowH = 38;
+    const bg = this.add.graphics();
+    bg.fillGradientStyle(0xf0a8a8, 0xf0a8a8, 0xd87878, 0xd87878, 1); bg.fillRect(0, 0, W, H);
+    bg.fillStyle(0xffffff, 0.12);
+    for (let y = 0; y < H; y += 8) bg.fillRect(0, y, W, 3);
+    root.add([bg, body]);
+    const draw = () => {
+      body.removeAll(true);
+      const m = mon();
+      const list = m?.learnable ?? [];
+      sel = Math.max(0, Math.min(sel, list.length - 1));
+      if (sel < top) top = sel;
+      if (sel >= top + ROWS) top = sel - ROWS + 1;
+      // Izquierda: la lista.
+      body.add(frame(this, 4, 4, 262, 292, 0xf8e0e0, 0x903838, 10));
+      if (!list.length) body.add(label(this, 20, 24, 'No hay movimientos\nque recordar ahora.', 18, C.text, { lineSpacing: 6 }));
+      for (let r = 0; r < ROWS && top + r < list.length; r++) {
+        const id = list[top + r];
+        const d = dex()?.moves[id];
+        const y = 14 + r * rowH;
+        const isSel = top + r === sel;
+        body.add(frame(this, 10, y, 250, rowH - 4, isSel ? 0xf8d850 : 0xfff4f0, isSel ? 0x987018 : 0xd0a0a0, 6, 2));
+        if (d) body.add(typePill(this, 16, y + 7, d.type, 62, 20));
+        body.add(label(this, 84, y + 6, moveName(id), 19, C.text));
+        body.add(label(this, 252, y + 9, d ? `PP ${d.pp}` : '', 15, C.dim).setOrigin(1, 0));
+        const hit = this.add.rectangle(10, y, 250, rowH - 4, 0, 0.001).setOrigin(0).setInteractive();
+        hit.on('pointerdown', () => { if (sel === top + r) pick(); else { sel = top + r; draw(); } });
+        body.add(hit);
+      }
+      if (top > 0) body.add(label(this, 135, -2, '▲', 14, '#903838').setOrigin(0.5, 0));
+      if (top + ROWS < list.length) body.add(label(this, 135, 282, '▼', 14, '#903838').setOrigin(0.5, 0));
+      // Derecha: datos del Pokémon y del movimiento.
+      body.add(frame(this, 270, 4, 238, 292, 0xe8e0f8, 0x504088, 10));
+      if (m) {
+        monIcon(this, 300, 34, m.num, body, 1.1);
+        body.add(label(this, 330, 14, speciesName(m.species), 18, C.text));
+        (dex()?.species[m.species]?.types ?? []).forEach((t, j) => body.add(typePill(this, 330 + j * 62, 38, t, 58, 18)));
+      }
+      const id = list[sel];
+      const info = moveInfo(id);
+      const rowY = (k: number) => 72 + k * 32;
+      [['CATEGORÍA', ''], ['POTENCIA', info.power], ['PRECISIÓN', info.acc]].forEach(([k, v], j) => {
+        body.add(frame(this, 280, rowY(j), 100, 26, 0x7060a8, 0x403070, 5, 2));
+        body.add(label(this, 330, rowY(j) + 4, k, 14, C.light).setOrigin(0.5, 0));
+        if (j === 0) body.add(catIcon(this, 400, rowY(j) + 3, info.d?.cat));
+        else body.add(label(this, 470, rowY(j) + 2, id ? v : '', 19, C.text).setOrigin(1, 0));
+      });
+      body.add(label(this, 282, 172, id ? info.desc : '', 16, C.text, { wordWrap: { width: 214 }, lineSpacing: 2 }));
+      // Abajo: la pregunta.
+      body.add(frame(this, 4, 302, W - 8, 78, 0x283040, 0x8898b8, 8, 3));
+      body.add(label(this, 20, 314, m ? `¿Qué movimiento quieres que recuerde ${speciesName(m.species)}?` : '', 19, C.light, { stroke: '#101010', strokeThickness: 3, wordWrap: { width: W - 40 } }));
+      body.add(label(this, W - 16, 356, 'Aceptar: aprender · Atrás: salir', 14, '#a8b8d8').setOrigin(1, 0));
     };
-    const list = new ListMenu(this, { x: 16, y: 58, w: 232, rows: 10, rowH: 31, size: 20 }, items(), {
-      move: describe, back: () => this.pop(),
-      pick: (i) => {
-        const m = mon();
-        const id = m?.learnable[i];
-        if (!m || !id) return;
-        if (m.moves.length < 4) { session.net.send({ t: 'learn', uid, move: id, replace: -1 }); return; }
-        this.push(this.choiceScreen(`¿Qué movimiento olvida para aprender ${moveName(id)}?`,
-          m.moves.map((mv, j) => [moveName(mv.id), () => session.net.send({ t: 'learn', uid, move: id, replace: j })] as [string, () => void])));
+    const pick = () => {
+      const m = mon();
+      const id = m?.learnable[sel];
+      if (!m || !id) return;
+      if (m.moves.length < 4) { session.net.send({ t: 'learn', uid, move: id, replace: -1 }); return; }
+      this.push(this.forgetScreen(uid, id, (j) => session.net.send({ t: 'learn', uid, move: id, replace: j })));
+    };
+    draw();
+    void loadDex().then(() => { if (root.active) draw(); });
+    return {
+      root, refresh: draw,
+      update: (t) => {
+        const n = mon()?.learnable.length ?? 0;
+        if (this.controls.repeat('down', t) && n) { sel = (sel + 1) % n; draw(); }
+        else if (this.controls.repeat('up', t) && n) { sel = (sel - 1 + n) % n; draw(); }
+        else if (this.controls.pressed('ok')) pick();
+        else if (this.controls.pressed('back')) this.pop();
       },
-    });
-    root.add(list.container);
-    describe(0);
-    void loadDex().then(() => { list.setItems(items()); describe(list.index); });
-    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); describe(list.index); } };
+    };
+  }
+
+  /**
+   * "¿Qué movimiento debería olvidar?": el Pokémon a la izquierda, sus cuatro movimientos y el nuevo
+   * en tarjetas a la derecha, y abajo los datos del que está señalado (Recordador y MT).
+   */
+  private forgetScreen(uid: string, newMove: string, onForget: (j: number) => void): Screen {
+    const mon = () => [...session.me.team, ...session.me.box].find((m) => m.uid === uid);
+    const root = this.add.container(0, 0);
+    root.add(screenBg(this));
+    const body = this.add.container(0, 0);
+    root.add(body);
+    let sel = 0;
+    const m0 = mon();
+    const sprite = this.add.sprite(108, 250, '__DEFAULT').setOrigin(0.5, 1).setScale(1.4).setVisible(false);
+    if (m0) {
+      const key = spriteKey(m0.num, false, m0.shiny);
+      void loadBattleSprite(this, key, m0.num, false, m0.shiny).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
+    }
+    const draw = () => {
+      body.removeAll(true);
+      const m = mon();
+      if (!m) return;
+      body.add(frame(this, 4, 4, 204, 268, 0xf8f0d8, 0x484848, 10));
+      body.add(label(this, 16, 12, speciesName(m.species), 22, C.text));
+      body.add(label(this, 196, 12, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
+      body.add(label(this, 16, 40, `Nv. ${m.level}`, 19, C.dim));
+      const moves = [...m.moves.map((mv) => ({ ...mv })), { id: newMove, pp: dex()?.moves[newMove]?.pp ?? 0, maxpp: dex()?.moves[newMove]?.pp ?? 0 }];
+      const last = moves.length - 1;
+      moves.forEach((mv, j) => body.add(moveCard(this, 214, 4 + j * 54 + (j === last ? 8 : 0), W - 218, 50, mv, { sel: sel === j, tag: j === last ? 'NUEVO' : undefined })));
+      const info = moveInfo(moves[sel]?.id);
+      body.add(frame(this, 4, 284, W - 8, 96, 0xf8f8f8, 0x5a6b8c, 8, 3));
+      body.add(catIcon(this, 16, 294, info.d?.cat));
+      body.add(label(this, 68, 294, `${catName(info.d?.cat)} · Potencia ${info.power} · Precisión ${info.acc}`, 16, C.text));
+      body.add(label(this, 16, 318, info.desc, 15, C.dim, { wordWrap: { width: W - 40 } }));
+      body.add(label(this, W - 16, 360, sel === last ? `Aceptar: no aprender ${moveName(newMove)}` : `Aceptar: olvidar ${moveName(moves[sel].id)}`, 14, C.accent).setOrigin(1, 0));
+      body.add(label(this, 16, 66, '¿Qué movimiento\ndebería olvidar?', 16, C.accent, { lineSpacing: 2 }));
+    };
+    draw();
+    root.add(sprite);
+    void loadDex().then(() => { if (root.active) draw(); });
+    return {
+      root, refresh: draw,
+      update: (t) => {
+        const n = (mon()?.moves.length ?? 0) + 1;
+        if (this.controls.repeat('down', t)) { sel = (sel + 1) % n; draw(); }
+        else if (this.controls.repeat('up', t)) { sel = (sel - 1 + n) % n; draw(); }
+        else if (this.controls.pressed('back')) this.pop();
+        else if (this.controls.pressed('ok')) {
+          if (sel === (mon()?.moves.length ?? 0)) { this.pop(); return; }
+          this.pop();
+          onForget(sel);
+        }
+      },
+    };
   }
 
   // ------------------------------------------------------------------ Mochila
@@ -469,6 +591,11 @@ export class MenuScene extends Phaser.Scene {
   private useFromBag(id: string) {
     const def = ITEMS[id];
     if (def.kind === 'ball') return this.say(['Las Poké Balls se usan en combate contra Pokémon salvajes.']);
+    if (def.kind === 'expshare') {
+      const on = !session.me.expShare;
+      session.net.send({ t: 'setting', expShare: on });
+      return this.say([on ? 'Has activado el Repartir Experiencia. Todo el equipo ganará experiencia.' : 'Has desactivado el Repartir Experiencia.']);
+    }
     if (def.kind === 'sacredash') {
       if (!session.me.graveyard.length) return this.say(['No hay ningún Pokémon caído.']);
       return this.push(this.partyScreen({ title: '¿A quién devolver la vida?', graveyard: true, onPick: (m) => session.net.send({ t: 'useItem', item: id, uid: m.uid }) }));
@@ -483,9 +610,8 @@ export class MenuScene extends Phaser.Scene {
             return this.say([known ? `${speciesName(m.species)} ya conoce ${moveName(move)}.` : `${speciesName(m.species)} no puede aprender ${moveName(move)}.`]);
           }
           if (m.moves.length < 4) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
+          this.push(this.forgetScreen(m.uid, move, (j) => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })));
           this.say([`${speciesName(m.species)} quiere aprender ${moveName(move)}, pero ya conoce cuatro movimientos.`]);
-          this.push(this.choiceScreen(`¿Qué movimiento debería olvidar ${speciesName(m.species)}?`,
-            m.moves.map((mv, j) => [moveName(mv.id), () => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })] as [string, () => void])));
         },
       }));
     }
@@ -561,35 +687,167 @@ export class MenuScene extends Phaser.Scene {
   }
 
   // ------------------------------------------------------------------ Caja
+  /**
+   * Caja como en los juegos de GBA: a la izquierda el Pokémon señalado (nombre, imagen, nivel,
+   * tipos y habilidad); a la derecha la caja con su fondo y 30 huecos, y abajo EQUIPO PKMN y SALIR.
+   */
   private boxScreen(): Screen {
-    const root = this.page('Sistema de almacenamiento');
-    root.add(windowBox(this, 4, 44, 250, 292));
-    root.add(windowBox(this, 258, 44, 250, 292));
-    root.add(label(this, 22, 56, 'EQUIPO', 18, C.accent));
-    root.add(label(this, 276, 56, 'CAJA', 18, C.accent));
-    root.add(windowBox(this, 4, 340, W - 8, 40));
-    root.add(label(this, 20, 350, 'Aceptar: mover · ◀ ▶ cambiar de lado' + (session.world.settings.nuzlocke ? ' · C: cementerio' : ''), 16, C.dim));
-    let side = 0;
-    const row = (m: PokemonView): ListItem => ({ label: `${speciesName(m.species)}${m.shiny ? '★' : ''}`, right: `Nv.${m.level}`, color: m.hp <= 0 ? C.bad : undefined });
-    const lists = [
-      new ListMenu(this, { x: 16, y: 80, w: 226, rows: 8, rowH: 31, size: 20 }, session.me.team.map(row), {
-        pick: (i) => { const m = session.me.team[i]; if (m) session.net.send({ t: 'box', uid: m.uid }); }, back: () => this.pop(),
-      }),
-      new ListMenu(this, { x: 270, y: 80, w: 226, rows: 8, rowH: 31, size: 20 }, session.me.box.map(row), {
-        pick: (i) => { const m = session.me.box[i]; if (m) session.net.send({ t: 'box', uid: m.uid }); }, back: () => this.pop(),
-      }),
-    ];
-    root.add(lists.map((l) => l.container));
-    const dim = () => lists.forEach((l, i) => l.container.setAlpha(i === side ? 1 : 0.45));
-    dim();
+    const root = this.add.container(0, 0);
+    const PER = 30, COLS = 6, BOXES = 8;
+    const gx = 166, gy = 56, cw = 56, ch = 46;
+    let boxNo = 0, cur = 0; // cur: 0-29 huecos, -1 cabecera, 30 EQUIPO, 31 SALIR
+    let teamMode = false, teamCur = 0;
+    const bg = this.add.graphics();
+    bg.fillStyle(0x3068c0, 1); bg.fillRect(0, 0, W, H);
+    bg.lineStyle(10, 0x3874d0, 1);
+    for (let k = -H; k < W; k += 28) bg.lineBetween(k, H, k + H, 0);
+    root.add(bg);
+    const body = this.add.container(0, 0);
+    root.add(body);
+    const sprite = this.add.sprite(80, 206, '__DEFAULT').setOrigin(0.5, 1).setScale(1.2).setVisible(false);
+    let spriteFor = '';
+    const showMon = (m: PokemonView | undefined) => {
+      body.add(frame(this, 4, 4, 152, 36, 0xf8f0d8, 0x484848, 8));
+      body.add(frame(this, 4, 44, 152, 178, 0xf8f0d8, 0x484848, 8));
+      body.add(frame(this, 4, 226, 152, 154, 0xf8f0d8, 0x484848, 8));
+      if (!m) { sprite.setVisible(false); spriteFor = ''; return; }
+      body.add(label(this, 14, 10, `${speciesName(m.species)}${m.shiny ? '★' : ''}`, 21, C.text));
+      body.add(label(this, 146, 10, GENDER[m.gender], 21, GENDER_COLOR[m.gender]).setOrigin(1, 0));
+      if (spriteFor !== m.uid) {
+        spriteFor = m.uid;
+        sprite.setVisible(false);
+        const key = spriteKey(m.num, false, m.shiny);
+        void loadBattleSprite(this, key, m.num, false, m.shiny).then((ok) => { if (ok && sprite.active && spriteFor === m.uid) showBattleSprite(sprite, key, options.animatedSprites); });
+      }
+      body.add(label(this, 14, 234, `Nv.${m.level}`, 22, C.text));
+      const types = dex()?.species[m.species]?.types ?? [];
+      types.forEach((t, j) => body.add(typePill(this, 14 + j * 70, 266, t, 66, 22)));
+      body.add(frame(this, 10, 296, 140, 30, 0xfffcf0, 0xb8b0a0, 6, 2));
+      body.add(label(this, 80, 301, abilityName(m.ability), 17, C.text).setOrigin(0.5, 0));
+      body.add(frame(this, 10, 330, 140, 30, 0xfffcf0, 0xb8b0a0, 6, 2));
+      body.add(label(this, 80, 335, m.hp <= 0 ? 'Debilitado' : natureName(m.nature), 17, m.hp <= 0 ? C.bad : C.dim).setOrigin(0.5, 0));
+    };
+    const draw = () => {
+      body.removeAll(true);
+      const box = session.me.box, team = session.me.team;
+      const inBox = (i: number) => box[boxNo * PER + i];
+      const pointed = teamMode ? team[teamCur] : cur >= 0 && cur < PER ? inBox(cur) : undefined;
+      showMon(pointed);
+      // Cabecera: ◀ Caja N ▶
+      body.add(frame(this, 164, 4, 34, 40, 0xf8f8f8, 0x404040, 6));
+      body.add(label(this, 181, 12, '◀', 20, C.text).setOrigin(0.5, 0));
+      body.add(frame(this, 474, 4, 34, 40, 0xf8f8f8, 0x404040, 6));
+      body.add(label(this, 491, 12, '▶', 20, C.text).setOrigin(0.5, 0));
+      body.add(frame(this, 204, 4, 264, 40, cur === -1 && !teamMode ? 0xe8f8c8 : 0xc8e8a0, cur === -1 && !teamMode ? 0xf8c030 : 0x404040, 8, cur === -1 && !teamMode ? 4 : 3));
+      body.add(label(this, 336, 11, `Caja ${boxNo + 1}`, 22, C.text).setOrigin(0.5, 0));
+      // Fondo de la caja y los huecos.
+      body.add(frame(this, 162, 50, 346, 240, 0xe0d098, 0x585038, 10));
+      const deco = this.add.graphics();
+      deco.fillStyle(0xd0c088, 1);
+      for (let k = 0; k < 5; k++) deco.fillCircle(214 + k * 62, 170 + (k % 2 ? 40 : -40), 22);
+      body.add(deco);
+      for (let i = 0; i < PER; i++) {
+        const x = gx + (i % COLS) * cw, y = gy + Math.floor(i / COLS) * ch;
+        const m = inBox(i);
+        if (m) monIcon(this, x + cw / 2, y + ch / 2, m.num, body, 1.1);
+        if (!teamMode && i === cur) {
+          const g = this.add.graphics();
+          g.lineStyle(3, 0xf85838, 1); g.strokeRoundedRect(x + 3, y + 2, cw - 6, ch - 4, 6);
+          g.fillStyle(0xf85838, 1); g.fillTriangle(x + cw / 2 - 7, y - 6, x + cw / 2 + 7, y - 6, x + cw / 2, y + 2);
+          body.add(g);
+        }
+        const hit = this.add.rectangle(x, y, cw, ch, 0, 0.001).setOrigin(0).setInteractive();
+        hit.on('pointerdown', () => { teamMode = false; cur = i; pick(); });
+        body.add(hit);
+      }
+      // Botones de abajo.
+      const btn = (x: number, w: number, text: string, sel: boolean, go: () => void) => {
+        body.add(frame(this, x, 300, w, 44, sel ? 0xfff4c8 : 0xf0f0e8, sel ? 0xf8c030 : 0x404040, 10, sel ? 4 : 3));
+        body.add(label(this, x + w / 2, 311, text, 21, C.text).setOrigin(0.5, 0));
+        const hit = this.add.rectangle(x, 300, w, 44, 0, 0.001).setOrigin(0).setInteractive();
+        hit.on('pointerdown', go);
+        body.add(hit);
+      };
+      btn(164, 196, 'EQUIPO PKMN', !teamMode && cur === PER, () => { cur = PER; pick(); });
+      btn(366, 142, 'SALIR', !teamMode && cur === PER + 1, () => this.pop());
+      body.add(label(this, 336, 352, `${box.length} en la Caja · Aceptar: mover${session.world.settings.nuzlocke ? ' · C: cementerio' : ''}`, 14, C.light).setOrigin(0.5, 0));
+      // El equipo, encima de la caja (como en los juegos).
+      if (teamMode) {
+        body.add(frame(this, 186, 54, 300, 236, 0xa8d0f8, 0x285890, 12));
+        body.add(label(this, 336, 60, 'EQUIPO', 18, '#ffffff', { stroke: '#285890', strokeThickness: 4 }).setOrigin(0.5, 0));
+        for (let j = 0; j < 6; j++) {
+          const x = 198 + (j % 2) * 142, y = 86 + Math.floor(j / 2) * 64;
+          const m = team[j];
+          body.add(frame(this, x, y, 134, 58, j === teamCur ? 0xfff4c8 : 0xf0f8ff, j === teamCur ? 0xf85838 : 0x5080b0, 8, j === teamCur ? 4 : 3));
+          if (m) {
+            monIcon(this, x + 26, y + 29, m.num, body, 1);
+            body.add(label(this, x + 52, y + 6, speciesName(m.species), 16, C.text));
+            body.add(label(this, x + 52, y + 30, `Nv.${m.level}`, 16, C.dim));
+          }
+        }
+      }
+    };
+    const pick = () => {
+      const box = session.me.box, team = session.me.team;
+      if (teamMode) {
+        const m = team[teamCur];
+        if (!m) return;
+        if (team.length <= 1) return this.say(['¡Es tu último Pokémon en el equipo!']);
+        this.push(this.choiceScreen(`${speciesName(m.species)}`, [
+          ['Dejar en la Caja', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
+          ['Datos', () => { this.pop(); this.push(this.summaryScreen(teamCur)); }],
+          ['Cancelar', () => this.pop()],
+        ]));
+        return;
+      }
+      if (cur === PER) { teamMode = true; teamCur = 0; draw(); return; }
+      if (cur === PER + 1) return this.pop();
+      const m = box[boxNo * PER + cur];
+      if (!m) return;
+      if (team.length >= 6) return this.say(['Tu equipo está completo. Deja antes un Pokémon en la Caja.']);
+      this.push(this.choiceScreen(`${speciesName(m.species)} Nv.${m.level}`, [
+        ['Sacar al equipo', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
+        ['Cancelar', () => this.pop()],
+      ]));
+    };
+    draw();
+    root.add(sprite);
+    void loadDex().then(() => { if (root.active) draw(); });
     const cKey = this.input.keyboard!.addKey('C');
     return {
-      root,
-      refresh: () => { lists[0].setItems(session.me.team.map(row)); lists[1].setItems(session.me.box.map(row)); },
+      root, refresh: draw,
       update: (t) => {
-        if (this.controls.pressed('left') || this.controls.pressed('right')) { side = 1 - side; dim(); return; }
+        const c = this.controls;
         if (session.world.settings.nuzlocke && Phaser.Input.Keyboard.JustDown(cKey)) { this.push(this.graveyardScreen()); return; }
-        lists[side].update(this.controls, t);
+        if (teamMode) {
+          let n = teamCur;
+          if (c.repeat('right', t) && n % 2 === 0) n++;
+          else if (c.repeat('left', t) && n % 2 === 1) n--;
+          else if (c.repeat('down', t) && n + 2 < 6) n += 2;
+          else if (c.repeat('up', t) && n - 2 >= 0) n -= 2;
+          else if (c.pressed('ok')) return pick();
+          else if (c.pressed('back')) { teamMode = false; cur = PER; draw(); return; }
+          if (n !== teamCur) { teamCur = n; draw(); }
+          return;
+        }
+        let n = cur;
+        if (c.pressed('back')) return this.pop();
+        if (c.pressed('ok')) return pick();
+        if (cur === -1) {
+          if (c.repeat('left', t)) { boxNo = (boxNo + BOXES - 1) % BOXES; draw(); return; }
+          if (c.repeat('right', t)) { boxNo = (boxNo + 1) % BOXES; draw(); return; }
+          if (c.repeat('down', t)) n = 2;
+        } else if (cur >= PER) {
+          if (c.repeat('left', t) || c.repeat('right', t)) n = cur === PER ? PER + 1 : PER;
+          else if (c.repeat('up', t)) n = cur === PER ? 25 : 28;
+          else if (c.repeat('down', t)) n = -1;
+        } else {
+          if (c.repeat('right', t)) n = cur % COLS === COLS - 1 ? cur - COLS + 1 : cur + 1;
+          else if (c.repeat('left', t)) n = cur % COLS === 0 ? cur + COLS - 1 : cur - 1;
+          else if (c.repeat('down', t)) n = cur + COLS >= PER ? (cur % COLS < 3 ? PER : PER + 1) : cur + COLS;
+          else if (c.repeat('up', t)) n = cur - COLS < 0 ? -1 : cur - COLS;
+        }
+        if (n !== cur) { cur = n; draw(); }
       },
     };
   }
@@ -605,45 +863,140 @@ export class MenuScene extends Phaser.Scene {
   }
 
   // ------------------------------------------------------------------ Mapa y viaje rápido
+  /**
+   * Mapa de la región como en los juegos: la isla sobre el mar, las rutas en naranja y las
+   * ciudades en círculos. Los sitios que aún no existen o no has visitado salen como "???".
+   * Aceptar sobre un sitio visitado: viaje rápido.
+   */
   private mapScreen(): Screen {
-    const root = this.page('Mapa · viaje rápido');
-    root.add(windowBox(this, 4, 44, 280, 336));
-    root.add(windowBox(this, 288, 44, W - 292, 336));
-    const places = Object.values(MAPS).filter((m) => m.flyPoint);
-    const here = MAPS[mePlayer()?.map ?? '']?.interior ? undefined : mePlayer()?.map;
-    const list = new ListMenu(this, { x: 16, y: 58, w: 256, rows: 10, rowH: 31, size: 20 }, places.map((m) => ({
-      label: m.name, right: m.id === here ? 'Aquí' : '', disabled: !session.me.visited.includes(m.id),
-    })), {
-      back: () => this.pop(),
-      pick: (i) => {
-        const m = places[i];
-        if (!session.me.visited.includes(m.id)) return this.say(['Aún no has estado allí.']);
-        if (m.id === here) return;
-        this.push(this.confirmScreen(`¿Viajar a ${m.name}?${session.mode === 'coop' ? ' Tu compañero viajará contigo.' : ''}`, () => { session.net.send({ t: 'travel', map: m.id }); this.close(); }));
+    const root = this.add.container(0, 0);
+    type Node = { x: number; y: number; name: string; map?: string; town: boolean; fly?: boolean };
+    const nodes: Node[] = [
+      { x: 150, y: 286, name: 'Pueblo Barajas', map: 'map.pueblo-barajas', town: true, fly: true },
+      { x: 150, y: 228, name: 'Ruta 1', map: 'map.ruta-1', town: false, fly: true },
+      { x: 150, y: 168, name: 'Gimnasio provisional', map: 'map.ruta-1', town: true },
+      { x: 76, y: 120, name: '???', town: true },
+      { x: 236, y: 104, name: '???', town: true },
+      { x: 330, y: 74, name: '???', town: true },
+      { x: 410, y: 140, name: '???', town: true },
+      { x: 372, y: 236, name: '???', town: true },
+      { x: 262, y: 262, name: '???', town: true },
+      { x: 456, y: 222, name: '???', town: true },
+    ];
+    const roads: [number, number][] = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 9], [6, 7], [7, 8], [8, 0], [4, 8]];
+    // Mar, aguas poco profundas y la isla (con relieve hecho a mano y montañas).
+    const g = this.add.graphics();
+    g.fillStyle(0x183c78, 1); g.fillRect(0, 0, W, H);
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const blob = (grow: number) => {
+      const pts: Phaser.Math.Vector2[] = [];
+      for (let k = 0; k < 64; k++) {
+        const a = (k / 64) * Math.PI * 2;
+        const r = 1 + 0.12 * Math.sin(a * 3 + 1) + 0.08 * Math.sin(a * 5 + 2) + 0.05 * Math.sin(a * 9);
+        pts.push(new Phaser.Math.Vector2(262 + Math.cos(a) * (215 + grow) * r, 176 + Math.sin(a) * (128 + grow) * r));
+      }
+      return pts;
+    };
+    g.fillStyle(0x2858a0, 1); g.fillPoints(blob(34), true);
+    g.fillStyle(0x3874b8, 1); g.fillPoints(blob(16), true);
+    g.fillStyle(0xd8c890, 1); g.fillPoints(blob(4), true);
+    const land = blob(0);
+    g.fillStyle(0x3c7838, 1); g.fillPoints(land, true);
+    const poly = new Phaser.Geom.Polygon(land);
+    for (let k = 0; k < 900; k++) {
+      const x = 40 + rnd() * 450, y = 40 + rnd() * 280;
+      if (!Phaser.Geom.Polygon.Contains(poly, x, y)) continue;
+      g.fillStyle(rnd() < 0.5 ? 0x2c6028 : 0x4c8c44, 1); g.fillRect(Math.floor(x), Math.floor(y), 4, 4);
+    }
+    for (const [mx, my] of [[96, 70], [120, 84], [300, 160], [318, 150], [440, 100]]) {
+      g.fillStyle(0x8c8c98, 1); g.fillTriangle(mx - 18, my + 14, mx + 18, my + 14, mx, my - 16);
+      g.fillStyle(0xe8e8f0, 1); g.fillTriangle(mx - 6, my - 6, mx + 6, my - 6, mx, my - 16);
+    }
+    g.fillStyle(0x3874b8, 1); g.fillEllipse(300, 200, 50, 22); // lago
+    root.add(g);
+    const visited = (n: Node) => !!n.map && session.me.visited.includes(n.map);
+    const here = (() => {
+      const id = mePlayer()?.map ?? '';
+      if (!MAPS[id]?.interior) return id;
+      return Object.values(MAPS).find((m) => !m.interior && m.warps?.some((w) => w.to === id))?.id ?? id;
+    })();
+    // Rutas y ciudades.
+    const roadsG = this.add.graphics();
+    for (const [a, b] of roads) {
+      const on = visited(nodes[a]) && visited(nodes[b]);
+      roadsG.lineStyle(10, 0x6a4010, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
+      roadsG.lineStyle(6, on ? 0xf8b030 : 0xb09060, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
+    }
+    for (const n of nodes) {
+      if (n.town) {
+        roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 14);
+        roadsG.fillStyle(visited(n) ? 0xf8b030 : 0xb09060, 1); roadsG.fillCircle(n.x, n.y, 12);
+        roadsG.fillStyle(visited(n) ? 0x2898c8 : 0x506070, 1); roadsG.fillCircle(n.x, n.y, 7);
+      } else {
+        roadsG.fillStyle(0x184818, 1); roadsG.fillRect(n.x - 7, n.y - 7, 14, 14);
+        roadsG.fillStyle(visited(n) ? 0x40d040 : 0x709070, 1); roadsG.fillRect(n.x - 5, n.y - 5, 10, 10);
+      }
+    }
+    root.add(roadsG);
+    // Dónde estás (parpadea).
+    const at = nodes.find((n) => n.map === here);
+    if (at) {
+      const me = this.add.graphics();
+      me.fillStyle(0xf83838, 1); me.fillCircle(at.x, at.y - 18, 6); me.fillTriangle(at.x - 5, at.y - 15, at.x + 5, at.y - 15, at.x, at.y - 8);
+      root.add(me);
+      this.tweens.add({ targets: me, alpha: 0.2, yoyo: true, repeat: -1, duration: 400 });
+    }
+    // Cursor y barra de abajo.
+    let cur = Math.max(0, nodes.indexOf(at ?? nodes[0]));
+    const cursor = this.add.graphics();
+    const bottom = this.add.container(0, 0);
+    root.add([cursor, bottom]);
+    const draw = () => {
+      const n = nodes[cur];
+      cursor.clear();
+      cursor.lineStyle(3, 0xffffff, 1); cursor.strokeRect(n.x - 18, n.y - 18, 36, 36);
+      cursor.lineStyle(1, 0x000000, 1); cursor.strokeRect(n.x - 20, n.y - 20, 40, 40);
+      bottom.removeAll(true);
+      bottom.add(frame(this, 4, 330, W - 8, 50, 0xf8f8f8, 0x5a6b8c, 8, 3));
+      const name = n.map && !visited(n) ? '???' : n.name;
+      bottom.add(label(this, 18, 336, name, 22, C.text));
+      const canFly = n.fly && visited(n) && n.map !== here;
+      bottom.add(label(this, W - 16, 344, canFly ? 'Aceptar: viajar aquí' : n.map === here ? 'Estás aquí' : '', 16, C.accent).setOrigin(1, 0));
+      bottom.add(label(this, W - 16, 8, 'Región Mint', 18, C.light, { stroke: '#183c78', strokeThickness: 4 }).setOrigin(1, 0));
+    };
+    draw();
+    const move = (dx: number, dy: number) => {
+      const c = nodes[cur];
+      let best = -1, bestD = Infinity;
+      nodes.forEach((n, j) => {
+        const vx = n.x - c.x, vy = n.y - c.y;
+        const along = vx * dx + vy * dy;
+        if (j === cur || along <= 0) return;
+        const d = along + Math.abs(vx * dy - vy * dx) * 2;
+        if (d < bestD) { bestD = d; best = j; }
+      });
+      if (best >= 0) { cur = best; draw(); }
+    };
+    return {
+      root,
+      update: (t) => {
+        const c = this.controls;
+        if (c.repeat('up', t)) move(0, -1);
+        else if (c.repeat('down', t)) move(0, 1);
+        else if (c.repeat('left', t)) move(-1, 0);
+        else if (c.repeat('right', t)) move(1, 0);
+        else if (c.pressed('back')) this.pop();
+        else if (c.pressed('ok')) {
+          const n = nodes[cur];
+          if (!n.map) return this.say(['Aún no se puede llegar hasta allí.']);
+          if (!visited(n)) return this.say(['Aún no has estado allí.']);
+          if (n.map === here || !n.fly || !MAPS[n.map]?.flyPoint) return;
+          const m = MAPS[n.map];
+          this.push(this.confirmScreen(`¿Viajar a ${n.name}?${session.mode === 'coop' ? ' Tu compañero viajará contigo.' : ''}`, () => { session.net.send({ t: 'travel', map: m.id }); this.close(); }));
+        }
       },
-    });
-    root.add(list.container);
-    root.add(label(this, 304, 60, 'Región de prueba', 20, C.accent));
-    root.add(label(this, 304, 96, 'Gimnasio provisional\n        │\n     Ruta 1\n        │\n Pueblo Barajas', 18, C.text, { lineSpacing: 6 }));
-    return { root, update: (t) => list.update(this.controls, t) };
-  }
-
-  // ------------------------------------------------------------------ Radar
-  private radarScreen(): Screen {
-    const map = MAPS[mePlayer()?.map ?? ''];
-    const table = map?.encounters ? ENCOUNTERS[map.encounters] : undefined;
-    const root = this.page(`Radar · ${map?.interior ? 'interior' : map?.name ?? ''}`);
-    root.add(windowBox(this, 4, 44, 300, 336));
-    root.add(windowBox(this, 308, 44, W - 312, 336));
-    const total = table?.slots.reduce((s, x) => s + x.weight, 0) ?? 1;
-    const items: ListItem[] = (table?.slots ?? []).map((s) => {
-      const seen = session.me.seen.includes(s.species), caught = session.me.caught.includes(s.species);
-      return { label: seen ? speciesName(s.species) : '???', right: `${caught ? '● ' : seen ? '○ ' : ''}${Math.round((s.weight / total) * 100)}%` };
-    });
-    root.add(label(this, 324, 60, table ? `Niveles ${table.levels.join('-')}\n\n● capturado\n○ visto\n??? sin ver${session.world.settings.randomEncounters ? '\n\nEncuentros\naleatorios' : ''}` : 'Aquí no hay\nPokémon salvajes.', 18, C.text, { lineSpacing: 4 }));
-    const list = new ListMenu(this, { x: 16, y: 58, w: 276, rows: 10, rowH: 31, size: 20 }, items, { pick: () => {}, back: () => this.pop() });
-    root.add(list.container);
-    return { root, update: (t) => list.update(this.controls, t) };
+    };
   }
 
   // ------------------------------------------------------------------ Pokédex
@@ -729,7 +1082,7 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Tecla Cancelar / correr', right: waitingKey === 'back' ? 'Pulsa...' : options.keys.back },
       { label: 'Tecla Menú', right: waitingKey === 'menu' ? 'Pulsa...' : options.keys.menu },
       { label: 'Tecla Avance rápido', right: waitingKey === 'fast' ? 'Pulsa...' : options.keys.fast },
-      { label: 'Partida', right: `${s.nuzlocke ? 'Nuzlocke' : 'Normal'}${s.randomEncounters ? ' · aleat.' : ''} · ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
+      { label: 'Partida', right: `${s.nuzlocke ? 'Nuzlocke' : 'Normal'} · ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
     ];
     const change = (i: number, dir: number) => {
       if (i === 0) options.textSpeed = ((options.textSpeed + dir + 4) % 4) as 0 | 1 | 2 | 3;

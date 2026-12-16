@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  alliesFor, allyResults, deserialize, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view,
+  alliesFor, allyResults, deserialize, drainLog, growInBattle, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view,
   type BattleMeta,
 } from '../src/server/battle';
 import { awardExp, finishBattle } from '../src/server/game';
@@ -155,6 +155,31 @@ test('entrenador con IA experta: cambios forzados, experiencia y recompensa', ()
   assert.equal(ps[0].money, money + 200);
   assert.equal(ps[1].money, money + 200);
   assert.equal(save.flags['trainer.x'], true);
+});
+
+test('sube de nivel dentro del combate: nivel, características y PS al momento', () => {
+  const ps = players(false);
+  const save = newSave('solo', ['a']);
+  save.players = ps;
+  const me = ps[0].team[0];
+  const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor(ps), foes: [createMon('patrat', 30, seq(9))], zone: 'z' });
+  drainLog(battle, meta);
+  const sim = battle.sides[0].pokemon[0];
+  const lvl0 = sim.level, atk0 = sim.storedStats.atk, max0 = sim.maxhp;
+  sim.hp = 5;
+  meta.participants[meta.foes[0].uid] = [me.uid];
+  battle.sides[1].pokemon[0].hp = 0;
+  const log = awardExp(save, meta, newlyDefeated(battle, meta), new Set(), (uid, level, moves) => growInBattle(battle, uid, level, moves));
+  assert.ok(me.level > lvl0, 'sube en el guardado');
+  assert.equal(sim.level, me.level, 'y en el combate');
+  assert.ok(sim.storedStats.atk > atk0);
+  assert.ok(sim.maxhp > max0);
+  assert.equal(sim.hp, 5 + sim.maxhp - max0, 'los PS suben lo mismo que el máximo');
+  assert.ok(log.some((l) => l.startsWith('|mint-level|')));
+  assert.ok(log.some((l) => l.startsWith('|mint-exp|')));
+  const copy = deserialize(serialize(battle));
+  assert.equal(copy.sides[0].pokemon[0].level, me.level, 'sobrevive a guardar el combate');
+  assert.equal(copy.sides[0].pokemon[0].maxhp, sim.maxhp);
 });
 
 test('la vida y los PP del combate se guardan en el Pokémon', () => {
