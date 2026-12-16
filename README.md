@@ -13,7 +13,16 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 3. **Jugar solo**: controlas a tu inicial y a un Lillipup compañero.
    **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el enlace o el código de 6 letras que aparece arriba. Tu amigo pulsa *Unirse*.
 4. Muévete con las flechas o WASD (Mayús para correr). Entra en la hierba alta para encontrar Pokémon salvajes.
-5. *Continuar partida* vuelve a la última sala desde el mismo navegador.
+5. *Tus partidas en la nube* lista tus partidas para continuarlas.
+
+## App de Windows y guardado en la nube
+
+- **Descarga**: la última versión está en [Releases](https://github.com/Expositol-crypto/pokemon-mint/releases/latest). Descarga el `.exe` y ejecútalo. Windows avisa de que no está firmada (firmarla cuesta dinero): *Más información → Ejecutar de todas formas*.
+- La app es el mismo juego empaquetado con [Tauri](https://tauri.app) y se conecta al mismo servidor que la web, así que podéis jugar juntos aunque uno use la app y otro el navegador.
+- **Guardado en la nube sin registro**: cada jugador tiene un *código de jugador* secreto. Las partidas se guardan en Cloudflare con ese código. Para seguir en otro dispositivo, copia el código en *Código de jugador* y pégalo en el otro. Los demás jugadores nunca ven tu código, solo un id público derivado de él.
+- Cada cambio del juego en `main` publica sola una versión nueva de la app (`.github/workflows/release-app.yml`).
+
+Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 
 ## Estructura
 
@@ -23,6 +32,7 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 | `src/client/` | Cliente en TypeScript + [Phaser 4](https://phaser.io). |
 | `src/server/` | Worker de Cloudflare y el Durable Object `Room` (salas, combates, guardado con versión y migraciones). |
 | `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
+| `src-tauri/` | App de escritorio (Tauri). Usa el servidor indicado en `.env.app`. |
 | `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
 | `test/` | Pruebas del motor de combate. |
 

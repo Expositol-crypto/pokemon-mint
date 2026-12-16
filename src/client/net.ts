@@ -1,3 +1,4 @@
+import { wsUrl } from './config';
 import { PROTOCOL_VERSION, type ClientMsg, type RoomMode, type ServerMsg } from '../shared/protocol';
 
 type Handler = (msg: ServerMsg) => void;
@@ -13,8 +14,7 @@ export class Net {
   constructor(public code: string, private hello: { playerId: string; name: string; starter: string; mode: RoomMode }) {}
 
   connect() {
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const ws = (this.ws = new WebSocket(`${proto}://${location.host}/api/room/${this.code}`));
+    const ws = (this.ws = new WebSocket(wsUrl(`/api/room/${this.code}`)));
     this.status = 'connecting';
     ws.onopen = () => {
       this.status = 'online';

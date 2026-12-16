@@ -16,8 +16,11 @@ export interface RoomSave {
 export const CURRENT_SAVE_VERSION = GAME.saveVersion;
 
 type Migration = (s: any) => any;
-// Ejemplo para el futuro: 1: (s) => ({ ...s, saveVersion: 2, medals: [] })
-export const MIGRATIONS: Record<number, Migration> = {};
+export const MIGRATIONS: Record<number, Migration> = {
+  // v1 -> v2: los ids de jugador pasan a ser públicos (derivados de la clave). El cambio
+  // de cada id se hace al volver a entrar ese jugador (ver Room.hello), aquí solo se sube la versión.
+  1: (s) => ({ ...s, saveVersion: 2 }),
+};
 
 export function migrate(raw: any): RoomSave {
   let s = raw;

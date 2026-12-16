@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 1;
+export const PROTOCOL_VERSION = 2;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -39,7 +39,10 @@ export interface BattleView {
   winner: 'players' | 'wild' | 'fled' | null;
 }
 
+export interface RoomSummary { code: string; mode: RoomMode; players: string[]; lastPlayed: number }
+
 export type ClientMsg =
+  // playerId es la clave secreta del jugador ("código de jugador"); el servidor nunca la reenvía.
   | { t: 'hello'; v: number; playerId: string; name: string; starter: string; mode: RoomMode }
   | { t: 'move'; x: number; y: number; dir: Dir }
   | { t: 'grass'; x: number; y: number }

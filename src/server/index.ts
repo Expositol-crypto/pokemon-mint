@@ -3,11 +3,21 @@ import { ENCOUNTERS, GAME, MAPS, isSolid, tileAt } from '../shared/content';
 import { PROTOCOL_VERSION, type ClientMsg, type PlayerInfo, type ServerMsg } from '../shared/protocol';
 import { alliesFor, deserialize, drainLog, rollEncounter, serialize, startBattle, submitChoice, view, type BattleMeta } from './battle';
 import { migrate, newSave, type RoomSave } from './save';
+import { KEY_RE, indexName, publicId } from './identity';
+import type { RoomSummary } from '../shared/protocol';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
+  PLAYER: DurableObjectNamespace<PlayerIndex>;
   ASSETS: Fetcher;
 }
+
+// La app de escritorio se sirve desde otro origen, así que la API admite CORS.
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'X-Player-Key',
+};
 
 const COLORS = [0xe0475b, 0x3b7dd8];
 const CODE_RE = /^[A-Z0-9]{4,8}$/;
@@ -15,14 +25,23 @@ const CODE_RE = /^[A-Z0-9]{4,8}$/;
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/') && req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const m = url.pathname.match(/^\/api\/room\/([A-Za-z0-9]+)$/);
     if (m) {
       const code = m[1].toUpperCase();
       if (!CODE_RE.test(code)) return new Response('Código no válido', { status: 400 });
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('Se esperaba WebSocket', { status: 426 });
-      return env.ROOM.get(env.ROOM.idFromName(code)).fetch(req);
+      const fwd = new Request(req);
+      fwd.headers.set('X-Room-Code', code);
+      return env.ROOM.get(env.ROOM.idFromName(code)).fetch(fwd);
     }
-    if (url.pathname === '/api/health') return Response.json({ ok: true, contentVersion: GAME.contentVersion });
+    if (url.pathname === '/api/me/rooms' && req.method === 'GET') {
+      const key = req.headers.get('X-Player-Key') ?? '';
+      if (!KEY_RE.test(key)) return Response.json({ error: 'Código de jugador no válido' }, { status: 400, headers: CORS });
+      const idx = env.PLAYER.get(env.PLAYER.idFromName(await indexName(key)));
+      return Response.json({ rooms: await idx.list() }, { headers: CORS });
+    }
+    if (url.pathname === '/api/health') return Response.json({ ok: true, contentVersion: GAME.contentVersion }, { headers: CORS });
     return env.ASSETS.fetch(req);
   },
 } satisfies ExportedHandler<Env>;
@@ -33,7 +52,9 @@ interface Attachment { playerId: string | null }
 export class Room extends DurableObject<Env> {
   private save: RoomSave | null = null;
 
-  async fetch(_req: Request): Promise<Response> {
+  async fetch(req: Request): Promise<Response> {
+    const code = req.headers.get('X-Room-Code');
+    if (code && !(await this.ctx.storage.get('code'))) await this.ctx.storage.put('code', code);
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1]);
     pair[1].serializeAttachment({ playerId: null } satisfies Attachment);
@@ -151,14 +172,17 @@ export class Room extends DurableObject<Env> {
       return this.send(ws, { t: 'error', code: 'version', message: 'Hay una versión nueva del juego. Recarga la página.' });
     }
     const name = String(msg.name ?? '').trim().slice(0, 12) || 'Entrenador';
-    const playerId = String(msg.playerId ?? '').slice(0, 64);
-    if (!playerId) return this.send(ws, { t: 'error', code: 'bad', message: 'Falta el identificador de jugador.' });
+    const key = String(msg.playerId ?? '');
+    if (!KEY_RE.test(key)) return this.send(ws, { t: 'error', code: 'bad', message: 'Código de jugador no válido.' });
+    const playerId = await publicId(key);
 
     let save = await this.load();
     if (!save) {
       save = this.save = newSave(msg.mode === 'coop' ? 'coop' : 'solo');
     }
-    let me = save.players.find((p) => p.id === playerId);
+    // Guardados v1 usaban la clave secreta como id: se sustituye por el id público al volver a entrar.
+    let me = save.players.find((p) => p.id === playerId || p.id === key);
+    if (me) me.id = playerId;
     if (!me) {
       const max = save.mode === 'coop' ? 2 : 1;
       if (save.players.length >= max) {
@@ -179,12 +203,29 @@ export class Room extends DurableObject<Env> {
     ws.serializeAttachment({ playerId } satisfies Attachment);
     await this.persist();
 
+    await this.recordInIndex(key);
+
     const cur = await this.loadBattle();
     this.send(ws, {
       t: 'welcome', you: playerId, mode: save.mode, players: this.playersView(),
       battle: cur ? view(cur.battle, cur.meta) : null, paused: this.paused(), contentVersion: GAME.contentVersion,
     });
     this.broadcast({ t: 'players', players: this.playersView(), paused: this.paused() }, ws);
+  }
+
+  /** Apunta esta sala en la lista de partidas del jugador (para continuar desde web o app). */
+  private async recordInIndex(key: string) {
+    const code = await this.ctx.storage.get<string>('code');
+    if (!code || !this.save) return;
+    const summary: RoomSummary = {
+      code,
+      mode: this.save.mode,
+      players: this.save.players.map((p) => p.name),
+      lastPlayed: Date.now(),
+    };
+    try {
+      await this.env.PLAYER.get(this.env.PLAYER.idFromName(await indexName(key))).record(summary);
+    } catch { /* el índice no es crítico para jugar */ }
   }
 
   private async beginWildBattle(by: string, encounterId: string, x: number, y: number) {
@@ -216,5 +257,17 @@ export class Room extends DurableObject<Env> {
   }
   async webSocketError(ws: WebSocket) {
     await this.webSocketClose(ws);
+  }
+}
+
+/** Lista de partidas de un jugador. Una instancia por código de jugador. */
+export class PlayerIndex extends DurableObject<Env> {
+  async record(room: RoomSummary): Promise<void> {
+    const rooms = (await this.ctx.storage.get<RoomSummary[]>('rooms')) ?? [];
+    const next = [room, ...rooms.filter((r) => r.code !== room.code)].slice(0, 20);
+    await this.ctx.storage.put('rooms', next);
+  }
+  async list(): Promise<RoomSummary[]> {
+    return (await this.ctx.storage.get<RoomSummary[]>('rooms')) ?? [];
   }
 }
