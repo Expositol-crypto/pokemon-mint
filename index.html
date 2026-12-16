@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Mint (prototipo)</title>
+  <link rel="stylesheet" href="/src/client/style.css" />
+</head>
+<body>
+  <div id="lobby">
+    <h1>Pokémon <span>Mint</span></h1>
+    <p class="sub">Prototipo jugable · fan game sin ánimo de lucro</p>
+    <label>Tu nombre <input id="name" maxlength="12" placeholder="Juan" /></label>
+    <fieldset>
+      <legend>Inicial</legend>
+      <label><input type="radio" name="starter" value="starter.planta" checked /> Snivy</label>
+      <label><input type="radio" name="starter" value="starter.fuego" /> Tepig</label>
+      <label><input type="radio" name="starter" value="starter.agua" /> Oshawott</label>
+    </fieldset>
+    <div class="buttons">
+      <button id="solo">Jugar solo</button>
+      <button id="create">Crear partida cooperativa</button>
+    </div>
+    <div class="join">
+      <input id="code" maxlength="8" placeholder="CÓDIGO" />
+      <button id="join">Unirse</button>
+    </div>
+    <p id="lobby-error"></p>
+    <p class="help">Flechas o WASD para moverte · Mayús para correr · entra en la hierba alta para encontrar Pokémon salvajes.</p>
+  </div>
+  <div id="game"></div>
+  <script type="module" src="/src/client/main.ts"></script>
+</body>
+</html>

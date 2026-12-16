@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #10241e; color: #eafff5; font-family: system-ui, sans-serif; }
+#game { width: 100vw; height: 100vh; display: none; }
+#game canvas { image-rendering: pixelated; }
+#lobby { max-width: 420px; margin: 6vh auto; padding: 24px; background: #183a30; border-radius: 12px; box-shadow: 0 8px 30px #0008; }
+#lobby h1 { margin: 0; font-size: 34px; }
+#lobby h1 span { color: #5ee6a8; }
+.sub { margin-top: 4px; opacity: .7; }
+label { display: block; margin: 10px 0; }
+input#name, input#code { width: 100%; padding: 8px; font-size: 16px; border-radius: 6px; border: 1px solid #5ee6a8; background: #0d1f19; color: #fff; }
+fieldset { border: 1px solid #2f6b58; border-radius: 6px; }
+fieldset label { display: inline-block; margin-right: 12px; }
+.buttons, .join { display: flex; gap: 8px; margin-top: 12px; }
+button { flex: 1; padding: 10px; font-size: 15px; border: 0; border-radius: 6px; background: #5ee6a8; color: #0d1f19; font-weight: 700; cursor: pointer; }
+button:hover { background: #8ff3c6; }
+#lobby-error { color: #ff8a8a; min-height: 1em; }
+.help { font-size: 13px; opacity: .7; }

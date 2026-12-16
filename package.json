@@ -1,0 +1,31 @@
+{
+  "name": "pokemon-mint",
+  "version": "1.0.0",
+  "description": "Pokémon Mint: fan game web cooperativo (prototipo)",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "wrangler dev",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.client.json && tsc -p tsconfig.server.json && tsc -p tsconfig.node.json",
+    "test": "tsx --test test/*.test.ts",
+    "validate": "tsx scripts/validate-content.ts",
+    "check": "npm run validate && npm run typecheck && npm test && npm run build",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@pkmn/sim": "^0.11.3",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.174.0"
+  },
+  "private": true,
+  "type": "module"
+}

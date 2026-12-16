@@ -1,3 +1,54 @@
 # Pokémon Mint
 
-Fan game web cooperativo de Pokémon (en desarrollo).
+Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en solitario o en cooperativo para 2 jugadores conectados a la vez. Este repositorio contiene el **prototipo jugable**:
+
+- Un mapa de prueba (Pueblo Barajas) con movimiento por casillas.
+- Combates dobles 2 contra 2 contra Pokémon salvajes en la hierba alta, con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)).
+- Salas cooperativas de 2 jugadores en Cloudflare (un Durable Object por partida): os veis moveros en tiempo real, el compañero se teletransporta al combate y cada uno elige solo por su Pokémon. Si uno se desconecta, la partida se pausa.
+
+## Cómo jugar
+
+1. Abre la web del juego.
+2. Escribe tu nombre y elige inicial (Snivy, Tepig u Oshawott).
+3. **Jugar solo**: controlas a tu inicial y a un Lillipup compañero.
+   **Cooperativo**: pulsa *Crear partida cooperativa* y pasa a tu amigo el enlace o el código de 6 letras que aparece arriba. Tu amigo pulsa *Unirse*.
+4. Muévete con las flechas o WASD (Mayús para correr). Entra en la hierba alta para encontrar Pokémon salvajes.
+5. *Continuar partida* vuelve a la última sala desde el mismo navegador.
+
+## Estructura
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `content/` | Todo el contenido del juego como datos versionados: mapas, encuentros, iniciales, textos en español. Cambiar el juego es editar estos archivos. |
+| `src/client/` | Cliente en TypeScript + [Phaser 4](https://phaser.io). |
+| `src/server/` | Worker de Cloudflare y el Durable Object `Room` (salas, combates, guardado con versión y migraciones). |
+| `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
+| `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
+| `test/` | Pruebas del motor de combate. |
+
+### Reglas para no romper partidas
+
+- Cada cosa tiene un id fijo (`map.pueblo-barajas`, `starter.planta`). El nombre visible se puede cambiar; el id, nunca.
+- Si cambias el formato del guardado, sube `saveVersion` en `content/game.json` y añade la migración en `src/server/save.ts`.
+- Si cambias los mensajes entre cliente y servidor, sube `PROTOCOL_VERSION` en `src/shared/protocol.ts`: los clientes viejos verán "recarga la página".
+
+## Desarrollo local
+
+```bash
+npm install
+npm run build        # compila el cliente en dist/client
+npx wrangler dev     # juego + salas en http://localhost:8787
+npm run check        # valida contenido, tipos, pruebas y compila
+```
+
+Para trabajar en el cliente con recarga en caliente: `npx wrangler dev` en una terminal y `npm run dev` en otra (Vite redirige `/api` al puerto 8787).
+
+## Despliegue (gratis)
+
+Todo corre en un solo Worker de Cloudflare en el plan gratuito: sirve los archivos del juego y las salas (Durable Objects con SQLite). Se despliega con **Workers Builds** conectado a este repositorio: cada cambio en `main` se publica solo.
+
+Configuración (una vez): en el panel de Cloudflare, *Workers & Pages → Create → Import a repository*, elige `pokemon-mint` y deja *Build command* `npm run build` y *Deploy command* `npx wrangler deploy`.
+
+## Créditos y aviso legal
+
+Pokémon y todos sus nombres y sprites son propiedad de Nintendo, Game Freak y The Pokémon Company. Este es un proyecto de fans, sin ánimo de lucro y sin relación con ellos. Los sprites de combate se cargan desde el repositorio público de [PokéAPI](https://github.com/PokeAPI/sprites); el motor de combate es [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) vía `@pkmn/sim` (MIT). Los gráficos del mapa son provisionales y propios del proyecto.

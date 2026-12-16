@@ -1,0 +1,20 @@
+{
+  // Un solo Worker sirve el juego (archivos estáticos) y las salas cooperativas (Durable Objects).
+  // Todo dentro del plan gratuito de Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pokemon-mint",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "Room" }]
+  },
+  // El plan gratuito exige Durable Objects con SQLite.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
+}
