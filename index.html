@@ -17,6 +17,20 @@
       <label><input type="radio" name="starter" value="starter.fuego" /> Tepig</label>
       <label><input type="radio" name="starter" value="starter.agua" /> Oshawott</label>
     </fieldset>
+    <details id="new-game">
+      <summary>Opciones de partida nueva</summary>
+      <p class="help">Se aplican al crear una partida. Las partidas que ya tienes conservan sus opciones.</p>
+      <label><input type="checkbox" id="opt-nuzlocke" /> Nuzlocke (si un Pokémon se debilita, cae para siempre; un encuentro por zona)</label>
+      <label><input type="checkbox" id="opt-random" /> Encuentros aleatorios (sin legendarios, singulares ni pseudolegendarios)</label>
+      <label><input type="checkbox" id="opt-soullink" /> Soul Link en cooperativo (con Nuzlocke)</label>
+      <label>Dificultad
+        <select id="opt-difficulty">
+          <option value="normal">Normal</option>
+          <option value="dificil">Difícil (rivales más fuertes, IA lista)</option>
+          <option value="experta">Experta (aún más fuertes y con más Pokémon)</option>
+        </select>
+      </label>
+    </details>
     <div class="buttons">
       <button id="solo">Jugar solo</button>
       <button id="create">Crear partida cooperativa</button>
@@ -49,7 +63,7 @@
         <button id="use-key">Usar este código</button>
       </div>
     </details>
-    <p class="help">Flechas o WASD para moverte · Mayús para correr · entra en la hierba alta para encontrar Pokémon salvajes.</p>
+    <p class="help">Flechas o WASD para moverte · Mayús para correr · Z o Espacio para hablar y aceptar · X o Esc para cancelar · Enter para abrir el menú · Q para el avance rápido · también con mando.</p>
   </div>
   <div id="game"></div>
   <script type="module" src="/src/client/main.ts"></script>

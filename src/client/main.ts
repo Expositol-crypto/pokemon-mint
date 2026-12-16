@@ -1,9 +1,11 @@
 import Phaser from 'phaser';
-import type { RoomSummary } from '../shared/protocol';
+import type { GameSettings, RoomSummary, ServerMsg } from '../shared/protocol';
 import { SERVER } from './config';
 import { Net } from './net';
 import { BattleScene } from './scenes/BattleScene';
+import { MenuScene } from './scenes/MenuScene';
 import { WorldScene } from './scenes/WorldScene';
+import { loadDex } from './dex';
 import { session } from './session';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -18,12 +20,22 @@ function playerId(): string {
 }
 const myName = () => $<HTMLInputElement>('name').value.trim() || 'Entrenador';
 const myStarter = () => (document.querySelector('input[name=starter]:checked') as HTMLInputElement).value;
+/** Opciones para una partida nueva (si la partida ya existe, se conservan las suyas). */
+function mySettings(): GameSettings {
+  const nuzlocke = $<HTMLInputElement>('opt-nuzlocke').checked;
+  return {
+    nuzlocke,
+    randomEncounters: $<HTMLInputElement>('opt-random').checked,
+    difficulty: $<HTMLSelectElement>('opt-difficulty').value as GameSettings['difficulty'],
+    soulLink: nuzlocke && $<HTMLInputElement>('opt-soullink').checked,
+  };
+}
 
 async function api<T>(path: string, method: 'GET' | 'POST' = 'GET', extra: Record<string, unknown> = {}): Promise<T> {
   const r = await fetch(`${SERVER}/api${path}`, {
     method,
     headers: { 'X-Player-Key': playerId(), 'Content-Type': 'application/json' },
-    body: method === 'POST' ? JSON.stringify({ name: myName(), ...extra }) : undefined,
+    body: method === 'POST' ? JSON.stringify({ name: myName(), settings: mySettings(), ...extra }) : undefined,
   });
   const data = await r.json();
   if (!r.ok) throw new Error(data.error ?? 'Error de conexión');
@@ -45,11 +57,12 @@ function enter(room: string) {
   const net = new Net(room, { playerId: playerId(), name: myName(), starter: myStarter() });
   Object.assign(session, { net, room, you: '' });
 
+  net.on(keepSessionUpdated);
+  void loadDex();
   const off = net.on((m) => {
     if (m.t === 'error') { net.close(); showError(m.message); off(); return; }
     if (m.t !== 'welcome') return;
     off();
-    Object.assign(session, { you: m.you, mode: m.mode, players: m.players, paused: m.paused, battle: m.battle, savedAt: m.savedAt });
     $('lobby').style.display = 'none';
     $('game').style.display = 'block';
     game ??= new Phaser.Game({
@@ -60,10 +73,34 @@ function enter(room: string) {
       pixelArt: true,
       backgroundColor: '#10241e',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      scene: [WorldScene, BattleScene],
+      input: { gamepad: true },
+      loader: { crossOrigin: 'anonymous' },
+      scene: [WorldScene, BattleScene, MenuScene],
     });
   });
   net.connect();
+}
+
+/** Mantiene al día el estado compartido entre escenas (equipo, Mochila, posiciones...). */
+function keepSessionUpdated(m: ServerMsg) {
+  switch (m.t) {
+    case 'welcome':
+      Object.assign(session, { you: m.you, mode: m.mode, players: m.players, paused: m.paused, battle: m.battle, savedAt: m.savedAt, me: m.me, world: m.world });
+      break;
+    case 'me': session.me = m.me; break;
+    case 'world': session.world = m.world; break;
+    case 'saved': session.savedAt = m.at; break;
+    case 'players': session.players = m.players; session.paused = m.paused; break;
+    case 'moved': {
+      const p = session.players.find((x) => x.id === m.id);
+      if (p) Object.assign(p, { map: m.map, x: m.x, y: m.y, dir: m.dir });
+      break;
+    }
+    case 'battleStart':
+      for (const p of session.players) if (p.id !== m.by) Object.assign(p, { map: m.at.map, x: m.at.x, y: m.at.y });
+      session.battle = m.battle;
+      break;
+  }
 }
 
 // ---- Código de sala de 6 dígitos ----
@@ -166,26 +203,7 @@ $('use-key').onclick = () => {
   $<HTMLInputElement>('my-key').value = k;
   $<HTMLInputElement>('other-key').value = '';
   $('lobby-error').textContent = '';
-  /**
- * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida
- * se pasa al sistema actual en el servidor (nada se pierde) y después se olvida el código antiguo.
- */
-async function importLegacy() {
-  const raw = localStorage.getItem('mint.lastRoom');
-  if (!raw) return;
-  try {
-    const { code } = JSON.parse(raw) as { code?: string };
-    const res = await api<{ imported: boolean; partner?: string | null }>('/legacy/import', 'POST', { code });
-    if (res.imported) {
-      $('lobby-error').textContent = res.partner
-        ? `Tu partida con ${res.partner} de la versión anterior se ha conservado.`
-        : 'Tu partida de la versión anterior se ha conservado.';
-    }
-    localStorage.removeItem('mint.lastRoom');
-  } catch { /* se reintenta la próxima vez */ }
-}
-
-importLegacy().finally(loadSaves);
+  loadSaves();
 };
 /**
  * La versión 1 guardaba en este navegador el código de la última sala. Si existe, esa partida

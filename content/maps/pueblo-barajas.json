@@ -1,71 +1,140 @@
 {
-  "id": "map.pueblo-barajas",
-  "name": "Pueblo Barajas (mapa de prueba)",
-  "tileSize": 16,
-  "legend": {
-    ".": "grass",
-    ",": "path",
-    "\"": "tallgrass",
-    "T": "tree",
-    "~": "water",
-    "H": "house",
-    "D": "door",
-    "F": "flowers"
+ "id": "map.pueblo-barajas",
+ "name": "Pueblo Barajas",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "H": "house",
+  "D": "door",
+  "F": "flowers"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house",
+  "door"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-prueba",
+ "spawn": [
+  {
+   "x": 14,
+   "y": 13
   },
-  "solid": [
-    "tree",
-    "water",
-    "house"
-  ],
-  "encounterTile": "tallgrass",
-  "encounters": "enc.ruta-prueba",
-  "spawn": [
-    {
-      "x": 14,
-      "y": 13
-    },
-    {
-      "x": 15,
-      "y": 13
-    }
-  ],
-  "objects": [
-    {
-      "sprite": "house-small",
-      "x": 2,
-      "y": 1
-    },
-    {
-      "sprite": "house-small",
-      "x": 6,
-      "y": 9
-    },
-    {
-      "sprite": "house-small",
-      "x": 19,
-      "y": 9
-    }
-  ],
-  "rows": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TFHHHHH......,,.......\"\"\"\"\"\"\"T",
-    "T.HHHHH......,,......\"\"\"\"\"\"\"\"T",
-    "T.HHHHH......,,.F....\"\"\"\"\"\"\"\"T",
-    "T.HHHHH......,,......\"\"\"\"\"\"\"\"T",
-    "T.HHHHH......,,..F...\"\"\"\"\"\"\"\"T",
-    "T.HDHHH......,,........\"\"\"\"\"\"T",
-    "T..,,,,,,,,,,,,..............T",
-    "T..,,,,,,,,,,,,...........F..T",
-    "T~~~..HHHHH..,,....HHHHH.....T",
-    "T~~~~.HHHHH..,,....HHHHH.....T",
-    "T~~~~.HHHHH..,,....HHHHH.....T",
-    "T~~~..HHHHH..,,....HHHHH.....T",
-    "T.....HHHHH..,,....HHHHH.F...T",
-    "T.F...HDHHH..,,....HDHHH.....T",
-    "T\"\"\"\"..,,,,,,,,,,,,,,........T",
-    "T\"\"\"\"\"\",,,,,,,,,,,,,,........T",
-    "T\"\"\"\"\"\"......,,...F..TT......T",
-    "T\"\"\"\"\"\"...F..,,......TT......T",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
-  ]
+  {
+   "x": 15,
+   "y": 13
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "house-small",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "sprite": "house-small",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "sprite": "house-small",
+   "x": 19,
+   "y": 9
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TFHHHHH......,,.......\"\"\"\"\"\"\"T",
+  "T.HHHHH......,,......\"\"\"\"\"\"\"\"T",
+  "T.HHHHH......,,.F....\"\"\"\"\"\"\"\"T",
+  "T.HHHHH......,,......\"\"\"\"\"\"\"\"T",
+  "T.HHHHH......,,..F...\"\"\"\"\"\"\"\"T",
+  "T.HDHHH......,,........\"\"\"\"\"\"T",
+  "T..,,,,,,,,,,,,..............T",
+  "T..,,,,,,,,,,,,...........F..T",
+  "T~~~..HHHHH..,,....HHHHH.....T",
+  "T~~~~.HHHHH..,,....HHHHH.....T",
+  "T~~~~.HHHHH..,,....HHHHH.....T",
+  "T~~~..HHHHH..,,....HHHHH.....T",
+  "T.....HHHHH..,,....HHHHH.F...T",
+  "T.F...HDHHH..,,....HDHHH.....T",
+  "T\"\"\"\"..,,,,,,,,,,,,,,........T",
+  "T\"\"\"\"\"\",,,,,,,,,,,,,,........T",
+  "T\"\"\"\"\"\"......,,...F..TT......T",
+  "T\"\"\"\"\"\"...F..,,......TT......T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "flyPoint": {
+  "x": 13,
+  "y": 8
+ },
+ "healPoint": {
+  "x": 3,
+  "y": 7
+ },
+ "warps": [
+  {
+   "x": 13,
+   "y": 0,
+   "to": "map.ruta-1",
+   "tx": 13,
+   "ty": 22
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "to": "map.ruta-1",
+   "tx": 14,
+   "ty": 22
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 3,
+   "y": 6,
+   "text": "Centro Pokémon\n¡Hola! Vamos a curar a tus Pokémon y a rellenar el Pokévial..."
+  },
+  {
+   "type": "shop",
+   "x": 7,
+   "y": 14,
+   "text": "Tienda Pokémon\n¡Bienvenido! ¿Qué te hace falta?"
+  },
+  {
+   "type": "pc",
+   "x": 20,
+   "y": 14,
+   "text": "Casa de la Caja\nAquí puedes ordenar tus Pokémon entre el equipo y la Caja."
+  },
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 6,
+   "text": "PUEBLO BARAJAS\nDonde empiezan las partidas."
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 4,
+   "dir": "down",
+   "sprite": "heroine",
+   "name": "Profesora Menta",
+   "text": "¡Hola! Pulsa Enter o Esc para abrir el menú: equipo, Mochila, Pokédex, Pokévial, mapa y opciones.\nLa Ruta 1 está al norte. ¡Cuidado con los entrenadores!"
+  },
+  {
+   "type": "item",
+   "id": "item.pueblo.pocion",
+   "x": 26,
+   "y": 17,
+   "item": "potion",
+   "qty": 2
+  }
+ ],
+ "encounterRate": 0.18
 }

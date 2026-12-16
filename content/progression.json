@@ -1,0 +1,13 @@
+{
+  "_doc": "Progreso por medallas. levelCaps[n] = nivel máximo con n medallas. vialUses[n] = usos del Pokévial con n medallas. Ajustable sin tocar código.",
+  "levelCaps": [15, 20, 26, 32, 38, 44, 50, 56, 62, 68, 74, 80, 86, 92, 100],
+  "vialUses": [1, 2, 2, 5, 5, 5, 9, 9, 9, 13, 13, 13, 13, 13, 13],
+  "shinyOdds": 1000,
+  "expShareFraction": 0.5,
+  "trainerExpMult": 1.5,
+  "difficulty": {
+    "normal":  { "levelBonus": 0, "ai": "basic",  "extraMons": 0 },
+    "dificil": { "levelBonus": 2, "ai": "expert", "extraMons": 1 },
+    "experta": { "levelBonus": 4, "ai": "expert", "extraMons": 2 }
+  }
+}

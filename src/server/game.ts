@@ -1,0 +1,420 @@
+// Reglas de la partida fuera del motor de combate: menú, objetos, tienda, Centro, Pokévial,
+// viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
+// Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
+import {
+  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, eventAt, isBlocked, itemName, levelCap, moveName, natureName,
+  speciesName, vialUses, type MapData, type MapEvent,
+} from '../shared/content';
+import type { Dir, PlayerState, WorldView } from '../shared/protocol';
+import type { BattleMeta } from './battle';
+import {
+  createMon, currentHp, evolve, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
+  type GrowthEvent, type Mon,
+} from './pokemon';
+import type { RoomSave, SavedPlayer } from './save';
+
+export type Trainer = Extract<MapEvent, { type: 'trainer' }>;
+export const MAX_TEAM = 6;
+
+export function worldView(save: RoomSave): WorldView {
+  return { medals: save.medals, levelCap: levelCap(save.medals), settings: save.settings, flags: save.flags };
+}
+
+export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
+  const cap = levelCap(save.medals);
+  return {
+    team: p.team.map((m) => toView(m, cap)),
+    box: p.box.map((m) => toView(m, cap)),
+    graveyard: p.graveyard.map((m) => toView(m, cap)),
+    bag: p.bag,
+    money: p.money,
+    seen: p.seen,
+    caught: p.caught,
+    vial: { uses: p.vial, max: vialUses(save.medals) },
+    expShare: p.expShare,
+    visited: p.visited,
+  };
+}
+
+const nameOf = (m: Mon) => speciesName(m.species);
+
+export function growthLines(m: Mon, events: GrowthEvent[]): string[] {
+  const out: string[] = [];
+  for (const e of events) {
+    if (e.kind === 'level') out.push(`¡${nameOf(m)} ha subido al nivel ${e.level}!`);
+    if (e.kind === 'learn') out.push(`¡${nameOf(m)} ha aprendido ${moveName(e.move)}!`);
+    if (e.kind === 'wants') out.push(`${nameOf(m)} quiere aprender ${moveName(e.move)}. Enséñaselo desde Menú > Pokémon > Recordar movimientos.`);
+    if (e.kind === 'evolve') out.push(`¡Enhorabuena! ¡Tu ${speciesName(e.from)} ha evolucionado a ${speciesName(e.to)}!`);
+  }
+  return out;
+}
+
+function addUnique(list: string[], v: string) {
+  if (!list.includes(v)) list.push(v);
+}
+
+function findMon(p: SavedPlayer, uid: string): { mon: Mon; where: 'team' | 'box' | 'graveyard' } | null {
+  for (const where of ['team', 'box', 'graveyard'] as const) {
+    const mon = p[where].find((m) => m.uid === uid);
+    if (mon) return { mon, where };
+  }
+  return null;
+}
+
+export function findMonAnywhere(save: RoomSave, uid: string): { player: SavedPlayer; mon: Mon } | null {
+  for (const player of save.players) {
+    const mon = player.team.find((m) => m.uid === uid) ?? player.box.find((m) => m.uid === uid);
+    if (mon) return { player, mon };
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- objetos fuera de combate
+
+export interface Result { ok: boolean; lines: string[] }
+const no = (line: string): Result => ({ ok: false, lines: [line] });
+
+export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: string, arg?: number): Result {
+  const def = ITEMS[item];
+  if (!def || (p.bag[item] ?? 0) <= 0) return no('No te quedan.');
+  const found = findMon(p, uid);
+  if (!found) return no('Ese Pokémon no está.');
+  const m = found.mon;
+  const name = nameOf(m);
+  if (def.kind === 'sacredash') {
+    if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
+    m.dead = false;
+    healFully(m);
+    p.graveyard = p.graveyard.filter((x) => x !== m);
+    (p.team.length < MAX_TEAM ? p.team : p.box).push(m);
+    return consume(p, item, [`¡${name} ha vuelto a la vida gracias a la Ceniza Sagrada!`]);
+  }
+  if (m.dead) return no(`${name} ya no puede luchar (Nuzlocke).`);
+  const hp = currentHp(m), max = maxHp(m);
+  switch (def.kind) {
+    case 'heal': {
+      if (hp <= 0) return no(`${name} está debilitado. Usa un Revivir.`);
+      if (hp >= max && !(def.cure && m.status)) return no('No tendría ningún efecto.');
+      m.hp = def.hp ? Math.min(max, hp + def.hp) : max;
+      if (def.cure) m.status = '';
+      return consume(p, item, [m.hp > hp ? `${name} ha recuperado ${m.hp - hp} PS.` : `${name} se ha curado.`]);
+    }
+    case 'status':
+      if (!m.status || !def.list?.includes(m.status)) return no('No tendría ningún efecto.');
+      m.status = '';
+      return consume(p, item, [`${name} se ha curado.`]);
+    case 'revive':
+      if (hp > 0) return no('No tendría ningún efecto.');
+      m.hp = Math.max(1, Math.floor(max * (def.fraction ?? 0.5)));
+      m.status = '';
+      return consume(p, item, [`¡${name} se ha recuperado!`]);
+    case 'pp': {
+      const targets = def.all ? m.moves : [m.moves[arg ?? 0]].filter(Boolean);
+      if (!targets.some((x) => x.pp < maxPP(x.id))) return no('No tendría ningún efecto.');
+      for (const mv of targets) mv.pp = Math.min(maxPP(mv.id), mv.pp + (def.pp ?? 10));
+      return consume(p, item, [`${name} ha recuperado PP.`]);
+    }
+    case 'level': {
+      const cap = levelCap(save.medals);
+      if (m.level >= cap) return no(`${name} ha alcanzado el tope de nivel (${cap}). Consigue más medallas para subirlo.`);
+      return consume(p, item, growthLines(m, levelUp(m)));
+    }
+    case 'evolution': {
+      const to = itemEvolution(m, item);
+      if (!to) return no('No tendría ningún efecto.');
+      return consume(p, item, growthLines(m, evolve(m, to)));
+    }
+    case 'nature':
+      if (m.nature === def.nature) return no('Ya tiene esa naturaleza.');
+      m.nature = def.nature!;
+      return consume(p, item, [`${name} ahora tiene naturaleza ${natureName(m.nature)}.`]);
+    case 'iv': {
+      const keys = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
+      if (def.all) keys.forEach((k) => { m.ivs[k] = 31; });
+      else m.ivs[keys[Math.max(0, Math.min(5, arg ?? 0))]] = 31;
+      return consume(p, item, [`¡${name} se ha hecho más fuerte!`]);
+    }
+    default:
+      return no('Eso no se puede usar ahora.');
+  }
+}
+
+function consume(p: SavedPlayer, item: string, lines: string[]): Result {
+  p.bag[item] = (p.bag[item] ?? 0) - 1;
+  if (p.bag[item] <= 0) delete p.bag[item];
+  return { ok: true, lines };
+}
+
+export function learnMove(p: SavedPlayer, uid: string, move: string, replace: number): Result {
+  const found = findMon(p, uid);
+  if (!found || found.mon.dead) return no('Ese Pokémon no está.');
+  const m = found.mon;
+  if (!levelMoves(m.species, m.level).some((x) => x.move === move)) return no('No puede aprender ese movimiento.');
+  if (m.moves.some((x) => x.id === move)) return no('Ya lo conoce.');
+  if (m.moves.length < 4) m.moves.push({ id: move, pp: maxPP(move) });
+  else if (replace >= 0 && replace < 4) {
+    const old = m.moves[replace].id;
+    m.moves[replace] = { id: move, pp: maxPP(move) };
+    return { ok: true, lines: [`${nameOf(m)} ha olvidado ${moveName(old)} y ha aprendido ${moveName(move)}.`] };
+  } else return no('Elige qué movimiento olvidar.');
+  return { ok: true, lines: [`¡${nameOf(m)} ha aprendido ${moveName(move)}!`] };
+}
+
+export function reorder(p: SavedPlayer, from: number, to: number): boolean {
+  if (from === to || !p.team[from] || !p.team[to]) return false;
+  [p.team[from], p.team[to]] = [p.team[to], p.team[from]];
+  return true;
+}
+
+/** Pasa un Pokémon del equipo a la Caja o al revés. */
+export function toggleBox(p: SavedPlayer, uid: string): Result {
+  const ti = p.team.findIndex((m) => m.uid === uid);
+  if (ti >= 0) {
+    const rest = p.team.filter((m, i) => i !== ti);
+    if (!rest.some(isAble)) return no('Tienes que llevar al menos un Pokémon que pueda luchar.');
+    p.box.push(p.team.splice(ti, 1)[0]);
+    return { ok: true, lines: [] };
+  }
+  const bi = p.box.findIndex((m) => m.uid === uid);
+  if (bi < 0) return no('Ese Pokémon no está.');
+  if (p.team.length >= MAX_TEAM) return no('Tu equipo está lleno (6 Pokémon).');
+  p.team.push(p.box.splice(bi, 1)[0]);
+  return { ok: true, lines: [] };
+}
+
+export function buy(p: SavedPlayer, item: string, qty: number): Result {
+  const def = ITEMS[item];
+  const n = Math.floor(qty);
+  if (!def || !SHOP.includes(item) || !(n >= 1 && n <= 99)) return no('Eso no se vende aquí.');
+  const cost = def.price * n;
+  if (p.money < cost) return no('No tienes suficiente dinero.');
+  p.money -= cost;
+  p.bag[item] = (p.bag[item] ?? 0) + n;
+  return { ok: true, lines: [`Has comprado ${n} × ${itemName(item)} por ${cost} ₽.`] };
+}
+
+export function useVial(p: SavedPlayer): Result {
+  if (p.vial <= 0) return no('El Pokévial está vacío. Rellénalo en un Centro Pokémon.');
+  p.vial--;
+  p.team.forEach(healFully);
+  return { ok: true, lines: [`¡Tus Pokémon se han recuperado! Al Pokévial le quedan ${p.vial} usos.`] };
+}
+
+export function healAtCenter(save: RoomSave, p: SavedPlayer, map: MapData) {
+  p.team.forEach(healFully);
+  p.box.forEach(healFully);
+  p.vial = vialUses(save.medals);
+  const hp = map.healPoint ?? map.spawn[0];
+  p.lastHeal = { map: map.id, x: hp.x, y: hp.y };
+}
+
+// ---------------------------------------------------------------- mapa
+
+export const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+export function canTravel(p: SavedPlayer, mapId: string): boolean {
+  return !!MAPS[mapId]?.flyPoint && p.visited.includes(mapId);
+}
+
+/** Entrenador que ve al jugador en su casilla actual (y aún no ha sido derrotado). */
+export function spottedBy(save: RoomSave, p: SavedPlayer): Trainer | null {
+  const map = MAPS[p.map];
+  for (const e of map?.events ?? []) {
+    if (e.type !== 'trainer' || e.sight <= 0 || save.flags[e.id]) continue;
+    const [dx, dy] = DELTA[e.dir];
+    for (let i = 1; i <= e.sight; i++) {
+      const x = e.x + dx * i, y = e.y + dy * i;
+      if (x === p.x && y === p.y) return e;
+      if (isBlocked(map, x, y, save.flags)) break;
+    }
+  }
+  return null;
+}
+
+export interface Interaction { lines: string[]; open?: 'shop' | 'pc'; trainer?: Trainer; changed?: boolean }
+
+/** Hablar con alguien, leer un cartel, entrar en el Centro o recoger un objeto. */
+export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): Interaction | null {
+  const map = MAPS[p.map];
+  if (!map || Math.abs(p.x - x) + Math.abs(p.y - y) !== 1) return null;
+  const e = eventAt(map, x, y);
+  if (!e) return null;
+  switch (e.type) {
+    case 'sign': return { lines: e.text.split('\n') };
+    case 'npc': return { lines: [`${e.name}:`, ...e.text.split('\n')] };
+    case 'heal':
+      healAtCenter(save, p, map);
+      return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!', ...[candyJar(save, p)].filter((x): x is string => !!x)], changed: true };
+    case 'shop': return { lines: e.text.split('\n'), open: 'shop' };
+    case 'pc': return { lines: e.text.split('\n'), open: 'pc' };
+    case 'item': {
+      if (save.flags[e.id]) return null;
+      save.flags[e.id] = true;
+      // En cooperativo, los dos jugadores reciben el objeto.
+      for (const q of save.players) q.bag[e.item] = (q.bag[e.item] ?? 0) + e.qty;
+      const who = save.players.length > 1 ? 'Habéis encontrado' : 'Has encontrado';
+      return { lines: [`¡${who} ${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}!`], changed: true };
+    }
+    case 'trainer':
+      if (save.flags[e.id]) return { lines: [`${e.name}:`, e.defeat] };
+      return { lines: [`${e.name}:`, e.intro], trainer: e };
+  }
+}
+
+/** Tarro de Caramelos Raros del Centro: uno por jugador cada vez que se consigue una medalla. */
+export function candyJar(save: RoomSave, p: SavedPlayer): string | null {
+  const flag = `jar.${p.id}.${save.medals}`;
+  if (save.flags[flag]) return null;
+  save.flags[flag] = true;
+  p.bag.rarecandy = (p.bag.rarecandy ?? 0) + 1;
+  return '¡Has cogido un Caramelo Raro del tarro del mostrador! (uno por medalla)';
+}
+
+export function trainerTeam(save: RoomSave, t: Trainer, rand = Math.random): Mon[] {
+  const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
+  const base = t.team.map((x) => ({ ...x, level: Math.min(100, x.level + diff.levelBonus) }));
+  for (let i = 0; i < diff.extraMons && base.length < 6; i++) base.push({ ...t.team[i % t.team.length], level: base[i % base.length].level });
+  return base.map((x) => createMon(x.species, x.level, rand, { moves: x.moves, shiny: false }));
+}
+
+// ---------------------------------------------------------------- experiencia y final de combate
+
+/** Reparte experiencia por rivales derrotados (participantes completos; Repartir Experiencia a la mitad). */
+export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: string; species: string; level: number }[], faintedAllies: Set<string>): string[] {
+  const lines: string[] = [];
+  const cap = levelCap(save.medals);
+  const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
+  for (const d of defeated) {
+    const share = new Map<string, number>();
+    for (const u of meta.participants[d.uid] ?? []) if (!faintedAllies.has(u)) share.set(u, 1);
+    for (const p of involved) {
+      if (!p.expShare) continue;
+      for (const m of p.team) if (!share.has(m.uid) && !faintedAllies.has(m.uid) && isAble(m)) share.set(m.uid, PROGRESSION.expShareFraction);
+    }
+    for (const [uid, frac] of share) {
+      const found = findMonAnywhere(save, uid);
+      if (!found || found.mon.dead) continue;
+      const m = found.mon;
+      const amount = Math.max(1, Math.floor(expYield(d.species, d.level, m.level, meta.kind === 'trainer') * frac));
+      const { gained, events } = gainExp(m, amount, cap);
+      if (gained > 0) lines.push(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
+      else if (frac === 1 && m.level >= cap) lines.push(`${nameOf(m)} está en el tope de nivel (${cap}).`);
+      lines.push(...growthLines(m, events));
+    }
+  }
+  return lines;
+}
+
+export interface EndInfo {
+  winner: 'players' | 'wild' | 'fled' | 'caught';
+  results: { uid: string; hp: number; maxhp: number; status: string; pp: number[] }[];
+  foeSpecies: string[];
+}
+
+/** Aplica el resultado del combate al guardado. Devuelve los mensajes para mostrar. */
+export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): string[] {
+  const lines: string[] = [];
+  const involved = save.players.filter((p) => Object.values(meta.owners).includes(p.id));
+  const caughtBefore = new Map(involved.map((p) => [p.id, new Set(p.caught)]));
+
+  // Vida, estado y PP tal como acabaron.
+  for (const r of end.results) {
+    const found = findMonAnywhere(save, r.uid);
+    if (!found) continue;
+    const m = found.mon;
+    const max = maxHp(m);
+    m.hp = r.hp <= 0 ? 0 : Math.max(1, Math.min(max, r.hp + (max - r.maxhp)));
+    m.status = r.hp <= 0 ? '' : r.status;
+    r.pp.forEach((pp, i) => { if (m.moves[i]) m.moves[i].pp = Math.min(maxPP(m.moves[i].id), pp); });
+  }
+  for (const p of involved) for (const s of end.foeSpecies) addUnique(p.seen, s);
+
+  // Capturas.
+  for (const c of meta.caught) {
+    const p = save.players.find((x) => x.id === c.by);
+    if (!p) continue;
+    addUnique(p.seen, c.mon.species);
+    addUnique(p.caught, c.mon.species);
+    if (p.team.length < MAX_TEAM) p.team.push(c.mon);
+    else { p.box.push(c.mon); lines.push(`${nameOf(c.mon)} se ha enviado a la Caja.`); }
+  }
+
+  // Nuzlocke: el primer encuentro de cada zona (con cláusula de duplicados) y los Pokémon caídos.
+  if (save.settings.nuzlocke) {
+    if (meta.kind === 'wild' && end.winner !== 'fled' || meta.caught.length) {
+      for (const p of involved) {
+        const zones = (save.nuzlockeZones[p.id] ??= []);
+        if (zones.includes(meta.zone)) continue;
+        const caughtHere = meta.caught.some((c) => c.by === p.id);
+        const dupe = end.foeSpecies.every((s) => caughtBefore.get(p.id)?.has(s));
+        if (meta.kind === 'wild' && (caughtHere || !dupe)) {
+          zones.push(meta.zone);
+          lines.push(caughtHere ? `Nuzlocke: ${p.name} ya ha tenido su encuentro en esta zona.` : `Nuzlocke: ${p.name} ha gastado su encuentro de esta zona.`);
+        }
+      }
+    }
+    if (save.settings.soulLink) linkSouls(save, meta, lines);
+    const fallen: Mon[] = [];
+    for (const p of involved) for (const m of p.team) if (currentHp(m) <= 0 && !m.dead) fallen.push(m);
+    for (const m of [...fallen]) {
+      if (!m.linked) continue;
+      const other = findMonAnywhere(save, m.linked);
+      if (other && !other.mon.dead && !fallen.includes(other.mon)) { other.mon.hp = 0; fallen.push(other.mon); lines.push(`Soul Link: ${nameOf(other.mon)} cae junto a ${nameOf(m)}.`); }
+    }
+    for (const m of fallen) {
+      for (const p of save.players) {
+        for (const where of ['team', 'box'] as const) {
+          const i = p[where].indexOf(m);
+          if (i >= 0) { p[where].splice(i, 1); m.dead = true; p.graveyard.push(m); lines.push(`Nuzlocke: ${nameOf(m)} de ${p.name} ha caído. Descanse en paz.`); }
+        }
+      }
+    }
+  }
+
+  if (end.winner === 'players' && meta.trainer) {
+    save.flags[meta.trainer.id] = true;
+    lines.push(`${meta.trainer.name}: ${meta.trainer.defeat}`);
+    for (const p of involved) { p.money += meta.trainer.reward; }
+    lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${meta.trainer.reward} ₽ por ganar.`);
+    if (meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal) {
+      save.medals = meta.trainer.medal + 1;
+      lines.push(`¡Habéis conseguido la ${MEDALS[meta.trainer.medal] ?? 'medalla'}! El tope de nivel sube a ${levelCap(save.medals)}.`);
+      lines.push(`El Pokévial ahora tiene ${vialUses(save.medals)} usos.`);
+    }
+  }
+  if (end.winner === 'wild') {
+    for (const p of involved) {
+      p.team.forEach(healFully);
+      p.map = p.lastHeal.map; p.x = p.lastHeal.x; p.y = p.lastHeal.y; p.dir = 'up';
+    }
+    lines.push('No quedan Pokémon en condiciones de luchar... Volvéis corriendo al último Centro Pokémon.');
+  }
+  return lines;
+}
+
+/** Soul Link: un Pokémon capturado queda unido al del compañero capturado en la misma zona. */
+function linkSouls(save: RoomSave, meta: BattleMeta, lines: string[]) {
+  for (const c of meta.caught) {
+    if (c.mon.linked) continue;
+    for (const p of save.players) {
+      if (p.id === c.by) continue;
+      const mate = [...p.team, ...p.box].find((m) => m.zone === c.mon.zone && !m.linked && !m.dead && m.uid !== c.mon.uid);
+      if (mate) {
+        mate.linked = c.mon.uid; c.mon.linked = mate.uid;
+        lines.push(`Soul Link: ${nameOf(c.mon)} y ${nameOf(mate)} quedan unidos.`);
+        break;
+      }
+    }
+  }
+}
+
+export function hasAble(p: SavedPlayer) {
+  return p.team.some(isAble);
+}
+
+/** La casilla de delante de un punto en una dirección. */
+export function ahead(x: number, y: number, dir: Dir) {
+  const [dx, dy] = DELTA[dir];
+  return { x: x + dx, y: y + dy };
+}
+

@@ -1,73 +1,131 @@
 // Lógica de combate sobre @pkmn/sim (el motor de Pokémon Showdown).
 // Es código puro (sin Cloudflare) para poder probarlo con node:test.
+//
+// - Cada Pokémon entra en el simulador con su uid como mote: así el registro ("p1a: 3f9a...")
+//   identifica sin ambigüedad de quién es cada línea, aunque el simulador reordene el equipo.
+// - Usar un objeto o lanzar una Poké Ball gasta el turno: se aplica antes del turno y el Pokémon
+//   recibe el estado "mustrecharge" (no se mueve ese turno, como en los juegos).
+// - Capturar: el Pokémon salvaje se retira del combate (se debilita sin mostrarlo) y pasa al equipo.
 import { Battle, Dex, Teams } from '@pkmn/sim';
 import type { PokemonSet } from '@pkmn/sim';
-import { ENCOUNTERS, STARTERS, type EncounterTable } from '../shared/content';
-import type { BattleView, MonView } from '../shared/protocol';
+import { ENCOUNTERS, ITEMS, RULES, itemName, speciesName, type EncounterTable } from '../shared/content';
+import type { BattleAction, BattleView, MonView } from '../shared/protocol';
+import { createMon, currentHp, isAble, maxPP, tryCatch, type Mon, type Rand } from './pokemon';
 
-export const FORMAT = 'gen9doublescustomgame@@@!Team Preview';
+export const DOUBLES = 'gen9doublescustomgame@@@!Team Preview';
+export const SINGLES = 'gen9customgame@@@!Team Preview';
 
-export interface MonSpec { owner: string | null; species: string; moves: string[]; level: number }
+export type AiLevel = 'random' | 'basic' | 'expert';
+
+/** Un Pokémon que entra en combate y quién lo controla. */
+export interface Fighter { owner: string | null; ownerName?: string; mon: Mon }
 
 export interface BattleMeta {
   id: string;
-  allyOwners: (string | null)[];
-  pending: Record<number, { move: number; target?: number }>;
+  kind: 'wild' | 'trainer';
+  doubles: boolean;
+  trainer: { id: string; name: string; reward: number; defeat: string; medal?: number } | null;
+  ai: AiLevel;
+  /** uid -> dueño (aliados). */
+  owners: Record<string, string>;
+  ownerNames: Record<string, string>;
+  /** Pokémon salvajes o del rival tal como se generaron (para capturarlos). */
+  foes: Mon[];
+  pending: Record<number, BattleAction>;
   logIndex: number;
   fled: boolean;
+  caught: { by: string; mon: Mon }[];
+  endedByCatch: boolean;
+  /** Pokémon rival -> aliados que han luchado contra él (para repartir experiencia). */
+  participants: Record<string, string[]>;
+  /** Rivales ya contados como derrotados. */
+  defeated: string[];
+  zone: string;
+  noCatch: string[];
+  /** Objetos gastados en el último turno (el servidor los descuenta de la Mochila de su dueño). */
+  usedItems: ItemUse[];
 }
 
-export function toSet(m: MonSpec): PokemonSet {
+export interface ItemUse { owner: string; item: string }
+
+const SHOWDOWN_NAME = (uid: string) => uid;
+
+export function toSet(m: Mon): PokemonSet {
   const sp = Dex.species.get(m.species);
   return {
-    name: sp.name,
+    name: SHOWDOWN_NAME(m.uid),
     species: sp.name,
     item: '',
-    ability: sp.abilities[0],
-    moves: m.moves,
-    nature: 'Hardy',
-    gender: '',
-    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-    ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+    ability: m.ability || Dex.toID(sp.abilities[0]),
+    moves: m.moves.map((x) => x.id),
+    nature: m.nature,
+    gender: m.gender === 'N' ? '' : m.gender,
+    evs: m.evs,
+    ivs: m.ivs,
     level: m.level,
+    shiny: m.shiny,
   };
 }
 
-export function rollEncounter(table: EncounterTable, rand: () => number = Math.random): MonSpec[] {
+export function rollEncounter(table: EncounterTable, opts: { count: number; random?: boolean; zone?: string }, rand: Rand = Math.random): Mon[] {
   const total = table.slots.reduce((s, x) => s + x.weight, 0);
-  const out: MonSpec[] = [];
-  for (let i = 0; i < table.count; i++) {
-    let r = rand() * total;
-    const slot = table.slots.find((s) => (r -= s.weight) < 0) ?? table.slots[0];
+  const out: Mon[] = [];
+  for (let i = 0; i < opts.count; i++) {
     const [lo, hi] = table.levels;
-    out.push({ owner: null, species: slot.species, moves: slot.moves, level: lo + Math.floor(rand() * (hi - lo + 1)) });
+    const level = lo + Math.floor(rand() * (hi - lo + 1));
+    let species: string;
+    let moves: string[] | undefined;
+    if (opts.random) {
+      const pool = RULES.randomPool;
+      species = pool[Math.floor(rand() * pool.length)];
+    } else {
+      let r = rand() * total;
+      const slot = table.slots.find((s) => (r -= s.weight) < 0) ?? table.slots[0];
+      species = slot.species;
+      moves = slot.moves;
+    }
+    out.push(createMon(species, level, rand, { moves, zone: opts.zone }));
   }
   return out;
 }
 
-/** Equipo aliado: en cooperativo, el inicial de cada jugador; en solitario, inicial + compañero. */
-export function alliesFor(players: { id: string; starter: string }[]): MonSpec[] {
-  const lvl = STARTERS.level;
-  const starterOf = (id: string) => STARTERS.starters.find((s) => s.id === id) ?? STARTERS.starters[0];
-  if (players.length >= 2) {
-    return players.slice(0, 2).map((p) => {
-      const s = starterOf(p.starter);
-      return { owner: p.id, species: s.species, moves: s.moves, level: lvl };
-    });
-  }
-  const p = players[0];
-  const s = starterOf(p.starter);
-  return [
-    { owner: p.id, species: s.species, moves: s.moves, level: lvl },
-    { owner: p.id, species: STARTERS.soloPartner.species, moves: STARTERS.soloPartner.moves, level: lvl },
-  ];
+/**
+ * Equipo aliado. En cooperativo los Pokémon se intercalan (A1, B1, A2, B2...) para que cada
+ * jugador saque el suyo; como mucho 3 de cada uno (el simulador admite 6 por lado).
+ */
+export function alliesFor(players: { id: string; name?: string; team: Mon[] }[]): Fighter[] {
+  const able = players.map((p) => p.team.filter(isAble).slice(0, players.length > 1 ? 3 : 6).map((mon) => ({ owner: p.id, ownerName: p.name, mon })));
+  const out: Fighter[] = [];
+  for (let i = 0; i < 6; i++) for (const list of able) if (list[i]) out.push(list[i]);
+  return out.slice(0, 6);
 }
 
-export function startBattle(id: string, allies: MonSpec[], foes: MonSpec[], seed?: number[]): { battle: Battle; meta: BattleMeta } {
-  const battle = new Battle({ formatid: FORMAT as any, seed: (seed ?? randomSeed()) as any });
-  battle.setPlayer('p1', { name: 'Jugadores', team: Teams.pack(allies.map(toSet)) });
-  battle.setPlayer('p2', { name: 'Salvajes', team: Teams.pack(foes.map(toSet)) });
-  return { battle, meta: { id, allyOwners: allies.map((a) => a.owner), pending: {}, logIndex: 0, fled: false } };
+export function startBattle(opts: {
+  id: string; kind: 'wild' | 'trainer'; allies: Fighter[]; foes: Mon[]; zone: string;
+  trainer?: BattleMeta['trainer']; ai?: AiLevel; noCatch?: string[]; seed?: number[];
+}): { battle: Battle; meta: BattleMeta } {
+  // Dobles solo en cooperativo (un Pokémon de cada jugador); en solitario, combates individuales.
+  const owners = new Set(opts.allies.map((a) => a.owner));
+  const doubles = owners.size >= 2 && opts.allies.length >= 2 && opts.foes.length >= 2;
+  const battle = new Battle({ formatid: (doubles ? DOUBLES : SINGLES) as any, seed: (opts.seed ?? randomSeed()) as any });
+  battle.setPlayer('p1', { name: 'Jugadores', team: Teams.pack(opts.allies.map((a) => toSet(a.mon))) });
+  // Vida, estado y PP que traen del mapa (antes de que empiece el combate).
+  battle.sides[0].pokemon.forEach((p, i) => {
+    const m = opts.allies[i].mon;
+    p.hp = Math.min(p.maxhp, currentHp(m));
+    p.moveSlots.forEach((ms, j) => { ms.pp = Math.min(ms.maxpp, m.moves[j]?.pp ?? ms.maxpp); });
+    if (m.status) p.setStatus(m.status as any);
+  });
+  battle.setPlayer('p2', { name: opts.trainer?.name ?? 'Salvajes', team: Teams.pack(opts.foes.map(toSet)) });
+  const meta: BattleMeta = {
+    id: opts.id, kind: opts.kind, doubles, trainer: opts.trainer ?? null, ai: opts.ai ?? 'random',
+    owners: Object.fromEntries(opts.allies.map((a) => [a.mon.uid, a.owner ?? ''])),
+    ownerNames: Object.fromEntries(opts.allies.map((a) => [a.mon.uid, a.ownerName ?? ''])),
+    foes: opts.foes, pending: {}, logIndex: 0, fled: false, caught: [], endedByCatch: false,
+    participants: {}, defeated: [], zone: opts.zone, noCatch: opts.noCatch ?? [], usedItems: [],
+  };
+  trackParticipants(battle, meta);
+  return { battle, meta };
 }
 
 export function randomSeed(): number[] {
@@ -77,11 +135,16 @@ export function randomSeed(): number[] {
 export const serialize = (b: Battle) => JSON.stringify(b.toJSON());
 export const deserialize = (s: string) => Battle.fromJSON(s);
 
-function monView(b: Battle, sideIdx: number, slot: number, owner: string | null): MonView {
+const uidOf = (p: { set: { name: string } }) => p.set.name;
+
+function monView(b: Battle, sideIdx: number, slot: number, meta: BattleMeta): MonView {
   const p = b.sides[sideIdx].pokemon[slot];
+  const uid = uidOf(p);
   return {
     slot,
-    owner,
+    active: p.isActive ? p.position : -1,
+    owner: sideIdx === 0 ? meta.owners[uid] ?? null : null,
+    uid,
     species: p.species.id,
     num: p.species.num,
     level: p.level,
@@ -89,6 +152,9 @@ function monView(b: Battle, sideIdx: number, slot: number, owner: string | null)
     maxhp: p.maxhp,
     status: p.status,
     fainted: p.fainted || p.hp <= 0,
+    shiny: !!p.set.shiny,
+    gender: p.gender,
+    types: p.getTypes(),
     moves: p.moveSlots.map((m) => {
       const mv = Dex.moves.get(m.id);
       return { id: m.id, pp: m.pp, maxpp: m.maxpp, target: mv.target, type: mv.type, disabled: !!m.disabled };
@@ -96,18 +162,40 @@ function monView(b: Battle, sideIdx: number, slot: number, owner: string | null)
   };
 }
 
+/** Huecos aliados que tienen que sacar a otro Pokémon. */
+function forcedSlots(b: Battle): number[] {
+  const side = b.sides[0];
+  if (side.requestState !== 'switch') return [];
+  return side.active.map((p, i) => (p && p.switchFlag ? i : -1)).filter((i) => i >= 0);
+}
+
+function benchFor(b: Battle, meta: BattleMeta, owner: string | null): number[] {
+  const side = b.sides[0];
+  return side.pokemon.map((p, i) => ({ p, i }))
+    .filter(({ p }) => !p.isActive && !p.fainted && p.hp > 0 && (owner === null || meta.owners[uidOf(p)] === owner))
+    .map(({ i }) => i);
+}
+
 export function view(b: Battle, meta: BattleMeta): BattleView {
-  const allies = b.sides[0].pokemon.map((_, i) => monView(b, 0, i, meta.allyOwners[i] ?? null));
-  const foes = b.sides[1].pokemon.map((_, i) => monView(b, 1, i, null));
-  const winner = meta.fled ? 'fled' : b.ended ? (b.winner === 'Jugadores' ? 'players' : 'wild') : null;
+  const allies = b.sides[0].pokemon.map((_, i) => monView(b, 0, i, meta));
+  const foes = b.sides[1].pokemon.map((_, i) => monView(b, 1, i, meta)).filter((f) => !meta.caught.some((c) => c.mon.uid === f.uid));
+  const ended = b.ended || meta.fled;
+  const winner = meta.fled ? 'fled' : meta.endedByCatch ? 'caught' : b.ended ? (b.winner === 'Jugadores' ? 'players' : 'wild') : null;
+  const side = b.sides[0];
+  const moveTurn = side.requestState === 'move';
   return {
     id: meta.id,
+    kind: meta.kind,
+    trainer: meta.trainer?.name ?? null,
+    doubles: meta.doubles,
     turn: b.turn,
     allies,
     foes,
-    waitingFor: b.ended || meta.fled ? [] : allies.filter((a) => !a.fainted && !(a.slot in meta.pending)).map((a) => a.slot),
-    ended: b.ended || meta.fled,
+    waitingFor: ended || !moveTurn ? [] : side.active.map((p, i) => (p && !p.fainted && !(i in meta.pending) ? i : -1)).filter((i) => i >= 0),
+    mustSwitch: ended ? [] : forcedSlots(b).filter((i) => !(i in meta.pending)),
+    ended,
     winner,
+    noCatch: meta.noCatch,
   };
 }
 
@@ -117,8 +205,10 @@ export function drainLog(b: Battle, meta: BattleMeta): string[] {
   meta.logIndex = b.log.length;
   const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith('|split|')) { i++; continue; } // la línea siguiente es la privada; la pública va después
-    out.push(lines[i]);
+    const l = lines[i];
+    if (l.startsWith('|split|')) { i++; continue; } // la línea siguiente es la privada; la pública va después
+    if (l.startsWith('|-mustrecharge|') || /^\|cant\|[^|]+\|recharge/.test(l)) continue; // turno gastado en un objeto
+    out.push(l);
   }
   return out;
 }
@@ -127,49 +217,319 @@ function needsTarget(target: string) {
   return target === 'normal' || target === 'any' || target === 'adjacentFoe';
 }
 
-function choiceString(b: Battle, sideIdx: number, picks: Record<number, { move: number; target?: number }>): string {
-  const side = b.sides[sideIdx];
-  const foe = b.sides[1 - sideIdx];
-  return side.active
-    .map((mon, slot) => {
-      if (!mon || mon.fainted) return 'pass';
-      const pick = picks[slot] ?? { move: 0 };
-      const ms = mon.moveSlots[pick.move] ?? mon.moveSlots[0];
-      const target = Dex.moves.get(ms.id).target;
-      if (!needsTarget(target)) return `move ${pick.move + 1}`;
-      let t = pick.target ?? 0;
-      if (!foe.active[t] || foe.active[t].fainted) t = foe.active.findIndex((f) => f && !f.fainted);
-      return `move ${pick.move + 1} ${Math.max(t, 0) + 1}`;
-    })
-    .join(', ');
+function usableMoves(p: Battle['sides'][0]['active'][0]) {
+  return p.moveSlots.map((m, i) => ({ m, i })).filter((x) => x.m.pp > 0 && !x.m.disabled);
 }
 
-/** IA salvaje: un movimiento al azar contra un objetivo al azar. */
-export function wildPicks(b: Battle, rand: () => number = Math.random): Record<number, { move: number; target?: number }> {
-  const picks: Record<number, { move: number; target?: number }> = {};
-  const allies = b.sides[0].active;
+function moveChoice(b: Battle, meta: BattleMeta, sideIdx: number, slot: number, move: number, target?: number): string {
+  const mon = b.sides[sideIdx].active[slot];
+  const foe = b.sides[1 - sideIdx];
+  const usable = usableMoves(mon);
+  if (!usable.length) return 'move 1'; // Forcejeo
+  const pick = usable.find((x) => x.i === move) ?? usable[0];
+  const mv = Dex.moves.get(pick.m.id);
+  if (!meta.doubles || !needsTarget(mv.target)) return `move ${pick.i + 1}`;
+  let t = target ?? 0;
+  if (!foe.active[t] || foe.active[t].fainted) t = foe.active.findIndex((f) => f && !f.fainted);
+  return `move ${pick.i + 1} ${Math.max(t, 0) + 1}`;
+}
+
+// ---- IA de los rivales ----
+const FIRST_TURN_ONLY = ['fakeout', 'firstimpression', 'matblock'];
+type Picks = Record<number, { move: number; target?: number }>;
+
+export function aiPicks(b: Battle, level: AiLevel, rand: Rand = Math.random): Picks {
+  const picks: Picks = {};
+  const targets = b.sides[0].active.map((a, i) => ({ a, i })).filter((x) => x.a && !x.a.fainted);
   b.sides[1].active.forEach((mon, slot) => {
     if (!mon || mon.fainted) return;
-    const usable = mon.moveSlots.map((m, i) => ({ m, i })).filter((x) => x.m.pp > 0 && !x.m.disabled);
-    const choice = usable.length ? usable[Math.floor(rand() * usable.length)].i : 0;
-    const alive = allies.map((a, i) => ({ a, i })).filter((x) => x.a && !x.a.fainted);
-    picks[slot] = { move: choice, target: alive.length ? alive[Math.floor(rand() * alive.length)].i : 0 };
+    const usable = usableMoves(mon);
+    if (!usable.length || !targets.length) { picks[slot] = { move: 0, target: 0 }; return; }
+    if (level === 'random') {
+      picks[slot] = { move: usable[Math.floor(rand() * usable.length)].i, target: targets[Math.floor(rand() * targets.length)].i };
+      return;
+    }
+    let best = { score: -1, move: usable[0].i, target: targets[0].i };
+    for (const { m, i } of usable) {
+      const mv = Dex.moves.get(m.id);
+      // Movimientos que solo funcionan el primer turno en el campo.
+      if (FIRST_TURN_ONLY.includes(mv.id) && mon.activeTurns > 1) continue;
+      for (const t of targets) {
+        let score: number;
+        if (mv.category === 'Status') {
+          score = 15 + rand() * 20; // a veces mejora o pone estados
+        } else if (level === 'expert') {
+          const dmg = b.actions.getDamage(mon, t.a, Dex.getActiveMove(mv.id), true);
+          const d = typeof dmg === 'number' ? dmg : 0;
+          score = d >= t.a.hp ? 1000 + d : (d / Math.max(1, t.a.maxhp)) * 100;
+        } else {
+          if (!Dex.getImmunity(mv.type, t.a.getTypes())) { score = 0; }
+          else {
+            const eff = Math.pow(2, Dex.getEffectiveness(mv.type, t.a.getTypes()));
+            const stab = mon.getTypes().includes(mv.type) ? 1.5 : 1;
+            score = (mv.basePower || 40) * eff * stab * (0.85 + rand() * 0.3);
+          }
+        }
+        if (score > best.score) best = { score, move: i, target: t.i };
+      }
+    }
+    picks[slot] = { move: best.move, target: best.target };
   });
   return picks;
 }
 
-/** Guarda la elección de un hueco; si ya han elegido todos, resuelve el turno. Devuelve true si se jugó el turno. */
-export function submitChoice(b: Battle, meta: BattleMeta, slot: number, move: number, target?: number): boolean {
-  const mon = b.sides[0].active[slot];
-  if (!mon || mon.fainted || b.ended) return false;
-  if (move < 0 || move >= mon.moveSlots.length) return false;
-  meta.pending[slot] = { move, target };
-  const waiting = b.sides[0].active.some((m, i) => m && !m.fainted && !(i in meta.pending));
-  if (waiting) return false;
-  b.choose('p1', choiceString(b, 0, meta.pending));
-  b.choose('p2', choiceString(b, 1, wildPicks(b)));
+/** El rival saca a su siguiente Pokémon cuando uno se debilita. */
+function settleFoe(b: Battle) {
+  for (let guard = 0; guard < 6 && !b.ended; guard++) {
+    const side = b.sides[1];
+    if (side.requestState !== 'switch') return;
+    const used = new Set<number>();
+    const choice = side.active.map((p) => {
+      if (!p || !p.switchFlag) return 'pass';
+      const next = side.pokemon.findIndex((q, i) => !q.isActive && !q.fainted && q.hp > 0 && !used.has(i));
+      if (next < 0) return 'pass';
+      used.add(next);
+      return `switch ${next + 1}`;
+    }).join(', ');
+    if (!b.choose('p2', choice)) return;
+  }
+}
+
+/** Quién ha luchado contra cada rival (para la experiencia). */
+export function trackParticipants(b: Battle, meta: BattleMeta) {
+  const allies = b.sides[0].active.filter((p) => p && !p.fainted).map(uidOf);
+  for (const f of b.sides[1].active) {
+    if (!f || f.fainted) continue;
+    const list = (meta.participants[uidOf(f)] ??= []);
+    for (const a of allies) if (!list.includes(a)) list.push(a);
+  }
+}
+
+/** Rivales debilitados desde la última llamada (no cuenta los capturados). */
+export function newlyDefeated(b: Battle, meta: BattleMeta): { uid: string; species: string; level: number }[] {
+  const out = [];
+  for (const p of b.sides[1].pokemon) {
+    const uid = uidOf(p);
+    if ((p.fainted || p.hp <= 0) && !meta.defeated.includes(uid) && !meta.caught.some((c) => c.mon.uid === uid)) {
+      meta.defeated.push(uid);
+      out.push({ uid, species: p.species.id, level: p.level });
+    }
+  }
+  return out;
+}
+
+export interface ActionResult { ok: boolean; error?: string; played: boolean; log: string[] }
+
+/**
+ * Guarda la acción de un hueco. Cuando todos los huecos aliados han elegido, se aplica todo:
+ * objetos y Poké Balls primero, después el turno del simulador. Devuelve el registro nuevo.
+ */
+export function submitAction(b: Battle, meta: BattleMeta, player: { id: string; name: string; bag: Record<string, number> }, slot: number, action: BattleAction, rand: Rand = Math.random): ActionResult {
+  const fail = (error: string): ActionResult => ({ ok: false, error, played: false, log: [] });
+  if (b.ended || meta.fled) return fail('El combate ha terminado.');
+  const side = b.sides[0];
+  const mon = side.active[slot];
+  const forced = forcedSlots(b);
+  if (!mon) return fail('Ese hueco está vacío.');
+  if (meta.owners[uidOf(mon)] !== player.id) {
+    // Si el Pokémon de un jugador cae y solo queda banquillo del compañero, ese hueco lo controla el compañero.
+    const ownerHasBench = benchFor(b, meta, meta.owners[uidOf(mon)]).length > 0;
+    if (!(forced.includes(slot) && !ownerHasBench && benchFor(b, meta, player.id).length)) return fail('Ese Pokémon no es tuyo.');
+  }
+  if (slot in meta.pending) return fail('Ya has elegido.');
+
+  if (forced.length) {
+    if (!forced.includes(slot) || action.kind !== 'switch') return fail('Tienes que sacar a otro Pokémon.');
+  } else if (side.requestState !== 'move' || mon.fainted) {
+    return fail('Ahora no puedes elegir.');
+  }
+
+  // Validaciones de cada acción.
+  if (action.kind === 'switch') {
+    const idx = side.pokemon.findIndex((p) => uidOf(p) === action.uid);
+    const target = side.pokemon[idx];
+    if (!target || target.isActive || target.fainted || target.hp <= 0) return fail('Ese Pokémon no puede salir.');
+    if (meta.owners[action.uid] !== player.id && benchFor(b, meta, player.id).length) return fail('Solo puedes sacar a tus Pokémon.');
+    if (Object.values(meta.pending).some((a) => a.kind === 'switch' && a.uid === action.uid)) return fail('Ese Pokémon ya va a salir.');
+    if (!forced.length && mon.trapped) return fail('¡No puede cambiarse!');
+  }
+  if (action.kind === 'item' || action.kind === 'ball') {
+    const def = ITEMS[action.item];
+    if (!def || (player.bag[action.item] ?? 0) - reserved(meta, action.item) <= 0) return fail('No te quedan.');
+    if (action.kind === 'ball') {
+      if (def.kind !== 'ball') return fail('Eso no es una Poké Ball.');
+      if (meta.kind === 'trainer') return fail('¡No se pueden capturar los Pokémon de otro entrenador!');
+    } else if (!['heal', 'status', 'revive', 'pp'].includes(def.kind)) return fail('Ese objeto no se puede usar en combate.');
+  }
+  meta.pending[slot] = action;
+
+  // ¿Falta alguien por elegir?
+  const need = forced.length ? forced : side.active.map((p, i) => (p && !p.fainted ? i : -1)).filter((i) => i >= 0);
+  // En un cambio forzado, si el dueño no tiene banquillo (ni lo tiene el compañero) el hueco se queda vacío.
+  if (need.some((i) => !(i in meta.pending) && !(forced.length && benchFor(b, meta, null).length === 0))) {
+    return { ok: true, played: false, log: [] };
+  }
+  return { ok: true, played: true, log: resolveTurn(b, meta, forced, rand) };
+}
+
+/** Objetos ya apartados por otras elecciones de este turno. */
+function reserved(meta: BattleMeta, item: string) {
+  return Object.values(meta.pending).filter((a) => (a.kind === 'item' || a.kind === 'ball') && a.item === item).length;
+}
+
+
+function resolveTurn(b: Battle, meta: BattleMeta, forced: number[], rand: Rand): string[] {
+  const side = b.sides[0];
+  const out: string[] = drainLog(b, meta);
+  const pending = meta.pending;
   meta.pending = {};
-  return true;
+  meta.usedItems = [];
+
+  if (forced.length) {
+    const used = new Set<number>();
+    const choice = side.active.map((p, i) => {
+      const a = pending[i];
+      if (!forced.includes(i)) return 'pass';
+      let idx = a?.kind === 'switch' ? side.pokemon.findIndex((q) => uidOf(q) === a.uid) : -1;
+      if (idx < 0 || used.has(idx)) idx = benchFor(b, meta, null).find((x) => !used.has(x)) ?? -1;
+      if (idx < 0) return 'pass';
+      used.add(idx);
+      return `switch ${idx + 1}`;
+    }).join(', ');
+    if (!b.choose('p1', choice)) b.choose('p1', 'default');
+    settleFoe(b);
+    trackParticipants(b, meta);
+    out.push(...drainLog(b, meta));
+    return out;
+  }
+
+  // 1) Objetos y Poké Balls, antes que nada.
+  for (const [slotStr, a] of Object.entries(pending)) {
+    const slot = Number(slotStr);
+    if (a.kind !== 'item' && a.kind !== 'ball') continue;
+    const user = side.active[slot];
+    const who = meta.ownerNames[uidOf(user)] || 'Entrenador';
+    meta.usedItems.push({ owner: meta.owners[uidOf(user)], item: a.item });
+    if (a.kind === 'item') useItemInBattle(b, a.item, a.uid, who);
+    else throwBall(b, meta, a.item, a.target ?? 0, meta.owners[uidOf(user)], who, rand);
+    out.push(...drainLog(b, meta));
+    if (b.ended) { // la última captura termina el combate
+      if (meta.caught.length) meta.endedByCatch = true;
+      return out.filter((l) => !l.startsWith('|faint|') || !meta.caught.some((c) => l.includes(c.mon.uid)));
+    }
+    user.addVolatile('mustrecharge');
+    drainLog(b, meta);
+  }
+  if (meta.caught.length) {
+    // Al capturar uno de dos, el simulador puede pedir un cambio al rival.
+    settleFoe(b);
+    drainLog(b, meta);
+  }
+
+  // 2) El turno normal.
+  const p1 = side.active.map((p, i) => {
+    if (!p || p.fainted) return 'pass';
+    const a = pending[i];
+    // El que ha usado un objeto está "recargando": su único movimiento es Recarga, sin objetivo.
+    if (a && (a.kind === 'item' || a.kind === 'ball')) return 'move 1';
+    if (!a) return moveChoice(b, meta, 0, i, 0);
+    if (a.kind === 'switch') return `switch ${side.pokemon.findIndex((q) => uidOf(q) === a.uid) + 1}`;
+    return moveChoice(b, meta, 0, i, a.move, a.target);
+  }).join(', ');
+  const picks = aiPicks(b, meta.kind === 'wild' ? 'random' : meta.ai, rand);
+  const p2 = b.sides[1].active.map((p, i) => (!p || p.fainted ? 'pass' : moveChoice(b, meta, 1, i, picks[i]?.move ?? 0, picks[i]?.target))).join(', ');
+  // Si el simulador rechazara una elección (no debería), se juega la acción por defecto para no bloquear el combate.
+  if (!b.choose('p1', p1)) b.choose('p1', 'default');
+  if (b.sides[1].requestState === 'move' && !b.choose('p2', p2)) b.choose('p2', 'default');
+  settleFoe(b);
+  trackParticipants(b, meta);
+  out.push(...drainLog(b, meta));
+  return out;
+}
+
+function findMon(b: Battle, uid: string) {
+  return b.sides[0].pokemon.find((p) => uidOf(p) === uid);
+}
+
+function useItemInBattle(b: Battle, item: string, uid: string, who: string) {
+  const def = ITEMS[item];
+  const p = findMon(b, uid);
+  b.add('-message', `¡${who} ha usado ${itemName(item)}!`);
+  const name = p ? speciesName(p.species.id) : '';
+  if (!p) return;
+  const nothing = () => b.add('-message', 'No ha tenido ningún efecto...');
+  switch (def.kind) {
+    case 'heal': {
+      if (p.fainted || p.hp <= 0) return nothing();
+      if (def.cure && p.status) p.cureStatus();
+      const amount = def.hp ? def.hp : p.maxhp;
+      const healed = p.heal(amount);
+      if (!healed && !def.cure) return nothing();
+      if (p.isActive) b.add('-heal', p, p.getHealth, `[from] item: ${Dex.items.get(item).name}`);
+      b.add('-message', `${name} ha recuperado salud.`);
+      return;
+    }
+    case 'status': {
+      if (!p.status || !def.list?.includes(p.status)) return nothing();
+      p.cureStatus();
+      return;
+    }
+    case 'revive': {
+      if (!p.fainted && p.hp > 0) return nothing();
+      if (p.isActive) return nothing();
+      p.fainted = false;
+      p.faintQueued = false;
+      p.status = '' as any;
+      p.hp = Math.max(1, Math.floor(p.maxhp * (def.fraction ?? 0.5)));
+      p.side.pokemonLeft++;
+      b.add('-message', `¡${name} se ha recuperado!`);
+      return;
+    }
+    case 'pp': {
+      for (const ms of p.moveSlots) ms.pp = Math.min(ms.maxpp, ms.pp + (def.pp ?? 10));
+      b.add('-message', `${name} ha recuperado PP.`);
+      return;
+    }
+  }
+}
+
+function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, owner: string, who: string, rand: Rand) {
+  const foes = b.sides[1].active;
+  let foe = foes[target];
+  if (!foe || foe.fainted) foe = foes.find((f) => f && !f.fainted)!;
+  if (!foe) return;
+  b.add('-message', `¡${who} ha lanzado una ${itemName(item)}!`);
+  if (meta.noCatch.includes(owner)) {
+    b.add('-message', 'Nuzlocke: ya tuviste tu encuentro en esta zona. La Poké Ball no sirve aquí.');
+    return;
+  }
+  const { caught, shakes } = tryCatch(foe.species.id, foe.hp, foe.maxhp, foe.status, ITEMS[item].mult ?? 1, rand);
+  const name = speciesName(foe.species.id);
+  for (let i = 0; i < shakes; i++) b.add('-message', '...');
+  if (!caught) {
+    b.add('-message', ['¡Oh, no! ¡El Pokémon se ha escapado!', '¡Vaya! ¡Parecía que lo tenías!', '¡Argh! ¡Casi lo consigues!', '¡Qué pena! ¡Casi lo atrapas!'][shakes]);
+    return;
+  }
+  b.add('-message', `¡Ya está! ¡${name} atrapado!`);
+  const base = meta.foes.find((m) => m.uid === uidOf(foe));
+  const mon: Mon = base ? structuredClone(base) : createMon(foe.species.id, foe.level, rand);
+  mon.hp = foe.hp;
+  mon.status = foe.status;
+  mon.moves = foe.moveSlots.map((ms) => ({ id: ms.id, pp: Math.min(ms.pp, maxPP(ms.id)) }));
+  mon.zone = meta.zone;
+  meta.caught.push({ by: owner, mon });
+  // Se retira del combate sin experiencia: se marca como debilitado y se resuelve.
+  foe.hp = 0;
+  foe.faint();
+  b.resolveFaints();
+  if (!b.ended) b.makeRequest();
+}
+
+/** Lo que queda de cada aliado al terminar (para copiarlo a su Pokémon guardado). */
+export function allyResults(b: Battle): { uid: string; hp: number; maxhp: number; status: string; pp: number[] }[] {
+  return b.sides[0].pokemon.map((p) => ({
+    uid: uidOf(p), hp: p.fainted ? 0 : p.hp, maxhp: p.maxhp, status: p.fainted ? '' : p.status, pp: p.moveSlots.map((m) => m.pp),
+  }));
 }
 
 export { ENCOUNTERS };

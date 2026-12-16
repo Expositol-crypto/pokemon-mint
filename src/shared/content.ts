@@ -2,9 +2,27 @@
 // Este módulo es el único punto de entrada: cliente y servidor leen de aquí.
 import game from '../../content/game.json';
 import pueblo from '../../content/maps/pueblo-barajas.json';
+import ruta1 from '../../content/maps/ruta-1.json';
 import rutaPrueba from '../../content/encounters/ruta-prueba.json';
+import encRuta1 from '../../content/encounters/ruta-1.json';
 import starters from '../../content/species/starters.json';
-import es from '../../content/i18n-es.json';
+import items from '../../content/items.json';
+import progression from '../../content/progression.json';
+import rules from '../../content/data/rules.json';
+import names from '../../content/data/names.json';
+import experience from '../../content/data/experience.json';
+import type { Dir } from './protocol';
+
+export interface TrainerMon { species: string; level: number; moves?: string[] }
+export type MapEvent =
+  | { type: 'sign'; x: number; y: number; text: string }
+  | { type: 'npc'; x: number; y: number; dir: Dir; sprite: string; name: string; text: string }
+  | { type: 'heal' | 'shop' | 'pc'; x: number; y: number; text: string }
+  | { type: 'item'; id: string; x: number; y: number; item: string; qty: number }
+  | {
+    type: 'trainer'; id: string; x: number; y: number; dir: Dir; sight: number; sprite: string; name: string;
+    intro: string; defeat: string; reward: number; team: TrainerMon[]; leader?: boolean; medal?: number;
+  };
 
 export interface MapData {
   id: string;
@@ -14,9 +32,17 @@ export interface MapData {
   solid: string[];
   encounterTile: string;
   encounters: string;
+  encounterRate?: number;
   spawn: { x: number; y: number }[];
   /** Objetos grandes (casas...) dibujados encima del suelo; x, y es su casilla superior izquierda. */
   objects?: { sprite: string; x: number; y: number }[];
+  /** Casillas que llevan a otro mapa. */
+  warps?: { x: number; y: number; to: string; tx: number; ty: number }[];
+  events?: MapEvent[];
+  /** Punto de llegada del viaje rápido (si existe, el sitio aparece en el mapa al visitarlo). */
+  flyPoint?: { x: number; y: number };
+  /** Delante del Centro Pokémon: aquí se vuelve al perder un combate. */
+  healPoint?: { x: number; y: number };
   rows: string[];
 }
 
@@ -25,17 +51,62 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   'house-small': { w: 5, h: 6, offsetX: -3 },
 };
 
-export interface EncounterSlot { species: string; weight: number; moves: string[] }
+export interface EncounterSlot { species: string; weight: number; moves?: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
+export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash';
+export interface ItemDef {
+  kind: ItemKind; price: number; pocket: 'balls' | 'medicine' | 'items' | 'key';
+  mult?: number; hp?: number; cure?: boolean; list?: string[]; fraction?: number; pp?: number; all?: boolean; nature?: string;
+}
+
 export const GAME = game;
-export const MAPS: Record<string, MapData> = { [pueblo.id]: pueblo as MapData };
+export const MAPS: Record<string, MapData> = {
+  [pueblo.id]: pueblo as unknown as MapData,
+  [ruta1.id]: ruta1 as unknown as MapData,
+};
 export const ENCOUNTERS: Record<string, EncounterTable> = {
   [rutaPrueba.id]: rutaPrueba as EncounterTable,
+  [encRuta1.id]: encRuta1 as EncounterTable,
 };
 export const STARTERS = starters as { level: number; starters: StarterDef[]; soloPartner: { species: string; moves: string[] } };
-export const ES = es as { species: Record<string, string>; moves: Record<string, string>; types: Record<string, string> };
+export const ITEMS = items.items as Record<string, ItemDef>;
+export const SHOP = items.shop as string[];
+export const STARTING_BAG = items.startingBag as Record<string, number>;
+export const STARTING_MONEY = items.startingMoney;
+export const PROGRESSION = progression as {
+  levelCaps: number[]; vialUses: number[]; shinyOdds: number; expShareFraction: number; trainerExpMult: number;
+  difficulty: Record<string, { levelBonus: number; ai: 'random' | 'basic' | 'expert'; extraMons: number }>;
+};
+/** id de especie -> [número, ratio de captura, experiencia base, curva de experiencia, ratio de género]. */
+export const RULES = rules as unknown as { species: Record<string, [number, number, number, number, number]>; randomPool: string[] };
+export const NAMES = names as {
+  species: Record<string, string>; moves: Record<string, string>; abilities: Record<string, string>;
+  items: Record<string, string>; natures: Record<string, string>; types: Record<string, string>;
+};
+const EXP = experience as Record<string, number[]>;
+/** Compatibilidad con el contenido del prototipo. */
+export const ES = { species: NAMES.species, moves: NAMES.moves, types: NAMES.types };
+
+export const MEDALS = ['Medalla Brote', 'Medalla Ola', 'Medalla Chispa', 'Medalla Roca', 'Medalla Viento', 'Medalla Sombra', 'Medalla Hielo', 'Medalla Dragón'];
+
+export function levelCap(medals: number): number {
+  const c = PROGRESSION.levelCaps;
+  return c[Math.min(medals, c.length - 1)];
+}
+export function vialUses(medals: number): number {
+  const v = PROGRESSION.vialUses;
+  return v[Math.min(medals, v.length - 1)];
+}
+/** Experiencia total necesaria para estar en un nivel con una curva dada. */
+export function expForLevel(growth: number, level: number): number {
+  const curve = EXP[String(growth)] ?? EXP['2'];
+  return curve[Math.max(1, Math.min(100, level))];
+}
+export function growthOf(species: string): number {
+  return RULES.species[species]?.[3] ?? 2;
+}
 
 export function tileAt(map: MapData, x: number, y: number): string {
   const row = map.rows[y];
@@ -47,5 +118,36 @@ export function isSolid(map: MapData, x: number, y: number): boolean {
   return map.solid.includes(tileAt(map, x, y));
 }
 
-export const speciesName = (id: string) => ES.species[id] ?? id;
-export const moveName = (id: string) => ES.moves[id] ?? id;
+export function eventAt(map: MapData, x: number, y: number): MapEvent | undefined {
+  return map.events?.find((e) => e.x === x && e.y === y);
+}
+
+/** Sólido teniendo en cuenta personas, carteles y objetos aún sin recoger. */
+export function isBlocked(map: MapData, x: number, y: number, flags: Record<string, boolean> = {}): boolean {
+  if (isSolid(map, x, y)) return true;
+  const e = eventAt(map, x, y);
+  if (!e) return false;
+  if (e.type === 'item') return !flags[e.id];
+  return true;
+}
+
+export function warpAt(map: MapData, x: number, y: number) {
+  return map.warps?.find((w) => w.x === x && w.y === y);
+}
+
+/** Dónde se encuentra cada especie (para la Pokédex y el Radar). */
+export function whereFound(species: string): string[] {
+  const out: string[] = [];
+  for (const map of Object.values(MAPS)) {
+    const t = ENCOUNTERS[map.encounters];
+    if (t?.slots.some((s) => s.species === species)) out.push(map.name);
+  }
+  return out;
+}
+
+export const speciesName = (id: string) => NAMES.species[id] ?? id;
+export const moveName = (id: string) => NAMES.moves[id] ?? id;
+export const itemName = (id: string) => NAMES.items[id] ?? id;
+export const typeName = (t: string) => NAMES.types[t] ?? t;
+export const natureName = (n: string) => NAMES.natures[n] ?? n;
+export const abilityName = (a: string) => NAMES.abilities[a] ?? a;
