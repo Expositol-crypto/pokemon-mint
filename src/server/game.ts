@@ -168,6 +168,7 @@ export function tmCompat(m: Mon, item: string): 'si' | 'no' | 'ya' {
 }
 
 function consume(p: SavedPlayer, item: string, lines: string[]): Result {
+  if (ITEMS[item]?.infinite) return { ok: true, lines };
   p.bag[item] = (p.bag[item] ?? 0) - 1;
   if (p.bag[item] <= 0) delete p.bag[item];
   return { ok: true, lines };
@@ -282,7 +283,7 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
     }
     case 'heal':
       healAtCenter(save, p, map);
-      return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!', ...[candyJar(save, p)].filter((x): x is string => !!x)], changed: true };
+      return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!'], changed: true };
     case 'shop': return { lines: e.text.split('\n'), open: 'shop' };
     case 'pc': return { lines: e.text.split('\n'), open: 'pc' };
     case 'item': {
@@ -299,14 +300,6 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
   }
 }
 
-/** Tarro de Caramelos Raros del Centro: uno por jugador cada vez que se consigue una medalla. */
-export function candyJar(save: RoomSave, p: SavedPlayer): string | null {
-  const flag = `jar.${p.id}.${save.medals}`;
-  if (save.flags[flag]) return null;
-  save.flags[flag] = true;
-  p.bag.rarecandy = (p.bag.rarecandy ?? 0) + 1;
-  return '¡Has cogido un Caramelo Raro del tarro del mostrador! (uno por medalla)';
-}
 
 export function trainerTeam(save: RoomSave, t: Trainer, rand = Math.random): Mon[] {
   const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;

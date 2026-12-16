@@ -102,7 +102,7 @@
    "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
-   "text": "La enfermera cura a tus Pokémon gratis.\nY si te has hecho con una medalla nueva, ¡mira el tarro de Caramelos Raros del mostrador!"
+   "text": "La enfermera cura a tus Pokémon gratis.\nY en tu Mochila siempre hay un Caramelo Raro: ¡no se gasta nunca! Eso sí, respeta el tope de nivel de tus medallas."
   },
   {
    "type": "gift",

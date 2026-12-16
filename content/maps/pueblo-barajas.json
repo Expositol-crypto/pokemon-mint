@@ -82,14 +82,14 @@
    "y": 0,
    "to": "map.ruta-1",
    "tx": 13,
-   "ty": 22
+   "ty": 44
   },
   {
    "x": 14,
    "y": 0,
    "to": "map.ruta-1",
    "tx": 14,
-   "ty": 22
+   "ty": 44
   },
   {
    "x": 3,
@@ -157,5 +157,5 @@
    "text": "El Centro Pokémon es el edificio de arriba a la izquierda.\nDentro está la enfermera, la tienda y el PC para tu Caja."
   }
  ],
- "encounterRate": 0.18
+ "encounterRate": 0.09
 }

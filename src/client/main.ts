@@ -7,7 +7,8 @@ import { MenuScene } from './scenes/MenuScene';
 import { WorldScene } from './scenes/WorldScene';
 import { loadDex } from './dex';
 import { session } from './session';
-import { FONT_FAMILY, H, W } from './ui/kit';
+import { FONT_FAMILY, GH, GW } from './ui/kit';
+import { HudScene } from './scenes/HudScene';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const KEY = 'mint.playerId';
@@ -76,15 +77,15 @@ function startGame() {
     game ??= new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'game',
-      width: W,
-      height: H,
+      width: GW,
+      height: GH,
       pixelArt: true,
       roundPixels: true,
       backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       input: { gamepad: true },
       loader: { crossOrigin: 'anonymous' },
-      scene: [WorldScene, BattleScene, MenuScene],
+      scene: [WorldScene, HudScene, BattleScene, MenuScene],
     });
     // Para las pruebas automáticas en el navegador (?debug): estado de la partida a la vista.
     if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { mint: { session, game } });

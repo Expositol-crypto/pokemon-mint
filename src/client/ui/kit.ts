@@ -4,11 +4,22 @@ import Phaser from 'phaser';
 import { TEXT_MS, options } from '../options';
 import type { Controls } from './controls';
 
-/** Resolución del juego (la de Pokémon Essentials). El mundo se dibuja al doble (casillas de 32 px). */
+/**
+ * Las pantallas de interfaz se diseñan a 512x384 (la resolución de Pokémon Essentials) y se ven
+ * a 1,25x en un juego de 640x480. El mundo se dibuja al doble (casillas de 32 px) a 640x480,
+ * así se ven 20x15 casillas: la cámara queda un poco más lejos que en Essentials.
+ */
 export const W = 512, H = 384;
+export const GW = 640, GH = 480;
+export const UI_ZOOM = GW / W;
+
+/** Cámara de una escena de interfaz: dibuja en coordenadas de 512x384 y las amplía. */
+export function uiCamera(scene: Phaser.Scene) {
+  scene.cameras.main.setOrigin(0, 0).setZoom(UI_ZOOM).setScroll(0, 0);
+}
 
 export const FONT_FAMILY = '"Power Clear", "Trebuchet MS", sans-serif';
-export const FONT = { fontFamily: FONT_FAMILY, resolution: 2 } as const;
+export const FONT = { fontFamily: FONT_FAMILY, resolution: 3 } as const;
 
 export const C = {
   // ventanas claras

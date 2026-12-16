@@ -2,7 +2,7 @@
   "contentVersion": 3,
   "saveVersion": 4,
   "startMap": "map.pueblo-barajas",
-  "encounterRate": 0.18,
+  "encounterRate": 0.09,
   "features": {
     "coopPause": true
   }

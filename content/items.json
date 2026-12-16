@@ -1,5 +1,5 @@
 {
-  "_doc": "Objetos del juego. kind: ball (captura, mult = multiplicador), heal (hp; 0 = todo), status (cura estados; list), revive (fraction), pp (pp; all), level (Caramelo Raro), evolution (piedra o Cordón Unión), nature (menta), iv (chapa), sacredash (revive a un Pokémon caído en Nuzlocke). price 0 = no se vende. tm: MT (move = movimiento que enseña, num = número); no se gasta al usarla.",
+  "_doc": "Objetos del juego. kind: ball (captura, mult = multiplicador), heal (hp; 0 = todo), status (cura estados; list), revive (fraction), pp (pp; all), level (Caramelo Raro), evolution (piedra o Cordón Unión), nature (menta), iv (chapa), sacredash (revive a un Pokémon caído en Nuzlocke). price 0 = no se vende. tm: MT (move = movimiento que enseña, num = número); no se gasta al usarla. infinite: siempre hay uno en la Mochila y no se gasta.",
   "items": {
     "pokeball":     { "kind": "ball", "mult": 1, "price": 200, "pocket": "balls" },
     "greatball":    { "kind": "ball", "mult": 1.5, "price": 600, "pocket": "balls" },
@@ -18,7 +18,7 @@
     "maxrevive":    { "kind": "revive", "fraction": 1, "price": 0, "pocket": "medicine" },
     "ether":        { "kind": "pp", "pp": 10, "price": 1200, "pocket": "medicine" },
     "elixir":       { "kind": "pp", "pp": 10, "all": true, "price": 3000, "pocket": "medicine" },
-    "rarecandy":    { "kind": "level", "price": 0, "pocket": "medicine" },
+    "rarecandy":    { "kind": "level", "price": 0, "pocket": "medicine", "infinite": true },
     "sacredash":    { "kind": "sacredash", "price": 0, "pocket": "key" },
     "firestone":    { "kind": "evolution", "price": 2100, "pocket": "items" },
     "waterstone":   { "kind": "evolution", "price": 2100, "pocket": "items" },

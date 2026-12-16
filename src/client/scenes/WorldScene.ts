@@ -1,20 +1,24 @@
 import Phaser from 'phaser';
-import { DIRS, GAME, MAPS, isBlocked, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { DIRS, GAME, LEDGE, MAPS, canEnter, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { DIR_ROW, S, TS, characterKey, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 import { Controls } from '../ui/controls';
-import { C, Dialog, H, W, label, windowBox } from '../ui/kit';
+import { C, Dialog, GH, GW, H, W, label, windowBox } from '../ui/kit';
 
-/** Milisegundos por casilla andando y corriendo (como en Essentials). */
-const WALK_MS = 250, RUN_MS = 130;
+/**
+ * Milisegundos por casilla andando y corriendo: como en los juegos de GBA/DS, 16 fotogramas
+ * andando y 8 corriendo a 60 por segundo (2 y 4 píxeles por fotograma, sin tirones).
+ */
+const WALK_MS = 16000 / 60, RUN_MS = 8000 / 60;
 /** Un toque corto en otra dirección solo gira al personaje (como en los juegos). */
 const TURN_MS = 110;
 const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
 interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number }
-interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number }
+/** `hop`: 0 al subir al bordillo, 1 al bajar de él (el salto ocupa los dos pasos). */
+interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number; hop?: 0 | 1 }
 
 /** Posición en pantalla de los pies de alguien en la casilla (x, y). */
 const px = (x: number) => x * TS + TS / 2;
@@ -29,6 +33,9 @@ export class WorldScene extends Phaser.Scene {
   private banner!: Phaser.GameObjects.Container;
   private night!: Phaser.GameObjects.Rectangle;
   private dialog!: Dialog;
+  /** Escena de interfaz (diálogos y avisos a 1,25x) y lo que esta escena ha puesto en ella. */
+  private ui!: Phaser.Scene;
+  private uiObjs: Phaser.GameObjects.GameObject[] = [];
   private off?: () => void;
   private busyUntil = 0;
   // movimiento por casillas del jugador local
@@ -55,19 +62,21 @@ export class WorldScene extends Phaser.Scene {
     drawMap(this, this.map);
     this.drawEvents();
     this.controls = new Controls(this);
-    this.dialog = new Dialog(this);
+    this.ui = this.scene.get('hud');
+    this.scene.setVisible(true, 'hud');
+    this.dialog = new Dialog(this.ui);
     this.tweens.timeScale = options.gameSpeed;
     this.time.timeScale = options.gameSpeed;
 
     const cam = this.cameras.main;
     const mw = this.map.rows[0].length * TS, mh = this.map.rows.length * TS;
-    cam.setBounds(Math.min(0, (mw - W) / 2), Math.min(0, (mh - H) / 2), Math.max(mw, W), Math.max(mh, H));
+    cam.setBounds(Math.min(0, (mw - GW) / 2), Math.min(0, (mh - GH) / 2), Math.max(mw, GW), Math.max(mh, GH));
     cam.setRoundPixels(true);
     cam.fadeIn(220, 0, 0, 0);
 
-    this.night = this.add.rectangle(0, 0, W, H, 0x000000, 0).setOrigin(0).setScrollFactor(0).setDepth(99990);
-    this.hud = label(this, 8, 6, '', 16, C.light, { backgroundColor: '#00000088', padding: { x: 6, y: 3 } }).setScrollFactor(0).setDepth(100000);
-    this.banner = this.add.container(0, 0).setScrollFactor(0).setDepth(100001).setVisible(false);
+    this.night = this.add.rectangle(0, 0, GW, GH, 0x000000, 0).setOrigin(0).setScrollFactor(0).setDepth(99990);
+    this.hud = this.keep(label(this.ui, 8, 6, '', 16, C.light, { backgroundColor: '#00000088', padding: { x: 6, y: 3 } }).setDepth(100000));
+    this.banner = this.keep(this.ui.add.container(0, 0).setDepth(100001).setVisible(false));
 
     this.syncPlayers(session.players);
     this.updateDayNight();
@@ -76,9 +85,22 @@ export class WorldScene extends Phaser.Scene {
     this.showHelpOnce();
 
     this.off = session.net.on((m) => this.onMsg(m));
-    this.events.once('shutdown', () => { this.off?.(); this.dialog.close(); });
-    this.events.on('resume', () => this.onResume());
+    this.events.once('shutdown', () => {
+      this.off?.();
+      this.dialog.close();
+      for (const o of this.uiObjs) o.destroy();
+      this.uiObjs = [];
+    });
+    // El menú y el combate tapan el mapa: la capa de diálogos se oculta mientras.
+    this.events.on('pause', () => this.scene.setVisible(false, 'hud'));
+    this.events.on('resume', () => { this.scene.setVisible(true, 'hud'); this.onResume(); });
     if (session.battle && !session.battle.ended) this.openBattle([]);
+  }
+
+  /** Algo de la interfaz que se borra al cambiar de mapa. */
+  private keep<T extends Phaser.GameObjects.GameObject>(o: T): T {
+    this.uiObjs.push(o);
+    return o;
   }
 
   private onResume() {
@@ -240,41 +262,41 @@ export class WorldScene extends Phaser.Scene {
     const waiting = session.mode === 'coop' && session.paused;
     this.banner.removeAll(true).setVisible(waiting);
     if (waiting) {
-      this.banner.add(windowBox(this, 56, 120, W - 112, 104));
-      this.banner.add(label(this, W / 2, 172, partner?.name
+      this.banner.add(windowBox(this.ui, 56, 120, W - 112, 104));
+      this.banner.add(label(this.ui, W / 2, 172, partner?.name
         ? `Partida en pausa: esperando a ${partner.name}.\nPuedes moverte; los combates esperan.`
         : 'Esperando a tu compañero...', 20, C.text, { align: 'center' }).setOrigin(0.5));
     }
   }
 
   private toast(text: string) {
-    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(100002);
-    const t = label(this, W - 20, 18, text, 18, C.text).setOrigin(1, 0);
-    c.add(windowBox(this, W - t.width - 40, 6, t.width + 34, 40));
+    const c = this.keep(this.ui.add.container(0, 0).setDepth(100002));
+    const t = label(this.ui, W - 20, 18, text, 18, C.text).setOrigin(1, 0);
+    c.add(windowBox(this.ui, W - t.width - 40, 6, t.width + 34, 40));
     c.add(t);
-    this.tweens.add({ targets: c, alpha: 0, delay: 1600, duration: 500, onComplete: () => c.destroy() });
+    this.ui.tweens.add({ targets: c, alpha: 0, delay: 1600, duration: 500, onComplete: () => c.destroy() });
   }
 
   /** Cartel con el nombre del sitio al llegar (como en los juegos). */
   private showPlaceName() {
-    const c = this.add.container(0, -60).setScrollFactor(0).setDepth(100002);
-    const t = label(this, 24, 14, this.map.name, 22, C.text);
-    c.add(windowBox(this, 6, 4, Math.max(180, t.width + 40), 46));
+    const c = this.keep(this.ui.add.container(0, -60).setDepth(100002));
+    const t = label(this.ui, 24, 14, this.map.name, 22, C.text);
+    c.add(windowBox(this.ui, 6, 4, Math.max(180, t.width + 40), 46));
     c.add(t);
-    this.tweens.add({ targets: c, y: 0, duration: 250, ease: 'Quad.out' });
-    this.tweens.add({ targets: c, y: -60, delay: 2200, duration: 250, ease: 'Quad.in', onComplete: () => c.destroy() });
+    this.ui.tweens.add({ targets: c, y: 0, duration: 250, ease: 'Quad.out' });
+    this.ui.tweens.add({ targets: c, y: -60, delay: 2200, duration: 250, ease: 'Quad.in', onComplete: () => c.destroy() });
   }
 
   private static helpShown = false;
   private showHelpOnce() {
     if (WorldScene.helpShown) return;
     WorldScene.helpShown = true;
-    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(100002);
+    const c = this.keep(this.ui.add.container(0, 0).setDepth(100002));
     const keys = options.keys;
-    const t = label(this, W / 2, H - 30, `${keys.ok}: hablar  ·  ${keys.back} (mantener): correr  ·  ${keys.menu === 'ENTER' ? 'Enter' : keys.menu}: menú`, 16, C.light).setOrigin(0.5);
-    c.add(this.add.rectangle(W / 2, H - 30, t.width + 24, 30, 0x000000, 0.6));
+    const t = label(this.ui, W / 2, H - 30, `${keys.ok}: hablar  ·  ${keys.back} (mantener): correr  ·  ${keys.menu === 'ENTER' ? 'Enter' : keys.menu}: menú`, 16, C.light).setOrigin(0.5);
+    c.add(this.ui.add.rectangle(W / 2, H - 30, t.width + 24, 30, 0x000000, 0.6));
     c.add(t);
-    this.tweens.add({ targets: c, alpha: 0, delay: 7000, duration: 800, onComplete: () => c.destroy() });
+    this.ui.tweens.add({ targets: c, alpha: 0, delay: 7000, duration: 800, onComplete: () => c.destroy() });
   }
 
   /** Día y noche según la hora real del dispositivo (dentro de las casas, no). */
@@ -337,7 +359,7 @@ export class WorldScene extends Phaser.Scene {
     const p = mePlayer()!;
     const [dx, dy] = DIRS[dir];
     const nx = me.x + dx, ny = me.y + dy;
-    if (isBlocked(this.map, nx, ny, session.world.flags)) {
+    if (!canEnter(this.map, me.x, me.y, nx, ny, session.world.flags)) {
       this.face(dir);
       // Andar contra una pared: pasos en el sitio, como en los juegos.
       me.sprite.setFrame(DIR_ROW[dir] * 4 + (Math.floor(time / 220) % 2 ? 1 : 3));
@@ -346,8 +368,10 @@ export class WorldScene extends Phaser.Scene {
     p.dir = dir; p.x = nx; p.y = ny;
     session.net.send({ t: 'move', x: nx, y: ny, dir });
     this.parity = !this.parity;
-    const ms = this.running() ? RUN_MS : WALK_MS;
-    this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms };
+    const onLedge = tileAt(this.map, me.x, me.y) === LEDGE, toLedge = tileAt(this.map, nx, ny) === LEDGE;
+    const hop = toLedge ? 0 : onLedge ? 1 : undefined;
+    const ms = hop !== undefined ? WALK_MS * 0.75 : this.running() ? RUN_MS : WALK_MS;
+    this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms, hop };
     me.x = nx; me.y = ny;
     // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
     this.sortDepth(me, true, Math.max(ny, ny - dy));
@@ -359,7 +383,9 @@ export class WorldScene extends Phaser.Scene {
     const s = this.step!;
     s.t += (delta * options.gameSpeed) / s.ms;
     const t = Math.min(1, s.t);
-    me.sprite.setPosition(px(s.fromX + (s.toX - s.fromX) * t), py(s.fromY + (s.toY - s.fromY) * t));
+    // Salto de bordillo: un arco sobre los dos pasos.
+    const lift = s.hop !== undefined ? Math.sin(((s.hop + t) / 2) * Math.PI) * TS * 0.6 : 0;
+    me.sprite.setPosition(px(s.fromX + (s.toX - s.fromX) * t), py(s.fromY + (s.toY - s.fromY) * t) - lift);
     me.sprite.setFrame(DIR_ROW[s.dir] * 4 + (t < 0.55 ? (this.parity ? 1 : 3) : 0));
     if (s.t < 1) return;
     const carry = (s.t - 1) * s.ms;
@@ -372,6 +398,7 @@ export class WorldScene extends Phaser.Scene {
       this.time.delayedCall(1500, () => { this.locked = false; });
       return;
     }
+    if (tileAt(this.map, x, y) === LEDGE) { if (this.tryStep('down', time, carry)) return; }
     if (tileAt(this.map, x, y) === this.map.encounterTile) session.net.send({ t: 'grass', x, y });
     const dir = this.dirDown();
     if (dir && !this.dialog.open && this.tryStep(dir, time, carry)) return;

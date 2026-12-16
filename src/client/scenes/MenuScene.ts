@@ -13,7 +13,7 @@ import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
 import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
-import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, windowBox, type ListItem } from '../ui/kit';
+import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
 
@@ -58,6 +58,7 @@ export class MenuScene extends Phaser.Scene {
   constructor() { super('menu'); }
 
   create(data: { screen?: 'shop' | 'pc' }) {
+    uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
     this.controls = new Controls(this);
@@ -426,7 +427,7 @@ export class MenuScene extends Phaser.Scene {
     root.add(desc);
     const ids = () => Object.keys(session.me.bag).filter((id) => ITEMS[id]?.pocket === POCKETS[pocket].id && session.me.bag[id] > 0)
       .sort((a, b) => (ITEMS[a].num ?? 0) - (ITEMS[b].num ?? 0));
-    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: ITEMS[id].kind === 'tm' ? '' : `×${session.me.bag[id]}` })), { label: 'Cerrar mochila' }];
+    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: ITEMS[id].kind === 'tm' ? '' : ITEMS[id].infinite ? '∞' : `×${session.me.bag[id]}` })), { label: 'Cerrar mochila' }];
     const drawLeft = () => {
       left.removeAll(true);
       left.add(bluePanel(this, 4, 4, 188, 64, { cut: 10 }));

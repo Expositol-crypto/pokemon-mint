@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, MAPS, PROGRESSION, isBlocked, tileAt, warpAt } from '../shared/content';
+import { ENCOUNTERS, GAME, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
 import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
@@ -127,8 +127,12 @@ interface Attachment { playerId: string | null }
  * - 'save': último punto de guardado. Se escribe cada 5 minutos, al acabar cada combate y al guardar desde el menú.
  *   Cuando todos se desconectan, la partida vuelve a este punto.
  */
+/** Pasos por la hierba sin encuentros después de un combate salvaje. */
+const GRACE_STEPS = 4;
+
 export class Room extends DurableObject<Env> {
   private live: RoomSave | null = null;
+  private grassSteps = new Map<string, number>();
 
   /** Crea la partida si no existe (la llaman la API de solitario y la de códigos). */
   async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): Promise<void> {
@@ -255,7 +259,7 @@ export class Room extends DurableObject<Env> {
         const map = MAPS[me.map];
         if (!map || inBattle) return;
         if (Math.abs(msg.x - me.x) + Math.abs(msg.y - me.y) > 1) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
-        if (isBlocked(map, msg.x, msg.y, save.flags)) return;
+        if (!canEnter(map, me.x, me.y, msg.x, msg.y, save.flags)) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
         me.x = msg.x; me.y = msg.y; me.dir = msg.dir;
         const warp = warpAt(map, me.x, me.y);
         if (warp && MAPS[warp.to]) {
@@ -275,7 +279,12 @@ export class Room extends DurableObject<Env> {
         const map = MAPS[me.map];
         if (!map || me.x !== msg.x || me.y !== msg.y || tileAt(map, msg.x, msg.y) !== map.encounterTile) return;
         if (this.paused() || inBattle || !hasAble(me)) return;
+        // Tras un combate, unos pasos de respiro antes del siguiente encuentro.
+        const steps = (this.grassSteps.get(me.id) ?? GRACE_STEPS) + 1;
+        this.grassSteps.set(me.id, steps);
+        if (steps <= GRACE_STEPS) return;
         if (Math.random() >= (map.encounterRate ?? GAME.encounterRate)) return;
+        this.grassSteps.set(me.id, 0);
         return this.beginWildBattle(me, map.encounters);
       }
       case 'interact': {
@@ -379,6 +388,7 @@ export class Room extends DurableObject<Env> {
         me.x = spawn.x; me.y = spawn.y;
       }
     }
+    ensureInfinite(me.bag); // Caramelo Raro infinito también en partidas antiguas
     // Si el mismo jugador abre otra pestaña, cerramos la conexión anterior.
     for (const other of this.ctx.getWebSockets()) {
       const a = other.deserializeAttachment() as Attachment;

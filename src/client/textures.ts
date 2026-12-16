@@ -83,6 +83,18 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     cells(['path'], (x, y) => drawAutotile(g, path, 0, x * T, y * T, (dx, dy) => isAt(['path', 'door'], x + dx, y + dy, true)));
     const tall = img(scene, 'bw.tallgrass');
     cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
+    // Bordillos (saltos hacia abajo): un escalón de hierba con su sombra.
+    cells(['ledge'], (x, y) => {
+      const l = isAt(['ledge'], x - 1, y, false) ? 0 : 2, r = isAt(['ledge'], x + 1, y, false) ? 0 : 2;
+      const X = x * T + l, Wd = T - l - r, Y = y * T;
+      const band = (yy: number, hh: number, c: string) => { g.fillStyle = c; g.fillRect(X, Y + yy, Wd, hh); };
+      band(4, 2, '#a8f0e0');   // borde iluminado
+      band(6, 7, '#409080');   // cara del escalón
+      band(7, 1, '#60b0a0');
+      band(10, 1, '#387868');
+      band(13, 1, '#205048');  // línea de abajo
+      band(14, 2, 'rgba(16,64,56,0.4)'); // sombra en la hierba
+    });
   });
 
   // Agua (8 fotogramas) y flores (4 fotogramas): una capa por fotograma.

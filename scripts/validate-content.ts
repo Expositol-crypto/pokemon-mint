@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import {
-  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, canReach, isSolid, tileAt, warpAt,
+  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, SHOP, STARTERS, STARTING_BAG, ES, canEnter, canReach, isSolid, tileAt, warpAt,
 } from '../src/shared/content';
 
 const errors: string[] = [];
@@ -43,6 +43,31 @@ for (const map of Object.values(MAPS)) {
     if (isSolid(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
     if (warpAt(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega encima de otro paso (${w.tx},${w.ty})`);
     if (!(to.warps ?? []).some((b) => b.to === map.id)) err(`${map.id}: ${w.to} no tiene un paso de vuelta`);
+  }
+  // Se puede ir del punto de inicio a todos los pasos y eventos, y volver siempre (los saltos son de un solo sentido).
+  if (!map.image) {
+    const W = map.rows[0].length, Hh = map.rows.length;
+    const steps = (x: number, y: number) => Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy] as const).filter(([nx, ny]) => nx >= 0 && ny >= 0 && nx < W && ny < Hh);
+    const walk = (sx: number, sy: number, rev: boolean) => {
+      const seenT = new Set([`${sx},${sy}`]); const q = [[sx, sy] as const];
+      while (q.length) {
+        const [x, y] = q.shift()!;
+        for (const [nx, ny] of steps(x, y)) {
+          const k = `${nx},${ny}`;
+          if (seenT.has(k) || !(rev ? canEnter(map, nx, ny, x, y) : canEnter(map, x, y, nx, ny))) continue;
+          seenT.add(k); q.push([nx, ny]);
+        }
+      }
+      return seenT;
+    };
+    const s0 = map.spawn[0];
+    const there = walk(s0.x, s0.y, false), back = walk(s0.x, s0.y, true);
+    for (const k of there) if (!back.has(k)) { err(`${map.id}: desde (${k}) no se puede volver al inicio (¿un salto sin salida?)`); break; }
+    for (const w of map.warps ?? []) if (!there.has(`${w.x},${w.y}`)) err(`${map.id}: no se puede llegar al paso (${w.x},${w.y})`);
+    for (const e of map.events ?? []) {
+      const near = steps(e.x, e.y).some(([x, y]) => there.has(`${x},${y}`));
+      if (!near && !(e.type === 'trainer' && e.sight > 0)) err(`${map.id} (${e.x},${e.y}): no se puede llegar hasta este evento`);
+    }
   }
   const seen = new Set<string>();
   for (const e of map.events ?? []) {

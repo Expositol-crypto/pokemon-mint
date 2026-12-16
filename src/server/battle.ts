@@ -157,7 +157,7 @@ function monView(b: Battle, sideIdx: number, slot: number, meta: BattleMeta): Mo
     types: p.getTypes(),
     moves: p.moveSlots.map((m) => {
       const mv = Dex.moves.get(m.id);
-      return { id: m.id, pp: m.pp, maxpp: m.maxpp, target: mv.target, type: mv.type, disabled: !!m.disabled };
+      return { id: m.id, pp: m.pp, maxpp: m.maxpp, target: mv.target, type: mv.type, disabled: !!m.disabled, power: mv.basePower, category: mv.category };
     }),
   };
 }

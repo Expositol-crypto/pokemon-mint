@@ -71,6 +71,8 @@ export interface ItemDef {
   mult?: number; hp?: number; cure?: boolean; list?: string[]; fraction?: number; pp?: number; all?: boolean; nature?: string;
   /** MT: movimiento que enseña y su número. */
   move?: string; num?: number;
+  /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
+  infinite?: boolean;
 }
 
 export const GAME = game;
@@ -89,6 +91,10 @@ export const STARTERS = starters as { level: number; starters: StarterDef[]; sol
 export const ITEMS = items.items as Record<string, ItemDef>;
 export const SHOP = items.shop as string[];
 export const STARTING_BAG = items.startingBag as Record<string, number>;
+/** Objetos infinitos: se ponen en la Mochila de todos (partidas nuevas y antiguas). */
+export function ensureInfinite(bag: Record<string, number>) {
+  for (const [id, d] of Object.entries(ITEMS)) if (d.infinite && !(bag[id] > 0)) bag[id] = 1;
+}
 export const STARTING_MONEY = items.startingMoney;
 export const PROGRESSION = progression as {
   levelCaps: number[]; vialUses: number[]; shinyOdds: number; expShareFraction: number; trainerExpMult: number;
@@ -143,6 +149,18 @@ export function isBlocked(map: MapData, x: number, y: number, flags: Record<stri
   const e = eventAt(map, x, y);
   if (!e) return false;
   if (e.type === 'item') return !flags[e.id];
+  return true;
+}
+
+/** Saltos (bordillos): solo se cruzan hacia abajo, y desde uno solo se puede seguir bajando. */
+export const LEDGE = 'ledge';
+
+/** ¿Se puede pasar de (fx,fy) a la casilla vecina (x,y)? Tiene en cuenta los saltos. */
+export function canEnter(map: MapData, fx: number, fy: number, x: number, y: number, flags: Record<string, boolean> = {}): boolean {
+  if (isBlocked(map, x, y, flags)) return false;
+  const down = x === fx && y === fy + 1;
+  if (tileAt(map, x, y) === LEDGE && !down) return false;
+  if (tileAt(map, fx, fy) === LEDGE && !down) return false;
   return true;
 }
 

@@ -8,7 +8,7 @@ import { options } from '../options';
 import { session } from '../session';
 import type { Controls as ControlsT } from '../ui/controls';
 import { Controls } from '../ui/controls';
-import { C, H, ListMenu, W, label, windowBox, type ListItem } from '../ui/kit';
+import { C, H, ListMenu, W, label, uiCamera, windowBox, type ListItem } from '../ui/kit';
 import { describeItem } from './MenuScene';
 
 // Combate con la disposición de los juegos: rival arriba a la derecha con su ficha a la izquierda,
@@ -25,15 +25,36 @@ const POS = {
 const STATUS_ES: Record<string, string> = { psn: 'ENV', tox: 'ENV', par: 'PAR', slp: 'DOR', brn: 'QUE', frz: 'CON' };
 const STATUS_COLOR: Record<string, number> = { psn: 0xa040a0, tox: 0xa040a0, par: 0xc0a000, slp: 0x808080, brn: 0xe05020, frz: 0x40a0e0 };
 
-/** Cuadrícula de opciones con cursor ▶ (2 columnas), para el menú de combate y los movimientos. */
+/** Botón hexagonal de los juegos de DS (LUCHAR, MOCHILA... y los movimientos). */
+function hexButton(scene: Phaser.Scene, x: number, y: number, w: number, h: number, color: number, sel: boolean, filled = false) {
+  const g = scene.add.graphics();
+  const c = h / 2;
+  const pts = (i: number) => [
+    new Phaser.Math.Vector2(x + c * 0.6 + i, y + i), new Phaser.Math.Vector2(x + w - c * 0.6 - i, y + i), new Phaser.Math.Vector2(x + w - i, y + c),
+    new Phaser.Math.Vector2(x + w - c * 0.6 - i, y + h - i), new Phaser.Math.Vector2(x + c * 0.6 + i, y + h - i), new Phaser.Math.Vector2(x + i, y + c),
+  ];
+  g.fillStyle(sel ? 0xffffff : 0x101010, 1); g.fillPoints(pts(0), true);
+  g.fillStyle(color, 1); g.fillPoints(pts(2), true);
+  const inner = Phaser.Display.Color.IntegerToColor(color);
+  const dark = Phaser.Display.Color.GetColor(inner.red * 0.25, inner.green * 0.25, inner.blue * 0.25);
+  if (!filled && !sel) { g.fillStyle(dark, 1); g.fillPoints(pts(5), true); }
+  else { g.fillStyle(0xffffff, 0.18); g.fillRect(x + c * 0.6, y + 4, w - c * 1.2, h / 2 - 4); }
+  return g;
+}
+
+const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
+
+interface Cell { x: number; y: number; w: number; h: number; label: string; color: number; sub?: string; disabled?: boolean; filled?: boolean }
+
+/** Cuadrícula de botones (2 columnas): menú de combate y movimientos. */
 class Grid {
   index = 0;
   readonly container: Phaser.GameObjects.Container;
   constructor(
     private scene: Phaser.Scene,
-    private cells: { x: number; y: number; w: number; h: number; label: string; disabled?: boolean; color?: number }[],
+    private cells: Cell[],
     private on: { pick: (i: number) => void; back?: () => void; move?: (i: number) => void },
-    private size = 24,
+    private size = 22,
   ) {
     this.container = scene.add.container(0, 0).setDepth(30);
     this.render();
@@ -41,17 +62,18 @@ class Grid {
   render() {
     this.container.removeAll(true);
     this.cells.forEach((c, i) => {
-      if (c.color !== undefined) {
-        const r = this.scene.add.rectangle(c.x, c.y, c.w, c.h, c.color, i === this.index ? 0.45 : 0.2).setOrigin(0).setStrokeStyle(2, c.color);
-        this.container.add(r);
-      }
+      const sel = i === this.index;
+      const color = c.disabled ? 0x606060 : c.color;
+      this.container.add(hexButton(this.scene, c.x, c.y, c.w, c.h, color, sel, c.filled));
+      const lit = sel || c.filled;
+      const textColor = lit ? C.light : hex(color);
+      const ty = c.sub ? c.y + 3 : c.y + (c.h - this.size) / 2 - 1;
+      this.container.add(label(this.scene, c.x + c.w / 2, ty, c.label, this.size, textColor, { stroke: lit ? '#202020' : '#000000', strokeThickness: lit ? 4 : 0, shadow: undefined }).setOrigin(0.5, 0));
+      if (c.sub) this.container.add(label(this.scene, c.x + c.w / 2, c.y + c.h - 20, c.sub, 15, C.light, { stroke: '#202020', strokeThickness: 3 }).setOrigin(0.5, 0));
       const hit = this.scene.add.rectangle(c.x, c.y, c.w, c.h, 0, 0.001).setOrigin(0).setInteractive({ useHandCursor: true });
       hit.on('pointerover', () => { if (this.index !== i) { this.index = i; this.render(); this.on.move?.(i); } });
       hit.on('pointerdown', () => { this.index = i; this.on.pick(i); });
       this.container.add(hit);
-      const ty = c.y + (c.h - this.size) / 2 - 1;
-      if (i === this.index) this.container.add(label(this.scene, c.x + 6, ty, '▶', this.size, C.text));
-      this.container.add(label(this.scene, c.x + 6 + this.size, ty, c.label, this.size, c.disabled ? C.dim : C.text));
     });
   }
   update(c: ControlsT, time: number) {
@@ -101,6 +123,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
+    uiCamera(this);
     this.controls = new Controls(this);
     this.speed = options.gameSpeed;
     this.add.image(0, 0, 'bw.battle-bg-field').setOrigin(0).setDisplaySize(W, H);
@@ -108,7 +131,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.image(this.latest.doubles ? 150 : 140, 322, 'bw.battle-base-ally-field').setScale(1.1);
 
     this.msgBox = this.add.container(0, 0).setDepth(20);
-    this.logText = label(this, 24, BOX_Y + 16, '', 22, C.text, { wordWrap: { width: W - 60 }, lineSpacing: 4 }).setDepth(21);
+    this.logText = label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21);
     this.setMessageWidth(W - 8);
     this.menu = this.add.container(0, 0).setDepth(25);
 
@@ -124,11 +147,16 @@ export class BattleScene extends Phaser.Scene {
     this.pump();
   }
 
-  /** Caja de texto de abajo: ancha mientras se cuenta el combate, más estrecha con el menú al lado. */
+  /** Franja oscura de abajo con el texto en blanco (como en Negro/Blanco). `w`: ancho del texto. */
   private setMessageWidth(w: number) {
     this.msgBox.removeAll(true);
-    this.msgBox.add(windowBox(this, 4, BOX_Y + 2, w, 92));
-    this.logText.setWordWrapWidth(w - 44);
+    const g = this.add.graphics();
+    g.fillGradientStyle(0x283040, 0x283040, 0x10141c, 0x10141c, 0.94);
+    g.fillRect(0, BOX_Y, W, H - BOX_Y);
+    g.fillStyle(0x8898b8, 1); g.fillRect(0, BOX_Y, W, 2);
+    g.fillStyle(0x404858, 1); g.fillRect(0, BOX_Y + 2, W, 2);
+    this.msgBox.add(g);
+    this.logText.setWordWrapWidth(w - 40);
   }
 
   private pos(side: 0 | 1, slot: number) {
@@ -136,7 +164,10 @@ export class BattleScene extends Phaser.Scene {
     return (side === 1 ? p.foe : p.ally)[slot] ?? (side === 1 ? p.foe : p.ally)[0];
   }
 
-  /** Ficha de datos (nombre, nivel, barra de PS) al estilo de los juegos. */
+  /**
+   * Ficha de datos como en Negro/Blanco: nombre y nivel en blanco sobre el combate y debajo una
+   * franja oscura con los tipos, la etiqueta PS y la barra (la tuya, con números y experiencia).
+   */
   private makeMon(mon: MonView, side: 0 | 1, slot: number, hp = mon.hp): MonUi {
     const pos = this.pos(side, slot);
     // Sprites animados estilo Negro/Blanco: se cargan en segundo plano y aparecen al llegar.
@@ -144,46 +175,93 @@ export class BattleScene extends Phaser.Scene {
     const sprite = this.add.sprite(pos.x, pos.y, '__DEFAULT').setOrigin(0.5, 1).setScale(side === 1 ? 1.7 : 2.1).setVisible(false).setDepth(side === 1 ? 2 : 3);
     void loadBattleSprite(this, key, mon.num, side === 0, mon.shiny).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
     const doubles = this.latest.doubles;
-    const w = 236, h = side === 0 && !doubles ? 84 : 62;
-    const bx = side === 1 ? 6 : W - w - 6;
-    const by = side === 1 ? 10 + slot * 66 : doubles ? 150 + slot * 66 : BOX_Y - h - 8;
+    const mine = side === 0;
+    const full = mine && !doubles; // con números de PS y barra de experiencia
+    const w = 290;
+    const bx = mine ? W - w : 0;
+    const by = mine ? (doubles ? 142 + slot * 64 : BOX_Y - 92) : 8 + slot * 64;
     const box = this.add.container(bx, by).setDepth(10);
-    const g = this.add.graphics();
-    g.fillStyle(0x404040, 1); g.fillRoundedRect(0, 0, w, h, 10);
-    g.fillStyle(0xf8f8e8, 1); g.fillRoundedRect(3, 3, w - 6, h - 6, 8);
-    g.fillStyle(0xd8d8c0, 1); g.fillRect(8, h - 10, w - 16, 3);
-    box.add(g);
+    const txt = (x: number, y: number, t: string, size: number, color: string = C.light) => label(this, x, y, t, size, color, { stroke: '#181818', strokeThickness: 4, shadow: undefined });
+    // Nombre, sexo y nivel.
+    const nx = mine ? 30 : 8;
+    const name = txt(nx, 0, speciesName(mon.species), 22);
+    box.add(name);
     const sex = mon.gender === 'M' ? '♂' : mon.gender === 'F' ? '♀' : '';
-    box.add(label(this, 14, 6, speciesName(mon.species), 22, C.text));
-    if (sex) box.add(label(this, 150, 6, sex, 22, mon.gender === 'F' ? C.bad : C.accent));
-    box.add(label(this, w - 12, 8, `Nv.${mon.level}`, 20, C.text).setOrigin(1, 0));
-    // Barra de PS
-    const barX = 76, barY = 36, barW = w - barX - 14;
-    const hb = this.add.graphics();
-    hb.fillStyle(0x404040, 1); hb.fillRoundedRect(barX - 36, barY - 3, barW + 40, 14, 4);
-    box.add(hb);
-    box.add(label(this, barX - 30, barY - 4, 'PS', 14, '#f8c030'));
-    box.add(this.add.rectangle(barX, barY, barW, 8, 0x505050).setOrigin(0));
-    const bar = this.add.rectangle(barX, barY, barW, 8, 0x58e070).setOrigin(0);
-    box.add(bar);
-    let hpText: Phaser.GameObjects.Text | undefined;
-    if (side === 0 && !doubles) {
-      hpText = label(this, w - 14, 50, '', 20, C.text).setOrigin(1, 0);
-      box.add(hpText);
+    if (sex) box.add(txt(nx + name.width + 4, 0, sex, 22, mon.gender === 'F' ? '#ff8080' : '#70b8ff'));
+    box.add(txt(w - 14, 2, `Nv${mon.level}`, 18).setOrigin(1, 0));
+    // Franja con la barra de PS (con punta de flecha hacia el centro de la pantalla).
+    const g = this.add.graphics();
+    const y0 = 28, bh = 20;
+    const band = (fill: number, inset: number) => {
+      g.fillStyle(fill, 1);
+      const pts = mine
+        ? [[16 + inset, y0 + inset], [w, y0 + inset], [w, y0 + bh - inset], [16 + inset, y0 + bh - inset], [4 + inset, y0 + bh / 2]]
+        : [[0, y0 + inset], [w - 16 - inset, y0 + inset], [w - 4 - inset, y0 + bh / 2], [w - 16 - inset, y0 + bh - inset], [0, y0 + bh - inset]];
+      g.fillPoints(pts.map(([px, py]) => new Phaser.Math.Vector2(px, py)), true);
+    };
+    band(0xf0f0f0, 0);
+    band(0x383838, 2);
+    box.add(g);
+    // Tipos (pastillas de color) y estado.
+    const types = mon.types ?? [];
+    let tx = mine ? 24 : 6;
+    for (const t of types.slice(0, 2)) {
+      box.add(this.add.rectangle(tx, y0 + 3, 34, 14, TYPE_COLORS[t] ?? 0x888888).setOrigin(0).setStrokeStyle(1, 0xffffff));
+      box.add(label(this, tx + 17, y0 + 3, typeName(t).slice(0, 3).toUpperCase(), 11, C.light, { stroke: '#202020', strokeThickness: 2, shadow: undefined }).setOrigin(0.5, 0));
+      tx += 37;
     }
     if (mon.status) {
-      const st = this.add.rectangle(14, h - 28, 40, 18, STATUS_COLOR[mon.status] ?? 0x808080).setOrigin(0);
-      box.add([st, label(this, 34, h - 28, STATUS_ES[mon.status] ?? '', 14, C.light).setOrigin(0.5, 0)]);
+      const sx = nx + name.width + (sex ? 26 : 6);
+      box.add(this.add.rectangle(sx, 5, 38, 16, STATUS_COLOR[mon.status] ?? 0x808080).setOrigin(0).setStrokeStyle(1, 0xffffff));
+      box.add(label(this, sx + 19, 5, STATUS_ES[mon.status] ?? '', 13, C.light, { stroke: '#202020', strokeThickness: 2, shadow: undefined }).setOrigin(0.5, 0));
+    }
+    const barX = mine ? 132 : 112, barW = mine ? w - barX - 12 : w - barX - 26;
+    box.add(label(this, barX - 26, y0 + 2, 'PS', 14, '#f8d038', { stroke: '#181818', strokeThickness: 3, shadow: undefined }));
+    box.add(this.add.rectangle(barX - 2, y0 + 5, barW + 4, 10, 0xffffff).setOrigin(0));
+    box.add(this.add.rectangle(barX, y0 + 7, barW, 6, 0x505050).setOrigin(0));
+    const bar = this.add.rectangle(barX, y0 + 7, barW, 6, 0x58e070).setOrigin(0);
+    box.add(bar);
+    let hpText: Phaser.GameObjects.Text | undefined;
+    if (full) {
+      hpText = txt(w - 14, y0 + bh + 2, '', 22).setOrigin(1, 0);
+      box.add(hpText);
+      // Experiencia (de PokemonView del jugador, si está en el equipo).
+      const pv = session.me.team.find((m) => m.uid === mon.uid);
+      const ratio = pv?.expNext ? (pv.exp - pv.expLevel) / (pv.expNext - pv.expLevel) : 0;
+      box.add(this.add.rectangle(24, y0 + bh + 34, w - 30, 6, 0x303030).setOrigin(0));
+      box.add(this.add.rectangle(25, y0 + bh + 35, (w - 32) * Math.max(0, Math.min(1, ratio)), 4, 0x40a8f8).setOrigin(0));
     }
     const owner = mon.owner && session.mode === 'coop' ? session.players.find((p) => p.id === mon.owner)?.name : null;
-    if (owner && !mon.status) box.add(label(this, 14, h - 30, owner, 14, C.dim));
+    if (owner && !full) box.add(txt(mine ? 30 : 8, y0 + bh + 2, owner, 14, '#d0d8e8'));
     const ui: MonUi = { sprite, bar, barW, hpText, box, uid: mon.uid ?? '', maxhp: mon.maxhp };
     this.setHp(ui, hp, mon.maxhp, false);
     if (hp <= 0) { sprite.setAlpha(0); box.setVisible(false); }
     // Entrada: la ficha se desliza desde el borde.
-    box.x += side === 1 ? -260 : 260;
+    box.x += mine ? 280 : -280;
     this.tweens.add({ targets: box, x: bx, duration: 250 / this.speed, ease: 'Quad.out' });
+    if (mine && !doubles) this.drawPartyBalls();
     return ui;
+  }
+
+  /** Poké Balls de tu equipo a la izquierda, encima del texto (llena, debilitado o vacía). */
+  private partyBalls?: Phaser.GameObjects.Container;
+  private drawPartyBalls() {
+    this.partyBalls?.destroy();
+    const c = this.add.container(0, 0).setDepth(10);
+    const mine = this.latest.allies.filter((m) => !m.owner || m.owner === session.you);
+    for (let i = 0; i < 6; i++) {
+      const m = mine[i];
+      const x = W - 290 + 38 + i * 19, y = BOX_Y - 92 + 28 + 20 + 15;
+      const g = this.add.graphics();
+      g.fillStyle(0x181818, 1); g.fillCircle(x, y, 8);
+      if (m) {
+        g.fillStyle(m.fainted || m.hp <= 0 ? 0x707070 : m.status ? 0xf0a020 : 0xe03838, 1); g.slice(x, y, 6, Math.PI, 0, false); g.fillPath();
+        g.fillStyle(0xf0f0f0, 1); g.slice(x, y, 6, 0, Math.PI, false); g.fillPath();
+        g.fillStyle(0x181818, 1); g.fillRect(x - 6, y - 1, 12, 2); g.fillCircle(x, y, 2);
+      } else { g.fillStyle(0x505050, 1); g.fillCircle(x, y, 5); }
+      c.add(g);
+    }
+    this.partyBalls = c;
   }
 
   private setHp(ui: MonUi, hp: number, max: number, animate = true) {
@@ -305,8 +383,8 @@ export class BattleScene extends Phaser.Scene {
       const msg = b.winner === 'players' ? '¡Has ganado el combate!' : b.winner === 'caught' ? '¡Captura completada!' : b.winner === 'fled' ? '¡Escapaste sin problemas!' : 'Has perdido el combate...';
       this.clearMenu();
       this.logText.setText(msg);
-      const grid = new Grid(this, [{ x: W - 200, y: BOX_Y - 56, w: 190, h: 40, label: 'Continuar' }], { pick: () => this.close(), back: () => this.close() }, 22);
-      this.menu.add(windowBox(this, W - 208, BOX_Y - 64, 204, 58));
+      this.setMessageWidth(W - 200);
+      const grid = new Grid(this, [{ x: W - 186, y: BOX_Y + 26, w: 176, h: 44, label: 'CONTINUAR', color: 0x3080e0 }], { pick: () => this.close(), back: () => this.close() }, 22);
       this.setGridKeep(grid);
       return;
     }
@@ -321,12 +399,12 @@ export class BattleScene extends Phaser.Scene {
     const mon = b.allies.find((m) => m.active === slot)!;
     const canRun = b.kind === 'wild';
     this.clearMenu();
-    this.setMessageWidth(W - 250);
-    this.logText.setText(`¿Qué debería hacer ${speciesName(mon.species)}?`);
-    const x0 = W - 242, y0 = BOX_Y + 2;
-    this.menu.add(windowBox(this, x0, y0, 238, 92));
-    const cell = (i: number, text: string, disabled = false) => ({ x: x0 + 8 + (i % 2) * 112, y: y0 + 10 + Math.floor(i / 2) * 36, w: 110, h: 36, label: text, disabled });
-    const grid = new Grid(this, [cell(0, 'LUCHA'), cell(1, 'MOCHILA'), cell(2, 'POKÉMON'), cell(3, 'HUIR', !canRun)], {
+    this.setMessageWidth(W - 262);
+    this.logText.setText(`¿Qué hará ${speciesName(mon.species)}?`);
+    const x0 = W - 254, y0 = BOX_Y + 4;
+    const colors = [0xe04058, 0xf0a020, 0x40c040, 0x3080e0];
+    const cell = (i: number, text: string, disabled = false): Cell => ({ x: x0 + (i % 2) * 126, y: y0 + Math.floor(i / 2) * 45, w: 122, h: 42, label: text, color: colors[i], disabled });
+    const grid = new Grid(this, [cell(0, 'LUCHAR'), cell(1, 'MOCHILA'), cell(2, 'POKÉMON'), cell(3, 'HUIR', !canRun)], {
       pick: (i) => {
         if (i === 0) this.fightMenu(slot);
         if (i === 1) this.bagMenu(slot);
@@ -361,20 +439,29 @@ export class BattleScene extends Phaser.Scene {
     const y0 = BOX_Y + 2;
     this.msgBox.removeAll(true);
     this.logText.setText('');
-    this.menu.add(windowBox(this, 4, y0, W - 180, 92));
-    this.menu.add(windowBox(this, W - 172, y0, 168, 92));
-    const info = label(this, W - 156, y0 + 14, '', 20, C.text, { lineSpacing: 6 });
-    this.menu.add(info);
-    const cw = (W - 200) / 2;
-    const cells = mon.moves.map((mv, i) => ({
-      x: 14 + (i % 2) * cw, y: y0 + 9 + Math.floor(i / 2) * 37, w: cw - 4, h: 35,
-      label: moveName(mv.id), disabled: mv.pp <= 0 || mv.disabled, color: TYPE_COLORS[mv.type] ?? 0x8090a0,
+    const panel = this.add.graphics();
+    panel.fillStyle(0x000000, 0.55); panel.fillRoundedRect(W - 150, y0, 146, 92, 8);
+    panel.lineStyle(2, 0xffffff, 0.7); panel.strokeRoundedRect(W - 150, y0, 146, 92, 8);
+    this.menu.add(panel);
+    const info = label(this, W - 138, y0 + 8, '', 18, C.light, { lineSpacing: 4, stroke: '#000000', strokeThickness: 3 });
+    const typePill = this.add.graphics();
+    this.menu.add([typePill, info]);
+    const cw = (W - 164) / 2;
+    const cells: Cell[] = mon.moves.map((mv, i) => ({
+      x: 6 + (i % 2) * (cw + 4), y: y0 + Math.floor(i / 2) * 47, w: cw, h: 45,
+      label: moveName(mv.id), sub: `PP ${mv.pp}/${mv.maxpp}`, disabled: mv.pp <= 0 || mv.disabled, color: TYPE_COLORS[mv.type] ?? 0x8090a0,
     }));
     const describeMove = (i: number) => {
       const mv = mon.moves[i];
       if (!mv) return;
-      info.setText(`PP  ${mv.pp}/${mv.maxpp}\n${typeName(mv.type)}${hint(mv.type) ? `\n${hint(mv.type)}` : ''}`);
-      info.setFontSize(hint(mv.type) ? 18 : 20);
+      typePill.clear();
+      typePill.fillStyle(TYPE_COLORS[mv.type] ?? 0x8090a0, 1); typePill.fillRoundedRect(W - 140, y0 + 8, 126, 24, 6);
+      typePill.lineStyle(2, 0xffffff, 1); typePill.strokeRoundedRect(W - 140, y0 + 8, 126, 24, 6);
+      const h = hint(mv.type);
+      const pow = mv.category === 'Status' ? 'Estado' : mv.power ? `${mv.category === 'Special' ? 'Esp.' : 'Fís.'} ${mv.power}` : '—';
+      info.setText(`${typeName(mv.type).toUpperCase()}\n${pow}\n${h || `PP ${mv.pp}/${mv.maxpp}`}`);
+      info.setPosition(W - 77, y0 + 10).setOrigin(0.5, 0).setAlign('center');
+      info.setColor(h === '¡Súper eficaz!' ? '#ffd040' : h === 'Poco eficaz' || h === 'No afecta' ? '#c0c0c0' : C.light);
     };
     const grid = new Grid(this, cells, {
       move: describeMove,
@@ -391,7 +478,7 @@ export class BattleScene extends Phaser.Scene {
         }
         this.send(slot, { kind: 'move', move: i, target: foes[0]?.active ?? 0 });
       },
-    }, 18);
+    }, 19);
     this.setGridKeep(grid);
     describeMove(0);
   }
@@ -436,6 +523,9 @@ export class BattleScene extends Phaser.Scene {
         if (m.fainted) return;
         this.send(slot, { kind: 'switch', uid: m.uid! });
       }, forced ? undefined : () => this.showMenu(), undefined, 6);
+    // El cursor empieza en el primero que puede luchar.
+    const first = mons.findIndex((m) => !m.fainted);
+    if (first > 0 && this.mode.kind === 'list') { this.mode.list.index = first; this.mode.list.render(); }
     this.logText.setText(forced ? '¿Qué Pokémon vas a sacar?' : '¿Cambiar a qué Pokémon?');
   }
 

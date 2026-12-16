@@ -5,7 +5,7 @@ import { alliesFor, allyResults, startBattle } from '../src/server/battle';
 import { buy, finishBattle, interact, learnMove, spottedBy, toggleBox, useItem, useVial } from '../src/server/game';
 import { createMon, currentHp, gainExp, levelEvolution } from '../src/server/pokemon';
 import { newSave, withV4Fields } from '../src/server/save';
-import { MAPS, STARTING_BAG, levelCap } from '../src/shared/content';
+import { MAPS, STARTING_BAG, canEnter, levelCap } from '../src/shared/content';
 
 function solo() {
   const save = newSave('solo', ['a']);
@@ -23,6 +23,29 @@ test('el Caramelo Raro respeta el tope de nivel', () => {
   assert.equal(r.ok, false);
   assert.match(r.lines[0], /tope de nivel/);
   assert.equal(p.bag.rarecandy, 3);
+});
+
+test('el Caramelo Raro es infinito: no se gasta y aparece en partidas antiguas', () => {
+  const { save, p } = solo();
+  assert.equal(p.bag.rarecandy, 1, 'ya viene en la mochila');
+  const m = p.team[0];
+  m.level = 5;
+  for (let i = 0; i < 3; i++) assert.ok(useItem(save, p, 'rarecandy', m.uid).ok);
+  assert.equal(m.level, 8);
+  assert.equal(p.bag.rarecandy, 1, 'se recarga al momento');
+  const old = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 1, y: 1, dir: 'down', map: 'map.pueblo-barajas', bag: { potion: 2 } } as any, false);
+  assert.equal(old.bag.rarecandy, 1);
+});
+
+test('los saltos de la Ruta 1 solo se cruzan hacia abajo', () => {
+  const map = MAPS['map.ruta-1'];
+  let lx = -1, ly = -1;
+  map.rows.forEach((r, y) => { const x = [...r].findIndex((c) => map.legend[c] === 'ledge'); if (x >= 0 && lx < 0) { lx = x; ly = y; } });
+  assert.ok(lx >= 0, 'la ruta tiene algún salto');
+  assert.ok(canEnter(map, lx, ly - 1, lx, ly), 'se salta desde arriba');
+  assert.ok(!canEnter(map, lx, ly + 1, lx, ly), 'no se sube desde abajo');
+  assert.ok(!canEnter(map, lx, ly, lx + 1, ly), 'desde el salto solo se baja');
+  assert.ok(canEnter(map, lx, ly, lx, ly + 1));
 });
 
 test('la experiencia se para en el tope de nivel', () => {

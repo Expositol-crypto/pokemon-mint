@@ -96,7 +96,7 @@ export interface MonView {
   shiny: boolean;
   gender: string;
   types: string[];
-  moves: { id: string; pp: number; maxpp: number; target: string; type: string; disabled: boolean }[];
+  moves: { id: string; pp: number; maxpp: number; target: string; type: string; disabled: boolean; power?: number; category?: string }[];
 }
 
 export interface BattleView {
