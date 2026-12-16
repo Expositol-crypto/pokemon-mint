@@ -1,0 +1,28 @@
+# Créditos
+
+Pokémon Mint es un fan game **gratuito y sin ánimo de lucro**. Pokémon y todos sus personajes, nombres y gráficos originales son © Nintendo, Creatures Inc. y GAME FREAK inc. / The Pokémon Company. Este proyecto no está afiliado a ellos ni tiene su aprobación.
+
+Los gráficos vienen de recursos que la comunidad de fan games comparte gratis pidiendo que se den créditos. No tienen una licencia formal (son ediciones y recopilaciones de gráficos de los juegos oficiales), así que **no se pueden vender ni usar en nada de pago**.
+
+## Mapa, personajes y fondos de combate (estilo Pokémon Negro/Blanco)
+
+Carpeta `public/assets/bw/`, sacados del kit **Pokémon Essentials BW V3** con `scripts/assets/extract_bw.py` (reducidos a la resolución original de DS, sin otros cambios).
+
+- **KleinStudio**: autor de Pokémon Essentials BW.
+- Créditos de recursos que da el propio kit: **LilaTraube** (deviantArt), **PSP DS GEN 5**, **FohlenETech**, **Zenionith**, **shiney570** (deviantArt), y todos los que ayudaron con los rips.
+- Basado en **Pokémon Essentials** (Poccil, Maruno y colaboradores).
+- Copia usada: [github.com/Eronan/Essentials-BW](https://github.com/Eronan/Essentials-BW).
+
+Archivos: `grass.png`, `tallgrass.png`, `path.png`, `water.png`, `flowers.png`, `tree.png`, `house-small.png`, `hero.png`, `heroine.png`, `battle-bg-field.png`, `battle-base-foe-field.png`, `battle-base-ally-field.png`.
+
+## Sprites de combate animados
+
+Se cargan durante el juego desde el repositorio público [PokeAPI/sprites](https://github.com/PokeAPI/sprites) (carpeta `sprites/pokemon/other/showdown`), que reúne:
+
+- **Smogon Sprite Project** ([Smogon](https://www.smogon.com/)): sprites animados estilo Negro/Blanco de los Pokémon de 6.ª generación en adelante.
+- **Animated Pokémon Sprites pack** de **Caruban**, **Lucidious89** y todos sus colaboradores ([Eevee Expo](https://eeveeexpo.com/resources/1544/)): sprites animados estilo 5.ª generación de las generaciones 6 a 9.
+- Para los pocos Pokémon de 9.ª generación sin sprite animado se usa la imagen fija de PokéAPI: frontales de **KingOfThe-X-Roads** y traseros de **DoveKyle** (kyledovey).
+
+## Código de terceros
+
+- [Phaser](https://phaser.io) (MIT), [@pkmn/sim](https://github.com/pkmn/ps) (MIT), [gifuct-js](https://github.com/matt-way/gifuct-js) (MIT) para animar los sprites GIF.

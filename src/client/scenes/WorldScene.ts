@@ -2,9 +2,7 @@ import Phaser from 'phaser';
 import { GAME, MAPS, isSolid, tileAt, type MapData } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { session } from '../session';
-import { DIR_FRAME, makeCharacter, makeTiles } from '../textures';
-
-const T = 16;
+import { DIR_ROW, T, characterKey, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
 interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number }
@@ -21,22 +19,18 @@ export class WorldScene extends Phaser.Scene {
 
   constructor() { super('world'); }
 
+  preload() { loadWorldAssets(this); }
+
   create() {
     this.map = MAPS[GAME.startMap];
-    makeTiles(this);
-    this.map.rows.forEach((row, y) => [...row].forEach((_, x) => {
-      let tile = tileAt(this.map, x, y);
-      // Las casas se dibujan con tejado en todas sus filas menos la última.
-      if (tile === 'house' && ['house', 'door'].includes(tileAt(this.map, x, y + 1))) tile = 'roof';
-      this.add.image(x * T, y * T, `tile.${tile}`).setOrigin(0);
-    }));
+    drawMap(this, this.map);
 
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.keys = this.input.keyboard!.addKeys('W,A,S,D') as Record<string, Phaser.Input.Keyboard.Key>;
 
-    this.hud = this.add.text(4, 2, '', { fontFamily: 'monospace', fontSize: '10px', color: '#fff', backgroundColor: '#0008', padding: { x: 3, y: 2 }, resolution: 3 }).setDepth(10);
+    this.hud = this.add.text(4, 2, '', { fontFamily: 'monospace', fontSize: '10px', color: '#fff', backgroundColor: '#0008', padding: { x: 3, y: 2 }, resolution: 3 }).setDepth(100000);
     this.banner = this.add.text(240, 160, '', { fontFamily: 'monospace', fontSize: '12px', color: '#fff', backgroundColor: '#000c', padding: { x: 8, y: 6 }, align: 'center', resolution: 3 })
-      .setOrigin(0.5).setDepth(11).setVisible(false);
+      .setOrigin(0.5).setDepth(100001).setVisible(false);
 
     this.syncPlayers(session.players);
     this.off = session.net.on((m) => this.onMsg(m));
@@ -76,14 +70,17 @@ export class WorldScene extends Phaser.Scene {
     for (const p of players) {
       let a = this.avatars.get(p.id);
       if (!a) {
-        makeCharacter(this, `char.${p.color}`, p.color);
-        const sprite = this.add.sprite(p.x * T + 8, p.y * T + 8, `char.${p.color}`, DIR_FRAME[p.dir]).setDepth(p.id === session.you ? 5 : 4);
-        const label = this.add.text(0, 0, p.name, { fontFamily: 'monospace', fontSize: '8px', color: '#fff', backgroundColor: '#0006', resolution: 3 }).setOrigin(0.5, 1).setDepth(6);
+        const key = characterKey(p.color);
+        makeCharacterAnims(this, key);
+        const sprite = this.add.sprite(0, 0, key, DIR_ROW[p.dir] * 4).setOrigin(0.5, 1);
+        const label = this.add.text(0, 0, p.name, { fontFamily: 'monospace', fontSize: '8px', color: '#fff', backgroundColor: '#0006', resolution: 3 }).setOrigin(0.5, 1).setDepth(99999);
         a = { sprite, label, x: p.x, y: p.y };
         this.avatars.set(p.id, a);
       }
       a.x = p.x; a.y = p.y;
-      a.sprite.setPosition(p.x * T + 8, p.y * T + 8).setFrame(DIR_FRAME[p.dir]).setAlpha(p.online ? 1 : 0.35);
+      a.sprite.anims.stop();
+      a.sprite.setPosition(p.x * T + T / 2, (p.y + 1) * T).setFrame(DIR_ROW[p.dir] * 4).setAlpha(p.online ? 1 : 0.35);
+      this.sortDepth(a, p.id === session.you);
       a.label.setText(p.online ? p.name : `${p.name} (desconectado)`);
     }
     this.updateHud();
@@ -103,18 +100,33 @@ export class WorldScene extends Phaser.Scene {
 
   private flashSaved() {
     const t = this.add.text(476, 316, 'Partida guardada', { fontFamily: 'monospace', fontSize: '10px', color: '#5ee6a8', backgroundColor: '#000a', padding: { x: 4, y: 2 }, resolution: 3 })
-      .setOrigin(1, 1).setDepth(12);
+      .setOrigin(1, 1).setDepth(100002);
     this.tweens.add({ targets: t, alpha: 0, delay: 1500, duration: 600, onComplete: () => t.destroy() });
   }
 
   private walk(a: Avatar, x: number, y: number, dir: Dir, ms: number, done?: () => void) {
     a.x = x; a.y = y;
-    a.sprite.setFrame(DIR_FRAME[dir]);
-    this.tweens.add({ targets: a.sprite, x: x * T + 8, y: y * T + 8, duration: ms, onComplete: done });
+    a.sprite.anims.play({ key: `${a.sprite.texture.key}.${dir}`, frameRate: 1000 / ms * 2 }, true);
+    // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
+    this.sortDepth(a, a === this.avatars.get(session.you), Math.max(y, Math.round(a.sprite.y / T) - 1));
+    this.tweens.add({
+      targets: a.sprite, x: x * T + T / 2, y: (y + 1) * T, duration: ms,
+      onComplete: () => {
+        this.sortDepth(a, a === this.avatars.get(session.you));
+        // Si no sigue andando enseguida, se queda quieto mirando hacia donde iba.
+        this.time.delayedCall(40, () => { if (!this.tweens.isTweening(a.sprite)) a.sprite.anims.stop(); if (!a.sprite.anims.isPlaying) a.sprite.setFrame(DIR_ROW[dir] * 4); });
+        done?.();
+      },
+    });
+  }
+
+  /** Profundidad según la fila: lo que está más abajo en pantalla se pinta delante (árboles, casas...). */
+  private sortDepth(a: Avatar, mine: boolean, row = a.y) {
+    a.sprite.setDepth((row + 1) * T + (mine ? 0.5 : 0.25));
   }
 
   update() {
-    for (const a of this.avatars.values()) a.label.setPosition(a.sprite.x, a.sprite.y - 8);
+    for (const a of this.avatars.values()) a.label.setPosition(a.sprite.x, a.sprite.y - 30);
     const me = this.avatars.get(session.you);
     if (!me || this.moving) return;
     const c = this.cursors, k = this.keys;
@@ -125,7 +137,7 @@ export class WorldScene extends Phaser.Scene {
     const nx = me.x + dx, ny = me.y + dy;
     const p = session.players.find((x) => x.id === session.you)!;
     p.dir = dir;
-    if (isSolid(this.map, nx, ny)) { me.sprite.setFrame(DIR_FRAME[dir]); return; }
+    if (isSolid(this.map, nx, ny)) { if (!me.sprite.anims.isPlaying) me.sprite.setFrame(DIR_ROW[dir] * 4); return; }
     this.moving = true;
     p.x = nx; p.y = ny;
     session.net.send({ t: 'move', x: nx, y: ny, dir });

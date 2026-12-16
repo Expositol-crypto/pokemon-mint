@@ -15,8 +15,15 @@ export interface MapData {
   encounterTile: string;
   encounters: string;
   spawn: { x: number; y: number }[];
+  /** Objetos grandes (casas...) dibujados encima del suelo; x, y es su casilla superior izquierda. */
+  objects?: { sprite: string; x: number; y: number }[];
   rows: string[];
 }
+
+/** Objetos de mapa que existen en public/assets/bw: casillas que ocupan y ajuste del dibujo en píxeles. */
+export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number }> = {
+  'house-small': { w: 5, h: 6, offsetX: -3 },
+};
 
 export interface EncounterSlot { species: string; weight: number; moves: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }

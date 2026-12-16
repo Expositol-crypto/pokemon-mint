@@ -30,6 +30,7 @@ Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 
 | Carpeta | Qué hay |
 | --- | --- |
+| `public/assets/bw/` | Gráficos del mapa y de combate estilo Negro/Blanco (créditos en `CREDITOS.md`; se rehacen con `scripts/assets/extract_bw.py`). |
 | `content/` | Todo el contenido del juego como datos versionados: mapas, encuentros, iniciales, textos en español. Cambiar el juego es editar estos archivos. |
 | `src/client/` | Cliente en TypeScript + [Phaser 4](https://phaser.io). |
 | `src/server/` | Worker de Cloudflare y sus Durable Objects: `Room` (una partida: combates, puntos de guardado, migraciones), `Lobby` (códigos de 6 dígitos) y `PlayerIndex` (lista de partidas de cada jugador). |
@@ -64,4 +65,4 @@ Configuración (una vez): en el panel de Cloudflare, *Workers & Pages → Create
 
 ## Créditos y aviso legal
 
-Pokémon y todos sus nombres y sprites son propiedad de Nintendo, Game Freak y The Pokémon Company. Este es un proyecto de fans, sin ánimo de lucro y sin relación con ellos. Los sprites de combate se cargan desde el repositorio público de [PokéAPI](https://github.com/PokeAPI/sprites); el motor de combate es [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) vía `@pkmn/sim` (MIT). Los gráficos del mapa son provisionales y propios del proyecto.
+Pokémon y todos sus nombres y sprites son propiedad de Nintendo, Game Freak y The Pokémon Company. Este es un proyecto de fans, sin ánimo de lucro y sin relación con ellos. El motor de combate es [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) vía `@pkmn/sim` (MIT). Los gráficos son estilo Pokémon Negro/Blanco: mapa, personajes y fondos de combate del kit Pokémon Essentials BW, y sprites de combate animados de la comunidad (Smogon Sprite Project y otros) servidos por [PokéAPI](https://github.com/PokeAPI/sprites). Todos los créditos están en [CREDITOS.md](CREDITOS.md).

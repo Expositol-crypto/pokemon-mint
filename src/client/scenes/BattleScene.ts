@@ -2,16 +2,15 @@ import Phaser from 'phaser';
 import { moveName, speciesName } from '../../shared/content';
 import type { BattleView, MonView, ServerMsg } from '../../shared/protocol';
 import { describe, typeName, who } from '../battleLog';
+import { loadBattleSprite, showBattleSprite } from '../battleSprites';
 import { session } from '../session';
 
-// Sprites oficiales de 5.ª generación servidos por el repositorio público de PokéAPI.
-const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white';
 const FONT = { fontFamily: 'monospace', resolution: 3 } as const;
 
-interface MonUi { sprite: Phaser.GameObjects.Image; bar: Phaser.GameObjects.Rectangle; hpText: Phaser.GameObjects.Text; box: Phaser.GameObjects.Container; mon: MonView }
+interface MonUi { sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Rectangle; hpText: Phaser.GameObjects.Text; box: Phaser.GameObjects.Container; mon: MonView }
 
-const ALLY_POS = [{ x: 90, y: 208 }, { x: 175, y: 216 }];
-const FOE_POS = [{ x: 310, y: 150 }, { x: 400, y: 142 }];
+const ALLY_POS = [{ x: 75, y: 230 }, { x: 190, y: 237 }];
+const FOE_POS = [{ x: 305, y: 152 }, { x: 405, y: 146 }];
 
 export class BattleScene extends Phaser.Scene {
   private ui: MonUi[][] = [[], []];
@@ -33,16 +32,15 @@ export class BattleScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.setCORS('anonymous');
-    const b = session.battle!;
-    for (const m of b.foes) this.load.image(`front.${m.num}`, `${SPRITES}/${m.num}.png`);
-    for (const m of b.allies) this.load.image(`back.${m.num}`, `${SPRITES}/back/${m.num}.png`);
+    // Fondo y bases de combate estilo Negro/Blanco (kit Essentials BW, créditos en CREDITOS.md).
+    for (const k of ['battle-bg-field', 'battle-base-foe-field', 'battle-base-ally-field']) this.load.image(`bw.${k}`, `assets/bw/${k}.png`);
   }
 
   create() {
+    this.add.image(0, -12, 'bw.battle-bg-field').setOrigin(0).setScale(480 / 512);
+    this.add.image(355, 150, 'bw.battle-base-foe-field').setScale(1.7);
+    this.add.image(130, 250, 'bw.battle-base-ally-field').setScale(0.95);
     const g = this.add.graphics();
-    g.fillGradientStyle(0xa8e0f8, 0xa8e0f8, 0xe8f8d0, 0xe8f8d0, 1); g.fillRect(0, 0, 480, 240);
-    g.fillStyle(0x90c860, 1); g.fillEllipse(355, 140, 220, 46); g.fillEllipse(130, 236, 240, 50);
     g.fillStyle(0x203040, 1); g.fillRect(0, 240, 480, 80);
     g.lineStyle(2, 0x5ee6a8, 1); g.strokeRect(4, 244, 472, 72);
 
@@ -60,8 +58,10 @@ export class BattleScene extends Phaser.Scene {
 
   private makeMon(mon: MonView, side: 0 | 1, i: number): MonUi {
     const pos = side === 1 ? FOE_POS[i] : ALLY_POS[i];
-    const key = side === 1 ? `front.${mon.num}` : `back.${mon.num}`;
-    const sprite = this.add.image(pos.x, pos.y, key).setOrigin(0.5, 1).setScale(side === 1 ? 1 : 1.2);
+    // Sprites animados estilo Negro/Blanco: se cargan en segundo plano y aparecen al llegar.
+    const key = `bs.${side === 1 ? 'front' : 'back'}.${mon.num}`;
+    const sprite = this.add.sprite(pos.x, pos.y, '__DEFAULT').setOrigin(0.5, 1).setScale(side === 1 ? 1.5 : 1.6).setVisible(false);
+    void loadBattleSprite(this, key, mon.num, side === 0).then((ok) => { if (ok) showBattleSprite(sprite, key); });
     const bx = side === 1 ? 8 + i * 118 : 244 + i * 118, by = side === 1 ? 8 : 190;
     const box = this.add.container(bx, by);
     box.add(this.add.rectangle(0, 0, 112, 40, 0xf8f8e8).setOrigin(0).setStrokeStyle(2, 0x404040));

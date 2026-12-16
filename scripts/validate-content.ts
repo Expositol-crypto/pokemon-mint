@@ -1,7 +1,7 @@
 // Valida /content antes de publicar: ids que existen en el simulador, mapas bien formados, etc.
 // Lo ejecuta GitHub Actions en cada cambio. Uso: npm run validate
 import { Dex } from '@pkmn/sim';
-import { ENCOUNTERS, GAME, MAPS, STARTERS, ES, isSolid } from '../src/shared/content';
+import { ENCOUNTERS, GAME, MAPS, OBJECT_SPRITES, STARTERS, ES, isSolid } from '../src/shared/content';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -23,6 +23,15 @@ for (const map of Object.values(MAPS)) {
   map.rows.forEach((r, y) => { if (r.length !== w) err(`${map.id}: la fila ${y} mide ${r.length} y debería medir ${w}`); });
   for (const ch of new Set(map.rows.join(''))) if (!map.legend[ch]) err(`${map.id}: el carácter "${ch}" no está en la leyenda`);
   if (!ENCOUNTERS[map.encounters]) err(`${map.id}: la tabla de encuentros "${map.encounters}" no existe`);
+  for (const o of map.objects ?? []) {
+    const def = OBJECT_SPRITES[o.sprite];
+    if (!def) { err(`${map.id}: el objeto "${o.sprite}" no existe`); continue; }
+    // Lo que se ve tiene que ser sólido (o una puerta): si no, se podría caminar por encima de la casa.
+    for (let y = o.y; y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
+      const ch = map.rows[y]?.[x];
+      if (ch === undefined || !['house', 'door'].includes(map.legend[ch])) err(`${map.id}: ${o.sprite} en (${o.x},${o.y}) tapa la casilla (${x},${y}), que no es casa ni puerta`);
+    }
+  }
   map.spawn.forEach((s, i) => { if (isSolid(map, s.x, s.y)) err(`${map.id}: el punto de inicio ${i} está sobre una casilla sólida`); });
 }
 for (const t of Object.values(ENCOUNTERS)) {
