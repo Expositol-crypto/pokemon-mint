@@ -312,7 +312,7 @@
    "id": "item.ruta-4.oculto1",
    "x": 9,
    "y": 8,
-   "item": "greatball",
+   "item": "stardust",
    "qty": 1,
    "hidden": true
   },
@@ -321,7 +321,7 @@
    "id": "item.ruta-4.oculto2",
    "x": 8,
    "y": 15,
-   "item": "hyperpotion",
+   "item": "bigmushroom",
    "qty": 1,
    "hidden": true
   },

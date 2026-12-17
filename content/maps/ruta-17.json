@@ -381,7 +381,7 @@
    "id": "item.ruta-17.oculto1",
    "x": 13,
    "y": 20,
-   "item": "elixir",
+   "item": "bignugget",
    "qty": 1,
    "hidden": true
   },
@@ -390,7 +390,7 @@
    "id": "item.ruta-17.oculto2",
    "x": 12,
    "y": 20,
-   "item": "maxrevive",
+   "item": "cometshard",
    "qty": 1,
    "hidden": true
   },

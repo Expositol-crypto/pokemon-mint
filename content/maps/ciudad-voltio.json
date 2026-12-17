@@ -22,7 +22,7 @@
   "house"
  ],
  "encounterTile": "tallgrass",
- "encounters": "enc.ruta-1",
+ "encounters": "enc.ruta-16",
  "encounterRate": 0.09,
  "area": "map.ciudad-voltio",
  "spawn": [

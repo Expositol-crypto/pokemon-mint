@@ -205,7 +205,7 @@
    "id": "item.ruta-15.oculto1",
    "x": 26,
    "y": 21,
-   "item": "elixir",
+   "item": "nugget",
    "qty": 1,
    "hidden": true
   },

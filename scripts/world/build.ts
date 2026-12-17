@@ -300,12 +300,18 @@ function townBuildings(st: CityStory, index: number) {
   return list;
 }
 
+/** La hierba alta de un pueblo usa los niveles de la ruta por la que se llega a él. */
+function townEncounters(slug: string): string {
+  const incoming = STORY.routes.find((r) => r.to === slug);
+  return incoming ? `enc.${incoming.slug}` : 'enc.ruta-1';
+}
+
 function buildTown(st: CityStory, index: number): Town {
   const slug = st.slug, id = `map.${slug}`;
   const g = grid(TW, TH);
   rect(g, 2, 2, TW - 3, TH - 3, '.');
   const m: MapOut = {
-    id, name: st.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? 'enc.ruta-1',
+    id, name: st.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? townEncounters(slug),
     encounterRate: 0.09, area: id, spawn: [{ x: 15, y: 14 }, { x: 16, y: 14 }], objects: [], warps: [], events: [], flyPoint: { x: 15, y: 14 }, rows: [],
   };
   // Caminos: cruz central y calles de las puertas.
@@ -867,6 +873,8 @@ function buildRoute(r: RouteDef) {
     opt++;
   }
   const goodies = lvl < 30 ? ['potion', 'superpotion', 'greatball', 'antidote', 'ether'] : lvl < 60 ? ['superpotion', 'hyperpotion', 'greatball', 'ultraball', 'revive', 'elixir'] : ['hyperpotion', 'fullrestore', 'ultraball', 'maxrevive', 'elixir'];
+  // Lo escondido, como en los juegos: además de curas, objetos de valor para vender en las tiendas.
+  const treasure = lvl < 30 ? ['tinymushroom', 'pearl', 'stardust', 'nugget'] : lvl < 60 ? ['bigmushroom', 'bigpearl', 'starpiece', 'nugget', 'rarebone'] : ['balmmushroom', 'pearlstring', 'cometshard', 'bignugget', 'starpiece'];
   const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
   // Pescador a la orilla del lago, mirando al agua: reta a quien pase haciendo surf.
   for (const f of fishSpots.slice(0, 1)) {
@@ -927,7 +935,7 @@ function buildRoute(r: RouteDef) {
     const p = toXY(uu, vv);
     const signAt = toXY(necks[0].u - 1, 3); // ahí va el cartel de la entrada
     if (!free(p.x, p.y) || m.warps.some((w) => w.x === p.x && w.y === p.y) || (p.x === signAt.x && p.y === signAt.y)) continue;
-    m.events.push({ type: 'item', id: `item.${r.slug}.oculto${hid + 1}`, x: p.x, y: p.y, item: pick(rnd() < 0.3 ? rare : goodies), qty: 1, hidden: true } as Ev);
+    m.events.push({ type: 'item', id: `item.${r.slug}.oculto${hid + 1}`, x: p.x, y: p.y, item: pick(rnd() < 0.3 ? rare : [...goodies, ...treasure]), qty: 1, hidden: true } as Ev);
     hid++;
   }
   // Objetos: al fondo de los desvíos, y alguno suelto por los claros y tramos.
@@ -1172,6 +1180,22 @@ function main() {
     const m = maps.find((x) => x.id === fix.map);
     if (!m) throw new Error(`No existe ${fix.map}`);
     fix.apply(m as never);
+  }
+
+  // Cada objeto de valor sale escondido al menos una vez, en una ruta de su nivel (sustituye una cura).
+  const VALUABLES: [string, number][] = [['tinymushroom', 0], ['pearl', 0], ['stardust', 0], ['nugget', 0], ['bigmushroom', 30], ['bigpearl', 30], ['starpiece', 30], ['rarebone', 30], ['balmmushroom', 60], ['pearlstring', 60], ['cometshard', 60], ['bignugget', 60]];
+  const CURES = new Set(['potion', 'superpotion', 'hyperpotion', 'fullrestore', 'antidote', 'ether', 'elixir', 'revive', 'maxrevive', 'greatball', 'ultraball']);
+  const routeLevel = (m: MapOut) => (encounters.find((e) => e.id === m.encounters)?.levels[1] ?? 0) + 1;
+  const placed = new Set(maps.flatMap((m) => m.events.filter((e) => e.type === 'item').map((e) => e.item as string)));
+  for (const [item, from] of VALUABLES) {
+    if (placed.has(item)) continue;
+    const hiddenCures = (ok: (lvl: number) => boolean) => maps.filter((m) => /^map\.ruta-/.test(m.id) && ok(routeLevel(m)))
+      .sort((a, b) => routeLevel(a) - routeLevel(b))
+      .flatMap((m) => m.events.filter((e) => e.type === 'item' && e.hidden && CURES.has(e.item as string)));
+    const spot = hiddenCures((l) => l >= from && l < from + 30)[0] ?? hiddenCures((l) => l >= from)[0];
+    if (!spot) throw new Error(`No hay sitio para esconder ${item}`);
+    spot.item = item;
+    placed.add(item);
   }
 
   for (const m of maps) { writeFileSync(`content/maps/${m.id.slice(4)}.json`, JSON.stringify(m, null, 1) + '\n'); GENERATED.push(m.id.slice(4)); }

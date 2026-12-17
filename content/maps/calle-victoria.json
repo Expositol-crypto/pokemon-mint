@@ -542,7 +542,7 @@
    "id": "item.calle-victoria.oculto1",
    "x": 4,
    "y": 16,
-   "item": "maxrevive",
+   "item": "pearlstring",
    "qty": 1,
    "hidden": true
   },
@@ -551,7 +551,7 @@
    "id": "item.calle-victoria.oculto2",
    "x": 15,
    "y": 27,
-   "item": "maxrevive",
+   "item": "cometshard",
    "qty": 1,
    "hidden": true
   },
