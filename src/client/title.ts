@@ -137,7 +137,10 @@ export function initTitle(deps: TitleDeps) {
       inp.value = f.value; inp.placeholder = f.placeholder; inp.maxLength = f.max;
       if (f.numeric) inp.inputMode = 'numeric';
       if (f.secret) inp.spellcheck = false;
-      inp.oninput = () => f.set(inp.value);
+      inp.oninput = () => {
+        if (f.numeric) inp.value = inp.value.replace(/\D/g, '').slice(0, 6);
+        f.set(inp.value);
+      };
       inp.onfocus = () => { sel = i; highlight(false); };
       inp.onkeydown = (ev) => {
         if (ev.key === 'Enter') { ev.preventDefault(); f.submit?.(); }

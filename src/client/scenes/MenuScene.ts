@@ -634,7 +634,7 @@ export class MenuScene extends Phaser.Scene {
           const room = levelCap(session.world.medals) - m.level;
           const have = def.infinite ? room : Math.min(room, session.me.bag[id] ?? 0);
           if (have <= 1) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
-          this.push(this.countScreen(`¿Cuántos ${itemName(id)} le das a ${monName(m)}? (Nv. ${m.level})`, have,
+          this.push(this.countScreen(`${itemName(id)}: ¿cuántos le das a ${monName(m)}? (Nv. ${m.level})`, have,
             (n) => `Nv. ${m.level} → ${m.level + n}`, (n) => session.net.send({ t: 'useItem', item: id, uid: m.uid, count: n })));
         } else session.net.send({ t: 'useItem', item: id, uid: m.uid });
       },
