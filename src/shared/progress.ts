@@ -57,6 +57,7 @@ export function simulateStory(): StoryRun {
           }
         } else if (e.sets) changed = set(e.sets) || changed;
         if (e.type === 'legend') changed = set(e.id) || changed;
+        if (e.type === 'starter') changed = set('story.inicial') || changed;
       }
     }
     if (!changed) break;

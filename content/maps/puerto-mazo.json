@@ -104,15 +104,15 @@
    "x": 0,
    "y": 12,
    "to": "map.ruta-15",
-   "tx": 34,
-   "ty": 8
+   "tx": 33,
+   "ty": 5
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-15",
-   "tx": 34,
-   "ty": 9
+   "tx": 33,
+   "ty": 6
   }
  ],
  "events": [
@@ -124,9 +124,9 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-montanero",
    "name": "Pescador",
    "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!"
@@ -153,8 +153,8 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTTF.,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT.........TTF.,,..TT.........TT",
+  "TT.........TT..,,..TT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -166,8 +166,8 @@
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,..F..........TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",
   "TT.HHHHH.HHHHH.,,........F....TT",
   "TT.HHHHH.HHHHH.,,.............TT",

@@ -78,28 +78,28 @@
    "x": 15,
    "y": 0,
    "to": "map.ruta-9",
-   "tx": 18,
+   "tx": 19,
    "ty": 44
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-9",
-   "tx": 19,
+   "tx": 20,
    "ty": 44
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-10",
-   "tx": 34,
+   "tx": 29,
    "ty": 11
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-10",
-   "tx": 34,
+   "tx": 29,
    "ty": 12
   }
  ],
@@ -124,9 +124,9 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo de la Grading Company",
    "text": "La subasta de Ciudad Gradua será histórica. El presidente Lacre pujará por algo muy especial."
@@ -140,8 +140,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT.........TT..,,..TT.........TT",
+  "TT.........TT..,,..TT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -153,8 +153,8 @@
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.........F...,,.............TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.......,,.........TT..TT",
-  "TT.HHHHH.......,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHH.......,,.F...........TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.......,,.............TT",

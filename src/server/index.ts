@@ -7,7 +7,7 @@ import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
-  awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
+  awardExp, buy, canTravel, chooseStarter, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
   setMedals, useItem, useVial, worldView, type Legend, type Trainer,
 } from './game';
 import { createMon } from './pokemon';
@@ -238,7 +238,7 @@ export class Room extends DurableObject<Env> {
     for (const p of this.live!.players) this.sendMe(p);
     this.broadcast({ t: 'world', world: worldView(this.live!) });
   }
-  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade') {
+  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade' | 'starter') {
     if (lines.length || open) this.send(ws, { t: 'dialog', lines, open });
   }
 
@@ -329,6 +329,12 @@ export class Room extends DurableObject<Env> {
         cur.meta.fled = true;
         return this.afterTurn(cur.battle, cur.meta, [`|-message|¡${me.name} ha escapado del combate!`]);
       }
+      case 'starter': {
+        if (inBattle) return;
+        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice), !!msg.nuzlocke, !!msg.soulLink);
+        if (r.ok) { await this.persistLive(); this.sendAllState(); await this.checkpoint('battle'); }
+        return this.dialog(ws, r.lines);
+      }
       case 'trade': {
         if (inBattle) return;
         const r = trade(save, me, msg.x, msg.y, msg.uid, String(msg.species));
@@ -385,7 +391,8 @@ export class Room extends DurableObject<Env> {
       const map = MAPS[GAME.startMap];
       const i = save.members.indexOf(playerId);
       const spawn = map.spawn[i] ?? map.spawn[0];
-      me = withV4Fields({ id: playerId, name, starter: msg.starter, color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id }, save.mode === 'solo');
+      // Se empieza sin Pokémon: la Profesora Valeria da el primero (es parte de la historia).
+      me = withV4Fields({ id: playerId, name, starter: '', team: [], color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id }, save.mode === 'solo');
       save.players.push(me);
       save.players.sort((a, b) => save.members.indexOf(a.id) - save.members.indexOf(b.id));
     } else {
@@ -466,7 +473,7 @@ export class Room extends DurableObject<Env> {
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
-    const foes = rollEncounter(table, { count: fighters.length >= 2 ? 2 : 1, random: true, zone: by.map });
+    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map });
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
   }

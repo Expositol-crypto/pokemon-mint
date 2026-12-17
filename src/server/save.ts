@@ -96,6 +96,13 @@ export const MIGRATIONS: Record<number, Migration> = {
     if ((s.medals ?? 0) > 0) flags['story.robo'] = true;
     return { ...s, saveVersion: 5, flags };
   },
+  // v5 -> v6: ahora la Profesora da el primer Pokémon y en ese momento se eligen las reglas. Las partidas
+  // que ya tienen Pokémon cuentan como si ya hubiera pasado (y conservan las reglas con las que se crearon).
+  5: (s) => {
+    const flags = { ...(s.flags ?? {}) };
+    if (s.players.some((p: SavedPlayer) => p.team?.length || p.box?.length)) { flags['story.inicial'] = true; flags['story.reglas'] = true; }
+    return { ...s, saveVersion: 6, flags };
+  },
 };
 
 export function migrate(raw: any): RoomSave {

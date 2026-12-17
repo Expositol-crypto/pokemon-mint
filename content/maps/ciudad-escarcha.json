@@ -79,14 +79,14 @@
    "y": 0,
    "to": "map.ruta-13",
    "tx": 11,
-   "ty": 48
+   "ty": 49
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 12,
-   "ty": 48
+   "ty": 49
   },
   {
    "x": 31,
@@ -131,8 +131,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT.........TT..,,..TT.....F...TT",
+  "TT.........TT..,,..TT....F....TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -144,8 +144,8 @@
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
   "TT...F.........,,.........TT..TT",
-  "TT.HHHHH.......,,.........TT..TT",
-  "TT.HHHHH.......,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHH.......,,F............TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.......,,F............TT",

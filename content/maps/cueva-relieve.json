@@ -40,26 +40,26 @@
    "x": 11,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 6,
-   "ty": 32
+   "tx": 10,
+   "ty": 31
   },
   {
    "x": 12,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 7,
-   "ty": 32
+   "tx": 11,
+   "ty": 31
   },
   {
-   "x": 12,
-   "y": 52,
+   "x": 16,
+   "y": 49,
    "to": "map.cantera-relieve",
    "tx": 15,
    "ty": 1
   },
   {
-   "x": 13,
-   "y": 52,
+   "x": 17,
+   "y": 49,
    "to": "map.cantera-relieve",
    "tx": 16,
    "ty": 1
@@ -69,44 +69,64 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o1",
-   "x": 16,
-   "y": 19,
+   "x": 18,
+   "y": 14,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t6",
-   "name": "Esquiadora Julia",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
-   "reward": 2300,
+   "sprite": "npc-t8",
+   "name": "Explorador Clara",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 2740,
    "team": [
     {
-     "species": "sandaconda",
+     "species": "clodsire",
+     "level": 49,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "rhyperior",
      "level": 51,
      "moves": [
-      "bulldoze",
-      "sandtomb",
-      "headbutt",
-      "brutalswing"
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
      ]
     },
     {
-     "species": "stunfisk",
+     "species": "palossand",
      "level": 52,
      "moves": [
-      "thunderbolt",
-      "mudshot",
-      "muddywater",
-      "discharge"
+      "earthquake",
+      "poltergeist",
+      "energyball",
+      "protect"
      ]
     },
     {
-     "species": "steelix",
+     "species": "nidoqueen",
      "level": 53,
      "moves": [
-      "irontail",
-      "sandtomb",
+      "earthquake",
+      "sludgewave",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "marowak",
+     "level": 54,
+     "moves": [
+      "earthquake",
       "doubleedge",
-      "stealthrock"
+      "outrage",
+      "protect"
      ]
     }
    ]
@@ -114,34 +134,54 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o2",
-   "x": 4,
-   "y": 35,
+   "x": 5,
+   "y": 31,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Pescador Elena",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
-   "reward": 2300,
+   "sprite": "npc-t10",
+   "name": "Científico Mario",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2740,
    "team": [
     {
-     "species": "excadrill",
-     "level": 52,
+     "species": "bronzong",
+     "level": 50,
      "moves": [
+      "psychic",
+      "flashcannon",
       "earthquake",
-      "metalclaw",
-      "crushclaw",
-      "swordsdance"
+      "protect"
      ]
     },
     {
-     "species": "togedemaru",
-     "level": 53,
+     "species": "ferrothorn",
+     "level": 52,
      "moves": [
-      "wildcharge",
-      "fellstinger",
-      "tackle",
-      "discharge"
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironcrown",
+     "level": 52,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "perrserker",
+     "level": 54,
+     "moves": [
+      "flashcannon",
+      "closecombat",
+      "doubleedge",
+      "protect"
      ]
     }
    ]
@@ -149,34 +189,54 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.1",
-   "x": 4,
-   "y": 8,
+   "x": 5,
+   "y": 6,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Coleccionista Clara",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t9",
+   "name": "Científica Julia",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
    "reward": 2300,
    "team": [
     {
-     "species": "crustle",
-     "level": 52,
+     "species": "aegislash",
+     "level": 50,
      "moves": [
-      "xscissor",
-      "rockslide",
-      "slash",
-      "shellsmash"
+      "flashcannon",
+      "shadowball",
+      "closecombat",
+      "protect"
      ]
     },
     {
-     "species": "rampardos",
+     "species": "kingambit",
+     "level": 51,
+     "moves": [
+      "foulplay",
+      "flashcannon",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "togedemaru",
+     "level": 51,
+     "moves": [
+      "thunderbolt",
+      "ironhead",
+      "poisonjab",
+      "protect"
+     ]
+    },
+    {
+     "species": "magnezone",
      "level": 53,
      "moves": [
-      "headsmash",
-      "ancientpower",
-      "takedown",
-      "zenheadbutt"
+      "supercellslam",
+      "flashcannon",
+      "doubleedge",
+      "protect"
      ]
     }
    ]
@@ -184,25 +244,25 @@
   {
    "type": "item",
    "id": "item.cueva-relieve.1",
-   "x": 4,
-   "y": 7,
-   "item": "revive",
+   "x": 5,
+   "y": 5,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.2",
-   "x": 10,
-   "y": 25,
-   "item": "greatball",
+   "x": 11,
+   "y": 18,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.3",
    "x": 14,
-   "y": 40,
-   "item": "hyperpotion",
+   "y": 35,
+   "item": "superpotion",
    "qty": 1
   },
   {
@@ -253,55 +313,52 @@
   "TTTTTTTTTT.,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTT..TTT.,,.TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT..TTT\"\"\"\"TTTTTTTTTTTT",
   "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTT..TTTT.,,.TTTTTTTTTTTT",
-  "TTTT.......,,.TTTTTTTTTTTT",
-  "TTTT......\"\"\"\"TTTTTTTTTTTT",
-  "TTTT\"\"TTTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.\"\"\"...TTTTTT",
-  "TTTTTTTTTT.,,.\"\"\"...TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT...\"\"\"\",,.TTTTTT",
-  "TTTTTTTTTT...\"\"\"\",,.TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTT..TTTT.,,.TTTTTT",
-  "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT\"\"TTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTT.............,,.TTTTTT",
-  "TTTT.,,,,,,,,,,,,,,.TTTTTT",
-  "TTTT.,,,,,,,,,,,,,,.TTTTTT",
-  "TTTT.,,.............TTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTT.,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTT\"\"\"\"TTTTT..TTTTTTTTTTT",
-  "TTTT\"\"\"\".......TTTTTTTTTTT",
-  "TTTT\"\"\"\".......TTTTTTTTTTT",
-  "TTTT.,,.TTTTT..TTTTTTTTTTT",
-  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTT.,,........TTTTTTTTTTT",
-  "TTTT.,,,,,,,,,.TTTTTTTTTTT",
-  "TTTT.,,,,,,,,,.TTTTTTTTTTT",
-  "TTTT........,,.TTTTTTTTTTT",
-  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTTTT,,TTTTTTTTTTTT"
+  "TTTTTTTTTT.,,.........TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.........,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTT.,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTT..TTTTT\"\"\"\"TTTT",
+  "TTTTTTTTTTT.......\"\"\"\"TTTT",
+  "TTTTTTTTTTT........,,.TTTT",
+  "TTTTTTTTTTT..TTTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTT..............,,...TT",
+  "TTTTT...........\"\"\",,...TT",
+  "TTTTT.,,,,,,,,,,,,,,,...TT",
+  "TTTTT.,,,,,,,,,,,,,,,...TT",
+  "TTTTT.,,..\"\"\"\"\".........TT",
+  "TTTTT.,,................TT",
+  "TTTTT.,,................TT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTT.,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.TTTT..TTTTTTTTTTT",
+  "TTTTT.,,.......TTTTTTTTTTT",
+  "TTTTT\"\"\"\"......TTTTTTTTTTT",
+  "TTTTT\"\"\"\"TTTT\"\"TTTTTTTTTTT",
+  "TTTTT\"\"\"\"TTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTT.,,...........TTTTTTT",
+  "TTTTT.,,,,,,,,,,,,.TTTTTTT",
+  "TTTTT.,,,,,,,,,,,,.TTTTTTT",
+  "TTTTT...........,,.TTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT"
  ],
  "theme": "cave"
 }

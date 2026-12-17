@@ -78,15 +78,15 @@
    "x": 0,
    "y": 12,
    "to": "map.ruta-16",
-   "tx": 51,
-   "ty": 17
+   "tx": 50,
+   "ty": 19
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-16",
-   "tx": 51,
-   "ty": 18
+   "tx": 50,
+   "ty": 20
   },
   {
    "x": 15,
@@ -112,18 +112,18 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
    "sprite": "npc-ejecutivo",
    "name": "Empleado de la Grading Company",
    "text": "Cada carta que Nerea abre la certificamos nosotros. Una nota alta, un precio alto. Así funciona el negocio."
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "Al sur está la Cueva Relieve. Hay que cruzarla para llegar a Cantera Relieve."
@@ -137,8 +137,8 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,.FTTHHHHHHH..TT",
+  "TT.........TT..,,..TT.........TT",
+  "TT.........TT..,,.FTT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -150,8 +150,8 @@
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT...F.........,,.............TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.......,,.........TT..TT",
-  "TT.HHHHH.......,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHHF......,,.............TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.......,,.............TT",

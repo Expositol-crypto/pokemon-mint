@@ -64,7 +64,7 @@
    "if": {
     "not": "medal.1"
    },
-   "text": "¡Por fin llegas! Esta mañana han entrado en El Comodín y se han llevado mi carta más antigua.\nLlevaban el uniforme azul y rojo del Sindicato Holo... la gente de la Grading Company.\nEsa carta no es una carta cualquiera. Síguelos hacia el norte, por Ciudad Sobre. ¡Y ten mucho cuidado!"
+   "text": "¡Por fin llegas! Esta mañana han entrado en El Comodín y se han llevado mi carta más antigua.\nLlevaban el uniforme azul y rojo del Sindicato Holo... la gente de la Grading Company.\nEsa carta no es una carta cualquiera. Síguelos hacia el norte, por Ciudad Sobre. ¡Y ten mucho cuidado!\nAntes de irte, pasa a ver a la Profesora Valeria: te dará tu primer Pokémon."
   },
   {
    "type": "npc",

@@ -192,7 +192,7 @@ test('regalos: cada jugador recibe el objeto una vez y después oye otra frase',
   const r1 = interact(save, p, 2, 4)!;
   assert.ok(r1.changed);
   assert.equal(p.bag.potion, before + 3);
-  assert.ok(r1.lines.some((l) => /ha recibido 3 × Poción/.test(l)));
+  assert.ok(r1.lines.some((l) => /ha recibido \[\[3 × Poción\]\]/.test(l)));
   const r2 = interact(save, p, 2, 4)!;
   assert.equal(p.bag.potion, before + 3);
   assert.ok(!r2.changed);

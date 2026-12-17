@@ -55,7 +55,7 @@ export function describe(line: string): string | null {
     case '-unboost': return `¡Ha bajado ${STATS[b] ?? b} de ${who(a).name}!`;
     case '-boost': return `¡Ha subido ${STATS[b] ?? b} de ${who(a).name}!`;
     case 'win': return a === 'Jugadores' ? '¡Habéis ganado el combate!' : 'Vuestro equipo se ha debilitado...';
-    case '-message': return a;
+    case '-message': return a.replace(/\[\[|\]\]/g, '');
     case '-weather': return a === 'none' ? 'El tiempo ha vuelto a la normalidad.' : null;
     default: return null;
   }

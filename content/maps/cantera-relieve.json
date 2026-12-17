@@ -90,15 +90,15 @@
    "x": 15,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 12,
-   "ty": 51
+   "tx": 16,
+   "ty": 48
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 13,
-   "ty": 51
+   "tx": 17,
+   "ty": 48
   },
   {
    "x": 15,
@@ -124,18 +124,18 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-abuelo",
    "name": "Anciano",
    "text": "En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen."
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!"
@@ -149,8 +149,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT........FTT..,,..TT.........TT",
+  "TT.........TT..,,..TT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -162,8 +162,8 @@
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.............,,..........F..TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,..........F..TT",
+  "TT.............,,.........TT..TT",
+  "TT.........F...,,..........F..TT",
   "TT.HHHHH.HHHHH.,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",

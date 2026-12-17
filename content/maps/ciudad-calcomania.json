@@ -90,14 +90,14 @@
    "x": 0,
    "y": 12,
    "to": "map.ruta-5",
-   "tx": 44,
+   "tx": 51,
    "ty": 6
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-5",
-   "tx": 44,
+   "tx": 51,
    "ty": 7
   },
   {
@@ -105,14 +105,14 @@
    "y": 0,
    "to": "map.ruta-6",
    "tx": 11,
-   "ty": 36
+   "ty": 32
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-6",
    "tx": 12,
-   "ty": 36
+   "ty": 32
   }
  ],
  "events": [
@@ -136,18 +136,18 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Impresor jubilado",
    "text": "Carmen quema tiradas enteras para que las cartas valgan más. ¡Qué desperdicio!"
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "Dicen que en la casa del medio imprimen cartas falsas. ¡El Sindicato Holo tiene la llave!"
@@ -161,8 +161,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,.FTTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,.FTTHHHHHHH..TT",
+  "TT..FF...F.TT..,,.FTT..F......TT",
+  "TT.........TT..,,.FTT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -174,8 +174,8 @@
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.............,,.............TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,.........TT..TT",
-  "TT.HHHHH.HHHHH.,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",
   "TT.HHHHH.HHHHH.,,.............TT",

@@ -46,6 +46,8 @@ export interface BattleMeta {
   noCatch: string[];
   /** Objetos gastados en el último turno (el servidor los descuenta de la Mochila de su dueño). */
   usedItems: ItemUse[];
+  /** Hueco vacío del lado salvaje en cooperativo (un solo Pokémon contra los dos): no se ve ni da experiencia. */
+  ghost?: string;
   /** Mensajes que esperan al final del combate (evoluciones, como en los juegos). */
   after?: string[];
 }
@@ -109,9 +111,11 @@ export function startBattle(opts: {
   trainer?: BattleMeta['trainer']; ai?: AiLevel; noCatch?: string[]; seed?: number[]; doubles?: boolean; legend?: string;
 }): { battle: Battle; meta: BattleMeta } {
   // Dobles en cooperativo (un Pokémon de cada jugador) y en los combates importantes (`doubles`),
-  // donde en solitario se controlan dos Pokémon; si no, combates individuales.
+  // donde en solitario se controlan dos Pokémon; si no, combates individuales. En cooperativo, un
+  // salvaje sale solo (un Pokémon contra los dos jugadores), como un encuentro normal.
   const owners = new Set(opts.allies.map((a) => a.owner));
-  const doubles = (owners.size >= 2 || !!opts.doubles) && opts.allies.length >= 2 && opts.foes.length >= 2;
+  const coopWild = opts.kind === 'wild' && owners.size >= 2 && opts.foes.length >= 1;
+  const doubles = (owners.size >= 2 || !!opts.doubles) && opts.allies.length >= 2 && (opts.foes.length >= 2 || coopWild);
   const battle = new Battle({ formatid: (doubles ? DOUBLES : SINGLES) as any, seed: (opts.seed ?? randomSeed()) as any });
   battle.setPlayer('p1', { name: 'Jugadores', team: Teams.pack(opts.allies.map((a) => toSet(a.mon))) });
   // Vida, estado y PP que traen del mapa (antes de que empiece el combate).
@@ -121,7 +125,10 @@ export function startBattle(opts: {
     p.moveSlots.forEach((ms, j) => { ms.pp = Math.min(ms.maxpp, m.moves[j]?.pp ?? ms.maxpp); });
     if (m.status) p.setStatus(m.status as any);
   });
-  battle.setPlayer('p2', { name: opts.trainer?.name ?? 'Salvajes', team: Teams.pack(opts.foes.map(toSet)) });
+  // El simulador necesita dos Pokémon por lado en dobles: con un solo salvaje se pone un segundo que se
+  // retira al empezar (su hueco queda vacío, como cuando se captura a uno de dos).
+  const ghost = doubles && opts.foes.length === 1 ? { ...structuredClone(opts.foes[0]), uid: `ghost-${opts.foes[0].uid}` } : null;
+  battle.setPlayer('p2', { name: opts.trainer?.name ?? 'Salvajes', team: Teams.pack([...opts.foes, ...(ghost ? [ghost] : [])].map(toSet)) });
   const meta: BattleMeta = {
     id: opts.id, kind: opts.kind, doubles, trainer: opts.trainer ?? null, ai: opts.ai ?? 'random',
     owners: Object.fromEntries(opts.allies.map((a) => [a.mon.uid, a.owner ?? ''])),
@@ -130,6 +137,11 @@ export function startBattle(opts: {
     participants: {}, defeated: [], zone: opts.zone, noCatch: opts.noCatch ?? [], usedItems: [],
   };
   if (opts.legend) meta.legend = opts.legend;
+  if (ghost) {
+    meta.ghost = ghost.uid;
+    const g = battle.sides[1].pokemon.find((p) => uidOf(p) === ghost.uid);
+    if (g) { g.hp = 0; g.faint(); battle.resolveFaints(); if (!battle.ended) battle.makeRequest(); }
+  }
   trackParticipants(battle, meta);
   return { battle, meta };
 }
@@ -184,7 +196,7 @@ function benchFor(b: Battle, meta: BattleMeta, owner: string | null): number[] {
 
 export function view(b: Battle, meta: BattleMeta): BattleView {
   const allies = b.sides[0].pokemon.map((_, i) => monView(b, 0, i, meta));
-  const foes = b.sides[1].pokemon.map((_, i) => monView(b, 1, i, meta)).filter((f) => !meta.caught.some((c) => c.mon.uid === f.uid));
+  const foes = b.sides[1].pokemon.map((_, i) => monView(b, 1, i, meta)).filter((f) => f.uid !== meta.ghost && !meta.caught.some((c) => c.mon.uid === f.uid));
   const ended = b.ended || meta.fled;
   const winner = meta.fled ? 'fled' : meta.endedByCatch ? 'caught' : b.ended ? (b.winner === 'Jugadores' ? 'players' : 'wild') : null;
   const side = b.sides[0];
@@ -214,6 +226,7 @@ export function drainLog(b: Battle, meta: BattleMeta): string[] {
     const l = lines[i];
     if (l.startsWith('|split|')) { i++; continue; } // la línea siguiente es la privada; la pública va después
     if (l.startsWith('|-mustrecharge|') || /^\|cant\|[^|]+\|recharge/.test(l)) continue; // turno gastado en un objeto
+    if (meta.ghost && /^\|[^|]+\|p2b[:|]/.test(l)) continue; // el hueco vacío del salvaje en cooperativo
     out.push(l);
   }
   return out;
@@ -316,7 +329,7 @@ export function newlyDefeated(b: Battle, meta: BattleMeta): { uid: string; speci
   const out = [];
   for (const p of b.sides[1].pokemon) {
     const uid = uidOf(p);
-    if ((p.fainted || p.hp <= 0) && !meta.defeated.includes(uid) && !meta.caught.some((c) => c.mon.uid === uid)) {
+    if ((p.fainted || p.hp <= 0) && uid !== meta.ghost && !meta.defeated.includes(uid) && !meta.caught.some((c) => c.mon.uid === uid)) {
       meta.defeated.push(uid);
       out.push({ uid, species: p.species.id, level: p.level });
     }

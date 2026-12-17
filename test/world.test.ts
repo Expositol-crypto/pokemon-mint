@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alliesFor, startBattle } from '../src/server/battle';
-import { finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
+import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
 import { migrate, newSave, withV4Fields } from '../src/server/save';
 import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, vialUses, warpAt, type Flags } from '../src/shared/content';
@@ -81,8 +81,49 @@ test('El Comodín: la abuela cuenta el robo y entonces se puede salir del pueblo
   assert.ok(r?.changed);
   assert.match(r!.lines.join(' '), /Sindicato Holo/);
   assert.ok(save.flags['story.robo']);
+  // Sin Pokémon aún no se sale: la Profesora Valeria da el primero.
+  assert.equal(canEnter(town, 13, 2, 13, 1, save.flags), false, 'sin Pokémon no se sale');
+  p.team = []; p.box = [];
+  p.map = 'map.pueblo-barajas'; p.x = 17; p.y = 5; p.dir = 'up';
+  assert.equal(interact(save, p, 17, 4)?.open, 'starter');
+  const got = chooseStarter(save, p, 17, 4, 'starter.fuego', false, false);
+  assert.ok(got.ok, got.lines.join(' '));
+  assert.deepEqual(p.team.map((m) => m.species), ['tepig', 'lillipup']);
   assert.equal(canEnter(town, 13, 2, 13, 1, save.flags), true);
   assert.equal(eventAt(town, 13, 1, save.flags), undefined);
+});
+
+test('la Profesora da el primer Pokémon: antes se eligen las reglas, y en Nuzlocke es al azar', () => {
+  const save = newSave('coop', ['a', 'b']);
+  const mk = (id: string) => withV4Fields({ id, name: id, starter: '', team: [], x: 17, y: 5, dir: 'up', map: 'map.pueblo-barajas' } as any, false);
+  const a = mk('a'), b = mk('b');
+  save.players = [a, b];
+  save.flags['story.robo'] = true;
+  assert.equal(a.team.length, 0);
+  const r = chooseStarter(save, a, 17, 4, '', true, true, () => 0);
+  assert.ok(r.ok);
+  assert.ok(save.settings.nuzlocke && save.settings.soulLink && save.flags['story.reglas']);
+  assert.equal(a.team.length, 1, 'en cooperativo, solo el inicial');
+  assert.equal(a.team[0].species, 'bulbasaur');
+  // El compañero ya no cambia las reglas, y también recibe uno al azar.
+  assert.ok(chooseStarter(save, b, 17, 4, 'starter.agua', false, false, () => 0.99).ok);
+  assert.ok(save.settings.nuzlocke);
+  assert.equal(b.team[0].species, 'quaxly');
+  assert.equal(chooseStarter(save, b, 17, 4, 'starter.agua', false, false).ok, false, 'solo uno');
+});
+
+test('cooperativo: el salvaje sale solo y, si se captura, los dos reciben uno', () => {
+  const save = newSave('coop', ['a', 'b']);
+  const a = withV4Fields({ id: 'a', name: 'Ana', starter: 'starter.planta', x: 5, y: 5, dir: 'down', map: 'map.ruta-2' } as any, false);
+  const b = withV4Fields({ id: 'b', name: 'Bea', starter: 'starter.fuego', x: 5, y: 5, dir: 'down', map: 'map.ruta-2' } as any, false);
+  save.players = [a, b];
+  const foe = createMon('pidove', 5, () => 0.5);
+  const { meta } = startBattle({ id: 'w', kind: 'wild', allies: alliesFor([a, b]), foes: [foe], zone: 'map.ruta-2' });
+  assert.ok(meta.doubles, 'dos contra uno');
+  meta.caught.push({ by: 'a', mon: structuredClone(foe) });
+  meta.endedByCatch = true;
+  finishBattle(save, meta, { winner: 'caught' as never, results: [], foeSpecies: ['pidove'] });
+  assert.ok(a.team.some((m) => m.species === 'pidove') && b.team.some((m) => m.species === 'pidove'));
 });
 
 test('obstáculos del campo: cortar, nadar, romper rocas y escalar con su medalla', () => {
@@ -176,7 +217,7 @@ test('Arceus aparece tras vencer a Lacre y desaparece al capturarlo', () => {
 test('partidas antiguas: las medallas pasan a ser marcas y nadie se queda dentro de algo sólido', () => {
   const old = { saveVersion: 4, mode: 'solo', createdAt: 1, savedAt: 1, members: ['a'], players: [], flags: {}, medals: 1, settings: {}, nuzlockeZones: {} };
   const s = migrate(old);
-  assert.equal(s.saveVersion, 5);
+  assert.equal(s.saveVersion, 6);
   assert.ok(s.flags[medalFlag(1)] && s.flags['story.robo']);
   // Cada paso de un mapa lleva a uno que existe y vuelve.
   for (const m of Object.values(MAPS)) for (const w of m.warps ?? []) {

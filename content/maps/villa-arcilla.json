@@ -79,28 +79,28 @@
    "y": 0,
    "to": "map.ruta-11",
    "tx": 11,
-   "ty": 43
+   "ty": 53
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-11",
    "tx": 12,
-   "ty": 43
+   "ty": 53
   },
   {
    "x": 31,
    "y": 12,
    "to": "map.ruta-17",
    "tx": 1,
-   "ty": 8
+   "ty": 10
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-17",
    "tx": 1,
-   "ty": 9
+   "ty": 11
   }
  ],
  "events": [
@@ -112,9 +112,9 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-montanero",
    "name": "Escalador",
    "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla."
@@ -128,8 +128,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT.........TT..,,..TT...F.....TT",
+  "TT.........TT..,,..TT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -141,8 +141,8 @@
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
   "TT.............,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
+  "TT.............,,.........\"\"\".TT",
+  "TT.............,,.........\"\"\".TT",
   "TT.HHHHH.......,,.........\"\"\".TT",
   "TT.HHHHH.......,,.........\"\"\".TT",
   "TT.HHHHH....F..,,.........\"\"\".TT",

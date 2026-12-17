@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 6;
+export const PROTOCOL_VERSION = 7;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -143,6 +143,8 @@ export type ClientMsg =
   | { t: 'travel'; map: string }
   /** Don Prodigio en (x, y): entrega `uid` y pide `species`. */
   | { t: 'trade'; x: number; y: number; uid: string; species: string }
+  /** Recibir el primer Pokémon de la Profesora. Las reglas solo cuentan si la partida aún no las tiene. */
+  | { t: 'starter'; x: number; y: number; choice: string; nuzlocke: boolean; soulLink: boolean }
   | { t: 'setting'; expShare: boolean }
   | { t: 'save' }
   | { t: 'ping' };
@@ -155,7 +157,7 @@ export type ServerMsg =
   | { t: 'me'; me: PlayerState }
   | { t: 'world'; world: WorldView }
   /** Texto para mostrar en un cuadro de diálogo. open abre una pantalla después (tienda, Caja). */
-  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' | 'trade' }
+  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter' }
   | { t: 'battleStart'; battle: BattleView; at: { map: string; x: number; y: number }; by: string; log: string[] }
   | { t: 'battle'; battle: BattleView; log: string[] }
   | { t: 'error'; code: 'full' | 'version' | 'bad' | 'notmember'; message: string }

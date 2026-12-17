@@ -21,15 +21,16 @@ function playerId(): string {
   return id;
 }
 const myName = () => $<HTMLInputElement>('name').value.trim() || 'Entrenador';
-const myStarter = () => (document.querySelector('input[name=starter]:checked') as HTMLInputElement).value;
+/** El inicial ya no se elige aquí: lo da la Profesora en el juego. */
+const myStarter = () => '';
 /** Opciones para una partida nueva (si la partida ya existe, se conservan las suyas). */
 function mySettings(): GameSettings {
-  const nuzlocke = $<HTMLInputElement>('opt-nuzlocke').checked;
+  // Nuzlocke y Soul Link se eligen en el juego, antes de recibir el primer Pokémon.
   return {
-    nuzlocke,
+    nuzlocke: false,
     randomEncounters: true, // siempre: puede salir cualquier Pokémon salvaje
     difficulty: $<HTMLSelectElement>('opt-difficulty').value as GameSettings['difficulty'],
-    soulLink: nuzlocke && $<HTMLInputElement>('opt-soullink').checked,
+    soulLink: false,
   };
 }
 

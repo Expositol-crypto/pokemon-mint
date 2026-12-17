@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
-import { DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
-import { options, saveOptions } from '../options';
+import { ZOOMS, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { DIR_ROW, S, TS, characterKey, drawFieldObstacles, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 import { Controls } from '../ui/controls';
@@ -28,6 +28,8 @@ export class WorldScene extends Phaser.Scene {
   private map!: MapData;
   private avatars = new Map<string, Avatar>();
   private eventObjs = new Map<MapEvent, Phaser.GameObjects.GameObject>();
+  /** Gente del pueblo: la que pasea (dónde estaba) y la que mira a su alrededor (cuándo vuelve a girarse). */
+  private people = new Map<MapEvent, { x: number; y: number; nextLook: number }>();
   /** Arbustos y rocas que siguen en pie en esta visita al mapa. */
   private obstacles = new Map<string, Phaser.GameObjects.Sprite>();
   private controls!: Controls;
@@ -55,6 +57,7 @@ export class WorldScene extends Phaser.Scene {
   create() {
     this.avatars.clear();
     this.eventObjs.clear();
+    this.people.clear();
     this.step = null;
     this.locked = false;
     this.heldDir = null;
@@ -72,12 +75,17 @@ export class WorldScene extends Phaser.Scene {
     this.time.timeScale = options.gameSpeed;
 
     const cam = this.cameras.main;
-    const mw = this.map.rows[0].length * TS, mh = this.map.rows.length * TS;
-    cam.setBounds(Math.min(0, (mw - GW) / 2), Math.min(0, (mh - GH) / 2), Math.max(mw, GW), Math.max(mh, GH));
+    this.applyZoom();
+    // Al volver del menú (donde se puede cambiar la distancia de la cámara).
+    this.events.on('resume', () => {
+      this.applyZoom();
+      // El entrenador que se acercó vuelve a su sitio (donde está de verdad para chocar y hablar con él).
+      for (const [e, o] of this.eventObjs) if (e.type === 'trainer' && o instanceof Phaser.GameObjects.Sprite) o.setPosition(px(e.x), py(e.y)).setDepth(py(e.y) + 0.1);
+    });
     cam.setRoundPixels(true);
     cam.fadeIn(220, 0, 0, 0);
 
-    this.night = this.add.rectangle(0, 0, GW, GH, 0x000000, 0).setOrigin(0).setScrollFactor(0).setDepth(99990);
+    this.night = this.add.rectangle(GW / 2, GH / 2, GW * 2 + 4, GH * 2 + 4, 0x000000, 0).setScrollFactor(0).setDepth(99990);
     this.hud = this.keep(label(this.ui, 8, 6, '', 16, C.light, { backgroundColor: '#00000088', padding: { x: 6, y: 3 } }).setDepth(100000));
     this.banner = this.keep(this.ui.add.container(0, 0).setDepth(100001).setVisible(false));
 
@@ -147,10 +155,33 @@ export class WorldScene extends Phaser.Scene {
         this.syncPlayers(session.players);
         const me = this.avatars.get(session.you);
         if (m.battle.kind === 'trainer' && me) {
-          const mark = this.add.container(me.sprite.x, me.sprite.y - 70).setDepth(100003);
+          // Como en los juegos: «!» sobre el entrenador, que se acerca hasta ti antes del combate.
+          const t = [...this.eventObjs.keys()].find((e) => e.type === 'trainer' && e.name === m.battle.trainer && condOk(e.if, session.world.flags));
+          const s = t ? this.eventObjs.get(t) as Phaser.GameObjects.Sprite : null;
+          const anchor = s ?? me.sprite;
+          const mark = this.add.container(anchor.x, anchor.y - 70).setDepth(100003);
           mark.add(windowBox(this, -14, -16, 28, 34));
           mark.add(label(this, 0, 1, '!', 24, C.bad).setOrigin(0.5));
-          this.time.delayedCall(650, () => { mark.destroy(); this.openBattle(m.log); });
+          let steps = 0;
+          let tx = 0, ty = 0;
+          if (t && s && t.type === 'trainer') {
+            const [dx, dy] = DIRS[t.dir];
+            const dist = Math.abs(me.x - t.x) + Math.abs(me.y - t.y);
+            if ((dx && me.y === t.y && Math.sign(me.x - t.x) === dx) || (dy && me.x === t.x && Math.sign(me.y - t.y) === dy)) {
+              steps = Math.max(0, dist - 1);
+              tx = px(t.x + dx * steps); ty = py(t.y + dy * steps);
+            }
+          }
+          this.time.delayedCall(650, () => {
+            mark.destroy();
+            if (!steps || !s || !t || t.type !== 'trainer') { this.openBattle(m.log); return; }
+            s.anims.play(`${s.texture.key}.${t.dir}`, true);
+            this.tweens.add({
+              targets: s, x: tx, y: ty, duration: 230 * steps,
+              onUpdate: () => s.setDepth(s.y + 0.1),
+              onComplete: () => { s.anims.stop(); s.setFrame(DIR_ROW[t.dir] * 4); this.openBattle(m.log); },
+            });
+          });
         } else this.openBattle(m.log);
         break;
       }
@@ -164,6 +195,16 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart());
   }
 
+  /** Distancia de la cámara (opción del jugador): zoom y límites para no ver fuera del mapa. */
+  private applyZoom() {
+    const cam = this.cameras.main;
+    const zoom = ZOOMS[options.zoom] ?? 1;
+    cam.setZoom(zoom);
+    const mw = this.map.rows[0].length * TS, mh = this.map.rows.length * TS;
+    const vw = GW / zoom, vh = GH / zoom;
+    cam.setBounds(Math.min(0, (mw - vw) / 2), Math.min(0, (mh - vh) / 2), Math.max(mw, vw), Math.max(mh, vh));
+  }
+
   private openBattle(log: string[]) {
     this.dialog.close();
     this.step = null;
@@ -171,10 +212,11 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch('battle', { log });
   }
 
-  private openMenu(screen?: 'shop' | 'pc' | 'trade') {
-    const at = screen === 'trade' ? this.eventAhead() : null;
+  private openMenu(screen?: 'shop' | 'pc' | 'trade' | 'starter') {
+    const at = screen === 'trade' || screen === 'starter' ? this.eventAhead() : null;
     this.scene.pause();
-    this.scene.launch('menu', { screen, at: at ? { x: at.x, y: at.y } : undefined });
+    const pos = at ? eventPos(at) : null;
+    this.scene.launch('menu', { screen, at: pos ? { x: pos.x, y: pos.y } : undefined });
   }
 
   // ---- personas, carteles y objetos del mapa ----
@@ -185,8 +227,10 @@ export class WorldScene extends Phaser.Scene {
         const tex = `bw.${sprite}`;
         makeCharacterAnims(this, tex);
         const dir = ('dir' in e && e.dir) || 'down';
-        const s = this.add.sprite(px(e.x), py(e.y), tex, DIR_ROW[dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(e.y) + 0.1);
+        const at = eventPos(e);
+        const s = this.add.sprite(px(at.x), py(at.y), tex, DIR_ROW[at.dir ?? dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(at.y) + 0.1);
         this.eventObjs.set(e, s);
+        if (e.type === 'npc' || e.type === 'gift') this.people.set(e, { x: at.x, y: at.y, nextLook: 0 });
       } else if (e.type === 'sign') {
         const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
         g.fillStyle(0x6b4a2b, 1); g.fillRect(7, 8, 2, 8);
@@ -452,7 +496,10 @@ export class WorldScene extends Phaser.Scene {
     // La persona se gira hacia ti al hablarle.
     const obj = this.eventObjs.get(e);
     if (obj instanceof Phaser.GameObjects.Sprite && e.type !== 'heal' && e.type !== 'shop') obj.setFrame(DIR_ROW[OPPOSITE[p.dir]] * 4);
-    session.net.send({ t: 'interact', x: e.x, y: e.y });
+    const st = this.people.get(e);
+    if (st) st.nextLook = time + 6000;
+    const at = eventPos(e);
+    session.net.send({ t: 'interact', x: at.x, y: at.y });
     this.busyUntil = time + 300;
   }
 
@@ -469,8 +516,39 @@ export class WorldScene extends Phaser.Scene {
     else this.dialog.show([`Parece que aquí se podría ${f.verb}...`, `Hace falta la ${f.name}, que se consigue con la medalla ${f.medal}.`]);
   }
 
+  /** Las personas que pasean dan su paso; las demás miran de vez en cuando a otro lado (no si hablas con ellas). */
+  private updatePeople(time: number) {
+    for (const [e, st] of this.people) {
+      const s = this.eventObjs.get(e) as Phaser.GameObjects.Sprite | undefined;
+      if (!s?.visible) continue;
+      const tex = s.texture.key;
+      if (e.walk) {
+        const at = eventPos(e);
+        if (at.x === st.x && at.y === st.y) continue;
+        const dir = at.dir ?? 'down';
+        st.x = at.x; st.y = at.y;
+        s.anims.play(`${tex}.${dir}`, true);
+        this.tweens.add({
+          targets: s, x: px(at.x), y: py(at.y), duration: 320,
+          onUpdate: () => s.setDepth(s.y + 0.1),
+          onComplete: () => { s.anims.stop(); s.setFrame(DIR_ROW[dir] * 4); },
+        });
+        continue;
+      }
+      if (this.dialog.open || time < st.nextLook) continue;
+      const first = st.nextLook === 0;
+      st.nextLook = time + 2500 + Math.random() * 4500;
+      if (first) continue;
+      const home = ('dir' in e && e.dir) || 'down';
+      const dirs = ['down', 'left', 'right', 'up'] as const;
+      const dir = Math.random() < 0.5 ? home : dirs[Math.floor(Math.random() * 4)];
+      s.setFrame(DIR_ROW[dir] * 4);
+    }
+  }
+
   update(time: number, delta: number) {
     this.controls.poll();
+    this.updatePeople(time);
     for (const a of this.avatars.values()) a.label.setPosition(a.sprite.x, a.sprite.y - 66);
     if (this.dialog.open) {
       this.dialog.update(this.controls);

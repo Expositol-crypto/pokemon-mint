@@ -73,19 +73,19 @@
    "y": 16,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Pescador Celia",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
-   "reward": 860,
+   "sprite": "npc-t8",
+   "name": "Explorador Elena",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 1012,
    "team": [
     {
-     "species": "gligar",
+     "species": "ledyba",
      "level": 16
     },
     {
-     "species": "farfetchd",
-     "level": 17
+     "species": "venipede",
+     "level": 18
     }
    ]
   },
@@ -96,18 +96,14 @@
    "y": 19,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Guitarrista Rubén",
-   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
-   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "sprite": "npc-t10",
+   "name": "Coleccionista Julia",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
    "reward": 860,
    "team": [
     {
-     "species": "pidove",
-     "level": 16
-    },
-    {
-     "species": "farfetchd",
+     "species": "ditto",
      "level": 17
     }
    ]
@@ -117,7 +113,7 @@
    "id": "item.ruta-2.1",
    "x": 34,
    "y": 19,
-   "item": "potion",
+   "item": "ether",
    "qty": 1
   },
   {
@@ -125,7 +121,7 @@
    "id": "item.ruta-2.2",
    "x": 17,
    "y": 11,
-   "item": "ether",
+   "item": "greatball",
    "qty": 1
   },
   {

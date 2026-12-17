@@ -17,7 +17,11 @@ export interface TrainerMon { species: string; level: number; moves?: string[] }
  * todas las marcas de `flag` y ninguna de `not`. Las medallas son marcas: medal.1 ... medal.14.
  */
 export interface Cond { flag?: string | string[]; not?: string | string[] }
-interface Base { x: number; y: number; if?: Cond; /** Marca que se pone al hablar con él (o al vencerle). */ sets?: string }
+interface Base {
+  x: number; y: number; if?: Cond; /** Marca que se pone al hablar con él (o al vencerle). */ sets?: string;
+  /** Paseo de una persona: U, D, L, R (un paso) o . (pausa), un carácter por segundo, en bucle (vuelve a su sitio). */
+  walk?: string;
+}
 export interface Prize { item: string; qty: number; nuzlocke?: boolean }
 export type MapEvent = Base & (
   | { type: 'sign'; text: string }
@@ -29,6 +33,8 @@ export type MapEvent = Base & (
   | { type: 'item'; id: string; item: string; qty: number }
   /** Don Prodigio: cambia un Pokémon del equipo por la especie que se elija, al mismo nivel (una vez por jugador). */
   | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
+  /** La Profesora: da el primer Pokémon (antes se elige si la partida es Nuzlocke). `after`: lo que dice luego. */
+  | { type: 'starter'; dir: Dir; sprite: string; name: string; text: string; after: string }
   /** Pokémon legendario quieto en el mapa: se lucha contra él al hablarle y desaparece al capturarlo. */
   | { type: 'legend'; id: string; species: string; level: number; text: string }
   | {
@@ -185,8 +191,25 @@ export function isSolid(map: MapData, x: number, y: number, flags: Flags = {}): 
 }
 
 /** El evento que hay ahora en una casilla (el primero cuya condición se cumple). */
-export function eventAt(map: MapData, x: number, y: number, flags: Flags = {}): MapEvent | undefined {
-  return map.events?.find((e) => e.x === x && e.y === y && condOk(e.if, flags));
+export function eventAt(map: MapData, x: number, y: number, flags: Flags = {}, now = Date.now()): MapEvent | undefined {
+  return map.events?.find((e) => { const p = eventPos(e, now); return p.x === x && p.y === y && condOk(e.if, flags); });
+}
+
+/** Un paso del paseo cada segundo (el reloj es el mismo para el servidor y los jugadores). */
+export const WALK_MS = 1000;
+const WALK_DIRS: Record<string, Dir> = { U: 'up', D: 'down', L: 'left', R: 'right' };
+/** Dónde está ahora una persona que pasea (y hacia dónde mira); las demás, en su sitio. */
+export function eventPos(e: { x: number; y: number; walk?: string }, now = Date.now()): { x: number; y: number; dir?: Dir; step: number } {
+  if (!e.walk) return { x: e.x, y: e.y, step: 0 };
+  const step = Math.floor(now / WALK_MS);
+  const k = step % e.walk.length;
+  let x = e.x, y = e.y, dir: Dir | undefined;
+  for (let i = 0; i < k; i++) {
+    const d = WALK_DIRS[e.walk[i]];
+    if (!d) continue;
+    x += DIRS[d][0]; y += DIRS[d][1]; dir = d;
+  }
+  return { x, y, dir, step };
 }
 
 /** Sólido teniendo en cuenta personas, carteles y objetos aún sin recoger. */
@@ -233,7 +256,9 @@ export function canReach(map: MapData, x: number, y: number, tx: number, ty: num
   if (dx && dy) return false;
   const dir = (dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up') as Dir;
   const e = reachEvent(map, x, y, dir, flags);
-  return !!e && e.x === tx && e.y === ty;
+  if (!e) return false;
+  const p = eventPos(e);
+  return p.x === tx && p.y === ty;
 }
 
 export const DIRS: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };

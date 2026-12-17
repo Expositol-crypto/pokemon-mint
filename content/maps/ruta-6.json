@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 36
+   "y": 32
   },
   {
    "x": 12,
-   "y": 36
+   "y": 32
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 37,
+   "y": 33,
    "to": "map.ciudad-calcomania",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 37,
+   "y": 33,
    "to": "map.ciudad-calcomania",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 8,
+   "x": 9,
    "y": 0,
    "to": "map.altos-de-sello",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 9,
+   "x": 10,
    "y": 0,
    "to": "map.altos-de-sello",
    "tx": 16,
@@ -69,44 +69,44 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-6.o1",
-   "x": 17,
-   "y": 18,
-   "dir": "right",
+   "x": 19,
+   "y": 17,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Álex",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
-   "reward": 1820,
+   "sprite": "npc-t5",
+   "name": "Montañero Adrián",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 2164,
    "team": [
     {
-     "species": "boldore",
+     "species": "lairon",
      "level": 39,
      "moves": [
-      "powergem",
-      "headbutt",
-      "mudslap",
-      "stealthrock"
+      "ironhead",
+      "rockslide",
+      "takedown",
+      "protect"
      ]
     },
     {
-     "species": "corsola",
+     "species": "aurorus",
      "level": 40,
      "moves": [
-      "powergem",
-      "brine",
-      "flail",
-      "recover"
+      "freezedry",
+      "ancientpower",
+      "takedown",
+      "thunderwave"
      ]
     },
     {
-     "species": "rhyhorn",
-     "level": 41,
+     "species": "tirtouga",
+     "level": 42,
      "moves": [
-      "stoneedge",
-      "drillrun",
-      "takedown",
-      "bulldoze"
+      "hydropump",
+      "rockslide",
+      "crunch",
+      "protect"
      ]
     }
    ]
@@ -114,24 +114,42 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-6.1",
-   "x": 5,
-   "y": 31,
+   "x": 4,
+   "y": 28,
    "dir": "right",
    "sight": 2,
    "sprite": "npc-t3",
-   "name": "Esquiadora Celia",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "name": "Ciclista Mario",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 1820,
    "team": [
     {
-     "species": "solrock",
+     "species": "swellow",
+     "level": 38,
+     "moves": [
+      "bravebird",
+      "endeavor",
+      "airslash",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "ninjask",
+     "level": 39,
+     "moves": [
+      "leechlife",
+      "aerialace",
+      "slash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "delibird",
      "level": 41,
      "moves": [
-      "psychic",
-      "stoneedge",
-      "flareblitz",
-      "zenheadbutt"
+      "drillpeck",
+      "present"
      ]
     }
    ]
@@ -139,23 +157,23 @@
   {
    "type": "item",
    "id": "item.ruta-6.1",
-   "x": 5,
-   "y": 32,
-   "item": "hyperpotion",
+   "x": 4,
+   "y": 29,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-6.2",
-   "x": 10,
-   "y": 29,
-   "item": "greatball",
+   "x": 11,
+   "y": 12,
+   "item": "superpotion",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 34,
+   "y": 30,
    "text": "RUTA 6\nCiudad Calcomanía · Altos de Sello"
   },
   {
@@ -168,7 +186,7 @@
     "not": "medal.5"
    },
    "x": 11,
-   "y": 35
+   "y": 31
   },
   {
    "type": "npc",
@@ -180,7 +198,7 @@
     "not": "medal.5"
    },
    "x": 12,
-   "y": 35
+   "y": 31
   },
   {
    "type": "trainer",
@@ -212,45 +230,41 @@
     }
    ],
    "x": 10,
-   "y": 36
+   "y": 32
   }
  ],
  "rows": [
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTT.,,............TTTT",
-  "TTTTTTT.,,............TTTT",
-  "TTTTTTT.,,...\"\"\"\"...F.TTTT",
-  "TTTTTTT.,,,,,,,,,,,,..TTTT",
-  "TTTTTTT.,,,,,,,,,,,,..TTTT",
-  "TTTTTTT....\"\"\"\"\"..,,..TTTT",
-  "TTTTTTT....\"\"\"\"\"..,,..TTTT",
-  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
-  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
-  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
-  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
-  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
-  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
-  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTTT.,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTT......\"\"\",,...TTT",
-  "TTTTTTTTT......\"\"\",,...TTT",
-  "TTTTTTTTT....\"\"\"..,,...TTT",
-  "TTTTTTTTT..,,,,,,,,,...TTT",
-  "TTTTTTTTT..,,,,,,,,,...TTT",
-  "TTTTTTTTT..,,F.........TTT",
-  "TTTTTTTTT..,,..........TTT",
-  "TTTTTTTTT..,,.....F....TTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTT.\"\",,\"........TTTTTT",
+  "TTTTTT.\"\",,\"........TTTTTT",
+  "TTTTTT.\"\",,,,,,,,,,.TTTTTT",
+  "TTTTTT...,,,,,,,,,,.TTTTTT",
+  "TTTTTTF...F..\"\"\".,,.TTTTTT",
+  "TTTTTT...........,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTT..TTT.,,.TTTTTT",
+  "TTTTTTTTTTT......,,.TTTTTT",
+  "TTTTTTTTTTT......,,.TTTTTT",
+  "TTTTTTTTTTT..TTT\"\"\"\"TTTTTT",
+  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTT........,,.TTTTTT",
+  "TTTTTTTTT......\"\",,.TTTTTT",
+  "TTTTTTTTT..,,,,,,,,.TTTTTT",
+  "TTTTTTTTT..,,,,,,,,.TTTTTT",
+  "TTTTTTTTTF.,,.......TTTTTT",
+  "TTTTTTTTT..,,.......TTTTTT",
   "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTT..TTT.,,.TTTTTTTTTTTT",
-  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
-  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
-  "TTTTT..TTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTT..TTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTT......\"\"\"\"TTTTTTTTTTTT",
+  "TTTT.......,,.TTTTTTTTTTTT",
+  "TTTT..TTTT.,,.TTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTT.,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT"

@@ -2,7 +2,7 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, canReach, canTradeFor, condOk, eventAt, isBlocked, itemName, levelCap, medalFlag, moveName, natureName,
+  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, STARTERS, canReach, canTradeFor, condOk, eventAt, isBlocked, itemName, levelCap, medalFlag, moveName, natureName,
   speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
 import type { Dir, PlayerState, WorldView } from '../shared/protocol';
@@ -221,7 +221,7 @@ export function buy(p: SavedPlayer, item: string, qty: number): Result {
   if (p.money < cost) return no('No tienes suficiente dinero.');
   p.money -= cost;
   p.bag[item] = (p.bag[item] ?? 0) + n;
-  return { ok: true, lines: [`Has comprado ${n} × ${itemName(item)} por ${cost} ₽.`] };
+  return { ok: true, lines: [`Has comprado [[${n} × ${itemName(item)}]] por ${cost} ₽.`] };
 }
 
 export function useVial(p: SavedPlayer): Result {
@@ -262,7 +262,7 @@ export function spottedBy(save: RoomSave, p: SavedPlayer): Trainer | null {
   return null;
 }
 
-export interface Interaction { lines: string[]; open?: 'shop' | 'pc' | 'trade'; trainer?: Trainer; legend?: Legend; changed?: boolean }
+export interface Interaction { lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter'; trainer?: Trainer; legend?: Legend; changed?: boolean }
 
 /** Medallas conseguidas: el número y una marca por medalla (las condiciones de los mapas usan las marcas). */
 export function setMedals(save: RoomSave, n: number) {
@@ -282,6 +282,9 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
   switch (e.type) {
     case 'sign': return { lines: e.text.split('\n'), changed };
     case 'npc': return { lines: e.text.split('\n'), changed };
+    case 'starter':
+      if (p.team.length || p.box.length) return { lines: e.after.split('\n'), changed };
+      return { lines: e.text.split('\n'), open: 'starter', changed };
     case 'trade': {
       if (save.flags[`${e.id}.${p.id}`]) return { lines: e.after.split('\n'), changed };
       return { lines: e.text.split('\n'), open: 'trade', changed };
@@ -295,7 +298,8 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
       if (save.flags[flag]) return { lines: e.after.split('\n') };
       save.flags[flag] = true;
       p.bag[e.item] = (p.bag[e.item] ?? 0) + e.qty;
-      const what = `${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}`;
+      // Entre [[ ]]: el cliente lo pinta de otro color (lo que se guarda en la Mochila).
+      const what = `[[${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}]]`;
       const pocket = ITEMS[e.item]?.kind === 'tm' ? 'el bolsillo de MT' : 'la Mochila';
       return { lines: [...e.text.split('\n'), `¡${p.name} ha recibido ${what}!`, `${p.name} ha guardado ${what} en ${pocket}.`, ...e.after.split('\n')], changed: true };
     }
@@ -310,7 +314,7 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
       // En cooperativo, los dos jugadores reciben el objeto.
       for (const q of save.players) q.bag[e.item] = (q.bag[e.item] ?? 0) + e.qty;
       const who = save.players.length > 1 ? 'Habéis encontrado' : 'Has encontrado';
-      return { lines: [`¡${who} ${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}!`], changed: true };
+      return { lines: [`¡${who} [[${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}]]!`], changed: true };
     }
     case 'trainer':
       if (save.flags[e.id]) return { lines: [e.defeat] };
@@ -407,6 +411,18 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
   }
   for (const p of involved) for (const s of end.foeSpecies) addUnique(p.seen, s);
 
+  // Cooperativo: el salvaje es de los dos. Quien no lo ha capturado recibe uno igual (mismo nivel y
+  // zona, con su propia naturaleza y características), y en el Soul Link quedan unidos.
+  if (meta.kind === 'wild' && involved.length > 1) {
+    for (const c of [...meta.caught]) {
+      for (const p of involved) {
+        if (meta.caught.some((x) => x.by === p.id)) continue;
+        const twin = createMon(c.mon.species, c.mon.level, Math.random, { zone: c.mon.zone ?? meta.zone, shiny: c.mon.shiny });
+        meta.caught.push({ by: p.id, mon: twin });
+        lines.push(`${p.name} también recibe un ${nameOf(twin)}.`);
+      }
+    }
+  }
   // Capturas.
   for (const c of meta.caught) {
     const p = save.players.find((x) => x.id === c.by);
@@ -468,7 +484,7 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     for (const prize of meta.trainer.prizes ?? []) {
       if (prize.nuzlocke && !save.settings.nuzlocke) continue;
       for (const p of involved) p.bag[prize.item] = (p.bag[prize.item] ?? 0) + prize.qty;
-      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${prize.qty > 1 ? `${prize.qty} × ` : ''}${itemName(prize.item)}.`);
+      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${prize.qty > 1 ? `${prize.qty} × ` : ''}${itemName(prize.item)}]].`);
     }
   }
   // Legendario: desaparece al capturarlo; si se le derrota o se huye, sigue esperando.
@@ -522,7 +538,57 @@ export function trade(save: RoomSave, p: SavedPlayer, x: number, y: number, uid:
   save.flags[flag] = true;
   addUnique(p.seen, species);
   addUnique(p.caught, species);
-  return { ok: true, lines: [`¡${p.name} ha entregado a ${nameOf(old)} y ha recibido a ${nameOf(mon)} (nivel ${mon.level})!`, ...e.after.split('\n')] };
+  return { ok: true, lines: [`¡${p.name} ha entregado a ${nameOf(old)} y ha recibido a [[${nameOf(mon)}]] (nivel ${mon.level})!`, ...e.after.split('\n')] };
+}
+
+/** Iniciales de todas las generaciones: en Nuzlocke, la Profesora da uno de ellos al azar. */
+export const RANDOM_STARTERS = [
+  'bulbasaur', 'charmander', 'squirtle', 'chikorita', 'cyndaquil', 'totodile', 'treecko', 'torchic', 'mudkip',
+  'turtwig', 'chimchar', 'piplup', 'snivy', 'tepig', 'oshawott', 'chespin', 'fennekin', 'froakie',
+  'rowlet', 'litten', 'popplio', 'grookey', 'scorbunny', 'sobble', 'sprigatito', 'fuecoco', 'quaxly',
+];
+
+/**
+ * El primer Pokémon, de manos de la Profesora. Quien lo recibe primero decide las reglas de la partida
+ * (Nuzlocke y Soul Link); en Nuzlocke el inicial es al azar. En solitario llega también el compañero.
+ */
+export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: number, choice: string, nuzlocke: boolean, soulLink: boolean, rand = Math.random): Result {
+  const map = MAPS[p.map];
+  if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return no('Aquí no hay nadie.');
+  const e = eventAt(map, x, y, save.flags);
+  if (!e || e.type !== 'starter') return no('Aquí no hay nadie.');
+  if (p.team.length || p.box.length) return no('Ya tienes tu Pokémon.');
+  const lines: string[] = [];
+  if (!save.flags['story.reglas']) {
+    save.settings.nuzlocke = !!nuzlocke;
+    save.settings.soulLink = !!nuzlocke && !!soulLink && save.mode !== 'solo';
+    save.flags['story.reglas'] = true;
+    if (save.settings.nuzlocke) lines.push(`Modo Nuzlocke activado${save.settings.soulLink ? ' (con Soul Link)' : ''}. ¡Mucha suerte!`);
+  }
+  let mon: Mon;
+  if (save.settings.nuzlocke) mon = createMon(RANDOM_STARTERS[Math.floor(rand() * RANDOM_STARTERS.length)], STARTERS.level, rand, { shiny: false });
+  else {
+    const def = STARTERS.starters.find((s) => s.id === choice);
+    if (!def) return no('Ese Pokémon no está en la mesa.');
+    mon = createMon(def.species, STARTERS.level, rand, { moves: def.moves, shiny: false });
+  }
+  mon.zone = p.map;
+  p.team.push(mon);
+  p.starter = choice;
+  addUnique(p.seen, mon.species); addUnique(p.caught, mon.species);
+  lines.push(`¡${p.name} ha recibido a [[${nameOf(mon)}]]!`);
+  if (save.mode === 'solo') {
+    const mate = createMon(STARTERS.soloPartner.species, STARTERS.level, rand, { moves: STARTERS.soloPartner.moves, shiny: false });
+    mate.zone = p.map;
+    p.team.push(mate);
+    addUnique(p.seen, mate.species); addUnique(p.caught, mate.species);
+    lines.push(`Y también a [[${nameOf(mate)}]], para los combates dobles. ¡Cuida de los dos!`);
+  }
+  p.bag.pokeball = (p.bag.pokeball ?? 0) + 5;
+  lines.push(`¡Y [[5 × ${itemName('pokeball')}]] para tu Mochila!`);
+  save.flags['story.inicial'] = true;
+  lines.push(...e.after.split('\n'));
+  return { ok: true, lines };
 }
 
 export function hasAble(p: SavedPlayer) {

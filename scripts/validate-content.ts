@@ -45,7 +45,8 @@ for (const map of Object.values(MAPS)) {
     const def = OBJECT_SPRITES[o.sprite];
     if (!def) { err(`${map.id}: el objeto "${o.sprite}" no existe`); continue; }
     // Lo que se ve tiene que ser sólido (o una puerta): si no, se podría caminar por encima de la casa.
-    for (let y = o.y; y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
+    // Las dos filas de arriba son tejado: por ahí se pasa por detrás (el tejado tapa al personaje).
+    for (let y = o.y + 2; y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
       const ch = map.rows[y]?.[x];
       if (ch === undefined || !['house', 'door'].includes(map.legend[ch])) err(`${map.id}: ${o.sprite} en (${o.x},${o.y}) tapa la casilla (${x},${y}), que no es casa ni puerta`);
     }

@@ -4,13 +4,13 @@
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
 import {
-  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
+  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, STARTERS, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
   type ItemDef,
 } from '../../shared/content';
 import type { PokemonView, ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
-import { options, saveOptions } from '../options';
+import { ZOOM_NAMES, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
@@ -60,7 +60,7 @@ export class MenuScene extends Phaser.Scene {
 
   constructor() { super('menu'); }
 
-  create(data: { screen?: 'shop' | 'pc' | 'trade'; at?: { x: number; y: number } }) {
+  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter'; at?: { x: number; y: number } }) {
     uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
@@ -72,6 +72,7 @@ export class MenuScene extends Phaser.Scene {
     if (data?.screen === 'shop') this.push(this.shopScreen(), true);
     else if (data?.screen === 'pc') this.push(this.boxScreen(), true);
     else if (data?.screen === 'trade' && data.at) this.startTrade(data.at);
+    else if (data?.screen === 'starter' && data.at) this.startStarter(data.at);
     else this.push(this.rootScreen());
   }
 
@@ -1008,6 +1009,74 @@ export class MenuScene extends Phaser.Scene {
     return { root, update: () => { if (this.controls.pressed('back') || this.controls.pressed('ok')) this.pop(); } };
   }
 
+  // ------------------------------------------------------------------ Primer Pokémon (Profesora Valeria)
+  /**
+   * Si la partida aún no tiene reglas: ¿Nuzlocke? (y en cooperativo, ¿Soul Link?). En Nuzlocke el inicial
+   * es al azar entre los de todas las generaciones; si no, se elige entre los tres de la mesa.
+   */
+  private startStarter(at: { x: number; y: number }) {
+    this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
+    const send = (choice: string, nuzlocke: boolean, soulLink: boolean) => { session.net.send({ t: 'starter', x: at.x, y: at.y, choice, nuzlocke, soulLink }); this.close(); };
+    const pickStarter = (nuzlocke: boolean, soulLink: boolean) => {
+      if (nuzlocke) {
+        this.push(this.confirmScreen('En el modo Nuzlocke tu primer Pokémon será una sorpresa: cualquier inicial de cualquier región. ¿Lo aceptas?', () => send('', true, soulLink)));
+        return;
+      }
+      this.push(this.starterPickScreen((id) => send(id, false, false)));
+    };
+    const rulesSet = !!session.world.flags['story.reglas'];
+    if (rulesSet) { pickStarter(session.world.settings.nuzlocke, session.world.settings.soulLink); return; }
+    const coop = session.mode === 'coop';
+    this.push(this.choiceScreen('¿Quieres jugar en modo Nuzlocke? Si un Pokémon se debilita, cae para siempre, y solo puedes capturar el primero de cada zona.', [
+      ['Normal', () => pickStarter(false, false)],
+      ['Nuzlocke', () => {
+        if (!coop) return pickStarter(true, false);
+        this.push(this.choiceScreen('¿Con Soul Link? Los Pokémon de la misma zona quedan unidos: si cae uno, cae el del compañero.', [
+          ['Con Soul Link', () => pickStarter(true, true)],
+          ['Sin Soul Link', () => pickStarter(true, false)],
+        ]));
+      }],
+    ]));
+  }
+
+  /** Los tres iniciales sobre la mesa de la Profesora, con su imagen. */
+  private starterPickScreen(onPick: (id: string) => void): Screen {
+    const root = this.page('¿Qué Pokémon eliges?');
+    const list = STARTERS.starters;
+    const cards = list.map((s, i) => {
+      const x = 24 + i * 162;
+      const box = windowBox(this, x, 70, 150, 220);
+      root.add(box);
+      const sprite = this.add.sprite(x + 75, 220, '__DEFAULT').setOrigin(0.5, 1).setVisible(false);
+      root.add(sprite);
+      void loadDex().then((d) => {
+        const num = d?.species[s.species]?.num ?? 0;
+        const key = spriteKey(num, false);
+        void loadBattleSprite(this, key, num, false).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
+      });
+      root.add(label(this, x + 75, 236, speciesName(s.species), 22, C.text).setOrigin(0.5, 0));
+      root.add(label(this, x + 75, 262, ['Planta', 'Fuego', 'Agua'][i] ?? '', 16, C.dim).setOrigin(0.5, 0));
+      return box;
+    });
+    const cursor = this.add.graphics();
+    root.add(cursor);
+    root.add(label(this, 24, 310, '←→: elegir · Aceptar: confirmar', 16, C.dim));
+    let i = 0;
+    const draw = () => { cursor.clear(); cursor.lineStyle(4, 0xf83838, 1); cursor.strokeRect(24 + i * 162 - 2, 68, 154, 224); };
+    draw();
+    void cards;
+    return {
+      root,
+      update: (t) => {
+        const c = this.controls;
+        if (c.repeat('left', t)) { i = (i + list.length - 1) % list.length; draw(); }
+        else if (c.repeat('right', t)) { i = (i + 1) % list.length; draw(); }
+        else if (c.pressed('back')) this.pop();
+        else if (c.pressed('ok')) { const s = list[i]; this.push(this.confirmScreen(`¿Te quedas con ${speciesName(s.species)}?`, () => onPick(s.id))); }
+      },
+    };
+  }
+
   // ------------------------------------------------------------------ Don Prodigio
   private startTrade(at: { x: number; y: number }) {
     // Pantalla vacía de fondo: cuando se vuelve a ella (cambio hecho o cancelado), se cierra el menú.
@@ -1156,6 +1225,7 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Avance rápido', right: `×${options.gameSpeed}` },
       { label: 'Sprites animados', right: options.animatedSprites ? 'Sí' : 'No' },
       { label: 'Día y noche', right: options.dayNight ? 'Sí' : 'No' },
+      { label: 'Cámara', right: ZOOM_NAMES[options.zoom] },
       { label: 'Eficacia en combate', right: options.hints ? 'Sí' : 'No' },
       { label: 'Repartir Experiencia', right: session.me.expShare ? 'Sí' : 'No' },
       { label: 'Tecla Aceptar', right: waitingKey === 'ok' ? 'Pulsa...' : options.keys.ok },
@@ -1169,9 +1239,10 @@ export class MenuScene extends Phaser.Scene {
       if (i === 1) options.gameSpeed = (((options.gameSpeed - 1 + dir + 3) % 3) + 1) as 1 | 2 | 3;
       if (i === 2) options.animatedSprites = !options.animatedSprites;
       if (i === 3) options.dayNight = !options.dayNight;
-      if (i === 4) options.hints = !options.hints;
-      if (i === 5) session.net.send({ t: 'setting', expShare: !session.me.expShare });
-      if (i >= 6 && i <= 9) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 6];
+      if (i === 4) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
+      if (i === 5) options.hints = !options.hints;
+      if (i === 6) session.net.send({ t: 'setting', expShare: !session.me.expShare });
+      if (i >= 7 && i <= 10) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 7];
       saveOptions();
       list.setItems(rows());
     };

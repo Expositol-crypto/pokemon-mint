@@ -306,7 +306,7 @@ export class BattleScene extends Phaser.Scene {
       // Un error al elegir (sin objetos, no se puede huir...): se puede volver a elegir.
       this.chosen.clear();
       this.clearMenu();
-      this.logText.setText(m.lines.join(' '));
+      this.logText.setText(m.lines.join(' ').replace(/\[\[|\]\]/g, ''));
       if (!this.playing && !this.queue.length) this.time.delayedCall(1200, () => this.showMenu());
       return;
     }
@@ -371,15 +371,82 @@ export class BattleScene extends Phaser.Scene {
         this.showStatGains(parts[5].split(',').map(Number), parts[6].split(',').map(Number));
         wait = 200;
       }
+    } else if (parts[0] === '-message' && /ha lanzado una (.+)!$/.test(parts[1] ?? '')) {
+      wait = this.throwBall(/ha lanzado una (.+)!$/.exec(parts[1])![1]);
+    } else if (parts[0] === '-message' && parts[1] === '...' && this.catching) {
+      // Cada sacudida de la Poké Ball.
+      const ball = this.catching.ball;
+      this.tweens.add({ targets: ball, angle: { from: -28, to: 28 }, yoyo: true, duration: 140 / this.speed, onComplete: () => ball.setAngle(0) });
+    } else if (parts[0] === '-message' && this.catching && /se ha escapado|Parecía que lo tenías|Casi lo consigues|Casi lo atrapas|no sirve aquí/.test(parts[1] ?? '')) {
+      // Se escapa: la Poké Ball se abre con un destello y el Pokémon vuelve a salir.
+      const { ball, ui, scale } = this.catching;
+      this.catching = null;
+      this.flash(ball.x, ball.y);
+      ball.destroy();
+      if (ui?.sprite.active) this.tweens.add({ targets: ui.sprite, scale, alpha: 1, duration: 250 / this.speed });
     } else if (parts[0] === '-message' && /¡Ya está! ¡.+ atrapado!/.test(parts[1] ?? '')) {
-      // Captura: el Pokémon salvaje desaparece en la Poké Ball.
-      for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { this.tweens.add({ targets: ui.sprite, scale: 0, alpha: 0, duration: 300 }); ui.box.setVisible(false); }
+      // Captura: la Poké Ball se queda quieta, salen estrellitas y desaparece.
+      if (this.catching) {
+        const { ball } = this.catching;
+        this.catching = null;
+        for (let k = 0; k < 3; k++) {
+          const star = this.add.star(ball.x, ball.y - 6, 5, 3, 7, 0xffe040).setDepth(30);
+          this.tweens.add({ targets: star, x: ball.x + (k - 1) * 30, y: ball.y - 40, alpha: 0, angle: 180, duration: 700 / this.speed, onComplete: () => star.destroy() });
+        }
+        this.tweens.add({ targets: ball, alpha: 0, delay: 900 / this.speed, duration: 300, onComplete: () => ball.destroy() });
+      }
+      for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { ui.sprite.setAlpha(0); ui.box.setVisible(false); }
     }
     const text = describe(line);
     if (text) { this.logText.setText(text); wait = text === '...' ? 450 : /ha subido al nivel/.test(text) ? 2500 : 1100; }
     // Mantener Aceptar acelera los mensajes.
     const fast = this.controls.isDown('ok') ? 3 : 1;
     this.time.delayedCall(wait / this.speed / fast, () => { this.playing = false; this.pump(); });
+  }
+
+  /** Poké Ball en vuelo (captura en curso): el Pokémon salvaje está dentro. */
+  private catching: { ball: Phaser.GameObjects.Container; ui: MonUi | null; scale: number } | null = null;
+
+  /** Dibuja una Poké Ball (la Super y la Ultra con sus colores) como un contenedor. */
+  private ballGraphic(item: string) {
+    const top = /Super/.test(item) ? 0x3878e8 : /Ultra/.test(item) ? 0x303030 : /Master/.test(item) ? 0x8040c0 : 0xe83030;
+    const g = this.add.graphics();
+    g.fillStyle(0x202020, 1); g.fillCircle(0, 0, 12);
+    g.fillStyle(top, 1); g.slice(0, 0, 10.5, Math.PI, 0, false); g.fillPath();
+    if (/Ultra/.test(item)) { g.fillStyle(0xf8d030, 1); g.fillRect(-9, -7, 5, 4); g.fillRect(4, -7, 5, 4); }
+    g.fillStyle(0xf8f8f8, 1); g.slice(0, 0, 10.5, 0, Math.PI, false); g.fillPath();
+    g.fillStyle(0x202020, 1); g.fillRect(-11, -1.5, 22, 3);
+    g.fillStyle(0xf8f8f8, 1); g.fillCircle(0, 0, 3.5);
+    g.lineStyle(1.5, 0x202020, 1); g.strokeCircle(0, 0, 3.5);
+    return this.add.container(0, 0, [g]).setDepth(30);
+  }
+
+  private flash(x: number, y: number) {
+    const f = this.add.circle(x, y, 10, 0xffffff, 0.9).setDepth(31);
+    this.tweens.add({ targets: f, scale: 4, alpha: 0, duration: 300 / this.speed, onComplete: () => f.destroy() });
+  }
+
+  /** Lanzamiento: la Poké Ball vuela en arco, el Pokémon entra en ella con un destello y la bola cae al suelo. */
+  private throwBall(item: string): number {
+    const ui = this.ui[1].find((u) => u && u.sprite.active && u.sprite.alpha > 0) ?? null;
+    if (!ui) return 0;
+    const ball = this.ballGraphic(item);
+    const sx = 60, sy = 300, tx = ui.sprite.x, ty = ui.sprite.y - ui.sprite.displayHeight * 0.55;
+    ball.setPosition(sx, sy);
+    const scale = ui.sprite.scale;
+    this.catching = { ball, ui, scale };
+    const d = 520 / this.speed;
+    this.tweens.addCounter({
+      from: 0, to: 1, duration: d,
+      onUpdate: (tw) => { const t = tw.getValue() ?? 0; ball.setPosition(sx + (tx - sx) * t, sy + (ty - sy) * t - Math.sin(t * Math.PI) * 120); ball.setAngle(t * 720); },
+      onComplete: () => {
+        ball.setAngle(0);
+        this.flash(tx, ty);
+        this.tweens.add({ targets: ui.sprite, scale: 0, alpha: 0, duration: 220 / this.speed });
+        this.tweens.add({ targets: ball, y: ui.sprite.y - 10, delay: 260 / this.speed, duration: 260 / this.speed, ease: 'Bounce.out' });
+      },
+    });
+    return d + 600 / this.speed;
   }
 
   private clearMenu() {

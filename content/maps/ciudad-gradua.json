@@ -78,28 +78,28 @@
    "x": 0,
    "y": 12,
    "to": "map.ruta-14",
-   "tx": 34,
+   "tx": 29,
    "ty": 11
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-14",
-   "tx": 34,
+   "tx": 29,
    "ty": 12
   },
   {
    "x": 15,
    "y": 25,
    "to": "map.ruta-19",
-   "tx": 10,
+   "tx": 7,
    "ty": 1
   },
   {
    "x": 16,
    "y": 25,
    "to": "map.ruta-19",
-   "tx": 11,
+   "tx": 8,
    "ty": 1
   }
  ],
@@ -155,8 +155,8 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT........FTT..,,..TT.........TT",
+  "TT.........TT..,,..TT.........TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -168,8 +168,8 @@
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.............,,......FF.....TT",
   "TT.............,,.........TT..TT",
-  "TT.HHHHH.......,,.........TT..TT",
-  "TT.HHHHH.......,,.............TT",
+  "TT.............,,.........TT..TT",
+  "TT.............,,.............TT",
   "TT.HHHHH.......,,.............TT",
   "TT.HHHHH.....F.,,.............TT",
   "TT.HHHHH.......,,.............TT",

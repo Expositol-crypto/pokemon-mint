@@ -105,14 +105,14 @@
    "y": 0,
    "to": "map.ruta-3",
    "tx": 11,
-   "ty": 53
+   "ty": 50
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-3",
    "tx": 12,
-   "ty": 53
+   "ty": 50
   }
  ],
  "events": [
@@ -124,9 +124,9 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
    "text": "Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!"
@@ -177,8 +177,8 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
-  "TT..HHHHHHHTT..,,..TTHHHHHHH..TT",
+  "TT.........TT..,,..TT.........TT",
+  "TT.........TT..,,..TT.F.......TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
   "TT..HHHHHHH....,,....HHHHHHH..TT",
@@ -190,8 +190,8 @@
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
   "TT.............,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
+  "TT.............,,.........\"\"\".TT",
+  "TT.............,,.........\"\"\".TT",
   "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
   "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
   "TT.HHHHH.HHHHH.,,.........\"\"\".TT",

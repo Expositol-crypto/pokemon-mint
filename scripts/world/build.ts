@@ -182,6 +182,8 @@ const inward = (side: Side, p: { x: number; y: number }) =>
 
 function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: number, w: number, h: number, doorDx: number) {
   rect(g, x, y, x + w - 1, y + h - 1, 'H');
+  // Las dos filas de arriba son tejado: se puede pasar por detrás (el tejado tapa al personaje).
+  rect(g, x, y, x + w - 1, y + 1, '.');
   g[y + h - 1][x + doorDx] = 'D';
   m.objects!.push({ sprite, x, y });
   return { x: x + doorDx, y: y + h - 1 };
@@ -257,7 +259,40 @@ function buildTown(st: CityStory, index: number): Town {
   });
   // Cartel y gente del pueblo.
   m.events.push({ type: 'sign', x: 14, y: 15, text: `${st.name.toUpperCase()}\n${st.motto}` });
-  for (const e of st.npcs) m.events.push(e as Ev);
+  // La gente del pueblo, en sitios con sentido: junto a las puertas, al lado del cartel, mirando las
+  // flores, delante de las casas... y alguno paseando. Los que dependen de la historia (con `if`) se quedan
+  // donde dice la historia, porque a veces se turnan en la misma casilla.
+  const taken = (x: number, y: number) => m.events.some((e) => e.x === x && e.y === y) || m.warps.some((w) => w.x === x && w.y === y);
+  const floor = (x: number, y: number) => ['.', ',', 'F'].includes(g[y]?.[x] ?? 'T');
+  const slots: { x: number; y: number; dir: Dir; walk?: string }[] = [
+    { x: centerDoor.x + 2, y: centerDoor.y + 1, dir: flip ? 'right' : 'left' },     // charlando junto al Centro
+    { x: 13, y: 15, dir: 'right' },                                                // leyendo el cartel del pueblo
+    { x: 7, y: 23, dir: 'up' },                                                    // mirando las flores
+    { x: 19, y: 15, dir: 'down', walk: 'RRR...LLL...' },                          // paseando junto a la plaza
+    ...(gymDoor ? [{ x: gymDoor.x - 2, y: gymDoor.y + 1, dir: (flip ? 'left' : 'right') as Dir }] : []), // esperando en el gimnasio
+    ...houseDoors.map((d) => ({ x: d.x + 2, y: d.y + 1, dir: 'up' as Dir })),      // a la puerta de casa
+    { x: 18, y: 18, dir: 'down', walk: 'DD..UU....' },
+  ];
+  const walkOk = (s: { x: number; y: number; walk?: string }) => {
+    let x = s.x, y = s.y;
+    for (const c of s.walk ?? '') {
+      x += c === 'R' ? 1 : c === 'L' ? -1 : 0; y += c === 'D' ? 1 : c === 'U' ? -1 : 0;
+      if (!floor(x, y) || taken(x, y) || g[y][x] === ',') return false;
+    }
+    return true;
+  };
+  let si = 0;
+  for (const e of st.npcs) {
+    if (e.if) { m.events.push(e as Ev); continue; }
+    let placed = false;
+    while (si < slots.length && !placed) {
+      const s = slots[si++];
+      if (!floor(s.x, s.y) || taken(s.x, s.y) || (s.walk && !walkOk(s))) continue;
+      m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir, ...(s.walk ? { walk: s.walk } : {}) } as Ev);
+      placed = true;
+    }
+    if (!placed) m.events.push(e as Ev);
+  }
   m.rows = rows(g);
   maps.push(m);
   return { id, slug, name: st.name, map: m, exits };
@@ -308,18 +343,40 @@ interface RouteDef {
   /** Eventos de historia en la entrada (bloqueos con condición, rival...): se colocan en el primer cuello. */
   story?: Ev[];
 }
-const ROUTE_NAMES = ['Joven', 'Chica', 'Campista', 'Dominguera', 'Montañero', 'Pescador', 'Bella', 'Karateka', 'Científica', 'Ornitólogo', 'Esquiadora', 'Coleccionista', 'Ases', 'Guitarrista'];
-const FIRST = ['Lucas', 'Paula', 'Mario', 'Irene', 'Álex', 'Nerea', 'Óscar', 'Elena', 'Rubén', 'Clara', 'Diego', 'Julia', 'Adrián', 'Celia', 'Gael', 'Nora', 'Samuel', 'Vera', 'Iván', 'Luna'];
-const QUOTES: [string, string][] = [
-  ['¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!', '¡Vaya paliza! Tenía que haber entrenado más.'],
-  ['¿Coleccionas cartas? Yo sí... ¡y Pokémon también!', 'Me has ganado. Al menos mis cartas siguen intactas.'],
-  ['¡Alto ahí! Nadie cruza este camino sin combatir.', 'Está bien, puedes pasar.'],
-  ['Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?', 'No volveré a bromear con eso.'],
-  ['¡Este es mi sitio favorito para entrenar!', 'Hoy no era mi día.'],
-  ['Mi abuelo me regaló su primera carta. ¡Por ella lucharé!', '¡Qué fuerte eres!'],
-  ['¡Un combate rápido antes de seguir!', 'Demasiado rápido para mí...'],
+// Clases de entrenador como en los juegos: cada una con su aspecto, sus tipos de Pokémon y su manera de hablar.
+interface TClass { name: string; sprites: string[]; types: string[]; quotes: [string, string][]; boys?: boolean; girls?: boolean }
+const CLASSES: TClass[] = [
+  { name: 'Joven', sprites: ['npc-t2', 'npc-chico', 'npc-nino'], types: ['Normal', 'Bug', 'Flying'], boys: true,
+    quotes: [['¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!', '¡Jo! ¡Y eso que llevaba toda la mañana entrenando!'], ['¡Mis Pokémon son los más chulos del barrio!', 'Vale, los tuyos son más chulos...']] },
+  { name: 'Chica', sprites: ['npc-t1', 'npc-joven', 'npc-t6'], types: ['Normal', 'Fairy', 'Grass', 'Bug'], girls: true,
+    quotes: [['¿A que mis Pokémon son monísimos? ¡Y además pelean!', '¡Qué pena! Pero sigo pensando que son monísimos.'], ['¡Te estaba esperando! Bueno... esperaba a cualquiera.', 'Tendré que esperar a otro.']] },
+  { name: 'Montañero', sprites: ['npc-montanero', 'npc-t5'], types: ['Rock', 'Ground', 'Fighting', 'Steel'], boys: true,
+    quotes: [['¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!', '¡Me has dejado más plano que un valle!'], ['¡Uf, qué subida! Un combate para descansar.', 'Pues no he descansado nada...']] },
+  { name: 'Ciclista', sprites: ['npc-t3'], types: ['Flying', 'Electric', 'Normal', 'Steel'],
+    quotes: [['¡A toda velocidad! ¡No me pararás!', 'Pinchazo... ¡y derrota!'], ['¿Una carrera? ¡No, mejor un combate!', 'Tendré que pedalear más.']] },
+  { name: 'Dama', sprites: ['npc-t4', 'npc-senora'], types: ['Grass', 'Fairy', 'Psychic', 'Normal'], girls: true,
+    quotes: [['Qué día tan bonito para un combate elegante, ¿no crees?', 'Oh, qué falta de elegancia por mi parte.'], ['Mi sombrilla y yo te damos la bienvenida.', 'Qué descortés es perder...']] },
+  { name: 'Karateka', sprites: ['npc-t7'], types: ['Fighting'], boys: true,
+    quotes: [['¡Hu-ah! ¡Mis puños y mis Pokémon son uno!', '¡Uf! Me falta disciplina.'], ['¡Cien flexiones al día! ¡Y ahora, un combate!', 'Mañana haré doscientas.']] },
+  { name: 'Explorador', sprites: ['npc-t8'], types: ['Grass', 'Bug', 'Water', 'Ground'],
+    quotes: [['¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!', 'Hoy he descubierto que eres muy fuerte.'], ['¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!', 'Lo apuntaré en mi cuaderno.']] },
+  { name: 'Científica', sprites: ['npc-t9'], types: ['Electric', 'Steel', 'Psychic', 'Poison'], girls: true,
+    quotes: [['Mis cálculos dicen que voy a ganar. ¿Comprobamos?', 'Debo revisar mis cálculos...'], ['¡Datos! ¡Necesito datos de combate!', 'Datos interesantes. Muy interesantes.']] },
+  { name: 'Científico', sprites: ['npc-t10'], types: ['Electric', 'Steel', 'Psychic', 'Poison'], boys: true,
+    quotes: [['¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!', 'Hipótesis refutada.'], ['Estoy probando un nuevo método de entrenamiento.', 'El método necesita mejoras.']] },
+  { name: 'Pescador', sprites: ['npc-abuelo', 'npc-montanero'], types: ['Water'], boys: true,
+    quotes: [['¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!', 'Hoy no pican ni los combates.'], ['¡Shhh! Vas a espantar a los peces... ¡Ahora me toca luchar!', 'Me vuelvo a la caña.']] },
+  { name: 'Coleccionista', sprites: ['npc-t10', 'npc-chico'], types: ['Normal', 'Psychic', 'Ghost', 'Dark'],
+    quotes: [['¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!', 'Al menos mis cartas siguen intactas.'], ['¡Te cambio una carta rara por un combate!', 'Me quedo con la carta, gracias.']] },
+  { name: 'Esquiadora', sprites: ['npc-t1', 'npc-joven'], types: ['Ice', 'Water'], girls: true,
+    quotes: [['¡Brrr! ¡Un combate para entrar en calor!', '¡Me he quedado helada!'], ['¡La nieve es mi elemento!', 'Me derrito de vergüenza...']] },
+  { name: 'Dragonero', sprites: ['npc-t7', 'npc-t8'], types: ['Dragon', 'Flying'], boys: true,
+    quotes: [['Los dragones solo respetan a los fuertes. ¡Demuéstralo!', 'Ya veo... Mis dragones te respetan.'], ['¡Siente el rugido de mis dragones!', 'Rugían un poco bajito, ¿no?']] },
+  { name: 'Médium', sprites: ['npc-senora', 'npc-t9'], types: ['Ghost', 'Psychic', 'Dark'], girls: true,
+    quotes: [['Los espíritus me dijeron que vendrías...', 'Los espíritus no dijeron que perdería.'], ['Uuuh... ¿Notas ese frío?', 'Ya no noto nada...']] },
 ];
-
+const BOYS = ['Lucas', 'Mario', 'Álex', 'Óscar', 'Rubén', 'Diego', 'Adrián', 'Gael', 'Samuel', 'Iván', 'Hugo', 'Pablo'];
+const GIRLS = ['Paula', 'Irene', 'Nerea', 'Elena', 'Clara', 'Julia', 'Celia', 'Nora', 'Vera', 'Luna', 'Sara', 'Lucía'];
 function buildRoute(r: RouteDef) {
   const vertical = r.side === 'N' || r.side === 'S';
   const Wc = 26; // anchura (de lado a lado)
@@ -506,14 +563,25 @@ function buildRoute(r: RouteDef) {
   const trainerTypes = r.trainerTypes ?? [];
   let made = 0;
   const lvl = r.level;
+  // Una clase de entrenador que encaje con la ruta (sus tipos), y un equipo de su estilo: de 1-2 Pokémon
+  // al principio hasta 3-4 al final, con niveles escalonados y el más fuerte el último.
+  const fitting = CLASSES.filter((k) => k.types.some((t) => trainerTypes.includes(t)));
+  const usedClasses: string[] = [];
   const mkTrainer = (x: number, y: number, dir: Dir, sight: number, tag: string, strong: boolean): Ev => {
-    const [intro, defeat] = pick(QUOTES);
-    const size = strong ? ri(2, 3) : ri(1, 2) + (lvl > 50 ? 1 : 0);
-    const levels = Array.from({ length: size }, (_, i) => Math.max(2, lvl - 2 - (size - 1 - i)));
-    const types = trainerTypes.length ? [pick(trainerTypes)] : [];
+    const pool = (fitting.length ? fitting : CLASSES).filter((k) => !usedClasses.includes(k.name));
+    const k = pick(pool.length ? pool : fitting.length ? fitting : CLASSES);
+    usedClasses.push(k.name);
+    const [intro, defeat] = pick(k.quotes);
+    const first = k.girls ? pick(GIRLS) : k.boys ? pick(BOYS) : pick(rnd() < 0.5 ? BOYS : GIRLS);
+    const stage = lvl < 25 ? 0 : lvl < 50 ? 1 : lvl < 75 ? 2 : 3;
+    const size = Math.min(6, (strong ? 2 : 1) + stage + (rnd() < 0.4 ? 1 : 0));
+    const top = lvl - (strong ? 1 : 2);
+    const levels = Array.from({ length: size }, (_, i) => Math.max(2, top - (size - 1 - i) - (i < size - 1 ? ri(0, 1) : 0)));
+    const own = k.types.filter((t) => trainerTypes.includes(t));
+    const types = own.length ? own : k.types;
     return {
-      type: 'trainer', id: `trainer.${r.slug}.${tag}`, x, y, dir, sight, sprite: pick(['npc-t1', 'npc-t2', 'npc-t3', 'npc-t4', 'npc-t5', 'npc-t6', 'npc-t7', 'npc-t8', 'npc-t9', 'npc-t10', 'npc-chico', 'npc-joven', 'npc-montanero']),
-      name: `${pick(ROUTE_NAMES)} ${pick(FIRST)}`, intro, defeat, reward: 40 * lvl + 100, team: team(types, levels, { smart: lvl >= 40, tms: lvl >= 60 }),
+      type: 'trainer', id: `trainer.${r.slug}.${tag}`, x, y, dir, sight, sprite: pick(k.sprites),
+      name: `${k.name} ${first}`, intro, defeat, reward: (strong ? 48 : 40) * lvl + 100, team: team(types, levels, { smart: lvl >= 30, tms: lvl >= 55 }),
     };
   };
   for (const nk of usable) {
