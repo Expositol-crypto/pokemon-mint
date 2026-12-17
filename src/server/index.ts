@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { ENCOUNTERS, GAME, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
 import {
-  DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
+  DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
 import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
@@ -53,7 +53,7 @@ export default {
     const key = req.headers.get('X-Player-Key') ?? '';
     if (!KEY_RE.test(key)) return json({ error: 'Código de jugador no válido.' }, 400);
     const me = await publicId(key);
-    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string; settings?: unknown }) : {};
+    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string; settings?: unknown; ready?: unknown }) : {};
 
     if (path === '/api/me/rooms' && req.method === 'GET') {
       return json({ rooms: await env.PLAYER.get(env.PLAYER.idFromName(await indexName(key))).list() });
@@ -66,11 +66,11 @@ export default {
       return json({ room: name });
     }
 
-    // Crear un código de 6 dígitos para que entre un compañero.
+    // Crear una sala con un código de 6 dígitos para que entre un compañero.
     if (path === '/api/lobby' && req.method === 'POST') {
       for (let i = 0; i < 8; i++) {
         const code = randomCode();
-        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name), cleanSettings(body.settings))) return json({ code });
+        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name))) return json({ code });
       }
       return json({ error: 'No se ha podido crear el código. Prueba otra vez.' }, 503);
     }
@@ -102,20 +102,35 @@ export default {
       return json({ imported: true, created, room: name, mode: converted.mode, partner: partner?.name ?? null });
     }
 
-    const lobby = path.match(/^\/api\/lobby\/([0-9]{6})(\/join)?$/);
+    // Sala del cooperativo: los dos entran, pulsan «Listo» y el anfitrión elige cómo se juega.
+    const lobby = path.match(/^\/api\/lobby\/([0-9]{6})(?:\/(join|ready|start|leave))?$/);
     if (lobby && CODE_RE.test(lobby[1])) {
-      const stub = env.LOBBY.get(env.LOBBY.idFromName(lobby[1]));
-      if (!lobby[2] && req.method === 'GET') return json(await stub.status(me)); // el creador espera a su compañero
-      if (lobby[2] && req.method === 'POST') {
-        const host = await stub.peek();
-        if (!host) return json({ error: 'Ese código no existe o ha caducado.' }, 404);
-        if (host.id === me) return json({ error: 'No puedes unirte a tu propio código.' }, 400);
-        // La partida es de la pareja: si ya habíais jugado juntos, se retoma la misma.
+      const code = lobby[1];
+      const stub = env.LOBBY.get(env.LOBBY.idFromName(code));
+      const action = lobby[2];
+      if (!action && req.method === 'GET') return json(await stub.view(me, code));
+      if (req.method !== 'POST') return json({ error: 'No encontrado' }, 404);
+      if (action === 'join') {
+        const host = await stub.peek(me);
+        if (!host) return json({ error: 'Esa sala no existe, está llena o ha caducado.' }, 404);
+        if (host.id === me) return json({ error: 'No puedes unirte a tu propia sala.' }, 400);
+        // La partida es de la pareja: si ya habíais jugado juntos, se retoma la misma (con sus opciones).
         const name = await pairRoom(host.id, me);
-        await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'coop', [host.id, me], host.settings);
-        const res = await stub.join(me, cleanName(body.name), name);
+        const saved = await env.ROOM.get(env.ROOM.idFromName(name)).exists();
+        const res = await stub.join(me, cleanName(body.name), name, saved);
         if ('error' in res) return json(res, 409);
-        return json({ room: name, partner: host.name });
+        return json(await stub.view(me, code));
+      }
+      if (action === 'ready') return json(await stub.ready(me, !!body.ready, code));
+      if (action === 'leave') { await stub.leave(me); return json({ ok: true }); }
+      if (action === 'start') {
+        const l = await stub.info();
+        if (!l || l.host !== me) return json({ error: 'Solo el anfitrión elige cómo se juega.' }, 403);
+        if (!l.guest || !l.room || !l.ready.host || !l.ready.guest) return json({ error: 'Los dos tenéis que estar listos.' }, 409);
+        const settings = { ...cleanSettings(body.settings), randomEncounters: true };
+        if (!l.saved) await env.ROOM.get(env.ROOM.idFromName(l.room)).init(l.room, 'coop', [l.host, l.guest], settings, true);
+        await stub.start(settings);
+        return json(await stub.view(me, code));
       }
     }
     return json({ error: 'No encontrado' }, 404);
@@ -138,10 +153,17 @@ export class Room extends DurableObject<Env> {
   private grassSteps = new Map<string, number>();
 
   /** Crea la partida si no existe (la llaman la API de solitario y la de códigos). */
-  async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): Promise<void> {
+  /** `rulesChosen`: el modo (Nuzlocke, Soul Link) ya se eligió en la sala, así que la Profesora no lo pregunta. */
+  async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS, rulesChosen = false): Promise<void> {
     if (!(await this.ctx.storage.get('name'))) await this.ctx.storage.put('name', name);
     if (await this.ctx.storage.get('save')) return;
-    await this.ctx.storage.put('save', newSave(mode, members, settings));
+    const save = newSave(mode, members, settings);
+    if (rulesChosen) save.flags['story.reglas'] = true;
+    await this.ctx.storage.put('save', save);
+  }
+  /** ¿Hay ya una partida guardada aquí? (para la sala: si la pareja ya jugó, se sigue con sus opciones). */
+  async exists(): Promise<boolean> {
+    return !!(await this.ctx.storage.get('save'));
   }
 
   /** Versión 1: devuelve el guardado de una sala antigua si quien lo pide jugó en ella. */
@@ -553,38 +575,96 @@ export class Room extends DurableObject<Env> {
   }
 }
 
-/** Código de 6 dígitos para entrar en cooperativo. Caduca a los 15 minutos o al usarse. */
+interface LobbyState {
+  host: string; hostName: string; touchedAt: number;
+  guest?: string; guestName?: string; ready: { host: boolean; guest: boolean };
+  /** Partida de la pareja y si ya existía (entonces se sigue con sus opciones y no se elige nada). */
+  room?: string; saved?: boolean;
+  started?: boolean; settings?: GameSettings; seen?: { host?: boolean; guest?: boolean };
+}
+
+/**
+ * Sala del cooperativo, con un código de 6 dígitos. El anfitrión la crea y su compañero entra con el código;
+ * los dos pulsan «Listo» y entonces el anfitrión elige cómo se va a jugar (Normal, Nuzlocke o Soul Link, y la
+ * dificultad). Solo guarda los ids públicos: la clave secreta de un jugador nunca llega al otro.
+ * Caduca a los 15 minutos sin actividad, y se borra en cuanto los dos han entrado a jugar.
+ */
 export class Lobby extends DurableObject<Env> {
   static TTL = 15 * 60 * 1000;
-  private async get() {
-    const l = await this.ctx.storage.get<{ host: string; hostName: string; createdAt: number; guestName?: string; room?: string; settings?: GameSettings }>('lobby');
-    if (!l) return null;
-    if (Date.now() - l.createdAt > Lobby.TTL) { await this.ctx.storage.deleteAll(); return null; }
+  private async get(): Promise<LobbyState | null> {
+    const l = await this.ctx.storage.get<LobbyState>('lobby');
+    if (!l || !l.ready) return null;
+    if (Date.now() - l.touchedAt > Lobby.TTL) { await this.ctx.storage.deleteAll(); return null; }
     return l;
   }
-  async open(host: string, hostName: string, settings: GameSettings): Promise<boolean> {
+  private async put(l: LobbyState) {
+    l.touchedAt = Date.now();
+    await this.ctx.storage.put('lobby', l);
+  }
+  async open(host: string, hostName: string): Promise<boolean> {
     if (await this.get()) return false; // código en uso
-    await this.ctx.storage.put('lobby', { host, hostName, createdAt: Date.now(), settings });
+    await this.put({ host, hostName, touchedAt: Date.now(), ready: { host: false, guest: false } });
     return true;
   }
-  async peek(): Promise<{ id: string; name: string; settings: GameSettings } | null> {
+  /** El anfitrión, si la sala aún tiene sitio (o si quien pregunta ya estaba dentro). */
+  async peek(who: string): Promise<{ id: string; name: string } | null> {
     const l = await this.get();
-    return l && !l.room ? { id: l.host, name: l.hostName, settings: l.settings ?? DEFAULT_SETTINGS } : null;
+    if (!l || l.started || (l.guest && l.guest !== who)) return null;
+    return { id: l.host, name: l.hostName };
   }
-  async join(guest: string, guestName: string, room: string): Promise<{ ok: true } | { error: string }> {
+  async info(): Promise<LobbyState | null> {
+    return this.get();
+  }
+  async join(guest: string, guestName: string, room: string, saved: boolean): Promise<{ ok: true } | { error: string }> {
     const l = await this.get();
-    if (!l || l.room) return { error: 'Ese código ya se ha usado.' };
-    if (l.host === guest) return { error: 'No puedes unirte a tu propio código.' };
-    await this.ctx.storage.put('lobby', { ...l, guestName, room });
+    if (!l || l.started) return { error: 'Esa sala ya ha empezado o ha caducado.' };
+    if (l.host === guest) return { error: 'No puedes unirte a tu propia sala.' };
+    if (l.guest && l.guest !== guest) return { error: 'La sala ya está llena.' };
+    await this.put({ ...l, guest, guestName, room, saved, ready: { host: l.ready.host, guest: false } });
     return { ok: true };
   }
-  /** Solo el creador ve el estado; al ver que ya hay compañero, el código se libera. */
-  async status(who: string): Promise<{ status: 'waiting' } | { status: 'ready'; room: string; partner: string } | { status: 'expired' }> {
+  async ready(who: string, ready: boolean, code: string) {
     const l = await this.get();
-    if (!l || l.host !== who) return { status: 'expired' };
-    if (!l.room) return { status: 'waiting' };
-    await this.ctx.storage.deleteAll();
-    return { status: 'ready', room: l.room, partner: l.guestName ?? 'Compañero' };
+    if (l && !l.started) {
+      if (who === l.host) l.ready.host = ready;
+      else if (who === l.guest) l.ready.guest = ready;
+      // Si ya teníais partida, se entra directamente con sus opciones en cuanto estáis los dos listos.
+      if (l.guest && l.saved && l.ready.host && l.ready.guest) l.started = true;
+      await this.put(l);
+    }
+    return this.view(who, code);
+  }
+  async start(settings: GameSettings): Promise<void> {
+    const l = await this.get();
+    if (!l) return;
+    await this.put({ ...l, started: true, settings });
+  }
+  /** El invitado sale (la sala vuelve a esperar) o el anfitrión la cierra. */
+  async leave(who: string): Promise<void> {
+    const l = await this.get();
+    if (!l || l.started) return;
+    if (who === l.host) { await this.ctx.storage.deleteAll(); return; }
+    if (who === l.guest) await this.put({ host: l.host, hostName: l.hostName, touchedAt: l.touchedAt, ready: { host: false, guest: false } });
+  }
+  async view(who: string, code: string): Promise<LobbyView> {
+    const l = await this.get();
+    if (!l || (who !== l.host && who !== l.guest)) return { status: 'expired' };
+    const you = who === l.host ? 'host' : 'guest';
+    const phase = l.started ? 'start' : l.guest && l.ready.host && l.ready.guest ? 'choose' : 'waiting';
+    const out: LobbyView = {
+      status: 'open', code, you, phase, saved: !!l.saved,
+      host: { name: l.hostName, ready: l.ready.host },
+      guest: l.guest ? { name: l.guestName ?? 'Compañero', ready: l.ready.guest } : null,
+      ...(l.settings ? { settings: l.settings } : {}),
+    };
+    if (l.started && l.room) {
+      out.room = l.room;
+      // En cuanto los dos lo han visto, el código queda libre.
+      const seen = { ...l.seen, [you]: true };
+      if (seen.host && seen.guest) await this.ctx.storage.deleteAll();
+      else await this.put({ ...l, seen });
+    }
+    return out;
   }
 }
 

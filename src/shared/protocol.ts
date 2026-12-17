@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 7;
+export const PROTOCOL_VERSION = 8;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -16,6 +16,21 @@ export interface GameSettings {
   soulLink: boolean;
 }
 export const DEFAULT_SETTINGS: GameSettings = { nuzlocke: false, randomEncounters: false, difficulty: 'normal', soulLink: false };
+
+/** Sala del cooperativo (antes de entrar a jugar), tal como la ve cada jugador. Solo nombres, nunca claves. */
+export interface LobbyView {
+  status: 'open' | 'expired';
+  code?: string;
+  you?: 'host' | 'guest';
+  host?: { name: string; ready: boolean };
+  guest?: { name: string; ready: boolean } | null;
+  /** La pareja ya tenía partida: se sigue con sus opciones (no se elige el modo). */
+  saved?: boolean;
+  /** waiting: esperando a que estén los dos listos · choose: el anfitrión elige · start: ¡a jugar! (con `room`). */
+  phase?: 'waiting' | 'choose' | 'start';
+  room?: string;
+  settings?: GameSettings;
+}
 
 export interface PlayerInfo {
   id: string;
