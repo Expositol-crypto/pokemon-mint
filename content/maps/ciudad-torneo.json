@@ -129,7 +129,28 @@
    "dir": "left",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo de la Grading Company",
-   "text": "La subasta de Ciudad Gradua será histórica. El presidente Lacre pujará por algo muy especial."
+   "text": "La subasta de Ciudad Gradua será histórica. El presidente Lacre pujará por algo muy especial.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

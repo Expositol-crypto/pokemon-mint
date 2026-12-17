@@ -145,6 +145,26 @@
    "if": {
     "flag": "medal.11"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

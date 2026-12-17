@@ -91,7 +91,8 @@
    "dir": "left",
    "sprite": "npc-ejecutivo",
    "name": "Empleado de la Grading Company",
-   "text": "Bienvenido a la sede. Aquí se decide cuánto vale cada carta de Naipa... y quién manda en la región."
+   "text": "Bienvenido a la sede. Aquí se decide cuánto vale cada carta de Naipa... y quién manda en la región.",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -100,7 +101,28 @@
    "dir": "right",
    "sprite": "npc-guardia",
    "name": "Guardia",
-   "text": "La Liga es una sucesión de salas. No hay vuelta atrás: ¡prepara bien a tu equipo!"
+   "text": "La Liga es una sucesión de salas. No hay vuelta atrás: ¡prepara bien a tu equipo!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Paseo todas las tardes por Meseta Baraja. ¡Así me entero de todo lo que pasa!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
+   "walk": "DD..UU...."
   },
   {
    "type": "npc",

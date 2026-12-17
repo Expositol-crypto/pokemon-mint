@@ -129,7 +129,8 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Pescador",
-   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!"
+   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -143,6 +144,26 @@
     "flag": "medal.3",
     "not": "medal.5"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

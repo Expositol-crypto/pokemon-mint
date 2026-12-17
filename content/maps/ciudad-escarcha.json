@@ -121,6 +121,26 @@
    "if": {
     "flag": "medal.11"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Desde el menú de Pokémon puedes hacer que recuerden movimientos que olvidaron.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "El Sindicato Holo anda revolviendo cartas por toda la región. Yo no me fío ni un pelo.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

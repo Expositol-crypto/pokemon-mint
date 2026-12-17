@@ -21,6 +21,8 @@ interface Base {
   x: number; y: number; if?: Cond; /** Marca que se pone al hablar con él (o al vencerle). */ sets?: string;
   /** Paseo de una persona: U, D, L, R (un paso) o . (pausa), un carácter por segundo, en bucle (vuelve a su sitio). */
   walk?: string;
+  /** Si no pasea: 'still' se queda quieto mirando a su sitio; 'look' mira a un lado y a otro de vez en cuando. */
+  idle?: 'still' | 'look';
 }
 export interface Prize { item: string; qty: number; nuzlocke?: boolean }
 export type MapEvent = Base & (
@@ -239,11 +241,11 @@ export function canEnter(map: MapData, fx: number, fy: number, x: number, y: num
  * Con quién se habla mirando en una dirección: la casilla de delante o, si es un mostrador,
  * lo que haya detrás (como la enfermera o el dependiente). Devuelve null si no hay nadie.
  */
-export function reachEvent(map: MapData, x: number, y: number, dir: Dir, flags: Flags = {}): MapEvent | null {
+export function reachEvent(map: MapData, x: number, y: number, dir: Dir, flags: Flags = {}, now = Date.now()): MapEvent | null {
   const [dx, dy] = DIRS[dir];
   for (let i = 1; i <= 3; i++) {
     const tx = x + dx * i, ty = y + dy * i;
-    const e = eventAt(map, tx, ty, flags);
+    const e = eventAt(map, tx, ty, flags, now);
     if (e) return e;
     if (tileAt(map, tx, ty) !== 'counter') return null;
   }
@@ -251,13 +253,13 @@ export function reachEvent(map: MapData, x: number, y: number, dir: Dir, flags: 
 }
 
 /** ¿Se puede hablar desde (x, y) con lo que hay en (tx, ty)? Al lado o al otro lado de un mostrador. */
-export function canReach(map: MapData, x: number, y: number, tx: number, ty: number, flags: Flags = {}): boolean {
+export function canReach(map: MapData, x: number, y: number, tx: number, ty: number, flags: Flags = {}, now = Date.now()): boolean {
   const dx = Math.sign(tx - x), dy = Math.sign(ty - y);
   if (dx && dy) return false;
   const dir = (dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up') as Dir;
-  const e = reachEvent(map, x, y, dir, flags);
+  const e = reachEvent(map, x, y, dir, flags, now);
   if (!e) return false;
-  const p = eventPos(e);
+  const p = eventPos(e, now);
   return p.x === tx && p.y === ty;
 }
 

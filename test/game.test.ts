@@ -37,6 +37,22 @@ test('el Caramelo Raro es infinito: no se gasta y aparece en partidas antiguas',
   assert.equal(old.bag.rarecandy, 1);
 });
 
+test('se pueden dar varios Caramelos Raros de golpe, sin pasar del tope de nivel', () => {
+  const { save, p } = solo();
+  const m = p.team[0];
+  m.level = 5;
+  const r = useItem(save, p, 'rarecandy', m.uid, undefined, 4);
+  assert.ok(r.ok);
+  assert.equal(m.level, 9);
+  assert.match(r.lines[0], /×4/);
+  assert.equal(r.lines.filter((l) => /ha subido al nivel/.test(l)).length, 1, 'un solo aviso de nivel');
+  const cap = levelCap(save.medals);
+  const r2 = useItem(save, p, 'rarecandy', m.uid, undefined, 99);
+  assert.ok(r2.ok);
+  assert.equal(m.level, cap, 'se para en el tope');
+  assert.match(r2.lines.at(-1)!, /tope de nivel/);
+});
+
 test('los saltos de la Ruta 1 solo se cruzan hacia abajo', () => {
   const map = MAPS['map.ruta-1'];
   let lx = -1, ly = -1;

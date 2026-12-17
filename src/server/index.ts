@@ -344,7 +344,7 @@ export class Room extends DurableObject<Env> {
       case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
         let lines: string[] = [];
-        if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move).lines;
+        if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
         if (msg.t === 'learn') lines = learnMove(me, msg.uid, msg.move, msg.replace).lines;
         if (msg.t === 'order') reorder(me, msg.from, msg.to);
         if (msg.t === 'box') lines = toggleBox(me, msg.uid).lines;

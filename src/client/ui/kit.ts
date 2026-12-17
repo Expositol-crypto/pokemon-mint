@@ -168,10 +168,20 @@ export class ListMenu {
   destroy() { this.container.destroy(); }
 }
 
-/**
- * Cuadro de diálogo de los juegos: ventana blanca abajo, texto letra a letra
- * (velocidad en Opciones) y flecha ▼ para seguir.
- */
+/** Reduce la letra de un texto hasta que quepa en su recuadro (alto máximo). */
+export function fitText(t: Phaser.GameObjects.Text, maxH: number, base: number, min = 14) {
+  let size = base;
+  t.setFontSize(size);
+  while (t.height > maxH && size > min) { size -= 1; t.setFontSize(size); }
+  return t;
+}
+/** Hace que un texto se ajuste solo a su recuadro cada vez que cambia. */
+export function autoFit(t: Phaser.GameObjects.Text, maxH: number, base: number) {
+  const set = t.setText.bind(t);
+  (t as { setText: (v: string | string[]) => Phaser.GameObjects.Text }).setText = (v) => { set(v); return fitText(t, maxH, base); };
+  return t;
+}
+
 /** Color de lo que se recibe (objetos, Pokémon): en los textos va entre [[ ]]. */
 export const HIGHLIGHT = { color: '#2858c8', shadow: '#a8c0f0' };
 /** Quita las marcas [[ ]] de un texto (para sitios sin colores). */
@@ -213,40 +223,62 @@ export class Dialog {
   private spaceWidth() {
     if (!Dialog.space) {
       const a = label(this.scene, 0, 0, 'a a', 24), bb = label(this.scene, 0, 0, 'aa', 24);
-      Dialog.space = Math.max(4, a.width - bb.width);
+      Dialog.space = Math.max(6, a.width - bb.width + 2);
       a.destroy(); bb.destroy();
     }
     return Dialog.space;
   }
 
-  /** Coloca las palabras de una línea (con sus colores) dentro de la caja. */
+  /**
+   * Coloca las palabras de una línea (con sus colores) dentro de la caja. Caben dos renglones: lo que
+   * sobra pasa a una página siguiente (como en los juegos), así el texto nunca se sale del recuadro.
+   */
   private layout(line: string) {
     for (const w of this.words) w.obj.destroy();
     this.words = [];
-    const segs: { text: string; hi: boolean }[] = [];
+    const toks: { text: string; hi: boolean }[] = [];
     line.split(/(\[\[.*?\]\])/).forEach((part) => {
       if (!part) return;
       const hi = part.startsWith('[[') && part.endsWith(']]');
-      segs.push({ text: hi ? part.slice(2, -2) : part, hi });
+      for (const t of (hi ? part.slice(2, -2) : part).split(/(\s+)/)) if (t) toks.push({ text: t, hi });
     });
-    const x0 = 24, y0 = H - 86, maxW = W - 64, lineH = 30;
-    let x = x0, y = y0, count = 0;
-    for (const seg of segs) {
-      for (const tok of seg.text.split(/(\s+)/)) {
-        if (!tok) continue;
-        const obj = label(this.scene, x, y, tok, 24, seg.hi ? HIGHLIGHT.color : C.text, seg.hi ? { shadow: { offsetX: 2, offsetY: 2, color: HIGHLIGHT.shadow, fill: true, blur: 0 } } : {});
-        // Los espacios no se miden bien solos: se usa el ancho de un espacio entre dos letras.
-        const space = /^\s+$/.test(tok);
-        const w = space ? this.spaceWidth() * tok.length : obj.width - 2;
-        if (space) { if (x === x0) { obj.destroy(); continue; } }
-        else if (x + w > x0 + maxW && x > x0) { x = x0; y += lineH; obj.setPosition(x, y); }
-        this.box!.add(obj);
-        this.words.push({ obj, text: tok, start: count });
-        count += tok.length;
-        x += w;
+    const x0 = 24, y0 = H - 86, maxW = W - 64, lineH = 30, maxLines = 2;
+    let x = x0, row = 0, count = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const tok = toks[i];
+      const space = /^\s+$/.test(tok.text);
+      if (space && x === x0) continue;
+      const w = space ? this.spaceWidth() * tok.text.length : this.measure(tok.text);
+      if (!space && x + w > x0 + maxW && x > x0) {
+        row++; x = x0;
+        if (row >= maxLines) {
+          // El resto va a la página siguiente (conservando los colores).
+          let rest = '', open = false;
+          for (const t of toks.slice(i)) {
+            if (t.hi && !open) { rest += '[['; open = true; }
+            if (!t.hi && open) { rest += ']]'; open = false; }
+            rest += t.text;
+          }
+          if (open) rest += ']]';
+          this.lines.unshift(rest.trimStart());
+          break;
+        }
       }
+      const obj = label(this.scene, x, y0 + row * lineH, space ? '' : tok.text, 24, tok.hi ? HIGHLIGHT.color : C.text,
+        tok.hi ? { shadow: { offsetX: 2, offsetY: 2, color: HIGHLIGHT.shadow, fill: true, blur: 0 } } : {});
+      this.box!.add(obj);
+      this.words.push({ obj, text: space ? '' : tok.text, start: count });
+      count += space ? 0 : tok.text.length;
+      x += w;
     }
     this.total = count;
+  }
+
+  private measure(text: string) {
+    const t = label(this.scene, 0, 0, text, 24);
+    const w = t.width - 2;
+    t.destroy();
+    return w;
   }
 
   private render() {

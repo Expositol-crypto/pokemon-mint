@@ -117,7 +117,8 @@
    "dir": "left",
    "sprite": "npc-ejecutivo",
    "name": "Empleado de la Grading Company",
-   "text": "Cada carta que Nerea abre la certificamos nosotros. Una nota alta, un precio alto. Así funciona el negocio."
+   "text": "Cada carta que Nerea abre la certificamos nosotros. Una nota alta, un precio alto. Así funciona el negocio.",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -126,7 +127,28 @@
    "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
-   "text": "Al sur está la Cueva Relieve. Hay que cruzarla para llegar a Cantera Relieve."
+   "text": "Al sur está la Cueva Relieve. Hay que cruzarla para llegar a Cantera Relieve.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

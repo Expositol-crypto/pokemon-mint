@@ -77,7 +77,8 @@ export function findMonAnywhere(save: RoomSave, uid: string): { player: SavedPla
 export interface Result { ok: boolean; lines: string[] }
 const no = (line: string): Result => ({ ok: false, lines: [line] });
 
-export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: string, arg?: number): Result {
+/** Usa un objeto fuera de combate. `count`: varios a la vez (Caramelos Raros: sube varios niveles de golpe). */
+export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: string, arg?: number, count = 1): Result {
   const def = ITEMS[item];
   if (!def || (p.bag[item] ?? 0) <= 0) return no('No te quedan.');
   const found = findMon(p, uid);
@@ -122,7 +123,20 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
     case 'level': {
       const cap = levelCap(save.medals);
       if (m.level >= cap) return no(`${name} ha alcanzado el tope de nivel (${cap}). Consigue más medallas para subirlo.`);
-      return consume(p, item, growthLines(m, levelUp(m)));
+      const want = Math.max(1, Math.min(100, Math.floor(Number(count) || 1)));
+      const events: GrowthEvent[] = [];
+      let used = 0;
+      while (used < want && m.level < cap && (ITEMS[item].infinite || (p.bag[item] ?? 0) > 0)) {
+        events.push(...levelUp(m));
+        consume(p, item, []);
+        used++;
+      }
+      // Varios niveles seguidos: un solo aviso con el nivel final (los movimientos y evoluciones, todos).
+      const last = events.filter((e) => e.kind === 'level').pop();
+      const lines = growthLines(m, events.filter((e) => e.kind !== 'level' || e === last));
+      if (used > 1) lines.unshift(`Has usado ${itemName(item)} ×${used}.`);
+      if (m.level >= cap && used < want) lines.push(`${nameOf(m)} ha llegado al tope de nivel (${cap}).`);
+      return { ok: true, lines };
     }
     case 'evolution': {
       const to = itemEvolution(m, item);

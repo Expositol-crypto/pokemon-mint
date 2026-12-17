@@ -8,7 +8,7 @@ import { options } from '../options';
 import { session } from '../session';
 import type { Controls as ControlsT } from '../ui/controls';
 import { Controls } from '../ui/controls';
-import { C, H, ListMenu, W, label, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { C, H, ListMenu, W, autoFit, label, uiCamera, windowBox, type ListItem } from '../ui/kit';
 import { describeItem } from './MenuScene';
 
 // Combate con la disposición de los juegos: rival arriba a la derecha con su ficha a la izquierda,
@@ -134,7 +134,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.image(this.latest.doubles ? 150 : 140, 322, 'bw.battle-base-ally-field').setScale(1.1);
 
     this.msgBox = this.add.container(0, 0).setDepth(20);
-    this.logText = label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21);
+    this.logText = autoFit(label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21), 70, 22);
     this.setMessageWidth(W - 8);
     this.menu = this.add.container(0, 0).setDepth(25);
 

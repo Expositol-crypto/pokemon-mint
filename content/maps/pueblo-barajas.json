@@ -151,7 +151,8 @@
    "dir": "left",
    "sprite": "npc-montanero",
    "name": "Vecino",
-   "text": "El Centro Pokémon es el edificio de arriba a la izquierda.\nDentro está la enfermera, la tienda y el PC para tu Caja."
+   "text": "El Centro Pokémon es el edificio de arriba a la izquierda.\nDentro está la enfermera, la tienda y el PC para tu Caja.",
+   "walk": "LLL...RRR..."
   },
   {
    "type": "npc",
@@ -160,7 +161,8 @@
    "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Anciano",
-   "text": "Cuentan que hace siglos se imprimieron 18 cartas con tinta de las Tablas de Arceus: las Cartas Origen.\nJuntas, dicen, pueden llamar al mismísimo Arceus. Por eso la Liga las repartió entre los gimnasios."
+   "text": "Cuentan que hace siglos se imprimieron 18 cartas con tinta de las Tablas de Arceus: las Cartas Origen.\nJuntas, dicen, pueden llamar al mismísimo Arceus. Por eso la Liga las repartió entre los gimnasios.",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -169,7 +171,8 @@
    "dir": "down",
    "sprite": "npc-senora",
    "name": "Señora",
-   "text": "Últimamente se ven tipos con uniforme azul y rojo rondando la Ruta 1.\nDicen que son del Sindicato Holo y que roban cartas antiguas... ¡Ten cuidado!"
+   "text": "Últimamente se ven tipos con uniforme azul y rojo rondando la Ruta 1.\nDicen que son del Sindicato Holo y que roban cartas antiguas... ¡Ten cuidado!",
+   "idle": "look"
   },
   {
    "type": "npc",
@@ -178,7 +181,8 @@
    "dir": "left",
    "sprite": "npc-nino",
    "name": "Niño",
-   "text": "¡En Ciudad Sobre hay un gimnasio! Pero el líder, Tomás, es un Scalper: esconde los sobres nuevos y los revende carísimos.\n¡Alguien debería darle una lección!"
+   "text": "¡En Ciudad Sobre hay un gimnasio! Pero el líder, Tomás, es un Scalper: esconde los sobres nuevos y los revende carísimos.\n¡Alguien debería darle una lección!",
+   "walk": "UU..DD...."
   },
   {
    "type": "npc",

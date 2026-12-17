@@ -105,7 +105,7 @@ for (const map of Object.values(MAPS)) {
       const [dx, dy] = DIRS[d];
       for (let i = 1; i <= 3; i++) {
         const x = e.x - dx * i, y = e.y - dy * i;
-        if (!isSolid(map, x, y, fl) && !map.events?.some((o) => o !== e && o.x === x && o.y === y && o.type !== 'item' && condOk(o.if, fl))) return canReach(map, x, y, e.x, e.y, fl);
+        if (!isSolid(map, x, y, fl) && !map.events?.some((o) => o !== e && o.x === x && o.y === y && o.type !== 'item' && condOk(o.if, fl))) return canReach(map, x, y, e.x, e.y, fl, 0); // (los que pasean, en su sitio de partida)
         if (tileAt(map, x, y) !== 'counter') return false;
       }
       return false;

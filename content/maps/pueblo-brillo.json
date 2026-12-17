@@ -129,7 +129,8 @@
    "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
-   "text": "Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!"
+   "text": "Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -167,6 +168,26 @@
     "flag": "medal.2",
     "not": "medal.4"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

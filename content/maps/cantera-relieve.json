@@ -129,7 +129,8 @@
    "dir": "right",
    "sprite": "npc-abuelo",
    "name": "Anciano",
-   "text": "En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen."
+   "text": "En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen.",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -138,7 +139,28 @@
    "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
-   "text": "Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!"
+   "text": "Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Paseo todas las tardes por Cantera Relieve. ¡Así me entero de todo lo que pasa!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

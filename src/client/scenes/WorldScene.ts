@@ -24,6 +24,14 @@ interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Di
 const px = (x: number) => x * TS + TS / 2;
 const py = (y: number) => (y + 1) * TS;
 
+/** Cómo se comporta una persona que no pasea: lo que diga el mapa o, si no dice nada, una de cada tres se queda quieta. */
+function idleOf(e: MapEvent, map: string): 'still' | 'look' {
+  if (e.idle) return e.idle;
+  let h = 7;
+  for (const ch of `${map}:${e.x},${e.y}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % 3 === 0 ? 'still' : 'look';
+}
+
 export class WorldScene extends Phaser.Scene {
   private map!: MapData;
   private avatars = new Map<string, Avatar>();
@@ -516,7 +524,10 @@ export class WorldScene extends Phaser.Scene {
     else this.dialog.show([`Parece que aquí se podría ${f.verb}...`, `Hace falta la ${f.name}, que se consigue con la medalla ${f.medal}.`]);
   }
 
-  /** Las personas que pasean dan su paso; las demás miran de vez en cuando a otro lado (no si hablas con ellas). */
+  /**
+   * Las personas que pasean dan su paso; las que miran a su alrededor se giran de vez en cuando (no si hablas
+   * con ellas), y las demás se quedan quietas en su sitio, como en los juegos.
+   */
   private updatePeople(time: number) {
     for (const [e, st] of this.people) {
       const s = this.eventObjs.get(e) as Phaser.GameObjects.Sprite | undefined;
@@ -536,6 +547,12 @@ export class WorldScene extends Phaser.Scene {
         continue;
       }
       if (this.dialog.open || time < st.nextLook) continue;
+      if (idleOf(e, this.map.id) === 'still') {
+        // Quieta: después de hablar contigo vuelve a mirar a donde miraba.
+        if (st.nextLook > 0) s.setFrame(DIR_ROW[('dir' in e && e.dir) || 'down'] * 4);
+        st.nextLook = Infinity;
+        continue;
+      }
       const first = st.nextLook === 0;
       st.nextLook = time + 2500 + Math.random() * 4500;
       if (first) continue;

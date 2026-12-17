@@ -134,7 +134,7 @@ export type ClientMsg =
   | { t: 'interact'; x: number; y: number }
   | { t: 'action'; slot: number; action: BattleAction }
   | { t: 'run' }
-  | { t: 'useItem'; item: string; uid: string; move?: number }
+  | { t: 'useItem'; item: string; uid: string; move?: number; count?: number }
   | { t: 'learn'; uid: string; move: string; replace: number }
   | { t: 'order'; from: number; to: number }
   | { t: 'box'; uid: string }

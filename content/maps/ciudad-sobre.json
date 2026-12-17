@@ -129,7 +129,8 @@
    "dir": "left",
    "sprite": "npc-nino",
    "name": "Niño",
-   "text": "He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?"
+   "text": "He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -138,7 +139,8 @@
    "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
-   "text": "Dicen que el gimnasio de Tomás solo admite combates dobles. ¡Lleva al menos dos Pokémon en forma!"
+   "text": "Dicen que el gimnasio de Tomás solo admite combates dobles. ¡Lleva al menos dos Pokémon en forma!",
+   "idle": "still"
   },
   {
    "type": "npc",
@@ -163,6 +165,26 @@
    "if": {
     "flag": "medal.1"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Paseo todas las tardes por Ciudad Sobre. ¡Así me entero de todo lo que pasa!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 22,
+   "y": 17,
+   "dir": "right",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
+   "walk": "RRRR....LLLL...."
   }
  ],
  "flyPoint": {

@@ -15,7 +15,7 @@ import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
 import { drawRegionArt } from '../regionArt';
-import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { C, Dialog, H, ListMenu, W, autoFit, bar, bluePanel, fitText, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
 
@@ -178,7 +178,7 @@ export class MenuScene extends Phaser.Scene {
   private confirmScreen(question: string, yes: () => void): Screen {
     const root = this.add.container(0, 0);
     root.add(windowBox(this, 4, H - 100, W - 8, 96));
-    root.add(label(this, 24, H - 86, question, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 4 }));
+    root.add(fitText(label(this, 24, H - 88, question, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
     root.add(windowBox(this, W - 120, H - 196, 116, 92));
     const list = new ListMenu(this, { x: W - 106, y: H - 182, w: 92, rows: 2, rowH: 32, size: 24 }, [{ label: 'Sí' }, { label: 'No' }], {
       pick: (i) => { this.pop(); if (i === 0) yes(); }, back: () => this.pop(),
@@ -190,12 +190,12 @@ export class MenuScene extends Phaser.Scene {
   /** Lista de opciones en una ventana abajo a la derecha, con la pregunta en la caja de texto. */
   private choiceScreen(title: string, choices: [string, () => void][]): Screen {
     const root = this.add.container(0, 0);
-    root.add(windowBox(this, 4, H - 76, W - 8, 72));
-    root.add(label(this, 24, H - 58, title, 22, C.text, { wordWrap: { width: W - 64 } }));
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 88, title, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
     const rows = choices.length + 1;
     const bw = 240, bh = rows * 30 + 26;
-    root.add(windowBox(this, W - bw - 4, H - 80 - bh, bw, bh));
-    const list = new ListMenu(this, { x: W - bw + 10, y: H - 80 - bh + 13, w: bw - 28, rows, rowH: 30, size: 22 },
+    root.add(windowBox(this, W - bw - 4, H - 104 - bh, bw, bh));
+    const list = new ListMenu(this, { x: W - bw + 10, y: H - 104 - bh + 13, w: bw - 28, rows, rowH: 30, size: 22 },
       [...choices.map(([l]) => ({ label: l })), { label: 'Cancelar' }], {
         pick: (i) => { this.pop(); choices[i]?.[1](); }, back: () => this.pop(),
       });
@@ -210,7 +210,7 @@ export class MenuScene extends Phaser.Scene {
     const source = () => (pickFor?.graveyard ? session.me.graveyard : session.me.team);
     const panels = this.add.container(0, 0);
     root.add(panels);
-    const msg = label(this, 24, H - 56, '', 22, C.text, { wordWrap: { width: 340 } });
+    const msg = autoFit(label(this, 24, H - 62, '', 22, C.text, { wordWrap: { width: 340 } }), 56, 22);
     root.add(windowBox(this, 4, H - 72, 376, 68));
     root.add(msg);
     const cancel = this.add.container(0, 0);
@@ -626,9 +626,43 @@ export class MenuScene extends Phaser.Scene {
           this.push(this.choiceScreen('¿Qué movimiento?', m.moves.map((mv, j) => [`${moveName(mv.id)} ${mv.pp}/${mv.maxpp}`, () => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })] as [string, () => void])));
         } else if (def.kind === 'iv' && !def.all) {
           this.push(this.choiceScreen('¿Qué característica?', STAT_ES.map(([, n], j) => [n, () => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })] as [string, () => void])));
+        } else if (def.kind === 'level') {
+          // Caramelos Raros: elegir cuántos dar de golpe (hasta el tope de nivel).
+          const room = levelCap(session.world.medals) - m.level;
+          const have = def.infinite ? room : Math.min(room, session.me.bag[id] ?? 0);
+          if (have <= 1) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
+          this.push(this.countScreen(`¿Cuántos ${itemName(id)} le das a ${speciesName(m.species)}? (Nv. ${m.level})`, have,
+            (n) => `Nv. ${m.level} → ${m.level + n}`, (n) => session.net.send({ t: 'useItem', item: id, uid: m.uid, count: n })));
         } else session.net.send({ t: 'useItem', item: id, uid: m.uid });
       },
     }));
+  }
+
+  /** Elegir una cantidad (▲▼ de uno en uno, ◀▶ de diez en diez), como al comprar. */
+  private countScreen(title: string, max: number, info: (n: number) => string, ok: (n: number) => void): Screen {
+    const root = this.add.container(0, 0);
+    let n = 1;
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 86, title, 22, C.text, { wordWrap: { width: W - 64 } }), 52, 22));
+    root.add(label(this, 24, H - 30, '▲ ▼ cantidad · ◀ ▶ de 10 en 10', 16, C.dim));
+    root.add(windowBox(this, W - 268, H - 184, 264, 80));
+    const t = label(this, W - 250, H - 168, '', 24, C.text);
+    const extra = label(this, W - 22, H - 168, '', 22, C.text).setOrigin(1, 0);
+    root.add([t, extra]);
+    const draw = () => { t.setText(`×${String(n).padStart(2, '0')}`); extra.setText(info(n)); };
+    draw();
+    return {
+      root,
+      update: (time) => {
+        if (this.controls.repeat('up', time)) n = n >= max ? 1 : n + 1;
+        else if (this.controls.repeat('down', time)) n = n <= 1 ? max : n - 1;
+        else if (this.controls.repeat('right', time)) n = Math.min(max, n + 10);
+        else if (this.controls.repeat('left', time)) n = Math.max(1, n - 10);
+        else if (this.controls.pressed('ok')) { this.pop(); ok(n); return; }
+        else if (this.controls.pressed('back')) { this.pop(); return; }
+        draw();
+      },
+    };
   }
 
   // ------------------------------------------------------------------ Tienda

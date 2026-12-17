@@ -117,7 +117,28 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Escalador",
-   "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla."
+   "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

@@ -130,7 +130,28 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Montañero",
-   "text": "Desde aquí arriba se ve la Meseta Baraja, la sede de la Grading Company. Dicen que allí está la Liga."
+   "text": "Desde aquí arriba se ve la Meseta Baraja, la sede de la Grading Company. Dicen que allí está la Liga.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Los objetos que brillan en el suelo de las rutas son para quien los recoja.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

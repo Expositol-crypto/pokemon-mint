@@ -133,6 +133,26 @@
    "if": {
     "flag": "medal.13"
    }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
+   "walk": "DD..UU...."
   }
  ],
  "flyPoint": {

@@ -264,14 +264,19 @@ function buildTown(st: CityStory, index: number): Town {
   // donde dice la historia, porque a veces se turnan en la misma casilla.
   const taken = (x: number, y: number) => m.events.some((e) => e.x === x && e.y === y) || m.warps.some((w) => w.x === x && w.y === y);
   const floor = (x: number, y: number) => ['.', ',', 'F'].includes(g[y]?.[x] ?? 'T');
-  const slots: { x: number; y: number; dir: Dir; walk?: string }[] = [
-    { x: centerDoor.x + 2, y: centerDoor.y + 1, dir: flip ? 'right' : 'left' },     // charlando junto al Centro
-    { x: 13, y: 15, dir: 'right' },                                                // leyendo el cartel del pueblo
-    { x: 7, y: 23, dir: 'up' },                                                    // mirando las flores
+  // idle: 'still' no se mueve (charlando, leyendo...); 'look' mira a un lado y a otro; walk: pasea.
+  const slots: { x: number; y: number; dir: Dir; walk?: string; idle?: 'still' | 'look' }[] = [
+    { x: centerDoor.x + 2, y: centerDoor.y + 1, dir: flip ? 'right' : 'left', idle: 'still' }, // charlando junto al Centro
+    { x: 13, y: 15, dir: 'right', idle: 'still' },                                 // leyendo el cartel del pueblo
+    { x: 7, y: 23, dir: 'up', idle: 'still' },                                     // mirando las flores
     { x: 19, y: 15, dir: 'down', walk: 'RRR...LLL...' },                          // paseando junto a la plaza
-    ...(gymDoor ? [{ x: gymDoor.x - 2, y: gymDoor.y + 1, dir: (flip ? 'left' : 'right') as Dir }] : []), // esperando en el gimnasio
-    ...houseDoors.map((d) => ({ x: d.x + 2, y: d.y + 1, dir: 'up' as Dir })),      // a la puerta de casa
+    ...(gymDoor ? [{ x: gymDoor.x - 2, y: gymDoor.y + 1, dir: (flip ? 'left' : 'right') as Dir, idle: 'look' as const }] : []), // esperando en el gimnasio
+    ...houseDoors.map((d) => ({ x: d.x + 2, y: d.y + 1, dir: 'up' as Dir, idle: 'look' as const })), // a la puerta de casa
     { x: 18, y: 18, dir: 'down', walk: 'DD..UU....' },
+    { x: 22, y: 17, dir: 'right', walk: 'RRRR....LLLL....' },                     // dando una vuelta por el césped
+    { x: 4, y: 16, dir: 'right', walk: 'RRR..D..LLL..U..' },
+    { x: 24, y: 3, dir: 'left', walk: 'LLL...RRR...' },
+    { x: 5, y: 3, dir: 'down', idle: 'look' },
   ];
   const walkOk = (s: { x: number; y: number; walk?: string }) => {
     let x = s.x, y = s.y;
@@ -281,22 +286,50 @@ function buildTown(st: CityStory, index: number): Town {
     }
     return true;
   };
-  let si = 0;
-  for (const e of st.npcs) {
-    if (e.if) { m.events.push(e as Ev); continue; }
-    let placed = false;
-    while (si < slots.length && !placed) {
-      const s = slots[si++];
-      if (!floor(s.x, s.y) || taken(s.x, s.y) || (s.walk && !walkOk(s))) continue;
-      m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir, ...(s.walk ? { walk: s.walk } : {}) } as Ev);
-      placed = true;
+  const free = slots.map(() => true);
+  const place = (e: Ev, walker: boolean) => {
+    // Los paseantes de ambiente buscan primero un hueco para pasear; los de la historia, el siguiente libre.
+    const order = slots.map((_, i) => i).sort((i, j) => (walker ? Number(!slots[i].walk) - Number(!slots[j].walk) : 0) || i - j);
+    for (const i of order) {
+      const s = slots[i];
+      if (!free[i] || !floor(s.x, s.y) || taken(s.x, s.y) || (s.walk && !walkOk(s))) continue;
+      free[i] = false;
+      m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir, ...(s.walk ? { walk: s.walk } : {}), ...(s.idle ? { idle: s.idle } : {}) } as Ev);
+      return;
     }
-    if (!placed) m.events.push(e as Ev);
+    if (!walker) m.events.push(e as Ev);
+  };
+  for (const e of st.npcs) {
+    if (e.if) m.events.push(e as Ev);
+    else place(e, false);
+  }
+  // Gente de ambiente: paseantes que dan consejos (como en los juegos), dos por pueblo.
+  for (let k = 0; k < 2; k++) {
+    const a = AMBIENT[(index * 2 + k) % AMBIENT.length];
+    place({ type: 'npc', x: 0, y: 0, dir: 'down', sprite: a[0], name: a[1], text: a[2].replace('{pueblo}', st.name) } as Ev, true);
   }
   m.rows = rows(g);
   maps.push(m);
   return { id, slug, name: st.name, map: m, exits };
 }
+
+/** Gente de ambiente de los pueblos: [sprite, nombre, frase]. */
+const AMBIENT: [string, string, string][] = [
+  ['npc-senora', 'Señora', 'Paseo todas las tardes por {pueblo}. ¡Así me entero de todo lo que pasa!'],
+  ['npc-chico', 'Chico', 'El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.'],
+  ['npc-abuelo', 'Abuelo', 'Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.'],
+  ['npc-joven', 'Joven', 'Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.'],
+  ['npc-chica', 'Chica', 'Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.'],
+  ['npc-nino', 'Niño', '¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.'],
+  ['npc-montanero', 'Montañero', 'Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.'],
+  ['npc-senora', 'Señora', 'Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.'],
+  ['npc-joven', 'Joven', 'Desde el menú de Pokémon puedes hacer que recuerden movimientos que olvidaron.'],
+  ['npc-abuelo', 'Abuelo', 'El Sindicato Holo anda revolviendo cartas por toda la región. Yo no me fío ni un pelo.'],
+  ['npc-chica', 'Chica', 'Los objetos que brillan en el suelo de las rutas son para quien los recoja.'],
+  ['npc-chico', 'Chico', 'Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!'],
+  ['npc-nino', 'Niño', 'Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!'],
+  ['npc-montanero', 'Montañero', 'Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!'],
+];
 
 function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y: number }, index: number) {
   const gym = st.gym!;
