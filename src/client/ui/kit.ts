@@ -3,6 +3,7 @@
 import Phaser from 'phaser';
 import { TEXT_MS, options } from '../options';
 import type { Controls } from './controls';
+import { speciesName } from '../../shared/content';
 
 /**
  * Las pantallas de interfaz se diseñan a 512x384 (la resolución de Pokémon Essentials) y se ven
@@ -181,6 +182,9 @@ export function autoFit(t: Phaser.GameObjects.Text, maxH: number, base: number) 
   (t as { setText: (v: string | string[]) => Phaser.GameObjects.Text }).setText = (v) => { set(v); return fitText(t, maxH, base); };
   return t;
 }
+
+/** Nombre de un Pokémon: su mote si tiene, si no el de la especie. */
+export const monName = (m: { species: string; nickname?: string }) => m.nickname || speciesName(m.species);
 
 /** Color de lo que se recibe (objetos, Pokémon): en los textos va entre [[ ]]. */
 export const HIGHLIGHT = { color: '#2858c8', shadow: '#a8c0f0' };

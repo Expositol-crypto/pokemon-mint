@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alliesFor, allyResults, startBattle } from '../src/server/battle';
-import { buy, finishBattle, interact, learnMove, spottedBy, toggleBox, useItem, useVial } from '../src/server/game';
+import { buy, finishBattle, interact, learnMove, setNickname, spottedBy, toggleBox, useItem, useVial } from '../src/server/game';
 import { createMon, currentHp, gainExp, levelEvolution } from '../src/server/pokemon';
 import { newSave, withV4Fields } from '../src/server/save';
 import { MAPS, STARTING_BAG, canEnter, levelCap } from '../src/shared/content';
@@ -199,6 +199,66 @@ test('Nuzlocke: el Pokémon debilitado cae y la zona queda gastada', () => {
   p.bag.sacredash = 1;
   assert.ok(useItem(save, p, 'sacredash', p.graveyard[0].uid).ok);
   assert.equal(p.team.length, 2);
+});
+
+test('Nuzlocke: huir también gasta el encuentro, salvo duplicados y variocolores', () => {
+  const { save, p } = solo();
+  save.settings.nuzlocke = true;
+  const run = (foe: ReturnType<typeof createMon>, zone: string) => {
+    const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [foe], zone });
+    meta.fled = true;
+    return finishBattle(save, meta, { winner: 'fled' as any, results: allyResults(battle), foeSpecies: [foe.species] });
+  };
+  run(createMon('patrat', 3), 'map.ruta-2');
+  assert.ok(save.nuzlockeZones.a.includes('map.ruta-2'), 'huir gasta el encuentro');
+  p.caught.push('lillipup');
+  run(createMon(p.team[1].species, 3), 'map.ruta-3');
+  assert.ok(!save.nuzlockeZones.a.includes('map.ruta-3'), 'un duplicado no cuenta');
+  const shiny = createMon('patrat', 3, Math.random, { shiny: true });
+  run(shiny, 'map.ruta-4');
+  assert.ok(!save.nuzlockeZones.a.includes('map.ruta-4'), 'un variocolor no cuenta');
+});
+
+test('Nuzlocke: si cae todo el equipo, el reto termina y se sigue en modo normal', () => {
+  const { save, p } = solo();
+  save.settings.nuzlocke = true;
+  const boxed = createMon('patrat', 5);
+  p.box.push(boxed);
+  const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [createMon('patrat', 50)], zone: 'map.ruta-1' });
+  for (const mon of battle.sides[0].pokemon) { mon.hp = 0; mon.fainted = true; }
+  const lines = finishBattle(save, meta, { winner: 'wild', results: allyResults(battle), foeSpecies: ['patrat'] });
+  assert.equal(save.settings.nuzlocke, false);
+  assert.ok(save.flags['nuzlocke.perdido']);
+  assert.ok(lines.some((l) => /reto Nuzlocke ha terminado/.test(l)));
+  assert.equal(p.graveyard.length, 2, 'los caídos se quedan en el cementerio');
+  assert.deepEqual(p.team.map((m) => m.uid), [boxed.uid], 'sale de la Caja el que quedaba');
+});
+
+test('Soul Link: la pareja va a la Caja y sale de ella junto a su compañero', () => {
+  const { save, p } = solo();
+  save.mode = 'coop'; save.settings.nuzlocke = true; save.settings.soulLink = true;
+  const q = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 1, y: 1, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
+  save.players.push(q);
+  const a1 = createMon('patrat', 5), b1 = createMon('patrat', 5);
+  a1.linked = b1.uid; b1.linked = a1.uid;
+  p.team.push(a1); q.team.push(b1);
+  const r = toggleBox(p, a1.uid, save);
+  assert.ok(r.ok);
+  assert.ok(p.box.includes(a1) && q.box.includes(b1));
+  assert.match(r.lines[0], /Soul Link/);
+  assert.ok(toggleBox(q, b1.uid, save).ok);
+  assert.ok(p.team.includes(a1) && q.team.includes(b1));
+});
+
+test('motes: se ponen, se ven en el equipo y se quitan', () => {
+  const { p } = solo();
+  const m = p.team[0];
+  assert.ok(setNickname(p, m.uid, '  [[Chispi]]  ').ok);
+  assert.equal(m.nickname, 'Chispi');
+  assert.ok(setNickname(p, m.uid, 'Nombre larguísimo de más').ok);
+  assert.equal(m.nickname!.length, 12);
+  setNickname(p, m.uid, '');
+  assert.equal(m.nickname, undefined);
 });
 
 test('regalos: cada jugador recibe el objeto una vez y después oye otra frase', () => {

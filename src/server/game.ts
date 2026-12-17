@@ -39,7 +39,7 @@ export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
   };
 }
 
-const nameOf = (m: Mon) => speciesName(m.species);
+const nameOf = (m: Mon) => m.nickname || speciesName(m.species);
 
 export function growthLines(m: Mon, events: GrowthEvent[]): string[] {
   const out: string[] = [];
@@ -212,19 +212,29 @@ export function reorder(p: SavedPlayer, from: number, to: number): boolean {
 }
 
 /** Pasa un Pokémon del equipo a la Caja o al revés. */
-export function toggleBox(p: SavedPlayer, uid: string): Result {
-  const ti = p.team.findIndex((m) => m.uid === uid);
-  if (ti >= 0) {
-    const rest = p.team.filter((m, i) => i !== ti);
-    if (!rest.some(isAble)) return no('Tienes que llevar al menos un Pokémon que pueda luchar.');
-    p.box.push(p.team.splice(ti, 1)[0]);
-    return { ok: true, lines: [] };
+/**
+ * Pasa un Pokémon del equipo a la Caja o al revés. Con Soul Link, su pareja del compañero va con él
+ * (si uno se guarda en la Caja, el otro también; si sale, salen los dos).
+ */
+export function toggleBox(p: SavedPlayer, uid: string, save?: RoomSave): Result {
+  const m = [...p.team, ...p.box].find((x) => x.uid === uid);
+  if (!m) return no('Ese Pokémon no está.');
+  const toBox = p.team.includes(m);
+  const mate = save?.settings.soulLink && m.linked ? findMonAnywhere(save, m.linked) : null;
+  const moves: [SavedPlayer, Mon][] = [[p, m]];
+  if (mate && mate.player !== p && mate.player.team.includes(mate.mon) === toBox) moves.push([mate.player, mate.mon]);
+  for (const [who, mon] of moves) {
+    if (toBox && !who.team.filter((x) => x !== mon).some(isAble)) {
+      return no(who === p ? 'Tienes que llevar al menos un Pokémon que pueda luchar.' : `Soul Link: ${who.name} se quedaría sin Pokémon para luchar.`);
+    }
+    if (!toBox && who.team.length >= MAX_TEAM) return no(who === p ? 'Tu equipo está lleno (6 Pokémon).' : `Soul Link: el equipo de ${who.name} está lleno.`);
   }
-  const bi = p.box.findIndex((m) => m.uid === uid);
-  if (bi < 0) return no('Ese Pokémon no está.');
-  if (p.team.length >= MAX_TEAM) return no('Tu equipo está lleno (6 Pokémon).');
-  p.team.push(p.box.splice(bi, 1)[0]);
-  return { ok: true, lines: [] };
+  for (const [who, mon] of moves) {
+    if (toBox) { who.team.splice(who.team.indexOf(mon), 1); who.box.push(mon); }
+    else { who.box.splice(who.box.indexOf(mon), 1); who.team.push(mon); }
+  }
+  const lines = moves.length > 1 ? [`Soul Link: ${nameOf(moves[1][1])} de ${moves[1][0].name} ${toBox ? 'va también a la Caja' : 'sale también de la Caja'}.`] : [];
+  return { ok: true, lines };
 }
 
 export function buy(p: SavedPlayer, item: string, qty: number): Result {
@@ -447,15 +457,17 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     else { p.box.push(c.mon); lines.push(`${nameOf(c.mon)} se ha enviado a la Caja.`); }
   }
 
-  // Nuzlocke: el primer encuentro de cada zona (con cláusula de duplicados) y los Pokémon caídos.
+  // Nuzlocke: el primer encuentro de cada zona, tanto si se captura como si se debilita o se huye
+  // (cláusula de duplicados: una especie que ya tenías no cuenta; cláusula shiny: un variocolor tampoco).
   if (save.settings.nuzlocke) {
-    if (!meta.legend && (meta.kind === 'wild' && end.winner !== 'fled' || meta.caught.length)) {
+    const shiny = meta.foes.length > 0 && meta.foes.every((f) => f.shiny);
+    if (!meta.legend && meta.kind === 'wild' && !shiny) {
       for (const p of involved) {
         const zones = (save.nuzlockeZones[p.id] ??= []);
         if (zones.includes(meta.zone)) continue;
         const caughtHere = meta.caught.some((c) => c.by === p.id);
         const dupe = end.foeSpecies.every((s) => caughtBefore.get(p.id)?.has(s));
-        if (meta.kind === 'wild' && (caughtHere || !dupe)) {
+        if (caughtHere || !dupe) {
           zones.push(meta.zone);
           lines.push(caughtHere ? `Nuzlocke: ${p.name} ya ha tenido su encuentro en esta zona.` : `Nuzlocke: ${p.name} ha gastado su encuentro de esta zona.`);
         }
@@ -477,6 +489,8 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
         }
       }
     }
+    // Derrota total: en un Nuzlocke, quedarse sin Pokémon en combate es perder el reto.
+    if (end.winner === 'wild') nuzlockeLost(save, involved, lines);
   }
 
   if (end.winner === 'players' && meta.trainer) {
@@ -511,6 +525,36 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     lines.push('No quedan Pokémon en condiciones de luchar... Volvéis corriendo al último Centro Pokémon.');
   }
   return lines;
+}
+
+/**
+ * Se acaba el reto Nuzlocke (todo el equipo ha caído en un combate). No se borra nada: la partida sigue en
+ * modo normal con los Pokémon de la Caja; los caídos se quedan en el cementerio. Si no queda ninguno con vida,
+ * vuelven los caídos para poder seguir jugando.
+ */
+function nuzlockeLost(save: RoomSave, involved: SavedPlayer[], lines: string[]) {
+  save.settings.nuzlocke = false;
+  save.settings.soulLink = false;
+  save.flags['nuzlocke.perdido'] = true;
+  lines.push(`¡${involved.length > 1 ? 'Vuestros equipos han caído' : 'Tu equipo ha caído'}! El reto Nuzlocke ha terminado.`);
+  lines.push('La aventura sigue en modo normal con los Pokémon de la Caja.');
+  for (const p of save.players) {
+    while (p.team.length < MAX_TEAM && p.box.length) p.team.push(p.box.shift()!);
+    if (!p.team.length && p.graveyard.length) {
+      for (const m of p.graveyard.splice(0)) { m.dead = false; m.linked = null; (p.team.length < MAX_TEAM ? p.team : p.box).push(m); }
+      lines.push(`Los Pokémon caídos de ${p.name} vuelven con su Entrenador para seguir la aventura.`);
+    }
+  }
+}
+
+/** Pone o quita el mote de un Pokémon del jugador (hasta 12 letras, sin marcas de color). */
+export function setNickname(p: SavedPlayer, uid: string, name: string): Result {
+  const m = findMon(p, uid)?.mon;
+  if (!m) return no('Ese Pokémon no está.');
+  const clean = String(name ?? '').replace(/\[\[|\]\]/g, '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 12);
+  if (!clean || clean === speciesName(m.species)) { delete m.nickname; return { ok: true, lines: [] }; }
+  m.nickname = clean;
+  return { ok: true, lines: [`¡${speciesName(m.species)} ahora se llama ${clean}!`] };
 }
 
 /** Soul Link: un Pokémon capturado queda unido al del compañero capturado en la misma zona. */
@@ -555,6 +599,18 @@ export function trade(save: RoomSave, p: SavedPlayer, x: number, y: number, uid:
   return { ok: true, lines: [`¡${p.name} ha entregado a ${nameOf(old)} y ha recibido a [[${nameOf(mon)}]] (nivel ${mon.level})!`, ...e.after.split('\n')] };
 }
 
+/** Las reglas del Nuzlocke tal como se juegan en Pokémon Mint (las explica la Profesora al empezar). */
+export const NUZLOCKE_RULES = (soulLink: boolean) => [
+  `Modo Nuzlocke${soulLink ? ' con Soul Link' : ''}. Estas son las reglas:`,
+  '1. Solo puedes capturar el primer Pokémon que te encuentres en cada ruta, cueva o pueblo. Si se debilita o huyes, pierdes esa oportunidad.',
+  '2. Cláusula de duplicados: si te sale una especie que ya tienes, no cuenta y puedes seguir buscando. Y si sale un Pokémon variocolor, siempre lo puedes capturar.',
+  '3. Un Pokémon que se debilita ha caído para siempre: va al cementerio y nada lo puede revivir.',
+  '4. Ponle un mote a cada Pokémon: así es más tuyo.',
+  '5. Si todo tu equipo cae en un combate, el reto se acaba (la aventura sigue en modo normal).',
+  ...(soulLink ? ['6. Soul Link: los Pokémon que capturáis en la misma zona quedan unidos. Si cae uno, cae el otro, y si uno va a la Caja, el otro también.'] : []),
+  'Los legendarios y los regalos no gastan el encuentro de la zona. ¡Mucha suerte!',
+];
+
 /** Iniciales de todas las generaciones: en Nuzlocke, la Profesora da uno de ellos al azar. */
 export const RANDOM_STARTERS = [
   'bulbasaur', 'charmander', 'squirtle', 'chikorita', 'cyndaquil', 'totodile', 'treecko', 'torchic', 'mudkip',
@@ -577,8 +633,8 @@ export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: numb
     save.settings.nuzlocke = !!nuzlocke;
     save.settings.soulLink = !!nuzlocke && !!soulLink && save.mode !== 'solo';
     save.flags['story.reglas'] = true;
-    if (save.settings.nuzlocke) lines.push(`Modo Nuzlocke activado${save.settings.soulLink ? ' (con Soul Link)' : ''}. ¡Mucha suerte!`);
   }
+  if (save.settings.nuzlocke && !p.team.length && !p.box.length) lines.push(...NUZLOCKE_RULES(save.settings.soulLink));
   let mon: Mon;
   if (save.settings.nuzlocke) mon = createMon(RANDOM_STARTERS[Math.floor(rand() * RANDOM_STARTERS.length)], STARTERS.level, rand, { shiny: false });
   else {
@@ -589,6 +645,11 @@ export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: numb
   mon.zone = p.map;
   p.team.push(mon);
   p.starter = choice;
+  // Soul Link: los dos iniciales quedan unidos desde el principio.
+  if (save.settings.soulLink) {
+    const other = save.players.find((o) => o !== p)?.team.find((x) => x.zone === p.map && !x.linked);
+    if (other) { other.linked = mon.uid; mon.linked = other.uid; }
+  }
   addUnique(p.seen, mon.species); addUnique(p.caught, mon.species);
   lines.push(`¡${p.name} ha recibido a [[${nameOf(mon)}]]!`);
   if (save.mode === 'solo') {

@@ -52,6 +52,8 @@ export interface PokemonView {
   /** MT de la Mochila que puede aprender ahora (ids de objeto). */
   tmOk?: string[];
   species: string;
+  /** Mote (si tiene). */
+  nickname?: string;
   num: number;
   level: number;
   exp: number;
@@ -102,6 +104,7 @@ export interface MonView {
   owner: string | null;   // id del jugador que lo controla (null = salvaje o entrenador rival)
   uid: string | null;
   species: string;        // id (snivy)
+  nickname?: string;
   num: number;            // número de Pokédex para el sprite
   level: number;
   hp: number;
@@ -150,6 +153,7 @@ export type ClientMsg =
   | { t: 'action'; slot: number; action: BattleAction }
   | { t: 'run' }
   | { t: 'useItem'; item: string; uid: string; move?: number; count?: number }
+  | { t: 'nickname'; uid: string; name: string }
   | { t: 'learn'; uid: string; move: string; replace: number }
   | { t: 'order'; from: number; to: number }
   | { t: 'box'; uid: string }

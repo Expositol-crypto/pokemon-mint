@@ -46,6 +46,8 @@ export interface BattleMeta {
   noCatch: string[];
   /** Objetos gastados en el último turno (el servidor los descuenta de la Mochila de su dueño). */
   usedItems: ItemUse[];
+  /** Motes de los Pokémon de los jugadores (uid → mote). */
+  nicks?: Record<string, string>;
   /** Hueco vacío del lado salvaje en cooperativo (un solo Pokémon contra los dos): no se ve ni da experiencia. */
   ghost?: string;
   /** Mensajes que esperan al final del combate (evoluciones, como en los juegos). */
@@ -135,6 +137,7 @@ export function startBattle(opts: {
     ownerNames: Object.fromEntries(opts.allies.map((a) => [a.mon.uid, a.ownerName ?? ''])),
     foes: opts.foes, pending: {}, logIndex: 0, fled: false, caught: [], endedByCatch: false,
     participants: {}, defeated: [], zone: opts.zone, noCatch: opts.noCatch ?? [], usedItems: [],
+    nicks: Object.fromEntries(opts.allies.filter((a) => a.mon.nickname).map((a) => [a.mon.uid, a.mon.nickname!])),
   };
   if (opts.legend) meta.legend = opts.legend;
   if (ghost) {
@@ -164,6 +167,7 @@ function monView(b: Battle, sideIdx: number, slot: number, meta: BattleMeta): Mo
     owner: sideIdx === 0 ? meta.owners[uid] ?? null : null,
     uid,
     species: p.species.id,
+    ...(sideIdx === 0 && meta.nicks?.[uid] ? { nickname: meta.nicks[uid] } : {}),
     num: p.species.num,
     level: p.level,
     hp: p.hp,
@@ -518,7 +522,8 @@ function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, ow
   if (!foe || foe.fainted) foe = foes.find((f) => f && !f.fainted)!;
   if (!foe) return;
   b.add('-message', `¡${who} ha lanzado una ${itemName(item)}!`);
-  if (meta.noCatch.includes(owner)) {
+  // Cláusula shiny: un Pokémon variocolor se puede capturar aunque ya hayas tenido tu encuentro.
+  if (meta.noCatch.includes(owner) && !foe.set.shiny) {
     b.add('-message', 'Nuzlocke: ya tuviste tu encuentro en esta zona. La Poké Ball no sirve aquí.');
     return;
   }

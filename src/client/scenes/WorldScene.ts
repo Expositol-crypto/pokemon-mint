@@ -24,6 +24,26 @@ interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Di
 const px = (x: number) => x * TS + TS / 2;
 const py = (y: number) => (y + 1) * TS;
 
+/**
+ * Pokémon que ya conocemos de esta partida. Cuando aparece uno nuevo sin mote (capturado, regalado o el
+ * inicial), el juego pregunta si quieres ponerle uno, como en los juegos.
+ */
+const known = { room: '', uids: new Set<string>() };
+function newMon(): string | null {
+  const mons = [...(session.me?.team ?? []), ...(session.me?.box ?? [])];
+  if (known.room !== session.room) {
+    known.room = session.room;
+    known.uids = new Set([...mons, ...(session.me?.graveyard ?? [])].map((m) => m.uid));
+    return null;
+  }
+  for (const m of mons) {
+    if (known.uids.has(m.uid)) continue;
+    known.uids.add(m.uid);
+    if (!m.nickname) return m.uid;
+  }
+  return null;
+}
+
 /** Cómo se comporta una persona que no pasea: lo que diga el mapa o, si no dice nada, una de cada tres se queda quieta. */
 function idleOf(e: MapEvent, map: string): 'still' | 'look' {
   if (e.idle) return e.idle;
@@ -38,6 +58,7 @@ export class WorldScene extends Phaser.Scene {
   private eventObjs = new Map<MapEvent, Phaser.GameObjects.GameObject>();
   /** Gente del pueblo: la que pasea (dónde estaba) y la que mira a su alrededor (cuándo vuelve a girarse). */
   private people = new Map<MapEvent, { x: number; y: number; nextLook: number }>();
+  private quietUntil = 0;
   /** Arbustos y rocas que siguen en pie en esta visita al mapa. */
   private obstacles = new Map<string, Phaser.GameObjects.Sprite>();
   private controls!: Controls;
@@ -133,6 +154,8 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private onMsg(m: ServerMsg) {
+    // Tras un mensaje del servidor se espera un momento antes de preguntar por motes: suele llegar el diálogo.
+    if (m.t === 'me' || m.t === 'world' || m.t === 'saved' || m.t === 'dialog') this.quietUntil = this.game.loop.time + 700;
     switch (m.t) {
       case 'saved': this.updateHud(); this.toast(m.reason === 'manual' ? 'Partida guardada' : 'Autoguardado'); break;
       case 'players': this.syncPlayers(m.players); break;
@@ -584,6 +607,8 @@ export class WorldScene extends Phaser.Scene {
     if (!me || !mePlayer()) return;
     if (this.step) { this.advanceStep(delta, time); return; }
     if (this.locked || time < this.busyUntil) return;
+    const fresh = time > this.quietUntil ? newMon() : null;
+    if (fresh) { this.scene.pause(); this.scene.launch('menu', { screen: 'nick', uid: fresh }); return; }
     if (this.controls.pressed('menu')) { this.openMenu(); return; }
     if (this.controls.pressed('ok')) { this.interactAhead(time); return; }
 

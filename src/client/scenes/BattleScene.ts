@@ -8,7 +8,7 @@ import { options } from '../options';
 import { session } from '../session';
 import type { Controls as ControlsT } from '../ui/controls';
 import { Controls } from '../ui/controls';
-import { C, H, ListMenu, W, autoFit, label, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { C, H, ListMenu, W, autoFit, label, monName, uiCamera, windowBox, type ListItem } from '../ui/kit';
 import { describeItem } from './MenuScene';
 
 // Combate con la disposición de los juegos: rival arriba a la derecha con su ficha a la izquierda,
@@ -138,7 +138,7 @@ export class BattleScene extends Phaser.Scene {
     this.setMessageWidth(W - 8);
     this.menu = this.add.container(0, 0).setDepth(25);
 
-    setResolver((uid) => [...this.latest.allies, ...this.latest.foes].find((m) => m.uid === uid)?.species, this.latest.trainer);
+    setResolver((uid) => [...this.latest.allies, ...this.latest.foes].find((m) => m.uid === uid), this.latest.trainer);
     const b = this.latest;
     for (const m of b.foes) if (m.active >= 0) this.ui[1][m.active] = this.makeMon(m, 1, m.active);
     for (const m of b.allies) if (m.active >= 0) this.ui[0][m.active] = this.makeMon(m, 0, m.active);
@@ -187,7 +187,7 @@ export class BattleScene extends Phaser.Scene {
     const txt = (x: number, y: number, t: string, size: number, color: string = C.light) => label(this, x, y, t, size, color, { stroke: '#181818', strokeThickness: 4, shadow: undefined });
     // Nombre, sexo y nivel.
     const nx = mine ? 30 : 8;
-    const name = txt(nx, 0, speciesName(mon.species), 22);
+    const name = txt(nx, 0, monName(mon), 22);
     box.add(name);
     const sex = mon.gender === 'M' ? '♂' : mon.gender === 'F' ? '♀' : '';
     if (sex) box.add(txt(nx + name.width + 4, 0, sex, 22, mon.gender === 'F' ? '#ff8080' : '#70b8ff'));
@@ -514,7 +514,7 @@ export class BattleScene extends Phaser.Scene {
     const canRun = b.kind === 'wild';
     this.clearMenu();
     this.setMessageWidth(W - 262);
-    this.logText.setText(`¿Qué hará ${speciesName(mon.species)}?`);
+    this.logText.setText(`¿Qué hará ${monName(mon)}?`);
     const x0 = W - 254, y0 = BOX_Y + 4;
     const colors = [0xe04058, 0xf0a020, 0x40c040, 0x3080e0];
     const cell = (i: number, text: string, disabled = false): Cell => ({ x: x0 + (i % 2) * 126, y: y0 + Math.floor(i / 2) * 45, w: 122, h: 42, label: text, color: colors[i], disabled });
@@ -621,7 +621,7 @@ export class BattleScene extends Phaser.Scene {
       }
       const mons = b.allies.filter((m) => m.owner === session.you);
       this.logText.setText(`¿En quién usar ${itemName(id)}?`);
-      this.setList([...mons.map((m) => ({ label: speciesName(m.species), right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}` })), { label: 'Atrás' }],
+      this.setList([...mons.map((m) => ({ label: monName(m), right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}` })), { label: 'Atrás' }],
         (j) => (j < mons.length ? this.send(slot, { kind: 'item', item: id, uid: mons[j].uid! }) : this.bagMenu(slot)), () => this.bagMenu(slot), undefined, 5);
     }, () => this.showMenu(), (i) => { const id = ids[i]; this.logText.setText(id ? describeItem(id) : 'Volver.'); });
   }
@@ -630,7 +630,7 @@ export class BattleScene extends Phaser.Scene {
     const b = this.latest;
     const anyMine = b.allies.some((m) => m.owner === session.you && m.active < 0 && !m.fainted);
     const mons = b.allies.filter((m) => (anyMine ? m.owner === session.you : true) && m.active < 0);
-    this.setList([...mons.map((m) => ({ label: `${speciesName(m.species)} Nv.${m.level}`, right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}`, disabled: m.fainted })), ...(forced ? [] : [{ label: 'Atrás' }])],
+    this.setList([...mons.map((m) => ({ label: `${monName(m)} Nv.${m.level}`, right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}`, disabled: m.fainted })), ...(forced ? [] : [{ label: 'Atrás' }])],
       (j) => {
         const m = mons[j];
         if (!m) return this.showMenu();

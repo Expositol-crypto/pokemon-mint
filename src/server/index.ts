@@ -8,7 +8,7 @@ import {
 } from './battle';
 import {
   awardExp, buy, canTravel, chooseStarter, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
-  setMedals, useItem, useVial, worldView, type Legend, type Trainer,
+  setMedals, setNickname, useItem, useVial, worldView, type Legend, type Trainer,
 } from './game';
 import { createMon } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
@@ -363,13 +363,17 @@ export class Room extends DurableObject<Env> {
         if (r.ok) { await this.persistLive(); this.sendAllState(); }
         return this.dialog(ws, r.lines);
       }
-      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': {
+      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': case 'nickname': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
         let lines: string[] = [];
         if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
         if (msg.t === 'learn') lines = learnMove(me, msg.uid, msg.move, msg.replace).lines;
         if (msg.t === 'order') reorder(me, msg.from, msg.to);
-        if (msg.t === 'box') lines = toggleBox(me, msg.uid).lines;
+        if (msg.t === 'box') {
+          lines = toggleBox(me, msg.uid, save).lines;
+          for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la pareja también se mueve
+        }
+        if (msg.t === 'nickname') lines = setNickname(me, msg.uid, msg.name).lines;
         if (msg.t === 'buy') lines = buy(me, msg.item, msg.qty).lines;
         if (msg.t === 'vial') lines = useVial(me).lines;
         if (msg.t === 'setting') me.expShare = !!msg.expShare;

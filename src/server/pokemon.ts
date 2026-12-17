@@ -21,6 +21,8 @@ export interface Mon {
   dead?: boolean;
   zone?: string | null;
   linked?: string | null;
+  /** Mote que le ha puesto su Entrenador (en el Nuzlocke se recomienda ponérselo a todos). */
+  nickname?: string;
 }
 
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
@@ -141,6 +143,7 @@ export function toView(m: Mon, cap: number): PokemonView {
     ability: m.ability,
     gender: m.gender,
     shiny: m.shiny,
+    ...(m.nickname ? { nickname: m.nickname } : {}),
     status: m.status,
     moves: m.moves.map((x) => ({ id: x.id, pp: x.pp, maxpp: maxPP(x.id) })),
     dead: !!m.dead,

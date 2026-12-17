@@ -15,7 +15,8 @@ import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
 import { drawRegionArt } from '../regionArt';
-import { C, Dialog, H, ListMenu, W, autoFit, bar, bluePanel, fitText, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { askText } from '../ui/askText';
+import { C, Dialog, H, ListMenu, W, autoFit, bar, bluePanel, fitText, label, monIcon, monName, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
 
@@ -60,7 +61,7 @@ export class MenuScene extends Phaser.Scene {
 
   constructor() { super('menu'); }
 
-  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter'; at?: { x: number; y: number } }) {
+  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter' | 'nick'; at?: { x: number; y: number }; uid?: string }) {
     uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
@@ -73,6 +74,7 @@ export class MenuScene extends Phaser.Scene {
     else if (data?.screen === 'pc') this.push(this.boxScreen(), true);
     else if (data?.screen === 'trade' && data.at) this.startTrade(data.at);
     else if (data?.screen === 'starter' && data.at) this.startStarter(data.at);
+    else if (data?.screen === 'nick' && data.uid) this.startNick(data.uid);
     else this.push(this.rootScreen());
   }
 
@@ -235,7 +237,7 @@ export class MenuScene extends Phaser.Scene {
         // Icono saltando un poco cuando está seleccionado.
         const icon = monIcon(this, x + 38, y + 40, m.num, panels, 2);
         if (sel && !faint) this.tweens.add({ targets: icon, y: y + 34, yoyo: true, repeat: -1, duration: 180 });
-        panels.add(label(this, x + 74, y + 8, speciesName(m.species), 22, C.light));
+        panels.add(label(this, x + 74, y + 8, monName(m), 22, C.light));
         panels.add(label(this, x + 236, y + 8, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
         panels.add(label(this, x + 20, y + 60, `Nv.${m.level}`, 20, m.capped ? '#ffd860' : C.light));
         if (pickFor?.tm) {
@@ -267,9 +269,10 @@ export class MenuScene extends Phaser.Scene {
         draw();
         return;
       }
-      this.push(this.choiceScreen(`¿Qué hacer con ${speciesName(m.species)}?`, [
+      this.push(this.choiceScreen(`¿Qué hacer con ${monName(m)}?`, [
         ['Datos', () => this.push(this.summaryScreen(index))],
         ['Recordar mov.', () => this.push(this.relearnScreen(m.uid))],
+        ['Mote', () => void this.askNickname(m)],
         ['Mover', () => { swapFrom = index; draw(); }],
         ['A la Caja', () => session.net.send({ t: 'box', uid: m.uid })],
       ]));
@@ -319,7 +322,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(sprite);
       const key = spriteKey(m.num, false, m.shiny);
       void loadBattleSprite(this, key, m.num, false, m.shiny).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
-      body.add(label(this, 20, 16, `${speciesName(m.species)}`, 24));
+      body.add(label(this, 20, 16, `${monName(m)}`, 24));
       body.add(label(this, 184, 16, GENDER[m.gender], 24, m.gender === 'F' ? C.bad : C.accent).setOrigin(1, 0));
       body.add(label(this, 20, 44, `Nv. ${m.level}${m.shiny ? '  ★' : ''}`, 20, m.capped ? C.warn : C.text));
       let tx = 20;
@@ -445,7 +448,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(frame(this, 270, 4, 238, 292, 0xe8e0f8, 0x504088, 10));
       if (m) {
         monIcon(this, 300, 34, m.num, body, 1.1);
-        body.add(label(this, 330, 14, speciesName(m.species), 18, C.text));
+        body.add(label(this, 330, 14, monName(m), 18, C.text));
         (dex()?.species[m.species]?.types ?? []).forEach((t, j) => body.add(typePill(this, 330 + j * 62, 38, t, 58, 18)));
       }
       const id = list[sel];
@@ -460,7 +463,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(label(this, 282, 172, id ? info.desc : '', 16, C.text, { wordWrap: { width: 214 }, lineSpacing: 2 }));
       // Abajo: la pregunta.
       body.add(frame(this, 4, 302, W - 8, 78, 0x283040, 0x8898b8, 8, 3));
-      body.add(label(this, 20, 314, m ? `¿Qué movimiento quieres que recuerde ${speciesName(m.species)}?` : '', 19, C.light, { stroke: '#101010', strokeThickness: 3, wordWrap: { width: W - 40 } }));
+      body.add(label(this, 20, 314, m ? `¿Qué movimiento quieres que recuerde ${monName(m)}?` : '', 19, C.light, { stroke: '#101010', strokeThickness: 3, wordWrap: { width: W - 40 } }));
       body.add(label(this, W - 16, 356, 'Aceptar: aprender · Atrás: salir', 14, '#a8b8d8').setOrigin(1, 0));
     };
     const pick = () => {
@@ -506,7 +509,7 @@ export class MenuScene extends Phaser.Scene {
       const m = mon();
       if (!m) return;
       body.add(frame(this, 4, 4, 204, 268, 0xf8f0d8, 0x484848, 10));
-      body.add(label(this, 16, 12, speciesName(m.species), 22, C.text));
+      body.add(label(this, 16, 12, monName(m), 22, C.text));
       body.add(label(this, 196, 12, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
       body.add(label(this, 16, 40, `Nv. ${m.level}`, 19, C.dim));
       const moves = [...m.moves.map((mv) => ({ ...mv })), { id: newMove, pp: dex()?.moves[newMove]?.pp ?? 0, maxpp: dex()?.moves[newMove]?.pp ?? 0 }];
@@ -611,11 +614,11 @@ export class MenuScene extends Phaser.Scene {
         onPick: (m) => {
           if (!m.tmOk?.includes(id)) {
             const known = m.moves.some((mv) => mv.id === move);
-            return this.say([known ? `${speciesName(m.species)} ya conoce ${moveName(move)}.` : `${speciesName(m.species)} no puede aprender ${moveName(move)}.`]);
+            return this.say([known ? `${monName(m)} ya conoce ${moveName(move)}.` : `${monName(m)} no puede aprender ${moveName(move)}.`]);
           }
           if (m.moves.length < 4) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
           this.push(this.forgetScreen(m.uid, move, (j) => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })));
-          this.say([`${speciesName(m.species)} quiere aprender ${moveName(move)}, pero ya conoce cuatro movimientos.`]);
+          this.say([`${monName(m)} quiere aprender ${moveName(move)}, pero ya conoce cuatro movimientos.`]);
         },
       }));
     }
@@ -631,7 +634,7 @@ export class MenuScene extends Phaser.Scene {
           const room = levelCap(session.world.medals) - m.level;
           const have = def.infinite ? room : Math.min(room, session.me.bag[id] ?? 0);
           if (have <= 1) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
-          this.push(this.countScreen(`¿Cuántos ${itemName(id)} le das a ${speciesName(m.species)}? (Nv. ${m.level})`, have,
+          this.push(this.countScreen(`¿Cuántos ${itemName(id)} le das a ${monName(m)}? (Nv. ${m.level})`, have,
             (n) => `Nv. ${m.level} → ${m.level + n}`, (n) => session.net.send({ t: 'useItem', item: id, uid: m.uid, count: n })));
         } else session.net.send({ t: 'useItem', item: id, uid: m.uid });
       },
@@ -749,7 +752,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(frame(this, 4, 44, 152, 178, 0xf8f0d8, 0x484848, 8));
       body.add(frame(this, 4, 226, 152, 154, 0xf8f0d8, 0x484848, 8));
       if (!m) { sprite.setVisible(false); spriteFor = ''; return; }
-      body.add(label(this, 14, 10, `${speciesName(m.species)}${m.shiny ? '★' : ''}`, 21, C.text));
+      body.add(label(this, 14, 10, `${monName(m)}${m.shiny ? '★' : ''}`, 21, C.text));
       body.add(label(this, 146, 10, GENDER[m.gender], 21, GENDER_COLOR[m.gender]).setOrigin(1, 0));
       if (spriteFor !== m.uid) {
         spriteFor = m.uid;
@@ -819,7 +822,7 @@ export class MenuScene extends Phaser.Scene {
           body.add(frame(this, x, y, 134, 58, j === teamCur ? 0xfff4c8 : 0xf0f8ff, j === teamCur ? 0xf85838 : 0x5080b0, 8, j === teamCur ? 4 : 3));
           if (m) {
             monIcon(this, x + 26, y + 29, m.num, body, 1);
-            body.add(label(this, x + 52, y + 6, speciesName(m.species), 16, C.text));
+            body.add(label(this, x + 52, y + 6, monName(m), 16, C.text));
             body.add(label(this, x + 52, y + 30, `Nv.${m.level}`, 16, C.dim));
           }
         }
@@ -831,7 +834,7 @@ export class MenuScene extends Phaser.Scene {
         const m = team[teamCur];
         if (!m) return;
         if (team.length <= 1) return this.say(['¡Es tu último Pokémon en el equipo!']);
-        this.push(this.choiceScreen(`${speciesName(m.species)}`, [
+        this.push(this.choiceScreen(`${monName(m)}`, [
           ['Dejar en la Caja', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
           ['Datos', () => { this.pop(); this.push(this.summaryScreen(teamCur)); }],
           ['Cancelar', () => this.pop()],
@@ -843,7 +846,7 @@ export class MenuScene extends Phaser.Scene {
       const m = box[boxNo * PER + cur];
       if (!m) return;
       if (team.length >= 6) return this.say(['Tu equipo está completo. Deja antes un Pokémon en la Caja.']);
-      this.push(this.choiceScreen(`${speciesName(m.species)} Nv.${m.level}`, [
+      this.push(this.choiceScreen(`${monName(m)} Nv.${m.level}`, [
         ['Sacar al equipo', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
         ['Cancelar', () => this.pop()],
       ]));
@@ -892,10 +895,11 @@ export class MenuScene extends Phaser.Scene {
 
   private graveyardScreen(): Screen {
     return this.partyScreen({
-      title: 'Cementerio. La Ceniza Sagrada devuelve a la vida.', graveyard: true,
+      title: 'Cementerio. Aquí descansan los Pokémon caídos en el Nuzlocke.', graveyard: true,
       onPick: (m) => {
+        // (Partidas antiguas: la Ceniza Sagrada que ya tuvieras aún funciona; ya no se reparte.)
         if ((session.me.bag.sacredash ?? 0) > 0) session.net.send({ t: 'useItem', item: 'sacredash', uid: m.uid });
-        else this.say([`${speciesName(m.species)} descansa en paz. Necesitas una Ceniza Sagrada.`]);
+        else this.say([`${monName(m)} (${speciesName(m.species)}, Nv. ${m.level}) descansa en paz.`]);
       },
     });
   }
@@ -1048,6 +1052,25 @@ export class MenuScene extends Phaser.Scene {
    * Si la partida aún no tiene reglas: ¿Nuzlocke? (y en cooperativo, ¿Soul Link?). En Nuzlocke el inicial
    * es al azar entre los de todas las generaciones; si no, se elige entre los tres de la mesa.
    */
+  /** Mote: se escribe en un campo encima del juego. */
+  private async askNickname(m: PokemonView) {
+    const v = await askText(this, `Mote para ${speciesName(m.species)} (vacío: sin mote)`, m.nickname ?? '', 12, speciesName(m.species));
+    if (v !== null) session.net.send({ t: 'nickname', uid: m.uid, name: v });
+  }
+
+  /** Al recibir un Pokémon nuevo (capturado, regalado o el inicial), como en los juegos: ¿ponerle mote? */
+  private startNick(uid: string) {
+    let busy = false;
+    this.push({ root: this.add.container(0, 0), update: () => { if (!busy) this.close(); } }, true);
+    const m = [...session.me.team, ...session.me.box].find((x) => x.uid === uid);
+    if (!m) return;
+    const nuz = session.world.settings.nuzlocke;
+    this.push(this.choiceScreen(`¿Quieres ponerle un mote a ${speciesName(m.species)}?${nuz ? ' (En el Nuzlocke, ¡mejor con mote!)' : ''}`, [
+      ['Sí', () => { busy = true; void this.askNickname(m).finally(() => { busy = false; }); }],
+      ['No', () => undefined],
+    ]));
+  }
+
   private startStarter(at: { x: number; y: number }) {
     this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
     const send = (choice: string, nuzlocke: boolean, soulLink: boolean) => { session.net.send({ t: 'starter', x: at.x, y: at.y, choice, nuzlocke, soulLink }); this.close(); };
@@ -1123,7 +1146,7 @@ export class MenuScene extends Phaser.Scene {
 
   /** Lista de todas las especies (menos legendarios y singulares). Una letra salta a los que empiezan por ella. */
   private tradeSpeciesScreen(at: { x: number; y: number }, give: PokemonView): Screen {
-    const root = this.page(`Cambiar a ${speciesName(give.species)} (Nv. ${give.level}) por...`);
+    const root = this.page(`Cambiar a ${monName(give)} (Nv. ${give.level}) por...`);
     root.add(windowBox(this, 4, 44, 236, 336));
     root.add(windowBox(this, 244, 44, W - 248, 336));
     const info = this.add.container(0, 0);
@@ -1149,7 +1172,7 @@ export class MenuScene extends Phaser.Scene {
       pick: (i) => {
         const id = order[i];
         if (!id) return;
-        this.push(this.confirmScreen(`¿Dar a ${speciesName(give.species)} y recibir a ${speciesName(id)} al nivel ${give.level}? Solo puedes hacer un cambio con este Don Prodigio.`, () => {
+        this.push(this.confirmScreen(`¿Dar a ${monName(give)} y recibir a ${speciesName(id)} al nivel ${give.level}? Solo puedes hacer un cambio con este Don Prodigio.`, () => {
           session.net.send({ t: 'trade', x: at.x, y: at.y, uid: give.uid, species: id });
           this.close();
         }));

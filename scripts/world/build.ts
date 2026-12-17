@@ -345,7 +345,7 @@ function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y:
     {
       type: 'trainer', id: `trainer.gym${n}.lider`, x: 10, y: 5, dir: 'down', sight: 0, sprite: gym.sprite, name: `Scalper ${gym.leader}`,
       leader: true, medal: n - 1, doubles: true, intro: gym.intro, defeat: gym.defeat, reward: 600 + n * 400,
-      prizes: [{ item: `tm.${gym.tm}`, qty: 1 }, { item: n % 3 === 0 ? 'goldbottlecap' : 'bottlecap', qty: n % 3 === 0 ? 1 : 2 }, { item: 'sacredash', qty: 1, nuzlocke: true }],
+      prizes: [{ item: `tm.${gym.tm}`, qty: 1 }, { item: n % 3 === 0 ? 'goldbottlecap' : 'bottlecap', qty: n % 3 === 0 ? 1 : 2 }],
       team: leaderTeam,
     },
     { type: 'npc', x: 12, y: 4, dir: 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { not: `trainer.gym${n}.lider` },
