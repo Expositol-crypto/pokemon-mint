@@ -2,9 +2,10 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, STARTERS, canReach, canTradeFor, condOk, eventAt, isBlocked, itemName, levelCap, medalFlag, moveName, natureName,
-  speciesName, vialUses, type MapData, type MapEvent,
+  ITEMS, MAPS, MEDALS, PROGRESSION, STARTERS, abilityName, canReach, canTradeFor, condOk, eventAt, holdable, isBlocked, itemName, levelCap, medalFlag, moveName,
+  natureName, sellPrice, shopStock, speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
+import { Dex } from '@pkmn/sim';
 import { nuzlockeLevel, type Dir, type NuzlockeLevel, type PlayerState, type WorldView } from '../shared/protocol';
 import type { BattleMeta } from './battle';
 import {
@@ -36,6 +37,7 @@ export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
     vial: { uses: p.vial, max: vialUses(save.medals) },
     expShare: p.expShare,
     visited: p.visited,
+    repel: p.repel ?? 0,
   };
 }
 
@@ -95,6 +97,10 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   const name = nameOf(m);
   if (def.kind === 'tm') return teachTM(p, m, item, arg);
   if (def.kind === 'expshare') return no('Actívalo o desactívalo desde la Mochila.');
+  if (def.kind === 'held') return holdItem(p, uid, item);
+  if (def.kind === 'battle') return no('Ese objeto solo se puede usar en combate.');
+  if (def.kind === 'valuable') return no('No sirve para nada... pero en las tiendas lo compran bien.');
+  if (def.kind === 'repel' || def.kind === 'escape') return no('Úsalo desde la Mochila, sin elegir Pokémon.');
   if (def.kind === 'sacredash') {
     if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
     const lines = [`¡${name} ha vuelto a la vida gracias a la Ceniza Sagrada!`];
@@ -166,6 +172,34 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
       else m.ivs[keys[Math.max(0, Math.min(5, arg ?? 0))]] = 31;
       return consume(p, item, [`¡${name} se ha hecho más fuerte!`]);
     }
+    case 'ev': {
+      // Vitaminas (+10) y bayas que los bajan (−10): como mucho 252 por característica y 510 en total.
+      const k = def.stat!;
+      const amount = def.amount ?? 10;
+      const total = Object.values(m.evs).reduce((a, b) => a + b, 0);
+      const before = m.evs[k];
+      m.evs[k] = amount > 0 ? Math.min(252, before + Math.min(amount, 510 - total)) : Math.max(0, before + amount);
+      if (m.evs[k] === before) return no('No tendría ningún efecto.');
+      const was = maxHp(m);
+      if (k === 'hp' && m.hp >= 0) m.hp = Math.max(1, Math.min(maxHp(m), m.hp + maxHp(m) - was));
+      return consume(p, item, [`${name}: ${STAT_NAMES[k]} base ${amount > 0 ? 'ha subido' : 'ha bajado'}.`]);
+    }
+    case 'ability': {
+      const abil = Dex.species.get(m.species).abilities as unknown as Record<string, string | undefined>;
+      const ids = { a: Dex.toID(abil['0'] ?? ''), b: Dex.toID(abil['1'] ?? ''), h: Dex.toID(abil['H'] ?? '') };
+      const cur = Dex.toID(m.ability || ids.a);
+      let to = '';
+      if (def.all) {
+        if (!ids.h) return no(`${name} no tiene habilidad oculta.`);
+        to = cur === ids.h ? ids.a : ids.h;
+      } else {
+        if (cur === ids.h && ids.h !== ids.a) return no(`${name} tiene su habilidad oculta: para cambiarla hace falta un Parche Habilidad.`);
+        if (!ids.b || ids.b === ids.a) return no(`${name} solo tiene una habilidad normal.`);
+        to = cur === ids.a ? ids.b : ids.a;
+      }
+      m.ability = to;
+      return consume(p, item, [`¡${name} ahora tiene la habilidad ${abilityName(to)}!`]);
+    }
     default:
       return no('Eso no se puede usar ahora.');
   }
@@ -194,6 +228,58 @@ export function tmCompat(m: Mon, item: string): 'si' | 'no' | 'ya' {
   if (!move) return 'no';
   if (m.moves.some((x) => x.id === move)) return 'ya';
   return canLearnByTM(m.species, move) ? 'si' : 'no';
+}
+
+const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad' } as const;
+
+/** Equipa un objeto a un Pokémon (el que llevaba vuelve a la Mochila) o se lo quita (`item` null). */
+export function holdItem(p: SavedPlayer, uid: string, item: string | null): Result {
+  const found = findMon(p, uid);
+  if (!found || found.where === 'graveyard') return no('Ese Pokémon no está.');
+  const m = found.mon;
+  const name = nameOf(m);
+  if (!item) {
+    if (!m.item) return no(`${name} no lleva ningún objeto.`);
+    const old = m.item;
+    delete m.item;
+    p.bag[old] = (p.bag[old] ?? 0) + 1;
+    return { ok: true, lines: [`Le has quitado ${itemName(old)} a ${name} y lo has guardado en la Mochila.`] };
+  }
+  if (!holdable(item)) return no('Ese objeto no se puede equipar.');
+  if ((p.bag[item] ?? 0) <= 0) return no('No te quedan.');
+  if (m.item === item) return no(`${name} ya lleva ${itemName(item)}.`);
+  const lines: string[] = [];
+  if (m.item) { p.bag[m.item] = (p.bag[m.item] ?? 0) + 1; lines.push(`${name} llevaba ${itemName(m.item)}: lo has guardado en la Mochila.`); }
+  consume(p, item, []);
+  m.item = item;
+  lines.push(`${name} lleva ahora ${itemName(item)}.`);
+  return { ok: true, lines };
+}
+
+/** Vende objetos de la Mochila (los objetos clave, las MT y los infinitos no se venden). */
+export function sell(p: SavedPlayer, item: string, qty: number): Result {
+  const price = sellPrice(item);
+  const n = Math.floor(qty);
+  if (!price) return no('Eso no lo compramos, lo siento.');
+  if (!(n >= 1 && n <= (p.bag[item] ?? 0))) return no('No tienes tantos.');
+  p.bag[item] -= n;
+  if (p.bag[item] <= 0) delete p.bag[item];
+  p.money += price * n;
+  return { ok: true, lines: [`Has vendido ${n} × ${itemName(item)} por ${price * n} ₽.`] };
+}
+
+/** Repelente: durante unos pasos no salen salvajes más débiles que el primero del equipo. */
+export function useRepel(p: SavedPlayer, item: string): Result {
+  const def = ITEMS[item];
+  if (!def || def.kind !== 'repel' || (p.bag[item] ?? 0) <= 0) return no('No te quedan.');
+  p.repel = def.steps ?? 100;
+  return consume(p, item, [`Has usado ${itemName(item)}. Los Pokémon salvajes débiles no se acercarán durante ${p.repel} pasos.`]);
+}
+
+/** ¿Se puede usar una Cuerda Huida aquí? (en cuevas y rutas, no en pueblos ni dentro de los edificios). */
+export function canEscape(map: MapData | undefined): boolean {
+  if (!map || map.interior) return false;
+  return map.theme === 'cave' || /^map\.(ruta-|calle-victoria)/.test(map.id);
 }
 
 function consume(p: SavedPlayer, item: string, lines: string[]): Result {
@@ -250,15 +336,22 @@ export function toggleBox(p: SavedPlayer, uid: string, save?: RoomSave): Result 
   return { ok: true, lines };
 }
 
-export function buy(p: SavedPlayer, item: string, qty: number): Result {
+/** Compra en una tienda. Lo que vende depende de la tienda y de las medallas. Por cada 10 Balls, una Honor Ball de regalo. */
+export function buy(p: SavedPlayer, item: string, qty: number, shop = 'centro', medals = 0): Result {
   const def = ITEMS[item];
   const n = Math.floor(qty);
-  if (!def || !SHOP.includes(item) || !(n >= 1 && n <= 99)) return no('Eso no se vende aquí.');
+  if (!def || !shopStock(shop, medals).items.includes(item) || !(n >= 1 && n <= 99)) return no('Eso no se vende aquí.');
   const cost = def.price * n;
   if (p.money < cost) return no('No tienes suficiente dinero.');
   p.money -= cost;
   p.bag[item] = (p.bag[item] ?? 0) + n;
-  return { ok: true, lines: [`Has comprado [[${n} × ${itemName(item)}]] por ${cost} ₽.`] };
+  const lines = [`Has comprado [[${n} × ${itemName(item)}]] por ${cost} ₽.`];
+  const bonus = def.kind === 'ball' ? Math.floor(n / 10) : 0;
+  if (bonus > 0) {
+    p.bag.premierball = (p.bag.premierball ?? 0) + bonus;
+    lines.push(`¡Y de regalo, [[${bonus > 1 ? `${bonus} × ` : ''}${itemName('premierball')}]]!`);
+  }
+  return { ok: true, lines };
 }
 
 export function useVial(p: SavedPlayer): Result {
@@ -299,7 +392,7 @@ export function spottedBy(save: RoomSave, p: SavedPlayer): Trainer | null {
   return null;
 }
 
-export interface Interaction { lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter'; trainer?: Trainer; legend?: Legend; changed?: boolean }
+export interface Interaction { lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter'; shop?: string; trainer?: Trainer; legend?: Legend; changed?: boolean }
 
 /** Medallas conseguidas: el número y una marca por medalla (las condiciones de los mapas usan las marcas). */
 export function setMedals(save: RoomSave, n: number) {
@@ -343,7 +436,7 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
     case 'heal':
       healAtCenter(save, p, map);
       return { lines: [...e.text.split('\n'), '¡Tus Pokémon están como nuevos y el Pokévial está lleno!'], changed: true };
-    case 'shop': return { lines: e.text.split('\n'), open: 'shop', changed };
+    case 'shop': return { lines: e.text.split('\n'), open: 'shop', shop: e.shop ?? 'centro', changed };
     case 'pc': return { lines: e.text.split('\n'), open: 'pc', changed };
     case 'item': {
       if (save.flags[e.id]) return null;
@@ -397,7 +490,8 @@ export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: stri
       if (!found || found.mon.dead) continue;
       const m = found.mon;
       if (frac < 1 && !sharedSaid && shared) { msg('¡El resto del equipo recibe experiencia gracias al Repartir Experiencia!'); sharedSaid = true; }
-      const amount = Math.max(1, Math.floor(expYield(d.species, d.level, m.level, meta.kind === 'trainer') * frac));
+      const egg = m.item === 'luckyegg' ? 1.5 : 1;
+      const amount = Math.max(1, Math.floor(expYield(d.species, d.level, m.level, meta.kind === 'trainer') * frac * egg));
       let ratio = expRatio(m);
       const { gained, events } = gainExp(m, amount, cap);
       if (gained > 0) msg(`¡${nameOf(m)} ha ganado ${gained} puntos de experiencia!`);
@@ -425,7 +519,7 @@ export function awardExp(save: RoomSave, meta: BattleMeta, defeated: { uid: stri
 
 export interface EndInfo {
   winner: 'players' | 'wild' | 'fled' | 'caught';
-  results: { uid: string; hp: number; maxhp: number; status: string; pp: number[] }[];
+  results: { uid: string; hp: number; maxhp: number; status: string; pp: number[]; item?: string; lastItem?: string }[];
   foeSpecies: string[];
 }
 
@@ -445,6 +539,11 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     m.hp = r.hp <= 0 ? 0 : Math.max(1, Math.min(max, r.hp + (max - r.maxhp)));
     m.status = r.hp <= 0 ? '' : r.status;
     r.pp.forEach((pp, i) => { if (m.moves[i]) m.moves[i].pp = Math.min(maxPP(m.moves[i].id), pp); });
+    // Objeto equipado: si lo ha gastado (una baya, una Banda Focus...) desaparece; si se lo han quitado, vuelve.
+    if (m.item && r.item !== undefined && !r.item && r.lastItem === Dex.toID(m.item)) {
+      lines.push(`${nameOf(m)} ha gastado su ${itemName(m.item)}.`);
+      delete m.item;
+    }
   }
   for (const p of involved) for (const s of end.foeSpecies) addUnique(p.seen, s);
 
@@ -511,6 +610,12 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     lines.push(`${meta.trainer.name}: ${meta.trainer.defeat}`);
     for (const p of involved) { p.money += meta.trainer.reward; }
     lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${meta.trainer.reward} ₽ por ganar.`);
+    // Moneda Amuleto: si alguien del equipo la lleva, el premio se duplica.
+    for (const p of involved) {
+      if (!p.team.some((m) => m.item === 'amuletcoin')) continue;
+      p.money += meta.trainer.reward;
+      lines.push(`¡Gracias a la Moneda Amuleto, ${involved.length > 1 ? `${p.name} recibe` : 'recibes'} ${meta.trainer.reward} ₽ más!`);
+    }
     if (meta.trainer.sets) save.flags[meta.trainer.sets] = true;
     const medalWon = meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal;
     if (meta.trainer.medal !== undefined && medalWon) {

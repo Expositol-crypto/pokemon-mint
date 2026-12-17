@@ -1,5 +1,5 @@
 {
- "_doc": "Objetos del juego. kind: ball (captura, mult = multiplicador), heal (hp; 0 = todo), status (cura estados; list), revive (fraction), pp (pp; all), level (Caramelo Raro), evolution (piedra o Cordón Unión), nature (menta), iv (chapa), sacredash (revive a un Pokémon caído en Nuzlocke). price 0 = no se vende. tm: MT (move = movimiento que enseña, num = número); no se gasta al usarla. expshare: Repartir Experiencia (se activa y desactiva desde la Mochila). infinite: siempre hay uno en la Mochila y no se gasta.",
+ "_doc": "Objetos del juego. kind: ball (captura; mult = multiplicador; ball = condición especial), heal (hp; 0 = todo), status (cura estados; list), revive (fraction), pp (pp; all), level (Caramelo Raro), evolution (piedras y objetos de evolución; hold = también se puede equipar), nature (menta), iv (chapa), ev (vitaminas y bayas que bajan: stat y amount), ability (cápsula y parche), repel (steps), escape (Cuerda Huida), battle (objetos de combate: boosts), held (objetos y bayas para equipar: su efecto lo hace el combate), valuable (objetos de valor: sell = lo que pagan por ellos), sacredash (revive a un caído en Nuzlocke), tm (move y num; no se gasta), expshare (Repartir Experiencia). price 0 = no se compra; sell = precio de venta (si no, la mitad del precio). infinite: siempre hay uno y no se gasta. desc: descripción en la Mochila. shops: lo que vende cada tienda según las medallas.",
  "items": {
   "pokeball": {
    "kind": "ball",
@@ -16,7 +16,7 @@
   "ultraball": {
    "kind": "ball",
    "mult": 2,
-   "price": 1200,
+   "price": 800,
    "pocket": "balls"
   },
   "potion": {
@@ -275,13 +275,13 @@
   },
   "bottlecap": {
    "kind": "iv",
-   "price": 0,
+   "price": 25000,
    "pocket": "items"
   },
   "goldbottlecap": {
    "kind": "iv",
    "all": true,
-   "price": 0,
+   "price": 100000,
    "pocket": "items"
   },
   "tm.aerialace": {
@@ -451,40 +451,2130 @@
    "num": 24,
    "price": 3000,
    "pocket": "tms"
+  },
+  "premierball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 0,
+   "pocket": "balls",
+   "desc": "Una Poké Ball de regalo: te dan una por cada 10 Balls que compras.",
+   "sell": 10
+  },
+  "netball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien con Pokémon de tipo Agua y Bicho (×3,5).",
+   "ball": "net"
+  },
+  "nestball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Cuanto más bajo es el nivel del Pokémon salvaje, mejor funciona.",
+   "ball": "nest"
+  },
+  "repeatball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien con especies que ya has capturado (×3,5).",
+   "ball": "repeat"
+  },
+  "timerball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Cuantos más turnos dura el combate, mejor funciona (hasta ×4).",
+   "ball": "timer"
+  },
+  "quickball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien si la lanzas en el primer turno (×5).",
+   "ball": "quick"
+  },
+  "duskball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien de noche y dentro de las cuevas (×3).",
+   "ball": "dusk"
+  },
+  "healball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 300,
+   "pocket": "balls",
+   "desc": "El Pokémon atrapado se cura por completo.",
+   "ball": "heal"
+  },
+  "fastball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien con Pokémon muy rápidos (×4).",
+   "ball": "fast"
+  },
+  "levelball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona mejor cuanto más nivel tiene tu Pokémon que el salvaje (hasta ×8).",
+   "ball": "level"
+  },
+  "moonball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien con los Pokémon que evolucionan con la Piedra Lunar (×4).",
+   "ball": "moon"
+  },
+  "heavyball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona mejor cuanto más pesa el Pokémon salvaje.",
+   "ball": "heavy"
+  },
+  "loveball": {
+   "kind": "ball",
+   "mult": 1,
+   "price": 1000,
+   "pocket": "balls",
+   "desc": "Funciona muy bien si el salvaje es de la misma especie y distinto sexo que tu Pokémon (×8).",
+   "ball": "love"
+  },
+  "masterball": {
+   "kind": "ball",
+   "mult": 255,
+   "price": 0,
+   "pocket": "balls",
+   "desc": "La mejor Poké Ball: atrapa a cualquier Pokémon salvaje sin fallar.",
+   "ball": "master"
+  },
+  "freshwater": {
+   "kind": "heal",
+   "hp": 30,
+   "price": 200,
+   "pocket": "medicine"
+  },
+  "sodapop": {
+   "kind": "heal",
+   "hp": 50,
+   "price": 300,
+   "pocket": "medicine"
+  },
+  "lemonade": {
+   "kind": "heal",
+   "hp": 70,
+   "price": 400,
+   "pocket": "medicine"
+  },
+  "moomoomilk": {
+   "kind": "heal",
+   "hp": 100,
+   "price": 600,
+   "pocket": "medicine"
+  },
+  "energypowder": {
+   "kind": "heal",
+   "hp": 60,
+   "price": 500,
+   "pocket": "medicine",
+   "desc": "Polvo muy amargo: restaura 60 PS a un Pokémon."
+  },
+  "energyroot": {
+   "kind": "heal",
+   "hp": 120,
+   "price": 1200,
+   "pocket": "medicine",
+   "desc": "Raíz muy amarga: restaura 120 PS a un Pokémon."
+  },
+  "maxpotion": {
+   "kind": "heal",
+   "hp": 0,
+   "price": 2500,
+   "pocket": "medicine",
+   "desc": "Restaura todos los PS a un Pokémon."
+  },
+  "healpowder": {
+   "kind": "status",
+   "list": [
+    "psn",
+    "tox",
+    "par",
+    "slp",
+    "brn",
+    "frz"
+   ],
+   "price": 300,
+   "pocket": "medicine",
+   "desc": "Polvo muy amargo: cura cualquier problema de estado."
+  },
+  "revivalherb": {
+   "kind": "revive",
+   "fraction": 1,
+   "price": 2800,
+   "pocket": "medicine",
+   "desc": "Hierba muy amarga: reanima a un Pokémon debilitado con todos sus PS."
+  },
+  "maxether": {
+   "kind": "pp",
+   "pp": 99,
+   "price": 2000,
+   "pocket": "medicine",
+   "desc": "Restaura todos los PP de un movimiento."
+  },
+  "maxelixir": {
+   "kind": "pp",
+   "pp": 99,
+   "all": true,
+   "price": 4500,
+   "pocket": "medicine",
+   "desc": "Restaura todos los PP de todos los movimientos."
+  },
+  "hpup": {
+   "kind": "ev",
+   "stat": "hp",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube los PS base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "protein": {
+   "kind": "ev",
+   "stat": "atk",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube el Ataque base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "iron": {
+   "kind": "ev",
+   "stat": "def",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube la Defensa base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "calcium": {
+   "kind": "ev",
+   "stat": "spa",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube el Ataque Especial base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "zinc": {
+   "kind": "ev",
+   "stat": "spd",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube la Defensa Especial base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "carbos": {
+   "kind": "ev",
+   "stat": "spe",
+   "amount": 10,
+   "price": 5000,
+   "pocket": "medicine",
+   "desc": "Vitamina: sube la Velocidad base del Pokémon (10 puntos de esfuerzo)."
+  },
+  "repel": {
+   "kind": "repel",
+   "steps": 100,
+   "price": 400,
+   "pocket": "items",
+   "desc": "Durante 100 pasos no salen Pokémon salvajes de menos nivel que el primero de tu equipo."
+  },
+  "superrepel": {
+   "kind": "repel",
+   "steps": 200,
+   "price": 700,
+   "pocket": "items",
+   "desc": "Durante 200 pasos no salen Pokémon salvajes de menos nivel que el primero de tu equipo."
+  },
+  "maxrepel": {
+   "kind": "repel",
+   "steps": 250,
+   "price": 900,
+   "pocket": "items",
+   "desc": "Durante 250 pasos no salen Pokémon salvajes de menos nivel que el primero de tu equipo."
+  },
+  "escaperope": {
+   "kind": "escape",
+   "price": 1000,
+   "pocket": "items",
+   "desc": "Sales de una cueva o una ruta y vuelves al último Centro Pokémon. En cooperativo, viajáis los dos."
+  },
+  "abilitycapsule": {
+   "kind": "ability",
+   "price": 20000,
+   "pocket": "items",
+   "desc": "Cambia la habilidad de un Pokémon por la otra habilidad normal de su especie."
+  },
+  "abilitypatch": {
+   "kind": "ability",
+   "all": true,
+   "price": 60000,
+   "pocket": "items",
+   "desc": "Cambia la habilidad de un Pokémon por su habilidad oculta (o la devuelve a la normal)."
+  },
+  "lonelymint": {
+   "kind": "nature",
+   "nature": "Lonely",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "naughtymint": {
+   "kind": "nature",
+   "nature": "Naughty",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "laxmint": {
+   "kind": "nature",
+   "nature": "Lax",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "hastymint": {
+   "kind": "nature",
+   "nature": "Hasty",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "naivemint": {
+   "kind": "nature",
+   "nature": "Naive",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "mildmint": {
+   "kind": "nature",
+   "nature": "Mild",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "rashmint": {
+   "kind": "nature",
+   "nature": "Rash",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "gentlemint": {
+   "kind": "nature",
+   "nature": "Gentle",
+   "price": 5000,
+   "pocket": "items"
+  },
+  "tinymushroom": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 250,
+   "pocket": "items",
+   "desc": "Una seta pequeña y rara. Se vende bien."
+  },
+  "bigmushroom": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 2500,
+   "pocket": "items",
+   "desc": "Una seta grande y rara. Se vende bien."
+  },
+  "balmmushroom": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 6250,
+   "pocket": "items",
+   "desc": "Una seta aromática muy rara. Se vende muy bien."
+  },
+  "pearl": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 1000,
+   "pocket": "items",
+   "desc": "Una perla pequeña. Se vende en las tiendas."
+  },
+  "bigpearl": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 4000,
+   "pocket": "items",
+   "desc": "Una perla grande y brillante. Se vende bien."
+  },
+  "pearlstring": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 15000,
+   "pocket": "items",
+   "desc": "Un collar de perlas enormes. Se vende muy bien."
+  },
+  "stardust": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 1000,
+   "pocket": "items",
+   "desc": "Arena roja muy fina. Se vende en las tiendas."
+  },
+  "starpiece": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 3000,
+   "pocket": "items",
+   "desc": "Un trozo de gema roja. Se vende bien."
+  },
+  "nugget": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 5000,
+   "pocket": "items",
+   "desc": "Una pepita de oro puro. Se vende bien."
+  },
+  "bignugget": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 20000,
+   "pocket": "items",
+   "desc": "Una pepita de oro enorme. Se vende muy bien."
+  },
+  "cometshard": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 15000,
+   "pocket": "items",
+   "desc": "Un fragmento de cometa. Se vende muy bien."
+  },
+  "rarebone": {
+   "kind": "valuable",
+   "price": 0,
+   "sell": 5000,
+   "pocket": "items",
+   "desc": "Un hueso muy raro. Se vende bien."
+  },
+  "xattack": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho el Ataque del Pokémon.",
+   "boosts": {
+    "atk": 2
+   }
+  },
+  "xdefense": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho la Defensa.",
+   "boosts": {
+    "def": 2
+   }
+  },
+  "xspatk": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho el Ataque Especial.",
+   "boosts": {
+    "spa": 2
+   }
+  },
+  "xspdef": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho la Defensa Especial.",
+   "boosts": {
+    "spd": 2
+   }
+  },
+  "xspeed": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho la Velocidad.",
+   "boosts": {
+    "spe": 2
+   }
+  },
+  "xaccuracy": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: sube mucho la Precisión.",
+   "boosts": {
+    "accuracy": 2
+   }
+  },
+  "direhit": {
+   "kind": "battle",
+   "price": 1000,
+   "pocket": "battle",
+   "desc": "En combate: aumenta mucho la probabilidad de golpe crítico."
+  },
+  "guardspec": {
+   "kind": "battle",
+   "price": 1500,
+   "pocket": "battle",
+   "desc": "En combate: durante 5 turnos, los rivales no pueden bajar las características de tu equipo."
+  },
+  "kingsrock": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Poliwhirl y Slowpoke. Equipado, a veces hace retroceder al rival.",
+   "hold": true
+  },
+  "metalcoat": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Onix y Scyther. Equipado, potencia los ataques de tipo Acero.",
+   "hold": true
+  },
+  "razorclaw": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Sneasel. Equipado, aumenta la probabilidad de golpe crítico.",
+   "hold": true
+  },
+  "razorfang": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Gligar. Equipado, a veces hace retroceder al rival.",
+   "hold": true
+  },
+  "dragonscale": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Seadra."
+  },
+  "upgrade": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Porygon."
+  },
+  "dubiousdisc": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Porygon2."
+  },
+  "prismscale": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Feebas."
+  },
+  "deepseatooth": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Clamperl en Huntail."
+  },
+  "deepseascale": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Clamperl en Gorebyss."
+  },
+  "protector": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Rhydon."
+  },
+  "electirizer": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Electabuzz."
+  },
+  "magmarizer": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Magmar."
+  },
+  "reapercloth": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Dusclops."
+  },
+  "ovalstone": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Happiny."
+  },
+  "sachet": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Spritzee."
+  },
+  "whippeddream": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Swirlix."
+  },
+  "sweetapple": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Applin en Appletun."
+  },
+  "tartapple": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Applin en Flapple."
+  },
+  "syrupyapple": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Applin en Dipplin."
+  },
+  "crackedpot": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Sinistea."
+  },
+  "chippedpot": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Sinistea (forma de colección)."
+  },
+  "galaricacuff": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Slowpoke de Galar en Slowbro."
+  },
+  "galaricawreath": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Slowpoke de Galar en Slowking."
+  },
+  "blackaugurite": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Scyther en Kleavor."
+  },
+  "peatblock": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Ursaring en Ursaluna."
+  },
+  "auspiciousarmor": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Charcadet en Armarouge."
+  },
+  "maliciousarmor": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Charcadet en Ceruledge."
+  },
+  "unremarkableteacup": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Poltchageist."
+  },
+  "masterpieceteacup": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Poltchageist (forma de obra maestra)."
+  },
+  "metalalloy": {
+   "kind": "evolution",
+   "price": 3000,
+   "pocket": "items",
+   "desc": "Hace evolucionar a Duraludon."
+  },
+  "leftovers": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Recupera un poco de PS en cada turno."
+  },
+  "blacksludge": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Recupera PS cada turno a los de tipo Veneno; a los demás les quita."
+  },
+  "shellbell": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Recupera PS según el daño que hace."
+  },
+  "bigroot": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Aumenta los PS que recuperan los movimientos que absorben."
+  },
+  "choiceband": {
+   "kind": "held",
+   "price": 15000,
+   "pocket": "held",
+   "desc": "Sube mucho el Ataque, pero solo deja usar el primer movimiento que elige."
+  },
+  "choicespecs": {
+   "kind": "held",
+   "price": 15000,
+   "pocket": "held",
+   "desc": "Sube mucho el Ataque Especial, pero solo deja usar el primer movimiento que elige."
+  },
+  "choicescarf": {
+   "kind": "held",
+   "price": 15000,
+   "pocket": "held",
+   "desc": "Sube mucho la Velocidad, pero solo deja usar el primer movimiento que elige."
+  },
+  "lifeorb": {
+   "kind": "held",
+   "price": 15000,
+   "pocket": "held",
+   "desc": "Ataques mucho más potentes a cambio de perder un poco de PS en cada golpe."
+  },
+  "expertbelt": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Potencia los ataques supereficaces."
+  },
+  "muscleband": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Potencia un poco los ataques físicos."
+  },
+  "wiseglasses": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Potencia un poco los ataques especiales."
+  },
+  "focussash": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Con los PS al máximo, aguanta con 1 PS un golpe que lo debilitaría. Se gasta."
+  },
+  "focusband": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "A veces aguanta con 1 PS un golpe que lo debilitaría."
+  },
+  "assaultvest": {
+   "kind": "held",
+   "price": 12000,
+   "pocket": "held",
+   "desc": "Sube mucho la Defensa Especial, pero solo deja usar ataques."
+  },
+  "eviolite": {
+   "kind": "held",
+   "price": 12000,
+   "pocket": "held",
+   "desc": "Sube mucho las defensas de un Pokémon que todavía puede evolucionar."
+  },
+  "rockyhelmet": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Daña al rival que lo golpea con un ataque de contacto."
+  },
+  "airballoon": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Flota: es inmune a los ataques de tipo Tierra hasta que recibe un golpe."
+  },
+  "weaknesspolicy": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Si recibe un golpe supereficaz, sube mucho su Ataque y su Ataque Especial. Se gasta."
+  },
+  "whiteherb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Anula las bajadas de características una vez. Se gasta."
+  },
+  "mentalherb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Cura la atracción, la mofa y otros bloqueos una vez. Se gasta."
+  },
+  "powerherb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Usa un ataque de dos turnos en uno solo. Se gasta."
+  },
+  "quickclaw": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "A veces ataca antes que nadie."
+  },
+  "scopelens": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Aumenta la probabilidad de golpe crítico."
+  },
+  "widelens": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Aumenta la precisión de sus ataques."
+  },
+  "zoomlens": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Más precisión si ataca después del rival."
+  },
+  "brightpowder": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Hace que los rivales fallen más."
+  },
+  "metronome": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Potencia un ataque cada vez que lo repite seguido."
+  },
+  "lightclay": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga Reflejo y Pantalla Luz."
+  },
+  "heatrock": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga el día soleado que provoca."
+  },
+  "damprock": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga la lluvia que provoca."
+  },
+  "smoothrock": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga la tormenta de arena que provoca."
+  },
+  "icyrock": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga el granizo o la nevada que provoca."
+  },
+  "toxicorb": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Envenena gravemente al portador (útil con algunas habilidades)."
+  },
+  "flameorb": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Quema al portador (útil con algunas habilidades)."
+  },
+  "redcard": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Al recibir un golpe, el rival que lo dio tiene que retirarse. Se gasta."
+  },
+  "ejectbutton": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Al recibir un golpe, vuelve al equipo y sale otro Pokémon. Se gasta."
+  },
+  "heavydutyboots": {
+   "kind": "held",
+   "price": 8000,
+   "pocket": "held",
+   "desc": "Protege de las trampas del terreno, como Trampa Rocas o Púas."
+  },
+  "protectivepads": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Evita los efectos de tocar al rival con ataques de contacto."
+  },
+  "covertcloak": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Protege de los efectos secundarios de los ataques rivales."
+  },
+  "clearamulet": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Impide que los rivales le bajen las características."
+  },
+  "loadeddice": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Los ataques de varios golpes golpean más veces."
+  },
+  "throatspray": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Sube el Ataque Especial tras usar un ataque de sonido. Se gasta."
+  },
+  "blunderpolicy": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Si falla un ataque, sube mucho la Velocidad. Se gasta."
+  },
+  "adrenalineorb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Sube la Velocidad si un rival intenta intimidarlo. Se gasta."
+  },
+  "roomservice": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Baja la Velocidad cuando se activa Espacio Raro. Se gasta."
+  },
+  "terrainextender": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Alarga los campos que provoca."
+  },
+  "utilityumbrella": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "No le afectan ni el sol ni la lluvia."
+  },
+  "mirrorherb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Copia una vez las subidas de características del rival. Se gasta."
+  },
+  "punchingglove": {
+   "kind": "held",
+   "price": 4000,
+   "pocket": "held",
+   "desc": "Potencia los puñetazos y evita el contacto al darlos."
+  },
+  "abilityshield": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Nadie le puede cambiar ni anular la habilidad."
+  },
+  "lightball": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Objeto de Pikachu: dobla su Ataque y su Ataque Especial."
+  },
+  "thickclub": {
+   "kind": "held",
+   "price": 6000,
+   "pocket": "held",
+   "desc": "Objeto de Cubone y Marowak: dobla su Ataque."
+  },
+  "luckyegg": {
+   "kind": "held",
+   "price": 30000,
+   "pocket": "held",
+   "desc": "Fuera de combate: el Pokémon que lo lleva gana un 50 % más de experiencia."
+  },
+  "amuletcoin": {
+   "kind": "held",
+   "price": 30000,
+   "pocket": "held",
+   "desc": "Fuera de combate: si alguien de tu equipo lo lleva, ganas el doble de dinero contra Entrenadores."
+  },
+  "everstone": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Fuera de combate: el Pokémon que la lleva no evoluciona al subir de nivel."
+  },
+  "charcoal": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Fuego."
+  },
+  "mysticwater": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Agua."
+  },
+  "miracleseed": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Planta."
+  },
+  "magnet": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Eléctrico."
+  },
+  "nevermeltice": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Hielo."
+  },
+  "blackbelt": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Lucha."
+  },
+  "poisonbarb": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Veneno."
+  },
+  "softsand": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Tierra."
+  },
+  "sharpbeak": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Volador."
+  },
+  "twistedspoon": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Psíquico."
+  },
+  "silverpowder": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Bicho."
+  },
+  "hardstone": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Roca."
+  },
+  "spelltag": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Fantasma."
+  },
+  "dragonfang": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Dragón."
+  },
+  "blackglasses": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Siniestro."
+  },
+  "silkscarf": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Normal."
+  },
+  "fairyfeather": {
+   "kind": "held",
+   "price": 3000,
+   "pocket": "held",
+   "desc": "Potencia los ataques de tipo Hada."
+  },
+  "oranberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: recupera 10 PS cuando le quedan pocos."
+  },
+  "sitrusberry": {
+   "kind": "held",
+   "price": 400,
+   "pocket": "berries",
+   "desc": "Equipada: recupera un cuarto de sus PS cuando le quedan pocos."
+  },
+  "lumberry": {
+   "kind": "held",
+   "price": 500,
+   "pocket": "berries",
+   "desc": "Equipada: cura cualquier problema de estado y la confusión."
+  },
+  "cheriberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura la parálisis."
+  },
+  "chestoberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura el sueño."
+  },
+  "pechaberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura el envenenamiento."
+  },
+  "rawstberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura las quemaduras."
+  },
+  "aspearberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura la congelación."
+  },
+  "persimberry": {
+   "kind": "held",
+   "price": 100,
+   "pocket": "berries",
+   "desc": "Equipada: cura la confusión."
+  },
+  "leppaberry": {
+   "kind": "held",
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Equipada: recupera 10 PP de un movimiento que se queda sin PP."
+  },
+  "liechiberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube el Ataque cuando le quedan pocos PS."
+  },
+  "ganlonberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube la Defensa cuando le quedan pocos PS."
+  },
+  "salacberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube la Velocidad cuando le quedan pocos PS."
+  },
+  "petayaberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube el Ataque Especial cuando le quedan pocos PS."
+  },
+  "apicotberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube la Defensa Especial cuando le quedan pocos PS."
+  },
+  "lansatberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: más golpes críticos cuando le quedan pocos PS."
+  },
+  "starfberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: sube mucho una característica al azar cuando le quedan pocos PS."
+  },
+  "custapberry": {
+   "kind": "held",
+   "price": 2000,
+   "pocket": "berries",
+   "desc": "Equipada: ataca primero una vez cuando le quedan pocos PS."
+  },
+  "occaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Fuego."
+  },
+  "passhoberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Agua."
+  },
+  "wacanberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Eléctrico."
+  },
+  "rindoberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Planta."
+  },
+  "yacheberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Hielo."
+  },
+  "chopleberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Lucha."
+  },
+  "kebiaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Veneno."
+  },
+  "shucaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Tierra."
+  },
+  "cobaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Volador."
+  },
+  "payapaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Psíquico."
+  },
+  "tangaberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Bicho."
+  },
+  "chartiberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Roca."
+  },
+  "kasibberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Fantasma."
+  },
+  "habanberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Dragón."
+  },
+  "colburberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Siniestro."
+  },
+  "babiriberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Acero."
+  },
+  "roseliberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Hada."
+  },
+  "chilanberry": {
+   "kind": "held",
+   "price": 1000,
+   "pocket": "berries",
+   "desc": "Equipada: reduce a la mitad el daño de un ataque supereficaz de tipo Normal."
+  },
+  "pomegberry": {
+   "kind": "ev",
+   "stat": "hp",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja los PS base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "kelpsyberry": {
+   "kind": "ev",
+   "stat": "atk",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja el Ataque base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "qualotberry": {
+   "kind": "ev",
+   "stat": "def",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja la Defensa base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "hondewberry": {
+   "kind": "ev",
+   "stat": "spa",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja el Ataque Especial base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "grepaberry": {
+   "kind": "ev",
+   "stat": "spd",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja la Defensa Especial base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "tamatoberry": {
+   "kind": "ev",
+   "stat": "spe",
+   "amount": -10,
+   "price": 300,
+   "pocket": "berries",
+   "desc": "Baja la Velocidad base del Pokémon (quita 10 puntos de esfuerzo)."
+  },
+  "tm.swordsdance": {
+   "kind": "tm",
+   "move": "swordsdance",
+   "num": 25,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.nastyplot": {
+   "kind": "tm",
+   "move": "nastyplot",
+   "num": 26,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.calmmind": {
+   "kind": "tm",
+   "move": "calmmind",
+   "num": 27,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.bulkup": {
+   "kind": "tm",
+   "move": "bulkup",
+   "num": 28,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.toxic": {
+   "kind": "tm",
+   "move": "toxic",
+   "num": 29,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.willowisp": {
+   "kind": "tm",
+   "move": "willowisp",
+   "num": 30,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.thunderwave": {
+   "kind": "tm",
+   "move": "thunderwave",
+   "num": 31,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.substitute": {
+   "kind": "tm",
+   "move": "substitute",
+   "num": 32,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.rest": {
+   "kind": "tm",
+   "move": "rest",
+   "num": 33,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.sleeptalk": {
+   "kind": "tm",
+   "move": "sleeptalk",
+   "num": 34,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.lightscreen": {
+   "kind": "tm",
+   "move": "lightscreen",
+   "num": 35,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.reflect": {
+   "kind": "tm",
+   "move": "reflect",
+   "num": 36,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.raindance": {
+   "kind": "tm",
+   "move": "raindance",
+   "num": 37,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.sunnyday": {
+   "kind": "tm",
+   "move": "sunnyday",
+   "num": 38,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.sandstorm": {
+   "kind": "tm",
+   "move": "sandstorm",
+   "num": 39,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.snowscape": {
+   "kind": "tm",
+   "move": "snowscape",
+   "num": 40,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.stealthrock": {
+   "kind": "tm",
+   "move": "stealthrock",
+   "num": 41,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.taunt": {
+   "kind": "tm",
+   "move": "taunt",
+   "num": 42,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.trickroom": {
+   "kind": "tm",
+   "move": "trickroom",
+   "num": 43,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.voltswitch": {
+   "kind": "tm",
+   "move": "voltswitch",
+   "num": 44,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.surf": {
+   "kind": "tm",
+   "move": "surf",
+   "num": 45,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.energyball": {
+   "kind": "tm",
+   "move": "energyball",
+   "num": 46,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.shadowball": {
+   "kind": "tm",
+   "move": "shadowball",
+   "num": 47,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.darkpulse": {
+   "kind": "tm",
+   "move": "darkpulse",
+   "num": 48,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.focusblast": {
+   "kind": "tm",
+   "move": "focusblast",
+   "num": 49,
+   "price": 5000,
+   "pocket": "tms"
+  },
+  "tm.flashcannon": {
+   "kind": "tm",
+   "move": "flashcannon",
+   "num": 50,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.dragonpulse": {
+   "kind": "tm",
+   "move": "dragonpulse",
+   "num": 51,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.xscissor": {
+   "kind": "tm",
+   "move": "xscissor",
+   "num": 52,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.poisonjab": {
+   "kind": "tm",
+   "move": "poisonjab",
+   "num": 53,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.ironhead": {
+   "kind": "tm",
+   "move": "ironhead",
+   "num": 54,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.stoneedge": {
+   "kind": "tm",
+   "move": "stoneedge",
+   "num": 55,
+   "price": 5000,
+   "pocket": "tms"
+  },
+  "tm.playrough": {
+   "kind": "tm",
+   "move": "playrough",
+   "num": 56,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.hurricane": {
+   "kind": "tm",
+   "move": "hurricane",
+   "num": 57,
+   "price": 5000,
+   "pocket": "tms"
+  },
+  "tm.bodyslam": {
+   "kind": "tm",
+   "move": "bodyslam",
+   "num": 58,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.gigaimpact": {
+   "kind": "tm",
+   "move": "gigaimpact",
+   "num": 59,
+   "price": 5000,
+   "pocket": "tms"
+  },
+  "tm.hyperbeam": {
+   "kind": "tm",
+   "move": "hyperbeam",
+   "num": 60,
+   "price": 5000,
+   "pocket": "tms"
   }
  },
- "shop": [
-  "pokeball",
-  "greatball",
-  "potion",
-  "superpotion",
-  "antidote",
-  "paralyzeheal",
-  "awakening",
-  "burnheal",
-  "fullheal",
-  "revive",
-  "ether",
-  "firestone",
-  "waterstone",
-  "thunderstone",
-  "leafstone",
-  "moonstone",
-  "linkingcord",
-  "adamantmint",
-  "modestmint",
-  "jollymint",
-  "timidmint",
-  "ultraball",
-  "hyperpotion",
-  "fullrestore",
-  "elixir",
-  "maxrevive"
- ],
  "startingBag": {
   "pokeball": 10,
   "potion": 5,
   "antidote": 2
  },
- "startingMoney": 3000
+ "startingMoney": 3000,
+ "shops": {
+  "centro": {
+   "name": "Tienda del Centro Pokémon",
+   "tiers": [
+    [
+     0,
+     [
+      "pokeball",
+      "potion",
+      "antidote",
+      "paralyzeheal",
+      "awakening",
+      "burnheal",
+      "iceheal",
+      "repel",
+      "escaperope"
+     ]
+    ],
+    [
+     1,
+     [
+      "greatball",
+      "superpotion"
+     ]
+    ],
+    [
+     2,
+     [
+      "superrepel",
+      "revive"
+     ]
+    ],
+    [
+     3,
+     [
+      "hyperpotion",
+      "fullheal",
+      "ether"
+     ]
+    ],
+    [
+     4,
+     [
+      "ultraball",
+      "maxrepel"
+     ]
+    ],
+    [
+     6,
+     [
+      "maxpotion",
+      "elixir"
+     ]
+    ],
+    [
+     8,
+     [
+      "fullrestore",
+      "maxether"
+     ]
+    ],
+    [
+     10,
+     [
+      "maxrevive",
+      "maxelixir"
+     ]
+    ]
+   ]
+  },
+  "balls": {
+   "name": "Bazar de Tomás · Poké Balls",
+   "tiers": [
+    [
+     1,
+     [
+      "netball",
+      "nestball",
+      "healball"
+     ]
+    ],
+    [
+     3,
+     [
+      "quickball",
+      "repeatball",
+      "timerball"
+     ]
+    ],
+    [
+     6,
+     [
+      "duskball",
+      "fastball",
+      "levelball"
+     ]
+    ],
+    [
+     9,
+     [
+      "moonball",
+      "heavyball",
+      "loveball"
+     ]
+    ]
+   ]
+  },
+  "herbolario": {
+   "name": "Herbolario Brillo · Bayas y hierbas",
+   "tiers": [
+    [
+     2,
+     [
+      "energypowder",
+      "healpowder",
+      "oranberry",
+      "cheriberry",
+      "chestoberry",
+      "pechaberry",
+      "rawstberry",
+      "aspearberry",
+      "persimberry"
+     ]
+    ],
+    [
+     4,
+     [
+      "energyroot",
+      "revivalherb",
+      "sitrusberry",
+      "lumberry",
+      "leppaberry",
+      "freshwater",
+      "sodapop",
+      "lemonade",
+      "moomoomilk"
+     ]
+    ],
+    [
+     7,
+     [
+      "occaberry",
+      "passhoberry",
+      "wacanberry",
+      "rindoberry",
+      "yacheberry",
+      "chopleberry",
+      "kebiaberry",
+      "shucaberry",
+      "cobaberry",
+      "payapaberry",
+      "tangaberry",
+      "chartiberry",
+      "kasibberry",
+      "habanberry",
+      "colburberry",
+      "babiriberry",
+      "roseliberry",
+      "chilanberry"
+     ]
+    ],
+    [
+     10,
+     [
+      "liechiberry",
+      "ganlonberry",
+      "salacberry",
+      "petayaberry",
+      "apicotberry",
+      "lansatberry",
+      "starfberry",
+      "custapberry"
+     ]
+    ]
+   ]
+  },
+  "mt": {
+   "name": "Papelería Folio · Máquinas Técnicas",
+   "tiers": [
+    [
+     3,
+     [
+      "tm.protect",
+      "tm.workup",
+      "tm.thief",
+      "tm.facade",
+      "tm.toxic",
+      "tm.thunderwave",
+      "tm.rest",
+      "tm.sleeptalk",
+      "tm.substitute"
+     ]
+    ],
+    [
+     5,
+     [
+      "tm.lightscreen",
+      "tm.reflect",
+      "tm.raindance",
+      "tm.sunnyday",
+      "tm.sandstorm",
+      "tm.snowscape",
+      "tm.willowisp",
+      "tm.taunt",
+      "tm.bulkup",
+      "tm.calmmind"
+     ]
+    ],
+    [
+     8,
+     [
+      "tm.swordsdance",
+      "tm.nastyplot",
+      "tm.voltswitch",
+      "tm.surf",
+      "tm.energyball",
+      "tm.shadowball",
+      "tm.darkpulse",
+      "tm.flashcannon",
+      "tm.dragonpulse",
+      "tm.xscissor",
+      "tm.poisonjab",
+      "tm.ironhead",
+      "tm.playrough",
+      "tm.bodyslam",
+      "tm.stealthrock",
+      "tm.trickroom"
+     ]
+    ],
+    [
+     11,
+     [
+      "tm.stoneedge",
+      "tm.hurricane",
+      "tm.focusblast",
+      "tm.gigaimpact",
+      "tm.hyperbeam",
+      "tm.flamethrower",
+      "tm.thunderbolt",
+      "tm.icebeam",
+      "tm.psychic",
+      "tm.earthquake"
+     ]
+    ]
+   ]
+  },
+  "puerto": {
+   "name": "Mercado del Puerto · Objetos de evolución",
+   "tiers": [
+    [
+     4,
+     [
+      "firestone",
+      "waterstone",
+      "thunderstone",
+      "leafstone",
+      "moonstone",
+      "everstone"
+     ]
+    ],
+    [
+     6,
+     [
+      "sunstone",
+      "shinystone",
+      "duskstone",
+      "dawnstone",
+      "icestone",
+      "kingsrock",
+      "metalcoat",
+      "dragonscale",
+      "upgrade",
+      "prismscale",
+      "deepseatooth",
+      "deepseascale"
+     ]
+    ],
+    [
+     9,
+     [
+      "linkingcord",
+      "protector",
+      "electirizer",
+      "magmarizer",
+      "dubiousdisc",
+      "reapercloth",
+      "razorclaw",
+      "razorfang",
+      "ovalstone",
+      "sachet",
+      "whippeddream"
+     ]
+    ],
+    [
+     12,
+     [
+      "sweetapple",
+      "tartapple",
+      "syrupyapple",
+      "crackedpot",
+      "chippedpot",
+      "galaricacuff",
+      "galaricawreath",
+      "blackaugurite",
+      "peatblock",
+      "auspiciousarmor",
+      "maliciousarmor",
+      "unremarkableteacup",
+      "masterpieceteacup",
+      "metalalloy"
+     ]
+    ]
+   ]
+  },
+  "boutique": {
+   "name": "Boutique Calcomanía · Mentas y chapas",
+   "tiers": [
+    [
+     5,
+     [
+      "adamantmint",
+      "modestmint",
+      "jollymint",
+      "timidmint",
+      "boldmint",
+      "calmmint",
+      "impishmint",
+      "carefulmint"
+     ]
+    ],
+    [
+     8,
+     [
+      "bravemint",
+      "quietmint",
+      "relaxedmint",
+      "sassymint",
+      "seriousmint",
+      "lonelymint",
+      "naughtymint",
+      "laxmint",
+      "hastymint",
+      "naivemint",
+      "mildmint",
+      "rashmint",
+      "gentlemint"
+     ]
+    ],
+    [
+     11,
+     [
+      "bottlecap",
+      "abilitycapsule"
+     ]
+    ],
+    [
+     13,
+     [
+      "goldbottlecap",
+      "abilitypatch"
+     ]
+    ]
+   ]
+  },
+  "voltio": {
+   "name": "Electrónica Voltio · Objetos para equipar",
+   "tiers": [
+    [
+     7,
+     [
+      "quickclaw",
+      "scopelens",
+      "widelens",
+      "zoomlens",
+      "brightpowder",
+      "shellbell",
+      "bigroot",
+      "whiteherb",
+      "mentalherb",
+      "powerherb",
+      "airballoon",
+      "metronome",
+      "charcoal",
+      "mysticwater",
+      "miracleseed",
+      "magnet",
+      "nevermeltice",
+      "blackbelt",
+      "poisonbarb",
+      "softsand",
+      "sharpbeak",
+      "twistedspoon",
+      "silverpowder",
+      "hardstone",
+      "spelltag",
+      "dragonfang",
+      "blackglasses",
+      "silkscarf",
+      "fairyfeather",
+      "lightball",
+      "thickclub"
+     ]
+    ],
+    [
+     9,
+     [
+      "leftovers",
+      "blacksludge",
+      "lifeorb",
+      "expertbelt",
+      "muscleband",
+      "wiseglasses",
+      "focussash",
+      "focusband",
+      "rockyhelmet",
+      "lightclay",
+      "heatrock",
+      "damprock",
+      "smoothrock",
+      "icyrock",
+      "toxicorb",
+      "flameorb",
+      "redcard",
+      "ejectbutton"
+     ]
+    ],
+    [
+     12,
+     [
+      "choiceband",
+      "choicespecs",
+      "choicescarf",
+      "assaultvest",
+      "eviolite",
+      "weaknesspolicy",
+      "heavydutyboots",
+      "protectivepads",
+      "covertcloak",
+      "clearamulet",
+      "loadeddice",
+      "throatspray",
+      "blunderpolicy",
+      "adrenalineorb",
+      "roomservice",
+      "terrainextender",
+      "utilityumbrella",
+      "mirrorherb",
+      "punchingglove",
+      "abilityshield"
+     ]
+    ]
+   ]
+  },
+  "torneo": {
+   "name": "Tienda del Torneo · Entrenamiento",
+   "tiers": [
+    [
+     9,
+     [
+      "xattack",
+      "xdefense",
+      "xspatk",
+      "xspdef",
+      "xspeed",
+      "xaccuracy",
+      "direhit",
+      "guardspec"
+     ]
+    ],
+    [
+     10,
+     [
+      "hpup",
+      "protein",
+      "iron",
+      "calcium",
+      "zinc",
+      "carbos"
+     ]
+    ],
+    [
+     11,
+     [
+      "pomegberry",
+      "kelpsyberry",
+      "qualotberry",
+      "hondewberry",
+      "grepaberry",
+      "tamatoberry"
+     ]
+    ],
+    [
+     13,
+     [
+      "luckyegg",
+      "amuletcoin"
+     ]
+    ]
+   ]
+  }
+ }
 }

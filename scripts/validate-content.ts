@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import {
-  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, REGION, SHOP, STARTERS, STARTING_BAG, ES, canEnter, canReach, condOk, isSolid,
+  DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, REGION, SHOPS, STARTERS, STARTING_BAG, ES, canEnter, canReach, condOk, isSolid,
   medalFlag, tileAt, warpAt, type Flags, type MapEvent,
 } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
@@ -123,7 +123,25 @@ for (const [id, def] of Object.entries(ITEMS)) {
   if (!NAMES.items[id]) err(`items.json: falta el nombre en español de "${id}"`);
   if (def.kind === 'evolution' && id !== 'linkingcord' && !Dex.items.get(id).exists) err(`items.json: "${id}" no existe en el motor`);
 }
-for (const id of [...SHOP, ...Object.keys(STARTING_BAG)]) if (!ITEMS[id]) err(`items.json: "${id}" (tienda o Mochila inicial) no existe`);
+for (const id of Object.keys(STARTING_BAG)) if (!ITEMS[id]) err(`items.json: "${id}" (Mochila inicial) no existe`);
+// Tiendas: cada objeto existe, se puede pagar y no se repite; las medallas de cada tanda van subiendo.
+const shopsOnMaps = new Set(Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e) => e.type === 'shop').map((e) => (e as { shop?: string }).shop ?? 'centro')));
+for (const [shop, def] of Object.entries(SHOPS)) {
+  const seen = new Set<string>();
+  def.tiers.forEach(([medal, list], i) => {
+    if (i > 0 && medal <= def.tiers[i - 1][0]) err(`items.json: la tienda "${shop}" tiene las tandas desordenadas`);
+    for (const id of list) {
+      if (!ITEMS[id]) err(`items.json: la tienda "${shop}" vende "${id}", que no existe`);
+      else if (!(ITEMS[id].price > 0)) err(`items.json: la tienda "${shop}" vende "${id}" sin precio`);
+      if (seen.has(id)) err(`items.json: la tienda "${shop}" vende "${id}" dos veces`);
+      seen.add(id);
+    }
+  });
+  if (!shopsOnMaps.has(shop)) err(`items.json: la tienda "${shop}" no está en ningún mapa`);
+}
+for (const m of Object.values(MAPS)) for (const e of m.events ?? []) {
+  if (e.type === 'shop' && !SHOPS[(e as { shop?: string }).shop ?? 'centro']) err(`${m.id}: la tienda "${(e as { shop?: string }).shop}" no existe`);
+}
 if (PROGRESSION.levelCaps.some((c, i, a) => i > 0 && c < a[i - 1])) err('progression.json: los topes de nivel deben ir subiendo');
 for (const t of Object.values(ENCOUNTERS)) {
   if (t.levels[0] > t.levels[1] || t.levels[0] < 1 || t.levels[1] > 100) err(`${t.id}: rango de niveles no válido`);

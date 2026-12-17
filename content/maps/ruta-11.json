@@ -307,6 +307,32 @@
    },
    "x": 12,
    "y": 47
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Arqueólogo",
+   "if": {
+    "flag": "medal.10",
+    "not": "story.calco"
+   },
+   "text": "Al otro lado de esta pared están las ruinas de las Cartas Origen. Y nadie entra sin saber qué busca.\nTengo un grabado que nadie sabe leer... pero dicen que tu abuela Remedios entiende la escritura antigua.\nEl Paso Arcilla, al oeste del pueblo, ya está abierto: lleva directo a Pueblo Barajas. Vuelve cuando ella lo haya leído.",
+   "x": 11,
+   "y": 47
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Ayudante",
+   "if": {
+    "flag": "medal.10",
+    "not": "story.calco"
+   },
+   "text": "El profesor no deja pasar a nadie hasta que alguien traduzca el grabado. ¡Ve a ver a tu abuela!",
+   "x": 12,
+   "y": 47
   }
  ],
  "rows": [

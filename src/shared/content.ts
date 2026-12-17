@@ -28,15 +28,15 @@ export interface Prize { item: string; qty: number; nuzlocke?: boolean }
 export type MapEvent = Base & (
   | { type: 'sign'; text: string }
   | { type: 'npc'; dir: Dir; sprite: string; name: string; text: string }
-  /** Enfermera, dependiente o PC. Si tiene sprite, se dibuja a la persona en esa casilla. */
-  | { type: 'heal' | 'shop' | 'pc'; text: string; sprite?: string; dir?: Dir }
+  /** Enfermera, dependiente o PC. Si tiene sprite, se dibuja a la persona en esa casilla. `shop`: qué tienda es (si no, la del Centro). */
+  | { type: 'heal' | 'shop' | 'pc'; text: string; sprite?: string; dir?: Dir; shop?: string; name?: string }
   /** Persona que regala un objeto o una MT una vez a cada jugador; después dice `after`. */
   | { type: 'gift'; id: string; dir: Dir; sprite: string; name: string; text: string; item: string; qty: number; after: string }
   /** Objeto en el suelo. `hidden`: escondido (no se ve; brilla de vez en cuando y se coge mirando hacia él). */
   | { type: 'item'; id: string; item: string; qty: number; hidden?: boolean }
   /** Don Prodigio: cambia un Pokémon del equipo por la especie que se elija, al mismo nivel (una vez por jugador). */
   | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
-  /** La Profesora: da el primer Pokémon (antes se elige si la partida es Nuzlocke). `after`: lo que dice luego. */
+  /** La Profesora: da el primer Pokémon (en Nuzlocke, uno al azar). `after`: lo que dice luego. */
   | { type: 'starter'; dir: Dir; sprite: string; name: string; text: string; after: string }
   /** Pokémon legendario quieto en el mapa: se lucha contra él al hablarle y desaparece al capturarlo. */
   | { type: 'legend'; id: string; species: string; level: number; text: string }
@@ -86,16 +86,45 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   'house-small': { w: 5, h: 6, offsetX: -3 },
   'obj-center': { w: 7, h: 9, offsetX: 0 },
   'obj-gym': { w: 7, h: 9, offsetX: 0 },
+  // Desde la v0.8: edificios variados (scripts/assets/extract_buildings.py), con su sombra a la derecha y abajo.
+  'bld-center': { w: 7, h: 5, offsetX: 0 },
+  'bld-gym-a': { w: 9, h: 9, offsetX: 0 },
+  'bld-gym-b': { w: 9, h: 10, offsetX: 0 },
+  'bld-house-blue': { w: 5, h: 7, offsetX: 0 },
+  'bld-house-orange': { w: 8, h: 8, offsetX: 0 },
+  'bld-apartment': { w: 5, h: 9, offsetX: 0 },
+  'bld-house-teal': { w: 6, h: 5, offsetX: 0 },
+  'bld-house-dark': { w: 5, h: 8, offsetX: 0 },
+  'bld-house-dark2': { w: 5, h: 8, offsetX: 0 },
+  'bld-shop-flower': { w: 5, h: 7, offsetX: 0 },
+  'bld-shop-cafe': { w: 5, h: 9, offsetX: 0 },
 };
 
 export interface EncounterSlot { species: string; weight: number; moves?: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
-export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare';
+export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare'
+  | 'ev' | 'ability' | 'repel' | 'escape' | 'battle' | 'held' | 'valuable';
+export type Pocket = 'items' | 'medicine' | 'balls' | 'berries' | 'held' | 'battle' | 'tms' | 'key';
+export type BallKind = 'net' | 'nest' | 'repeat' | 'timer' | 'quick' | 'dusk' | 'heal' | 'fast' | 'level' | 'moon' | 'heavy' | 'love' | 'master';
 export interface ItemDef {
-  kind: ItemKind; price: number; pocket: 'balls' | 'medicine' | 'items' | 'tms' | 'key';
+  kind: ItemKind; price: number; pocket: Pocket;
   mult?: number; hp?: number; cure?: boolean; list?: string[]; fraction?: number; pp?: number; all?: boolean; nature?: string;
+  /** Poké Balls especiales: cuándo funcionan mejor. */
+  ball?: BallKind;
+  /** Vitaminas y bayas: característica y puntos de esfuerzo que suman (o restan). */
+  stat?: 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'; amount?: number;
+  /** Repelentes: pasos que dura. */
+  steps?: number;
+  /** Objetos de combate: subidas de características. */
+  boosts?: Record<string, number>;
+  /** Lo que pagan en la tienda (si no, la mitad del precio). */
+  sell?: number;
+  /** También se puede equipar (algunos objetos de evolución). */
+  hold?: boolean;
+  /** Descripción para la Mochila y la tienda. */
+  desc?: string;
   /** MT: movimiento que enseña y su número. */
   move?: string; num?: number;
   /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
@@ -118,7 +147,24 @@ export function areaOf(mapId: string): string {
 }
 export const STARTERS = starters as { level: number; starters: StarterDef[]; soloPartner: { species: string; moves: string[] } };
 export const ITEMS = items.items as Record<string, ItemDef>;
-export const SHOP = items.shop as string[];
+export interface ShopDef { name: string; tiers: [number, string[]][] }
+/** Tiendas: el Centro y las tiendas especiales de algunas ciudades. Lo que venden se desbloquea con las medallas. */
+export const SHOPS = items.shops as unknown as Record<string, ShopDef>;
+/** Lo que vende una tienda con estas medallas, y con cuántas medallas habrá más. */
+export function shopStock(shop: string, medals: number): { items: string[]; next: number | null } {
+  const def = SHOPS[shop] ?? SHOPS.centro;
+  const items = def.tiers.filter(([m]) => m <= medals).flatMap(([, list]) => list);
+  const next = def.tiers.find(([m]) => m > medals)?.[0] ?? null;
+  return { items, next };
+}
+/** ¿Se puede equipar? (objetos para equipar, bayas y algunos de evolución). */
+export const holdable = (id: string) => ITEMS[id]?.kind === 'held' || !!ITEMS[id]?.hold;
+/** Lo que pagan por un objeto en la tienda (0 = no se vende). */
+export function sellPrice(id: string): number {
+  const d = ITEMS[id];
+  if (!d || d.infinite || d.pocket === 'key' || d.kind === 'tm') return 0;
+  return d.sell ?? Math.floor(d.price / 2);
+}
 export const STARTING_BAG = items.startingBag as Record<string, number>;
 /** Objetos infinitos: se ponen en la Mochila de todos (partidas nuevas y antiguas). */
 export function ensureInfinite(bag: Record<string, number>) {

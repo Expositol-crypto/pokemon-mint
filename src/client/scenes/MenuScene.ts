@@ -4,8 +4,8 @@
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
 import {
-  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, STARTERS, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
-  type ItemDef,
+  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOPS, STARTERS, abilityName, areaOf, canTradeFor, holdable, itemName, levelCap, moveName, natureName, sellPrice,
+  shopStock, speciesName, typeName, whereFound, type ItemDef,
 } from '../../shared/content';
 import { nuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
@@ -22,6 +22,7 @@ interface Screen { root: Phaser.GameObjects.Container; update(time: number): voi
 
 const POCKETS: { id: ItemDef['pocket']; name: string }[] = [
   { id: 'items', name: 'Objetos' }, { id: 'medicine', name: 'Medicinas' }, { id: 'balls', name: 'Poké Balls' },
+  { id: 'berries', name: 'Bayas' }, { id: 'held', name: 'Equipables' }, { id: 'battle', name: 'De combate' },
   { id: 'tms', name: 'MT y MO' }, { id: 'key', name: 'Objetos clave' },
 ];
 const STATUS_ES: Record<string, string> = { psn: 'ENV', tox: 'ENV', par: 'PAR', slp: 'DOR', brn: 'QUE', frz: 'CON' };
@@ -33,6 +34,7 @@ const money = (n: number) => `${n.toLocaleString('es-ES')} ₽`;
 export function describeItem(id: string): string {
   const d = ITEMS[id];
   if (!d) return '';
+  if (d.desc && d.kind !== 'tm' && d.kind !== 'expshare') return d.desc;
   switch (d.kind) {
     case 'ball': return d.mult === 1 ? 'Sirve para atrapar Pokémon salvajes.' : `Poké Ball con más índice de éxito (×${d.mult}).`;
     case 'heal': return d.hp ? `Restaura ${d.hp} PS a un Pokémon.` : 'Restaura todos los PS y cura los problemas de estado.';
@@ -50,6 +52,10 @@ export function describeItem(id: string): string {
       const info = mv ? ` ${typeName(mv.type)} · ${mv.cat === 'Status' ? 'Estado' : `Potencia ${mv.power || '—'}`}.` : '';
       return `Enseña ${moveName(d.move!)} a un Pokémon.${info} No se gasta.`;
     }
+    case 'held': return 'Un objeto para que lo lleve un Pokémon.';
+    case 'battle': return 'Se usa en combate.';
+    case 'valuable': return 'No sirve para nada, pero en las tiendas lo compran bien.';
+    default: return '';
   }
 }
 
@@ -61,7 +67,7 @@ export class MenuScene extends Phaser.Scene {
 
   constructor() { super('menu'); }
 
-  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter' | 'nick'; at?: { x: number; y: number }; uid?: string }) {
+  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter' | 'nick'; at?: { x: number; y: number }; uid?: string; shop?: string }) {
     uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
@@ -70,7 +76,7 @@ export class MenuScene extends Phaser.Scene {
     void loadDex();
     this.off = session.net.on((m) => this.onMsg(m));
     this.events.once('shutdown', () => { this.off?.(); this.dialog.close(); });
-    if (data?.screen === 'shop') this.push(this.shopScreen(), true);
+    if (data?.screen === 'shop') this.push(this.shopMenuScreen(data.shop ?? 'centro'), true);
     else if (data?.screen === 'pc') this.push(this.boxScreen(), true);
     else if (data?.screen === 'trade' && data.at) this.startTrade(data.at);
     else if (data?.screen === 'starter' && data.at) this.startStarter(data.at);
@@ -254,6 +260,12 @@ export class MenuScene extends Phaser.Scene {
         panels.add(label(this, x + 74, y + 8, monName(m), 22, C.light));
         panels.add(label(this, x + 236, y + 8, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
         panels.add(label(this, x + 20, y + 60, `Nv.${m.level}`, 20, m.capped ? '#ffd860' : C.light));
+        if (m.item) {
+          // Lleva un objeto: un cuadradito dorado junto al icono, como en los juegos.
+          const g = this.add.graphics();
+          g.fillStyle(0xffd860, 1).fillRect(x + 56, y + 52, 10, 10).lineStyle(2, 0x584010, 1).strokeRect(x + 56, y + 52, 10, 10);
+          panels.add(g);
+        }
         if (pickFor?.tm) {
           const ok = m.tmOk?.includes(pickFor.tm), known = m.moves.some((mv) => mv.id === ITEMS[pickFor.tm!]?.move);
           panels.add(label(this, x + 236, y + 52, known ? 'YA LA SABE' : ok ? 'APTO' : 'NO APTO', 22, ok ? C.light : '#ffb0b0').setOrigin(1, 0));
@@ -286,6 +298,7 @@ export class MenuScene extends Phaser.Scene {
       this.push(this.choiceScreen(`¿Qué hacer con ${monName(m)}?`, [
         ['Datos', () => this.push(this.summaryScreen(index))],
         ['Recordar mov.', () => this.push(this.relearnScreen(m.uid))],
+        ['Objeto', () => this.heldMenu(m)],
         ['Mote', () => void this.askNickname(m)],
         ['Mover', () => { swapFrom = index; draw(); }],
         ['A la Caja', () => session.net.send({ t: 'box', uid: m.uid })],
@@ -356,12 +369,14 @@ export class MenuScene extends Phaser.Scene {
         body.add(label(this, x, 16, 'INFORMACIÓN', 20, C.accent));
         const where = m.zone ? MAPS[m.zone]?.name ?? m.zone : 'Pueblo Barajas (inicial)';
         const rows: [string, string][] = [
-          ['Naturaleza', natureName(m.nature)], ['Habilidad', abilityName(m.ability)], ['Capturado en', where],
+          ['Naturaleza', natureName(m.nature)], ['Habilidad', abilityName(m.ability)], ['Objeto', m.item ? itemName(m.item) : 'Ninguno'], ['Capturado en', where],
           ['Exp. siguiente', m.capped ? 'en pausa (tope)' : m.expNext ? String(m.expNext - m.exp) : '—'],
         ];
         rows.forEach(([k, v], j) => {
-          body.add(label(this, x, 44 + j * 26, k, 18, C.dim));
-          body.add(label(this, W - 20, 44 + j * 26, v, 18).setOrigin(1, 0));
+          body.add(label(this, x, 40 + j * 21, k, 18, C.dim));
+          const t = label(this, W - 20, 40 + j * 21, v, 18).setOrigin(1, 0);
+          for (let size = 18; t.width > W - 20 - x - 104 && size > 12; size--) t.setFontSize(size);
+          body.add(t);
         });
         body.add(bar(this, x, 150, W - 20 - x, m.expNext ? (m.exp - m.expLevel) / (m.expNext - m.expLevel) : 1, 'exp'));
         body.add(label(this, x, 166, 'CARACTERÍSTICAS', 20, C.accent));
@@ -580,7 +595,7 @@ export class MenuScene extends Phaser.Scene {
       // Puntos de bolsillo.
       POCKETS.forEach((_, i) => {
         const g = this.add.graphics();
-        g.fillStyle(i === pocket ? 0xffffff : 0x5a7ca8, 1); g.fillCircle(48 + i * 24, 88, 7);
+        g.fillStyle(i === pocket ? 0xffffff : 0x5a7ca8, 1); g.fillCircle(24 + i * 21, 88, 7);
         left.add(g);
       });
       left.add(windowBox(this, 4, 108, 188, 172));
@@ -612,6 +627,16 @@ export class MenuScene extends Phaser.Scene {
   private useFromBag(id: string) {
     const def = ITEMS[id];
     if (def.kind === 'ball') return this.say(['Las Poké Balls se usan en combate contra Pokémon salvajes.']);
+    if (def.kind === 'battle') return this.say(['Este objeto solo se puede usar en combate.']);
+    if (def.kind === 'valuable') return this.say([`${itemName(id)} no sirve para nada... pero en las tiendas te lo compran bien.`]);
+    if (def.kind === 'repel' || def.kind === 'escape') return session.net.send({ t: 'useItem', item: id, uid: '' });
+    const give = () => this.push(this.partyScreen({ title: `¿A quién le das ${itemName(id)}?`, onPick: (m) => session.net.send({ t: 'hold', uid: m.uid, item: id }) }));
+    if (def.kind === 'held') return give();
+    if (def.hold) {
+      return this.push(this.choiceScreen(`¿Qué quieres hacer con ${itemName(id)}?`, [
+        ['Usar', () => this.useOn(id)], ['Equipar', give],
+      ]));
+    }
     if (def.kind === 'expshare') {
       const on = !session.me.expShare;
       session.net.send({ t: 'setting', expShare: on });
@@ -636,6 +661,12 @@ export class MenuScene extends Phaser.Scene {
         },
       }));
     }
+    this.useOn(id);
+  }
+
+  /** Elegir en qué Pokémon usar un objeto (y, si hace falta, qué movimiento, característica o cuántos). */
+  private useOn(id: string) {
+    const def = ITEMS[id];
     this.push(this.partyScreen({
       title: `¿Usar ${itemName(id)} en qué Pokémon?`,
       onPick: (m) => {
@@ -682,8 +713,51 @@ export class MenuScene extends Phaser.Scene {
     };
   }
 
-  // ------------------------------------------------------------------ Tienda
-  private shopScreen(): Screen {
+  /** "Objeto" en el menú de un Pokémon: equipar, cambiar o guardar lo que lleva. */
+  private heldMenu(m: PokemonView) {
+    const pick = () => this.push(this.holdPickScreen(m));
+    if (!m.item) return pick();
+    this.push(this.choiceScreen(`${monName(m)} lleva ${itemName(m.item)}.`, [
+      ['Cambiar', pick], ['Guardar', () => session.net.send({ t: 'hold', uid: m.uid, item: null })],
+    ]));
+  }
+
+  /** Objetos de la Mochila que se pueden equipar. */
+  private holdPickScreen(m: PokemonView): Screen {
+    const root = this.page(`¿Qué le das a ${monName(m)}?`);
+    root.add(windowBox(this, 4, 44, W - 8, 236));
+    root.add(windowBox(this, 4, 284, W - 8, 96));
+    const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
+    root.add(desc);
+    const ids = () => Object.keys(session.me.bag).filter((id) => holdable(id) && session.me.bag[id] > 0).sort((a, b) => itemName(a).localeCompare(itemName(b), 'es'));
+    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: `×${session.me.bag[id]}` })), { label: 'Volver' }];
+    const describe = (i: number) => desc.setText(ids()[i] ? describeItem(ids()[i]) : ids().length ? 'Volver sin equipar nada.' : 'No tienes objetos para equipar. Los venden en algunas tiendas y se encuentran por las rutas.');
+    const list = new ListMenu(this, { x: 22, y: 58, w: W - 48, rows: 7, rowH: 31, size: 22 }, items(), {
+      move: describe, back: () => this.pop(),
+      pick: (i) => { const id = ids()[i]; this.pop(); if (id) session.net.send({ t: 'hold', uid: m.uid, item: id }); },
+    });
+    root.add(list.container);
+    describe(0);
+    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); describe(list.index); } };
+  }
+
+  // ------------------------------------------------------------------ Tiendas
+  /** Mostrador: Comprar, Vender o Salir (como en los juegos). */
+  private shopMenuScreen(shop: string): Screen {
+    const root = this.add.container(0, 0);
+    const name = SHOPS[shop]?.name ?? 'Tienda';
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 88, `${name}. ¿Qué deseas?`, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
+    root.add(windowBox(this, W - 200, H - 222, 196, 118));
+    const list = new ListMenu(this, { x: W - 186, y: H - 208, w: 168, rows: 3, rowH: 30, size: 22 }, [{ label: 'Comprar' }, { label: 'Vender' }, { label: 'Salir' }], {
+      pick: (i) => (i === 0 ? this.push(this.shopScreen(shop)) : i === 1 ? this.push(this.sellScreen()) : this.pop()),
+      back: () => this.pop(),
+    });
+    root.add(list.container);
+    return { root, update: (t) => list.update(this.controls, t) };
+  }
+
+  private shopScreen(shop = 'centro'): Screen {
     const root = this.add.container(0, 0);
     root.add(screenBg(this));
     root.add(windowBox(this, 4, 4, 188, 76));
@@ -697,23 +771,65 @@ export class MenuScene extends Phaser.Scene {
     root.add(own);
     const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
     root.add(desc);
+    // Lo que se vende depende de las medallas: al conseguir más, la tienda trae género nuevo.
+    const { items: stock, next } = shopStock(shop, session.world.medals);
     const describe = (i: number) => {
-      const id = SHOP[i];
+      const id = stock[i];
       cash.setText(money(session.me.money));
-      desc.setText(id ? describeItem(id) : 'Gracias, ¡vuelve pronto!');
+      desc.setText(id ? describeItem(id) : next !== null && i === stock.length ? `Con ${next} ${next === 1 ? 'medalla' : 'medallas'} traeremos género nuevo.` : 'Gracias, ¡vuelve pronto!');
       own.setText(id ? `En la Mochila:\n\n${session.me.bag[id] ?? 0}` : '');
     };
-    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 },
-      [...SHOP.map((id) => ({ label: itemName(id), right: money(ITEMS[id].price) })), { label: 'Salir' }], {
-        move: describe, back: () => this.pop(),
-        pick: (i) => (SHOP[i] ? this.push(this.quantityScreen(SHOP[i])) : this.pop()),
-      });
+    const rows: ListItem[] = stock.map((id) => ({ label: itemName(id), right: money(ITEMS[id].price), disabled: ITEMS[id].price > session.me.money }));
+    if (next !== null) rows.push({ label: `Más con ${next} medallas`, color: C.dim, disabled: true });
+    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 }, [...rows, { label: 'Salir' }], {
+      move: describe, back: () => this.pop(),
+      pick: (i) => (stock[i] ? this.push(this.quantityScreen(stock[i], shop)) : i === rows.length ? this.pop() : undefined),
+    });
     root.add(list.container);
     describe(0);
     return { root, update: (t) => list.update(this.controls, t), refresh: () => describe(list.index) };
   }
 
-  private quantityScreen(id: string): Screen {
+  /** Vender: los objetos de la Mochila que compran (la mitad de lo que cuestan, o su valor si es un objeto valioso). */
+  private sellScreen(): Screen {
+    const root = this.add.container(0, 0);
+    root.add(screenBg(this));
+    root.add(windowBox(this, 4, 4, 188, 76));
+    const cash = label(this, 98, 40, '', 22).setOrigin(0.5, 0);
+    root.add(label(this, 98, 16, 'Dinero', 18, C.dim).setOrigin(0.5, 0));
+    root.add(cash);
+    root.add(windowBox(this, 4, 84, 188, 196));
+    const own = label(this, 98, 120, '', 18, C.text, { align: 'center' }).setOrigin(0.5, 0);
+    root.add(own);
+    root.add(windowBox(this, 196, 4, W - 200, 276));
+    root.add(windowBox(this, 4, 284, W - 8, 96));
+    const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
+    root.add(desc);
+    const ids = () => Object.keys(session.me.bag).filter((id) => sellPrice(id) > 0 && session.me.bag[id] > 0).sort((a, b) => itemName(a).localeCompare(itemName(b), 'es'));
+    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: money(sellPrice(id)) })), { label: 'Salir' }];
+    const describe = (i: number) => {
+      const id = ids()[i];
+      cash.setText(money(session.me.money));
+      desc.setText(id ? `Te pagan ${money(sellPrice(id))} por cada uno. ${describeItem(id)}` : ids().length ? 'Gracias, ¡vuelve pronto!' : 'No tienes nada que nos interese.');
+      own.setText(id ? `En la Mochila:\n\n${session.me.bag[id] ?? 0}` : '');
+    };
+    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 }, items(), {
+      move: describe, back: () => this.pop(),
+      pick: (i) => {
+        const id = ids()[i];
+        if (!id) return this.pop();
+        const have = session.me.bag[id] ?? 0;
+        const go = (n: number) => this.push(this.confirmScreen(`¿Vender ${n} × ${itemName(id)} por ${money(n * sellPrice(id))}?`, () => session.net.send({ t: 'sell', item: id, qty: n })));
+        if (have <= 1) return go(1);
+        this.push(this.countScreen(`${itemName(id)}. ¿Cuántos quieres vender?`, have, (n) => money(n * sellPrice(id)), go));
+      },
+    });
+    root.add(list.container);
+    describe(0);
+    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); describe(list.index); } };
+  }
+
+  private quantityScreen(id: string, shop = 'centro'): Screen {
     const root = this.add.container(0, 0);
     let n = 1;
     const price = ITEMS[id].price;
@@ -734,7 +850,7 @@ export class MenuScene extends Phaser.Scene {
         else if (this.controls.repeat('down', time)) n = n <= 1 ? max : n - 1;
         else if (this.controls.repeat('right', time)) n = Math.min(max, n + 10);
         else if (this.controls.repeat('left', time)) n = Math.max(1, n - 10);
-        else if (this.controls.pressed('ok')) { session.net.send({ t: 'buy', item: id, qty: n }); this.pop(); return; }
+        else if (this.controls.pressed('ok')) { session.net.send({ t: 'buy', item: id, qty: n, shop }); this.pop(); return; }
         else if (this.controls.pressed('back')) { this.pop(); return; }
         draw();
       },

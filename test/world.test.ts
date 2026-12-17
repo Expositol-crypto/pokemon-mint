@@ -42,7 +42,8 @@ test('en cada ruta nueva hay entrenadores que no se pueden esquivar (y otros que
   for (const map of Object.values(MAPS)) {
     if (map.interior || !/^map\.(ruta-([2-9]|1\d|2\d)|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
     const { save, p } = solo(map.id);
-    Object.assign(save.flags, allMedals());
+    // Con todas las medallas y la historia al día (los atajos de la historia, abiertos).
+    Object.assign(save.flags, allMedals(), { 'story.calco': true, 'story.tabla': true });
     const forced = (map.events ?? []).filter((e) => e.type === 'trainer' && /\.o\d$/.test(e.id));
     optional += (map.events ?? []).filter((e) => e.type === 'trainer' && /\.\d$/.test(e.id)).length;
     assert.ok(forced.length >= 1, `${map.id}: sin combates obligatorios`);

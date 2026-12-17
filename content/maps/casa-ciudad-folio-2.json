@@ -1,0 +1,76 @@
+{
+ "id": "map.casa-ciudad-folio-2",
+ "name": "Papelería Folio",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-folio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 6,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 6,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "shop",
+   "shop": "mt",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Papelería Folio",
+   "text": "Aquí se graban las Máquinas Técnicas en papel especial.\nCada medalla que consigas me autoriza a vender MT más potentes."
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "PAPELERÍA FOLIO\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

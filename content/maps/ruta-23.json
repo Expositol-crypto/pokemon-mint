@@ -1,0 +1,451 @@
+{
+ "id": "map.ruta-23",
+ "name": "Ruta 23",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-23",
+ "encounterRate": 0.09,
+ "area": "map.ruta-23",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 11
+  },
+  {
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 11,
+   "to": "map.cienaga-toner",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.cienaga-toner",
+   "tx": 30,
+   "ty": 13
+  },
+  {
+   "x": 50,
+   "y": 16,
+   "to": "map.cantera-relieve",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 50,
+   "y": 17,
+   "to": "map.cantera-relieve",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-23.o1",
+   "x": 18,
+   "y": 16,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Montañero Gael",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 3892,
+   "team": [
+    {
+     "species": "donphan",
+     "level": 74,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "camerupt",
+     "level": 74,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "corsola",
+     "level": 75,
+     "moves": [
+      "surf",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "whiscash",
+     "level": 77,
+     "moves": [
+      "earthquake",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "cradily",
+     "level": 78,
+     "moves": [
+      "powerwhip",
+      "stoneedge",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-23.1",
+   "x": 41,
+   "y": 11,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t8",
+   "name": "Explorador Hugo",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "quagsire",
+     "level": 73,
+     "moves": [
+      "earthquake",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "mudsdale",
+     "level": 73,
+     "moves": [
+      "earthquake",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "golem",
+     "level": 75,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "rhyperior",
+     "level": 76,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "flygon",
+     "level": 77,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "boomburst",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-23.2",
+   "x": 31,
+   "y": 6,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Científico Diego",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "amoonguss",
+     "level": 73,
+     "moves": [
+      "leafstorm",
+      "sludgebomb",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "crobat",
+     "level": 73,
+     "moves": [
+      "bravebird",
+      "sludgebomb",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "glimmora",
+     "level": 74,
+     "moves": [
+      "gunkshot",
+      "powergem",
+      "earthpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "skuntank",
+     "level": 75,
+     "moves": [
+      "gunkshot",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "dragalge",
+     "level": 77,
+     "moves": [
+      "outrage",
+      "gunkshot",
+      "surf",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-23.pareja",
+   "x": 15,
+   "y": 21,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Gemelas Lucía y Nora",
+   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
+   "defeat": "¡Ni juntas hemos podido!",
+   "reward": 3596,
+   "team": [
+    {
+     "species": "turtonator",
+     "level": 78,
+     "moves": [
+      "outrage",
+      "overheat",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "darmanitan",
+     "level": 77,
+     "moves": [
+      "flareblitz",
+      "superpower",
+      "thrash",
+      "protect"
+     ]
+    },
+    {
+     "species": "pawmot",
+     "level": 77,
+     "moves": [
+      "closecombat",
+      "doubleshock",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "centiskorch",
+     "level": 76,
+     "moves": [
+      "flareblitz",
+      "bugbuzz",
+      "powerwhip",
+      "protect"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "sign",
+   "x": 21,
+   "y": 19,
+   "text": "CONSEJO DEL ENTRENADOR\nSi un movimiento no afecta al rival, prueba con otro tipo de ataque."
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-23.oculto1",
+   "x": 34,
+   "y": 21,
+   "item": "maxrevive",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-23.1",
+   "x": 4,
+   "y": 10,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-23.2",
+   "x": 30,
+   "y": 19,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-23.3",
+   "x": 32,
+   "y": 8,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-23.escondido1",
+   "x": 5,
+   "y": 20,
+   "item": "dawnstone",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 10,
+   "text": "RUTA 23\nSenda de la Tinta · Ciénaga Tóner y Cantera Relieve"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "Esta senda está inundada de tinta: la usamos para las falsificaciones.\nY Olga, la líder de la ciénaga, nunca cerrará el grifo. ¡Ja!",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "Esta senda está inundada de tinta: la usamos para las falsificaciones.\nY Olga, la líder de la ciénaga, nunca cerrará el grifo. ¡Ja!",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "La senda está inundada de tinta de Ciénaga Tóner. No se puede pasar.\nHasta que Olga, la líder de la ciénaga, no cierre el grifo, nada.",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 48,
+   "y": 16
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "La senda está inundada de tinta de Ciénaga Tóner. No se puede pasar.\nHasta que Olga, la líder de la ciénaga, no cierre el grifo, nada.",
+   "if": {
+    "not": "medal.11"
+   },
+   "x": 48,
+   "y": 17
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.F..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTT",
+  "TTTT......TTTTTTTTTTTTTTTTTTT\".....TTTTT....TTTTTTT",
+  "TTTT...F..TTTTTTTTTTTTTTTTTTT\"\"....TTTTT___.TTTTTTT",
+  "TTTT......TTTTTTTTTTTTTTTTTTT\"\"....TTTT.\"\"\".....TTT",
+  "TTTTT____........TTTTTTTTTTTT\"\",,,,,,,,,\"\"\",,,,.TTT",
+  "TTT..\"\"\"....\"\"\"..TTTTTTTTTTTT..,,,,,,,,,\"\"\",,,,.TTT",
+  ",,,,,\"\"\",,,,,,\"..TTTTTTTTTTTT.\",,..TTTT.\".\"..,,.TTT",
+  ",,,,,\"\"\",,,,,,\".FTTTT........\"\",,..TTTTTTTTT.,,.TTT",
+  "TTT..\"\"\"....,,\"..TTTT........\"\",,..TTTTTTTTT.,,.TTT",
+  "TTTTT~~TTT..,,\"..TTTT..F.....\"\",,..TTTTTTTTT.,,.TTT",
+  "TTTTT..TTT..,,\"..TTTT_______...,,..TTTTTTTTT.,,.TTT",
+  "TTTTT..TTT..,,\"..T.T...\"\"......,,..TTTTTTTTT.,,,,,,",
+  "TTTTT..TTT..,,,,,,,,,,,\"\",,,,,,,,..TTTTTTTTT.,,,,,,",
+  "TTTTT..TTT..,,,,,,,,,,,\"\",,,,,,,,F.TTTTTTTTT....TTT",
+  "TTTT...\"TT.......TTT...\"\"..........TTTTTTTTTTTTTTTT",
+  "TTTT...\"TT.......TTTTTTTTTTTT.....FTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.......TTTTTTTTTTTT......TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

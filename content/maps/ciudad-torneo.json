@@ -37,19 +37,34 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
    "y": 3
   },
   {
-   "sprite": "obj-gym",
-   "x": 21,
-   "y": 3
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
   },
   {
    "sprite": "house-small",
-   "x": 3,
-   "y": 16
+   "x": 2,
+   "y": 17
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 25,
+   "y": 15
   }
  ],
  "warps": [
@@ -68,9 +83,30 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 3,
+   "y": 22,
    "to": "map.casa-ciudad-torneo-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-4",
    "tx": 3,
    "ty": 9
   },
@@ -144,13 +180,13 @@
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Joven",
    "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
-   "walk": "DD..UU...."
+   "idle": "still"
   }
  ],
  "flyPoint": {
@@ -161,27 +197,27 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT...FFFFF..TT.,,.TTF.........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT......F......,,...HHHHHHHHH.TT",
+  "TTTT...F.......,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,.F.HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.........F...,,.............TT",
-  "TT.............,,.........TT..TT",
-  "TT.............,,.........TT..TT",
   "TT.............,,.............TT",
-  "TT.HHHHH.......,,.F...........TT",
-  "TT.HHHHH.......,,.............TT",
-  "TT.HHHHH.......,,.............TT",
-  "TT.HDHHH....F..,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.............TT",
+  "TT......HHHHH..,,.............TT",
+  "TT......HHHHH..,,........HHHHHTT",
+  "TT....F.HHHHH..,,.F......HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHDHHH.HHHHD..,,.HHDHHH.HHDHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

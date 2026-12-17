@@ -37,19 +37,29 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 21,
-   "y": 3
+   "y": 7
   },
   {
-   "sprite": "obj-gym",
-   "x": 4,
-   "y": 3
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 18,
+   "y": 14
   },
   {
    "sprite": "house-small",
-   "x": 3,
-   "y": 16
+   "x": 2,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 24,
+   "y": 15
   }
  ],
  "warps": [
@@ -68,9 +78,23 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 19,
+   "y": 22,
    "to": "map.casa-villa-arcilla-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 3,
+   "y": 22,
+   "to": "map.casa-villa-arcilla-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "to": "map.casa-villa-arcilla-3",
    "tx": 3,
    "ty": 9
   },
@@ -101,6 +125,20 @@
    "to": "map.ruta-17",
    "tx": 1,
    "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-22",
+   "tx": 49,
+   "ty": 11
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-22",
+   "tx": 49,
+   "ty": 12
   }
  ],
  "events": [
@@ -123,22 +161,47 @@
   {
    "type": "npc",
    "x": 19,
-   "y": 15,
+   "y": 8,
    "dir": "down",
-   "sprite": "npc-chica",
-   "name": "Chica",
-   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
-   "walk": "RRR...LLL..."
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "¡Has ganado a Ramiro! Pero el arqueólogo del norte no deja pasar a nadie: tiene un grabado que nadie sabe leer.\nTu abuela Remedios sí sabe. ¡Han abierto el Paso Arcilla, al oeste del pueblo: llega directo a Pueblo Barajas!",
+   "if": {
+    "flag": "medal.10",
+    "not": "story.calco"
+   }
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
+   "x": 19,
+   "y": 8,
    "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "El Paso Arcilla, al oeste, lleva directo a Pueblo Barajas. ¡Qué atajo!",
+   "if": {
+    "flag": "story.calco"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
+   "walk": "LLL...RRR..."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.",
-   "walk": "DD..UU...."
+   "idle": "still"
   }
  ],
  "flyPoint": {
@@ -149,27 +212,27 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT...F.....TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHHF...,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHDHHHF...,,....HHHDHHH..TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HHHHH....F..,,.........\"\"\".TT",
-  "TT.HDHHH.......,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.....\"\"\"\"\"\"\".TT",
+  "TT.............,,.............TT",
+  "TT.............,,.HHHHH.......TT",
+  "TT.............,,.HHHHH.HHHHH.TT",
+  "TT.............,,.HHHHH.HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.....F..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHDHHH........,,.HDHHH.HHDHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

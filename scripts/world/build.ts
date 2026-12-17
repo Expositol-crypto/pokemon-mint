@@ -180,13 +180,113 @@ function townExit(side: Side) {
 const inward = (side: Side, p: { x: number; y: number }) =>
   side === 'N' ? { x: p.x, y: p.y + 1 } : side === 'S' ? { x: p.x, y: p.y - 1 } : side === 'W' ? { x: p.x + 1, y: p.y } : { x: p.x - 1, y: p.y };
 
-function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: number, w: number, h: number, doorDx: number) {
+/**
+ * Edificios de los pueblos (public/assets/bw): casillas que ocupan y puerta(s), contadas desde la izquierda.
+ * Casas pequeñas, grandes, de dos y tres pisos; dos tiendas; gimnasios grandes; el Centro de tejado rojo.
+ * Tiene que coincidir con OBJECT_SPRITES de src/shared/content.ts.
+ */
+export const BUILDINGS: Record<string, { w: number; h: number; door: number[] }> = {
+  'obj-center': { w: 7, h: 9, door: [3] },
+  'obj-gym': { w: 7, h: 9, door: [3] },
+  'bld-center': { w: 7, h: 5, door: [3] },
+  'bld-gym-a': { w: 9, h: 9, door: [4] },
+  'bld-gym-b': { w: 9, h: 10, door: [4] },
+  'house-small': { w: 5, h: 6, door: [1] },
+  'bld-house-blue': { w: 5, h: 7, door: [2] },
+  'bld-house-orange': { w: 8, h: 8, door: [4] },
+  'bld-apartment': { w: 5, h: 9, door: [1] },
+  'bld-house-teal': { w: 6, h: 5, door: [2] },
+  'bld-house-dark': { w: 5, h: 8, door: [2] },
+  'bld-house-dark2': { w: 5, h: 8, door: [2] },
+  'bld-shop-flower': { w: 5, h: 7, door: [2] },
+  'bld-shop-cafe': { w: 5, h: 9, door: [4] },
+};
+
+function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: number) {
+  const { w, h, door } = BUILDINGS[sprite];
   rect(g, x, y, x + w - 1, y + h - 1, 'H');
   // Las dos filas de arriba son tejado: se puede pasar por detrás (el tejado tapa al personaje).
   rect(g, x, y, x + w - 1, y + 1, '.');
-  g[y + h - 1][x + doorDx] = 'D';
+  for (const d of door) g[y + h - 1][x + d] = 'D';
   m.objects!.push({ sprite, x, y });
-  return { x: x + doorDx, y: y + h - 1 };
+  return { x: x + door[0], y: y + h - 1 };
+}
+
+/** Lo que dice cada dependiente al hablarle (la tienda se abre después). */
+const SHOP_TEXT: Record<string, string> = {
+  balls: 'Soy Tomás. Vendo Poké Balls de todas clases... cuando hay género.\nCon cada medalla que consigas me llegan Balls nuevas. ¡Vuelve a menudo!',
+  herbolario: 'En mi herbolario hay bayas y hierbas medicinales.\nCuantas más medallas tengas, más variedades te podré traer del campo.',
+  mt: 'Aquí se graban las Máquinas Técnicas en papel especial.\nCada medalla que consigas me autoriza a vender MT más potentes.',
+  puerto: 'Lo que llega en barco, lo vendo yo: piedras evolutivas y objetos raros de otras regiones.\nCon más medallas, me dejan descargar más cajas en la aduana.',
+  boutique: 'Mentas para cambiar el carácter de tus Pokémon y chapas para entrenarlos.\nLos mejores productos los reservo para Entrenadores con muchas medallas.',
+  voltio: 'Objetos para que los lleven tus Pokémon: Restos, Cintas, Bandas...\nCon cada medalla nueva, más catálogo. ¡Lo dijo Nerea en su directo!',
+  torneo: 'Material de entrenamiento para los torneos: vitaminas, objetos de combate y más.\nLo mejor solo se vende a quien ya tiene muchas medallas.',
+};
+
+/** El mostrador de una tienda dentro de una casa: el dependiente vende, y un cartel dice qué hay. */
+function shopEvents(shop: string, name: string, clerk = 'npc-dependiente'): Ev[] {
+  return [
+    { type: 'shop', shop, x: 9, y: 4, dir: 'down', sprite: clerk, name, text: SHOP_TEXT[shop] ?? '¡Hola! ¿En qué puedo ayudarte?' },
+    { type: 'sign', x: 6, y: 2, text: `${name.toUpperCase()}\nLo que se vende aquí cambia con las medallas que tienes.` },
+  ];
+}
+
+/** Casas de vecinos para que ningún pueblo se quede con una o dos casas iguales: [sprite, nombre, frase]. */
+const NEIGHBOURS: [string, string, string][] = [
+  ['npc-senora', 'Vecina', 'Mi casa tiene dos pisos, pero el de arriba está lleno de cajas de cartas. ¡No cabe ni un sobre más!'],
+  ['npc-abuelo', 'Abuelo', 'Cuando yo era joven, las cartas se cambiaban en el patio del colegio. Nadie las vendía a precio de oro.'],
+  ['npc-nino', 'Niño', '¡De mayor quiero ser Líder de Gimnasio! O vendedor de helados. Todavía no lo tengo claro.'],
+  ['npc-joven', 'Joven', 'Las tiendas de las ciudades traen género nuevo cada vez que alguien consigue una medalla. ¡Dicen que es por la demanda!'],
+  ['npc-chica', 'Chica', 'Si un Pokémon lleva un objeto, aparece un cuadradito dorado junto a su icono en el equipo.'],
+  ['npc-montanero', 'Montañero', 'Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!'],
+  ['npc-chico', 'Chico', 'Los Repelentes alejan a los Pokémon salvajes más débiles que el primero de tu equipo. Para viajar tranquilo, genial.'],
+  ['npc-senora', 'Señora', 'En las tiendas también compran lo que te sobra. Una Pepita vale una fortuna, ¡no la tires!'],
+  ['npc-abuela', 'Abuela', 'Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!'],
+  ['npc-nino', 'Niño', 'Por cada diez Poké Balls que compras te regalan una Honor Ball. ¡Es blanca y brilla mucho!'],
+  ['npc-abuelo', 'Abuelo', 'Las Ocaso Ball funcionan de maravilla de noche y dentro de las cuevas. A mi edad, todo funciona mejor de noche.'],
+  ['npc-joven', 'Joven', 'Las bayas que se equipan se comen solas en combate cuando hacen falta. Después hay que ponerle otra.'],
+];
+
+/** Elige los edificios del pueblo: la variedad depende del pueblo, para que no haya dos iguales. */
+function townBuildings(st: CityStory, index: number) {
+  const POOL = ['bld-house-blue', 'bld-house-dark', 'bld-house-teal', 'bld-apartment', 'bld-house-orange', 'house-small', 'bld-house-dark2'];
+  // Casas que se parecen mucho (las dos de tejado azul, las dos oscuras): como mucho una de cada en un pueblo.
+  const family = (sp: string) => ({ 'house-small': 'blue', 'bld-house-blue': 'blue', 'bld-house-dark2': 'bld-house-dark' } as Record<string, string>)[sp] ?? sp;
+  const used = new Set<string>();
+  let turn = index * 5;
+  // En la calle caben, como mucho, un edificio ancho (a la derecha) y casas de 5 casillas; el de 8 de ancho,
+  // solo si el pueblo tiene 3 edificios.
+  const want = Math.max(st.houses.length, st.tallgrass ? 3 : 4);
+  // (en la mitad de los pueblos, ninguno ancho: así no se repite siempre la misma casa grande)
+  let wide = index % 2 === 1 || st.houses.some((h) => h.sprite && BUILDINGS[h.sprite].w > 5);
+  const pick = () => {
+    for (let k = 0; k < POOL.length; k++) {
+      const sp = POOL[(turn + k) % POOL.length];
+      const w = BUILDINGS[sp].w;
+      if (used.has(family(sp)) || (w > 5 && (wide || (w > 6 && want > 3)))) continue;
+      turn += k + 1;
+      if (w > 5) wide = true;
+      return sp;
+    }
+    // Si ya salieron todas las familias, una casa de 5 casillas que aún no esté en el pueblo.
+    return POOL.find((sp) => BUILDINGS[sp].w === 5 && !used.has(`=${sp}`)) ?? 'house-small';
+  };
+  const list: { sprite: string; house: CityStory['houses'][number]; extra: boolean }[] = [];
+  for (const h of st.houses) if (h.sprite) { used.add(family(h.sprite)); used.add(`=${h.sprite}`); }
+  for (const h of st.houses) {
+    const sprite = h.sprite ?? (h.lab ? 'bld-apartment' : pick());
+    used.add(family(sprite)); used.add(`=${sprite}`);
+    list.push({ sprite, house: h, extra: false });
+  }
+  // Casas de vecinos hasta llenar la calle (en los pueblos con hierba alta, una menos para que quepa).
+  for (let k = 0; list.length < want; k++) {
+    const n = NEIGHBOURS[(index * 2 + k) % NEIGHBOURS.length];
+    const sprite = pick();
+    used.add(family(sprite)); used.add(`=${sprite}`);
+    list.push({ sprite, extra: true, house: { events: [{ type: 'npc', x: 9, y: 6, dir: 'down', sprite: n[0], name: n[1], text: n[2] }] } });
+  }
+  // Los anchos primero a la derecha (caben 12 casillas), los demás a la izquierda (11).
+  return list;
 }
 
 function buildTown(st: CityStory, index: number): Town {
@@ -200,27 +300,49 @@ function buildTown(st: CityStory, index: number): Town {
   // Caminos: cruz central y calles de las puertas.
   rect(g, 15, 2, 16, TH - 3, ',');
   rect(g, 3, 12, TW - 4, 13, ',');
-  rect(g, 3, 22, TW - 4, 22, ',');
   const flip = index % 2 === 1; // ciudades alternas, con el Centro y el gimnasio cambiados de lado
-  const cx = flip ? 21 : 4, gx = flip ? 4 : 21;
-  const centerDoor = placeObject(g, m, 'obj-center', cx, 3, 7, 9, 3);
-  const gymDoor = st.gym || st.league ? placeObject(g, m, 'obj-gym', gx, 3, 7, 9, 3) : null;
+  // Arriba: el Centro Pokémon (tejado rojo) y el gimnasio, grande e imponente. Abajo, la calle de las casas.
+  const gymSprite = st.gym ? (index % 2 ? 'bld-gym-b' : 'bld-gym-a') : st.league ? 'obj-gym' : null;
+  const gw = gymSprite ? BUILDINGS[gymSprite].w : 7;
+  const cx = flip ? 21 : 4, gx = flip ? 12 - gw : 20;
+  const centerDoor = placeObject(g, m, 'bld-center', cx, 12 - BUILDINGS['bld-center'].h);
+  const gymDoor = gymSprite ? placeObject(g, m, gymSprite, gx, 12 - BUILDINGS[gymSprite].h) : null;
   if (!gymDoor) {
     // Sin gimnasio: un parque con estanque.
-    rect(g, gx + 1, 4, gx + 5, 8, '~'); rect(g, gx, 9, gx + 6, 10, 'F');
+    const px = flip ? 4 : 21;
+    rect(g, px + 1, 4, px + 5, 8, '~'); rect(g, px, 9, px + 6, 10, 'F');
   }
-  const houseSlots = [3, 9, 21].slice(0, st.houses.length);
-  const houseDoors = houseSlots.map((hx) => placeObject(g, m, 'house-small', hx, 16, 5, 6, 1));
+  // Árboles a los lados del Centro (como en los juegos clásicos) y un parterre detrás.
+  if (flip) rect(g, 28, 7, 29, 10, 'T'); else rect(g, 2, 7, 3, 10, 'T');
+  rect(g, cx + 1, 3, cx + 5, 3, 'F');
+  // La calle de las casas: edificios de distintos tamaños, con la puerta a la calle de abajo (fila 23).
+  const STREET = 23;
+  const plan = townBuildings(st, index);
+  // El más ancho va primero a la derecha (caben 12 casillas); el resto, alternando (a la izquierda caben 11).
+  let left = 2, right = 18;
+  const houseDoors: { x: number; y: number }[] = [];
+  const order = plan.map((_, i) => i).sort((i, j) => BUILDINGS[plan[j].sprite].w - BUILDINGS[plan[i].sprite].w || i - j);
+  for (const i of order) {
+    const b = plan[i];
+    const { w } = BUILDINGS[b.sprite];
+    const fitsL = left + w - 1 <= 12, fitsR = right + w - 1 <= TW - 3;
+    if (!fitsL && !fitsR) throw new Error(`${st.slug}: no caben los edificios de la calle`);
+    const goRight = fitsR && (!fitsL || right - 18 <= left - 2);
+    const x = goRight ? right : left;
+    if (goRight) right += w + 1; else left += w + 1;
+    houseDoors[i] = placeObject(g, m, b.sprite, x, STREET - BUILDINGS[b.sprite].h);
+  }
   // Decoración: flores, hierba alta y algún árbol suelto (sin tapar caminos ni puertas).
   for (let k = 0; k < 10; k++) {
     const x = ri(3, TW - 5), y = ri(3, TH - 5);
     if (g[y][x] === '.' && g[y][x + 1] === '.') { g[y][x] = 'F'; }
   }
-  if (st.tallgrass) { rect(g, 26, 15, 28, 20, '"'); rect(g, 22, 23, 28, 23, '"'); }
-  // Arboledas y parterres entre los edificios.
-  rect(g, 11, 3, 12, 4, 'T'); rect(g, 19, 3, 20, 4, 'T');
-  rect(g, 3, 23, 12, 23, 'F');
-  if (!st.tallgrass) rect(g, 26, 15, 27, 16, 'T');
+  // La hierba alta, en el hueco que dejan las casas a la derecha.
+  if (st.tallgrass && right <= TW - 4) rect(g, right, 15, TW - 3, 21, '"');
+  // Arboledas entre los edificios y la calle de abajo.
+  rect(g, 12, 3, 13, 4, 'T'); rect(g, 18, 3, 19, 4, 'T');
+  rect(g, 2, STREET, TW - 3, STREET, ',');
+  if (!st.tallgrass && right <= TW - 4) rect(g, right, 15, TW - 3, 16, 'T');
   m.healPoint = { x: centerDoor.x, y: centerDoor.y + 1 };
   // Salidas.
   const exits: Town['exits'] = {};
@@ -248,30 +370,34 @@ function buildTown(st: CityStory, index: number): Town {
     if (st.gymLock) m.events.push({ ...st.gymLock, x: gymDoor.x, y: gymDoor.y + 1 } as Ev);
     buildGym(st, gid, id, { x: gymDoor.x, y: gymDoor.y + 1 }, index);
   }
-  st.houses.forEach((h, i) => {
+  plan.forEach(({ house: h, sprite }, i) => {
     const hid = `map.casa-${slug}-${i + 1}`;
     const d = houseDoors[i];
     m.warps.push({ ...d, to: hid, tx: 3, ty: 9 });
     const lab = h.lab;
-    if (lab) interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, h.events, {});
-    else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, h.events);
+    const events = h.shop ? [...h.events, ...shopEvents(h.shop, h.name ?? 'Tienda', h.clerk)] : h.events;
+    if (lab) interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, events, {});
+    else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, events);
     if (lab) { const w = m.warps[m.warps.length - 1]; w.tx = 7; w.ty = 11; }
+    void sprite;
   });
   // Cartel y gente del pueblo.
   m.events.push({ type: 'sign', x: 14, y: 15, text: `${st.name.toUpperCase()}\n${st.motto}` });
   // La gente del pueblo, en sitios con sentido: junto a las puertas, al lado del cartel, mirando las
   // flores, delante de las casas... y alguno paseando. Los que dependen de la historia (con `if`) se quedan
   // donde dice la historia, porque a veces se turnan en la misma casilla.
-  const taken = (x: number, y: number) => m.events.some((e) => e.x === x && e.y === y) || m.warps.some((w) => w.x === x && w.y === y);
+  const roof = (x: number, y: number) => m.objects!.some((o) => x >= o.x && x < o.x + BUILDINGS[o.sprite].w && y >= o.y && y < o.y + BUILDINGS[o.sprite].h);
+  const taken = (x: number, y: number) => m.events.some((e) => e.x === x && e.y === y) || m.warps.some((w) => w.x === x && w.y === y) || roof(x, y);
   const floor = (x: number, y: number) => ['.', ',', 'F'].includes(g[y]?.[x] ?? 'T');
   // idle: 'still' no se mueve (charlando, leyendo...); 'look' mira a un lado y a otro; walk: pasea.
   const slots: { x: number; y: number; dir: Dir; walk?: string; idle?: 'still' | 'look' }[] = [
     { x: centerDoor.x + 2, y: centerDoor.y + 1, dir: flip ? 'right' : 'left', idle: 'still' }, // charlando junto al Centro
     { x: 13, y: 15, dir: 'right', idle: 'still' },                                 // leyendo el cartel del pueblo
-    { x: 7, y: 23, dir: 'up', idle: 'still' },                                     // mirando las flores
+    { x: 13, y: 18, dir: 'left', idle: 'look' },                                   // junto a la calle de las casas
     { x: 19, y: 15, dir: 'down', walk: 'RRR...LLL...' },                          // paseando junto a la plaza
     ...(gymDoor ? [{ x: gymDoor.x - 2, y: gymDoor.y + 1, dir: (flip ? 'left' : 'right') as Dir, idle: 'look' as const }] : []), // esperando en el gimnasio
-    ...houseDoors.map((d) => ({ x: d.x + 2, y: d.y + 1, dir: 'up' as Dir, idle: 'look' as const })), // a la puerta de casa
+    // (nadie se queda quieto en la calle de abajo: es estrecha y taparía las puertas)
+    { x: 17, y: 20, dir: 'right', idle: 'look' }, { x: 14, y: 21, dir: 'down', idle: 'still' },
     { x: 18, y: 18, dir: 'down', walk: 'DD..UU....' },
     { x: 22, y: 17, dir: 'right', walk: 'RRRR....LLLL....' },                     // dando una vuelta por el césped
     { x: 4, y: 16, dir: 'right', walk: 'RRR..D..LLL..U..' },
@@ -389,6 +515,8 @@ interface RouteDef {
   mandatory: number; optional: number; theme?: 'cave'; trainerTypes?: string[]; events?: Ev[]; flavor?: string;
   /** Eventos de historia en la entrada (bloqueos con condición, rival...): se colocan en el primer cuello. */
   story?: Ev[];
+  /** Bloqueos en el otro extremo (atajos que se abren más adelante): en el último cuello. */
+  storyEnd?: Ev[];
 }
 // Clases de entrenador como en los juegos: cada una con su aspecto, sus tipos de Pokémon y su manera de hablar.
 interface TClass { name: string; sprites: string[]; types: string[]; quotes: [string, string][]; boys?: boolean; girls?: boolean }
@@ -826,6 +954,13 @@ function buildRoute(r: RouteDef) {
     void _a;
     m.events.push({ ...rest, x: p.x, y: p.y } as Ev);
   }
+  // Y en el otro extremo (atajos): en el último cuello, justo antes de la salida.
+  for (const e of r.storyEnd ?? []) {
+    const { at, ...rest } = e as Ev & { at?: string };
+    const p = toXY(at === 'block1' ? nl.u + 1 : nl.u, Lc - 3);
+    m.events = m.events.filter((x) => x.x !== p.x || x.y !== p.y);
+    m.events.push({ ...rest, x: p.x, y: p.y } as Ev);
+  }
   for (const e of r.events ?? []) m.events.push(e);
   // Saltos (solo bajando): franjas dentro de las habitaciones de las rutas verticales, con huecos a los lados.
   if (vertical && r.theme !== 'cave') {
@@ -865,6 +1000,66 @@ function linkRoutes(a: BuiltRoute, b: BuiltRoute) {
   a.exit.forEach((p, i) => a.map.warps.push({ ...p, to: b.id, tx: b.entryIn[i].x, ty: b.entryIn[i].y }));
   // La entrada va primero, como en las rutas que salen de una ciudad.
   b.map.warps.unshift(...b.entry.map((p, i) => ({ ...p, to: a.id, tx: a.exitIn[i].x, ty: a.exitIn[i].y })));
+}
+
+/**
+ * Une el final de una ruta con la salida del este de Pueblo Barajas (mapa hecho a mano): abre el camino en el
+ * borde y apunta las puertas a la ruta. Se puede repetir: deja siempre el mismo resultado.
+ */
+function linkBarajas(route: BuiltRoute) {
+  const file = 'content/maps/pueblo-barajas.json';
+  const town = JSON.parse(readFileSync(file, 'utf8')) as MapOut;
+  const ys = [9, 10], edge = town.rows[0].length - 1;
+  town.rows = town.rows.map((row, y) => (ys.includes(y) ? row.slice(0, 15) + ','.repeat(edge - 14) : row));
+  town.warps = town.warps.filter((w) => w.to !== route.id);
+  ys.forEach((y, i) => {
+    town.warps.push({ x: edge, y, to: route.id, tx: route.exitIn[i].x, ty: route.exitIn[i].y });
+    route.map.warps.push({ ...route.exit[i], to: 'map.pueblo-barajas', tx: edge - 1, ty: y });
+  });
+  writeFileSync(file, JSON.stringify(town, null, 1) + '\n');
+  // La abuela traduce el grabado del arqueólogo (la historia manda volver a casa tras la medalla 10).
+  const shopFile = 'content/maps/casa-barajas-1.json';
+  const shop = JSON.parse(readFileSync(shopFile, 'utf8')) as MapOut;
+  if (!shop.events.some((e) => e.id === 'gift.abuela.calco')) {
+    const i = shop.events.findIndex((e) => e.name === 'Abuela Remedios' && (e.if as { flag?: string })?.flag === 'medal.1');
+    shop.events.splice(i, 0, {
+      type: 'gift', id: 'gift.abuela.calco', x: 5, y: 7, dir: 'down', sprite: 'npc-abuela', name: 'Abuela Remedios', sets: 'story.calco',
+      if: { flag: 'medal.10', not: 'trainer.liga.lacre' }, item: 'luckyegg', qty: 1,
+      text: '¡Cariño, qué alegría verte! ¿Un grabado de las ruinas de Villa Arcilla? A ver, a ver...\nEs escritura antigua. Dice: «Dieciocho cartas, un solo corazón. Arceus acude a quien las gana, nunca a quien las compra».\n¡Lacre no podrá mandar sobre Arceus con dinero! Cuéntaselo al arqueólogo. Y toma, esto es para ti.',
+      after: 'Un Pokémon que lleve el Huevo Suerte gana más experiencia.\nY ve con cuidado, que Lacre no se rinde fácilmente.',
+    } as unknown as Ev);
+    writeFileSync(shopFile, JSON.stringify(shop, null, 1) + '\n');
+  }
+}
+
+/**
+ * Pueblo Barajas (hecho a mano): el Centro pasa a ser el de tejado rojo y una de las casas, otra distinta.
+ * Mueve las puertas y los pasos de vuelta de los interiores. Se puede ejecutar varias veces.
+ */
+function reskinBarajas() {
+  const file = 'content/maps/pueblo-barajas.json';
+  const town = JSON.parse(readFileSync(file, 'utf8')) as MapOut;
+  const g = town.rows.map((r) => r.split(''));
+  const swap = (from: { x: number; y: number }, sprite: string, at: { x: number; y: number }, inside: string) => {
+    const i = town.objects!.findIndex((o) => o.x === from.x && o.y === from.y && o.sprite === 'house-small');
+    if (i < 0) return;
+    const old = BUILDINGS['house-small'];
+    for (let y = from.y; y < from.y + old.h; y++) for (let x = from.x; x < from.x + old.w; x++) if (g[y][x] === 'H' || g[y][x] === 'D') g[y][x] = '.';
+    town.objects!.splice(i, 1);
+    const door = placeObject(g, town, sprite, at.x, at.y);
+    const oldDoor = town.warps.find((w) => w.to === inside)!;
+    const back = { x: oldDoor.x, y: oldDoor.y + 1 };
+    oldDoor.x = door.x; oldDoor.y = door.y;
+    const room = `content/maps/${inside.replace('map.', '')}.json`;
+    const int = JSON.parse(readFileSync(room, 'utf8')) as MapOut;
+    for (const w of int.warps) if (w.tx === back.x && w.ty === back.y) { w.tx = door.x; w.ty = door.y + 1; }
+    writeFileSync(room, JSON.stringify(int, null, 1) + '\n');
+    if (town.healPoint && town.healPoint.x === back.x && town.healPoint.y === back.y) town.healPoint = { x: door.x, y: door.y + 1 };
+  };
+  swap({ x: 2, y: 1 }, 'bld-center', { x: 1, y: 2 }, 'map.centro-barajas');
+  swap({ x: 6, y: 9 }, 'bld-house-teal', { x: 6, y: 10 }, 'map.casa-barajas-1');
+  town.rows = g.map((r) => r.join(''));
+  writeFileSync(file, JSON.stringify(town, null, 1) + '\n');
 }
 
 /** ¿Hay alguna casilla a la que se llega pero desde la que no se puede volver? (con todo desbloqueado) */
@@ -939,7 +1134,7 @@ function main() {
   );
   void ruta1;
   const R: Record<string, BuiltRoute> = {};
-  const nameOf = (slug: string) => T[slug]?.name ?? STORY.routes.find((x) => x.slug === slug)!.name;
+  const nameOf = (slug: string) => (slug === 'pueblo-barajas' ? 'Pueblo Barajas' : T[slug]?.name ?? STORY.routes.find((x) => x.slug === slug)!.name);
   for (const r of STORY.routes) {
     R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: nameOf(r.to) } as RouteDef);
   }
@@ -950,7 +1145,10 @@ function main() {
     if (!prev || prev.to !== r.slug) throw new Error(`${r.slug} empieza en ${r.from}, pero esa ruta no lleva a ${r.slug}`);
     linkRoutes(R[r.from], R[r.slug]);
   }
-  for (const r of STORY.routes) if (!T[r.to] && !R[r.to]) throw new Error(`${r.slug} lleva a ${r.to}, que no existe`);
+  for (const r of STORY.routes) if (!T[r.to] && !R[r.to] && r.to !== 'pueblo-barajas') throw new Error(`${r.slug} lleva a ${r.to}, que no existe`);
+  // Pueblo Barajas está hecho a mano: su salida del este (hacia el Paso Arcilla) se ajusta aquí.
+  for (const r of STORY.routes.filter((x) => x.to === 'pueblo-barajas')) linkBarajas(R[r.slug]);
+  reskinBarajas();
   const meseta = T['meseta-baraja'];
   const leagueDoor = meseta.map.objects!.find((o) => o.sprite === 'obj-gym')!;
   const door = { x: leagueDoor.x + 3, y: leagueDoor.y + 8 };

@@ -10,7 +10,8 @@ export interface CityStory {
   gym?: { medal: number; leader: string; sprite: string; type: string; typeEs: string; tm: string; intro: string; defeat: string; after: string };
   /** Persona delante de la puerta del gimnasio mientras pase algo (p. ej. hasta vencer al Sindicato). */
   gymLock?: Omit<Ev, 'x' | 'y'>;
-  houses: { name?: string; lab?: boolean; events: Ev[] }[];
+  /** Casas: `sprite` elige el edificio (si no, uno variado); `shop`: es una tienda (ver content/items.json). */
+  houses: { name?: string; lab?: boolean; sprite?: string; shop?: string; clerk?: string; events: Ev[] }[];
   npcs: Ev[];
   centerNpcs: { sprite: string; name: string; text: string }[];
 }
@@ -20,6 +21,8 @@ export interface RouteStory {
   theme?: 'cave'; trainerTypes?: string[]; flavor?: string;
   /** at: 'block0' | 'block1' (en el camino de entrada) | 'side' (al lado de la entrada, para combates de historia). */
   story?: (Omit<Ev, 'x' | 'y'> & { at: 'block0' | 'block1' | 'side' })[];
+  /** Lo mismo en el otro extremo de la ruta (para los atajos que se abren más adelante en la historia). */
+  storyEnd?: (Omit<Ev, 'x' | 'y'> & { at: 'block0' | 'block1' })[];
 }
 interface Boss { id: string; name: string; sprite: string; types: string[]; species?: string[]; intro: string; defeat: string; sign: string; room: string; extra?: Ev[] }
 
@@ -47,6 +50,11 @@ const blockers = (medal: number, who: 'holo' | 'guardia', city: string): RouteSt
     { at: 'block1', type: 'npc', dir: 'down', sprite: who === 'holo' ? 'npc-holo2' : 'npc-guardia', name: who === 'holo' ? 'Recluta Holo' : 'Guardia', text, if: { not: m(medal) } },
   ];
 };
+/** Atajo cerrado hasta un momento de la historia: dos personas cortan el paso en cada extremo. */
+const shortcut = (open: string, who: [string, string], text: string): (Omit<Ev, 'x' | 'y'> & { at: 'block0' | 'block1' })[] => [
+  { at: 'block0', type: 'npc', dir: 'down', sprite: who[0], name: who[1], text, if: { not: open } },
+  { at: 'block1', type: 'npc', dir: 'down', sprite: who[0], name: who[1], text, if: { not: open } },
+];
 const rival = (id: string, level: number, intro: string, defeat: string, species: string[]): Omit<Ev, 'x' | 'y'> & { at: 'side' } => ({
   at: 'side', type: 'trainer', id, dir: 'right', sight: 2, sprite: 'npc-rival', name: 'Dani', doubles: true, intro, defeat,
   reward: level * 60, team: species.map((s, i) => ({ species: s, level: level - (species.length - 1 - i) })),
@@ -75,6 +83,7 @@ const cities: CityStory[] = [
         npc(3, 5, 'npc-senora', 'Señora', 'Mi hijo ahorró todo el verano para un sobre y no encontró ni uno.\nLos Scalpers compran todo lo que sale y lo revenden a precios imposibles.', undefined, 'right'),
         gift('gift.sobre.pociones', 11, 4, 'npc-abuelo', 'Abuelo', 'superpotion', 2, 'Vas a por el gimnasio, ¿verdad? Llévate estas Superpociones.', 'Tomás usa Pokémon de tipo Normal. Los de tipo Lucha le hacen mucho daño.'),
       ] },
+      { name: 'Bazar de Tomás', shop: 'balls', sprite: 'bld-shop-cafe', clerk: 'npc-dependiente', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-nino', 'Niño', 'He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?'),
@@ -93,13 +102,14 @@ const cities: CityStory[] = [
       after: 'Lía ha montado una exposición gratuita con sus cartas holográficas. ¡Hay cola para verla!',
     },
     houses: [
-      { events: [
+      { sprite: 'bld-house-orange', events: [
         ...prodigio(1, 2, 6, 6),
         npc(10, 8, 'npc-chico', 'Chico', 'Don Prodigio te cambia cualquier Pokémon por el que quieras. ¡Hasta uno de otra región!', undefined, 'up'),
       ] },
       { events: [
         gift('gift.brillo.ultraball', 3, 5, 'npc-montanero', 'Coleccionista', 'greatball', 5, 'Me sobran Super Balls. Toma, para tus capturas.', 'Las Super Balls atrapan mejor que las Poké Balls normales.', 'right'),
       ] },
+      { name: 'Herbolario Brillo', shop: 'herbolario', sprite: 'bld-shop-flower', clerk: 'npc-senora', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-senora', 'Señora', 'Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!'),
@@ -124,6 +134,7 @@ const cities: CityStory[] = [
         { type: 'item', id: 'item.folio.almacen', x: 15, y: 9, item: 'revive', qty: 2 },
         gift('gift.folio.tijeras', 6, 5, 'npc-montanero', 'Jardinero', 'tm.bulletseed', 1, 'Soy el jardinero de Hortensia. Toma esta MT de Recurrente.', 'Con la medalla de Hortensia tendrás las Tijeras: los arbustos pequeños se cortan con solo caminar hacia ellos.', 'down'),
       ] },
+      { name: 'Papelería Folio', shop: 'mt', sprite: 'bld-shop-cafe', clerk: 'npc-ejecutivo', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-abuelo', 'Anciano', 'Hortensia controla el papel con el que se imprimen las cartas. Si no le pagan, no imprime.'),
@@ -147,6 +158,7 @@ const cities: CityStory[] = [
       { events: [
         npc(5, 8, 'npc-senora', 'Señora', 'Dicen que la familia de Bruno está amenazada por el Sindicato. Por eso hace lo que le mandan.', undefined, 'up'),
       ] },
+      { name: 'Mercado del Puerto', shop: 'puerto', sprite: 'bld-shop-cafe', clerk: 'npc-montanero', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-montanero', 'Pescador', 'El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!'),
@@ -177,6 +189,7 @@ const cities: CityStory[] = [
       { events: [
         ...prodigio(2, 5, 6, 6),
       ] },
+      { name: 'Boutique Calcomanía', shop: 'boutique', sprite: 'bld-shop-flower', clerk: 'npc-chica', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-abuelo', 'Impresor jubilado', 'Carmen quema tiradas enteras para que las cartas valgan más. ¡Qué desperdicio!'),
@@ -217,6 +230,7 @@ const cities: CityStory[] = [
         npc(3, 5, 'npc-chico', 'Chico', 'Vi el directo de Nerea: abrió cien sobres y se quedó con todas las cartas buenas.', undefined, 'right'),
         gift('gift.voltio.mt-onda-voltio', 11, 4, 'npc-joven', 'Chica', 'tm.shockwave', 1, 'Soy fan de Nerea... bueno, era. Toma esta MT.', 'Onda Voltio nunca falla.'),
       ] },
+      { name: 'Electrónica Voltio', shop: 'voltio', sprite: 'bld-shop-cafe', clerk: 'npc-chico', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-ejecutivo', 'Empleado de la Grading Company', 'Cada carta que Nerea abre la certificamos nosotros. Una nota alta, un precio alto. Así funciona el negocio.'),
@@ -225,7 +239,7 @@ const cities: CityStory[] = [
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra Eléctrico, los de tipo Tierra son inmunes. ¡Llévate uno!' }],
   },
   {
-    slug: 'cantera-relieve', name: 'Cantera Relieve', motto: 'Piedra, sellos y polvo.', exits: ['N', 'S'],
+    slug: 'cantera-relieve', name: 'Cantera Relieve', motto: 'Piedra, sellos y polvo.', exits: ['N', 'S', 'W'],
     gym: {
       medal: 8, leader: 'Gonzalo', sprite: 'npc-l8', type: 'Rock', typeEs: 'Roca', tm: 'rockslide',
       intro: 'Vendo sellos de autenticidad a quien pague más. Un sello mío convierte una falsa en auténtica.\n¿No te gusta? Pues rómpelo, si puedes.',
@@ -244,6 +258,9 @@ const cities: CityStory[] = [
     npcs: [
       npc(12, 6, 'npc-abuelo', 'Anciano', 'En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen.'),
       npc(19, 8, 'npc-joven', 'Chica', 'Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!'),
+      { ...gift('gift.cantera.tabla', 9, 13, 'npc-l8', 'Gonzalo', 'masterball', 1,
+        '¡Por fin llegas! Tallando una estatua encontré esto enterrado: un trozo de la Tabla Origen.\nDice: «Arceus solo acude a quien gana las cartas, nunca a quien las compra». Lacre no lo sabe... y no debe saberlo.\nY toma esto: el Sindicato lo escondía en la cantera. Úsala bien.',
+        'Con la Master Ball atraparás a cualquier Pokémon. Guárdala para alguien muy especial.'), sets: 'story.tabla', if: { flag: m(11) } },
     ],
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra Roca: Agua, Planta, Lucha, Tierra y Acero.' }],
   },
@@ -260,6 +277,7 @@ const cities: CityStory[] = [
         npc(3, 5, 'npc-chico', 'Chico', 'Gané un torneo y Kira me descalificó por llevar los cordones desatados. ¡Se quedó mi premio!', undefined, 'right'),
         gift('gift.torneo.mt-demolicion', 11, 4, 'npc-montanero', 'Karateka', 'tm.brickbreak', 1, '¡Hu-ha! Toma esta MT y entrena duro.', 'Demolición rompe Reflejo y Pantalla Luz.'),
       ] },
+      { name: 'Tienda del Torneo', shop: 'torneo', sprite: 'bld-shop-cafe', clerk: 'npc-guardia', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-rival', 'Dani', '¡Te estaba esperando! Los Scalpers que has vencido están de nuestro lado. Tomás, Lía, Bruno...\nDicen que la Grading Company quiere las 18 Cartas Origen. ¡Y la de tu abuela es la clave para leerlas!', { flag: m(8) }),
@@ -268,7 +286,7 @@ const cities: CityStory[] = [
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra Lucha: Volador, Psíquico y Hada.' }],
   },
   {
-    slug: 'villa-arcilla', name: 'Villa Arcilla', motto: 'Excavaciones y ruinas antiguas.', exits: ['E', 'N'], tallgrass: true,
+    slug: 'villa-arcilla', name: 'Villa Arcilla', motto: 'Excavaciones y ruinas antiguas.', exits: ['E', 'N', 'W'], tallgrass: true,
     gym: {
       medal: 10, leader: 'Ramiro', sprite: 'npc-l10', type: 'Ground', typeEs: 'Tierra', tm: 'earthquake',
       intro: 'Desentierro cartas de hace siglos y las vendo a coleccionistas millonarios.\nLa historia tiene un precio, chaval. ¡Y es muy alto!',
@@ -283,11 +301,13 @@ const cities: CityStory[] = [
     ],
     npcs: [
       npc(12, 6, 'npc-montanero', 'Escalador', 'Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla.'),
+      npc(19, 8, 'npc-rival', 'Dani', '¡Has ganado a Ramiro! Pero el arqueólogo del norte no deja pasar a nadie: tiene un grabado que nadie sabe leer.\nTu abuela Remedios sí sabe. ¡Han abierto el Paso Arcilla, al oeste del pueblo: llega directo a Pueblo Barajas!', { flag: m(10), not: 'story.calco' }),
+      npc(19, 8, 'npc-joven', 'Chica', 'El Paso Arcilla, al oeste, lleva directo a Pueblo Barajas. ¡Qué atajo!', { flag: 'story.calco' }),
     ],
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra Tierra: Agua, Planta y Hielo. ¡Y los voladores no reciben daño de Terremoto!' }],
   },
   {
-    slug: 'cienaga-toner', name: 'Ciénaga Tóner', motto: 'Tinta, barro y secretos.', exits: ['S', 'W'], tallgrass: true,
+    slug: 'cienaga-toner', name: 'Ciénaga Tóner', motto: 'Tinta, barro y secretos.', exits: ['S', 'W', 'E'], tallgrass: true,
     gym: {
       medal: 11, leader: 'Olga', sprite: 'npc-l11', type: 'Poison', typeEs: 'Veneno', tm: 'sludgebomb',
       intro: 'Yo hice la tinta de las falsificaciones del Sindicato. Veneno puro, como mis Pokémon.\nPero... a veces me pregunto si vale la pena.',
@@ -363,7 +383,7 @@ const cities: CityStory[] = [
       after: 'Celeste ha prometido firmar cartas gratis para todos los niños de Naipa.',
     },
     houses: [
-      { events: [
+      { sprite: 'bld-house-orange', events: [
         ...prodigio(5, 14, 6, 6),
       ] },
       { events: [
@@ -408,9 +428,17 @@ const routes: RouteStory[] = [
   { slug: 'ruta-10', name: 'Ruta 10', from: 'ciudad-torneo', to: 'ruta-17', side: 'W', rooms: 2, level: CAPS[9] - 1, mandatory: 1, optional: 2, trainerTypes: ['Ground', 'Fighting'],
     story: [...blockers(9, 'holo', 'Ciudad Torneo')!, boss('trainer.historia.ejecutivo', 'Ejecutivo Holo', 'npc-ejecutivo', 65, 'La Grading Company no tolera a los entrometidos. Soy ejecutivo del Sindicato Holo y tengo órdenes de pararte aquí.', 'Informaré al presidente... Esto no le va a gustar.', ['houndoom', 'tyranitar', 'crobat', 'bisharp'])] },
   { slug: 'ruta-11', name: 'Ruta 11', from: 'villa-arcilla', to: 'ruta-21', side: 'N', rooms: 3, level: CAPS[10] - 1, gates: ['climb'], pockets: ['rock'], mandatory: 2, optional: 1, trainerTypes: ['Poison', 'Ground', 'Rock'],
-    story: blockers(10, 'guardia', 'Villa Arcilla') },
+    story: [...blockers(10, 'guardia', 'Villa Arcilla')!,
+      { at: 'block0', type: 'npc', dir: 'down', sprite: 'npc-abuelo', name: 'Arqueólogo', if: { flag: m(10), not: 'story.calco' },
+        text: 'Al otro lado de esta pared están las ruinas de las Cartas Origen. Y nadie entra sin saber qué busca.\nTengo un grabado que nadie sabe leer... pero dicen que tu abuela Remedios entiende la escritura antigua.\nEl Paso Arcilla, al oeste del pueblo, ya está abierto: lleva directo a Pueblo Barajas. Vuelve cuando ella lo haya leído.' },
+      { at: 'block1', type: 'npc', dir: 'down', sprite: 'npc-montanero', name: 'Ayudante', if: { flag: m(10), not: 'story.calco' },
+        text: 'El profesor no deja pasar a nadie hasta que alguien traduzca el grabado. ¡Ve a ver a tu abuela!' }] },
   { slug: 'ruta-12', name: 'Ruta 12', from: 'cienaga-toner', to: 'ruta-18', side: 'W', rooms: 4, level: CAPS[11] - 1, pockets: ['rock', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Ice', 'Water', 'Poison'],
-    story: blockers(11, 'holo', 'Ciénaga Tóner') },
+    story: [...blockers(11, 'holo', 'Ciénaga Tóner')!,
+      { at: 'block0', type: 'npc', dir: 'down', sprite: 'npc-rival', name: 'Dani', if: { flag: m(11), not: 'story.tabla' },
+        text: '¡Espera! Gonzalo ha llamado desde Cantera Relieve: ha encontrado algo enterrado en la cantera.\nDice que es importante para parar a Lacre. Ve por la Ruta 23, al este de la ciénaga: ¡ahora que Olga ha cerrado el grifo de tinta, ya se puede pasar!' },
+      { at: 'block1', type: 'npc', dir: 'down', sprite: 'npc-joven', name: 'Chica', if: { flag: m(11), not: 'story.tabla' },
+        text: 'Dani dice que primero vayas a ver a Gonzalo a Cantera Relieve. ¡Por la Ruta 23, al este!' }] },
   { slug: 'ruta-13', name: 'Ruta 13', from: 'ciudad-escarcha', to: 'ruta-19', side: 'N', rooms: 3, level: CAPS[12] - 1, pockets: ['bush', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Psychic', 'Ice', 'Steel'],
     story: blockers(12, 'guardia', 'Ciudad Escarcha') },
   { slug: 'ruta-14', name: 'Ruta 14', from: 'ciudad-gradua', to: 'ruta-20', side: 'W', rooms: 2, level: CAPS[13] - 1, mandatory: 2, optional: 1, trainerTypes: ['Fairy', 'Psychic', 'Dragon'],
@@ -436,6 +464,15 @@ const routes: RouteStory[] = [
   { slug: 'calle-victoria', name: 'Calle Victoria', from: 'ciudad-ilustre', to: 'meseta-baraja', side: 'N', rooms: 5, level: 98, gates: ['rock', 'water', 'climb'], mandatory: 3, optional: 2, theme: 'cave', trainerTypes: ['Dragon', 'Steel', 'Dark', 'Ghost'],
     flavor: 'Solo para quien tenga las 14 medallas.',
     story: blockers(14, 'guardia', 'Ciudad Ilustre') },
+  // Atajos: unen sitios lejanos en la historia y se abren justo cuando la historia te manda volver atrás.
+  { slug: 'ruta-22', name: 'Ruta 22', from: 'villa-arcilla', to: 'pueblo-barajas', side: 'W', rooms: 3, level: CAPS[10] - 1, pockets: ['rock'], mandatory: 1, optional: 2,
+    trainerTypes: ['Ground', 'Normal', 'Grass'], flavor: 'Paso Arcilla · Villa Arcilla y Pueblo Barajas',
+    story: shortcut(m(10), ['npc-montanero', 'Obrero'], 'Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.'),
+    storyEnd: shortcut(m(10), ['npc-montanero', 'Obrero'], 'Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.') },
+  { slug: 'ruta-23', name: 'Ruta 23', from: 'cienaga-toner', to: 'cantera-relieve', side: 'E', rooms: 3, level: CAPS[11] - 1, pockets: ['water'], mandatory: 1, optional: 2,
+    trainerTypes: ['Poison', 'Rock', 'Ground'], flavor: 'Senda de la Tinta · Ciénaga Tóner y Cantera Relieve',
+    story: shortcut(m(11), ['npc-holo', 'Recluta Holo'], 'Esta senda está inundada de tinta: la usamos para las falsificaciones.\nY Olga, la líder de la ciénaga, nunca cerrará el grifo. ¡Ja!'),
+    storyEnd: shortcut(m(11), ['npc-guardia', 'Guardia'], 'La senda está inundada de tinta de Ciénaga Tóner. No se puede pasar.\nHasta que Olga, la líder de la ciénaga, no cierre el grifo, nada.') },
 ];
 
 const league: Boss[] = [
@@ -517,6 +554,17 @@ const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[
     });
   });
   for (let i = 0; i < region.nodes.length - 1; i++) region.roads.push([i, i + 1]);
+  // Atajos (se dibujan aparte, sin unirse a la cadena de la historia).
+  const at = (slug: string) => TOWN_AT.find((t) => t[0] === slug)!;
+  const extra: [string, string, [number, number][]][] = [
+    ['ruta-22', 'Ruta 22', [[at('villa-arcilla')[2], at('villa-arcilla')[3]], [at('villa-arcilla')[2], 314], [at('pueblo-barajas')[2], 314], [at('pueblo-barajas')[2], at('pueblo-barajas')[3]]]],
+    ['ruta-23', 'Ruta 23', [[at('cienaga-toner')[2], at('cienaga-toner')[3]], [at('cienaga-toner')[2], at('cantera-relieve')[3]], [at('cantera-relieve')[2], at('cantera-relieve')[3]]]],
+  ];
+  for (const [slug, name, path] of extra) {
+    region.lines.push(path);
+    const [px, py] = along(path, 0.5);
+    region.nodes.push(node(px, py, name, `map.${slug}`, false));
+  }
 }
 
 export const STORY = {

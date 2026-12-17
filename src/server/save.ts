@@ -18,6 +18,8 @@ export interface SavedPlayer {
   expShare: boolean;
   visited: string[];      // mapas visitados (viaje rápido)
   lastHeal: { map: string; x: number; y: number };
+  /** Pasos que le quedan al Repelente. */
+  repel?: number;
 }
 
 export interface RoomSave {

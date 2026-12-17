@@ -1,0 +1,76 @@
+{
+ "id": "map.casa-ciudad-voltio-2",
+ "name": "Electrónica Voltio",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 6,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 6,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "shop",
+   "shop": "voltio",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Electrónica Voltio",
+   "text": "Objetos para que los lleven tus Pokémon: Restos, Cintas, Bandas...\nCon cada medalla nueva, más catálogo. ¡Lo dijo Nerea en su directo!"
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "ELECTRÓNICA VOLTIO\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

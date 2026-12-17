@@ -37,23 +37,28 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 21,
-   "y": 3
+   "y": 7
   },
   {
-   "sprite": "obj-gym",
-   "x": 4,
-   "y": 3
-  },
-  {
-   "sprite": "house-small",
+   "sprite": "bld-gym-b",
    "x": 3,
-   "y": 16
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-orange",
+   "x": 18,
+   "y": 15
   },
   {
    "sprite": "house-small",
-   "x": 9,
+   "x": 2,
+   "y": 17
+  },
+  {
+   "sprite": "bld-shop-flower",
+   "x": 8,
    "y": 16
   }
  ],
@@ -73,16 +78,23 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 22,
+   "y": 22,
    "to": "map.casa-pueblo-brillo-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 21,
+   "x": 3,
+   "y": 22,
    "to": "map.casa-pueblo-brillo-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 22,
+   "to": "map.casa-pueblo-brillo-3",
    "tx": 3,
    "ty": 9
   },
@@ -171,23 +183,23 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
-   "walk": "RRR...LLL..."
+   "walk": "LLL...RRR..."
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Joven",
    "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
-   "walk": "DD..UU...."
+   "idle": "still"
   }
  ],
  "flyPoint": {
@@ -198,27 +210,27 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,..TT.F.......TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHDHHH.F..,,....HHHDHHH..TT",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..F.......TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,....F......TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHHF..,,....HHHDHHH..TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HDHHH.HDHHH.,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.....\"\"\"\"\"\"\".TT",
+  "TT.............,,..........\"\"\"TT",
+  "TT.............,,..........\"\"\"TT",
+  "TT.............,,.HHHHHHHH.\"\"\"TT",
+  "TT...F..HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHDHHH.HHDHH..,,.HHHHDHHH....TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

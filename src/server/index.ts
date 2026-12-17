@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
+import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
 import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
@@ -7,10 +7,10 @@ import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
-  awardExp, buy, canTravel, chooseStarter, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trade, trainerTeam,
-  setMedals, setNickname, useItem, useVial, worldView, type Legend, type Trainer,
+  awardExp, buy, canEscape, canTravel, chooseStarter, finishBattle, hasAble, holdItem, interact, learnMove, playerState, reorder, sell, spottedBy, toggleBox,
+  trade, trainerTeam, setMedals, setNickname, useItem, useRepel, useVial, worldView, type Legend, type Trainer,
 } from './game';
-import { createMon } from './pokemon';
+import { createMon, isAble } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
 import { AUTOSAVE_MS, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
 
@@ -262,8 +262,8 @@ export class Room extends DurableObject<Env> {
     for (const p of this.live!.players) this.sendMe(p);
     this.broadcast({ t: 'world', world: worldView(this.live!) });
   }
-  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade' | 'starter') {
-    if (lines.length || open) this.send(ws, { t: 'dialog', lines, open });
+  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade' | 'starter', shop?: string) {
+    if (lines.length || open) this.send(ws, { t: 'dialog', lines, open, ...(shop ? { shop } : {}) });
   }
 
   // ---- mensajes ----
@@ -298,6 +298,11 @@ export class Room extends DurableObject<Env> {
         } else {
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir }, ws);
         }
+        // Repelente: cada paso gasta uno; al acabarse, se avisa (como en los juegos).
+        if (me.repel && me.repel > 0) {
+          me.repel--;
+          if (me.repel === 0) { this.sendMe(me); this.dialog(ws, ['El efecto del Repelente se ha terminado.']); }
+        }
         await this.persistLive();
         const trainer = !this.paused() ? spottedBy(save, me) : null;
         if (trainer && save.players.some(hasAble)) await this.beginTrainerBattle(me, trainer);
@@ -312,8 +317,12 @@ export class Room extends DurableObject<Env> {
         this.grassSteps.set(me.id, steps);
         if (steps <= GRACE_STEPS) return;
         if (Math.random() >= (map.encounterRate ?? GAME.encounterRate)) return;
+        // Con Repelente no salen salvajes de menos nivel que el primero del equipo.
+        const lead = me.team.find(isAble);
+        const minLevel = me.repel && me.repel > 0 && lead ? lead.level : 0;
+        if (minLevel && (ENCOUNTERS[map.encounters]?.levels[1] ?? 0) < minLevel) return;
         this.grassSteps.set(me.id, 0);
-        return this.beginWildBattle(me, map.encounters);
+        return this.beginWildBattle(me, map.encounters, minLevel);
       }
       case 'interact': {
         if (inBattle) return;
@@ -325,7 +334,7 @@ export class Room extends DurableObject<Env> {
           if (r.changed) await this.persistLive();
           return r.trainer ? this.beginTrainerBattle(me, r.trainer) : this.beginLegendBattle(me, r.legend!);
         }
-        this.dialog(ws, r.lines, r.open);
+        this.dialog(ws, r.lines, r.open, r.shop);
         if (r.changed) { await this.persistLive(); this.sendAllState(); }
         return;
       }
@@ -365,10 +374,13 @@ export class Room extends DurableObject<Env> {
         if (r.ok) { await this.persistLive(); this.sendAllState(); }
         return this.dialog(ws, r.lines);
       }
-      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': case 'nickname': {
+      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': case 'nickname': case 'sell': case 'hold': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
         let lines: string[] = [];
-        if (msg.t === 'useItem') {
+        const kind = msg.t === 'useItem' ? ITEMS[msg.item]?.kind : undefined;
+        if (msg.t === 'useItem' && kind === 'escape') return this.escapeRope(ws, save, me, msg.item);
+        if (msg.t === 'useItem' && kind === 'repel') lines = useRepel(me, msg.item).lines;
+        else if (msg.t === 'useItem') {
           lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
           for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la Ceniza también revive a la pareja
         }
@@ -379,7 +391,14 @@ export class Room extends DurableObject<Env> {
           for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la pareja también se mueve
         }
         if (msg.t === 'nickname') lines = setNickname(me, msg.uid, msg.name).lines;
-        if (msg.t === 'buy') lines = buy(me, msg.item, msg.qty).lines;
+        if (msg.t === 'buy') {
+          // Solo se compra en una tienda que esté en el mapa donde estás (y lo que vende depende de las medallas).
+          const shop = String(msg.shop ?? 'centro');
+          const here = MAPS[me.map]?.events?.some((e) => e.type === 'shop' && (e.shop ?? 'centro') === shop);
+          lines = here ? buy(me, msg.item, msg.qty, shop, save.medals).lines : ['Aquí no hay ninguna tienda.'];
+        }
+        if (msg.t === 'sell') lines = MAPS[me.map]?.events?.some((e) => e.type === 'shop') ? sell(me, msg.item, msg.qty).lines : ['Aquí no hay ninguna tienda.'];
+        if (msg.t === 'hold') lines = holdItem(me, msg.uid, msg.item ? String(msg.item) : null).lines;
         if (msg.t === 'vial') lines = useVial(me).lines;
         if (msg.t === 'setting') me.expShare = !!msg.expShare;
         await this.persistLive();
@@ -499,12 +518,27 @@ export class Room extends DurableObject<Env> {
   }
 
   // ---- combates ----
-  private async beginWildBattle(by: SavedPlayer, encounterId: string) {
+  /** Cuerda Huida: de una cueva o una ruta al último Centro Pokémon (en cooperativo, los dos). */
+  private async escapeRope(ws: WebSocket, save: RoomSave, me: SavedPlayer, item: string) {
+    if ((me.bag[item] ?? 0) <= 0) return this.dialog(ws, ['No te quedan.']);
+    if (!canEscape(MAPS[me.map])) return this.dialog(ws, ['Aquí no sirve de nada. Úsala dentro de una cueva o en una ruta.']);
+    me.bag[item]--;
+    if (me.bag[item] <= 0) delete me.bag[item];
+    const to = me.lastHeal;
+    save.players.forEach((p, i) => { p.map = to.map; p.x = to.x + i; p.y = to.y; p.dir = 'down'; });
+    await this.persistLive();
+    this.sendMe(me);
+    for (const p of save.players) this.broadcast({ t: 'moved', id: p.id, map: p.map, x: p.x, y: p.y, dir: p.dir });
+    return this.dialog(ws, [`¡${me.name} ha usado la Cuerda Huida! Volvéis al último Centro Pokémon.`]);
+  }
+
+  private async beginWildBattle(by: SavedPlayer, encounterId: string, minLevel = 0) {
     const save = this.live!;
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
     const foes = rollEncounter(table, { count: 1, random: true, zone: by.map });
+    if (minLevel && foes.every((f) => f.level < minLevel)) return;
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
   }
@@ -531,7 +565,8 @@ export class Room extends DurableObject<Env> {
     trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random', extra: { doubles?: boolean; legend?: string } = {}) {
     const save = this.live!;
     if (!fighters.length) return;
-    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch, ...extra });
+    const dex = Object.fromEntries(fighters.map((p) => [p.id, p.caught]));
+    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch, dex, ...extra });
     const log = [...intro.map((l) => `|-message|${l}`), ...drainLog(battle, meta)];
     for (const p of fighters) for (const f of foes) if (!p.seen.includes(f.species)) p.seen.push(f.species);
     // Teletransporte del compañero: todos aparecen junto a quien ha empezado el combate.

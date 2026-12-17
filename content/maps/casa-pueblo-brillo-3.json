@@ -1,0 +1,76 @@
+{
+ "id": "map.casa-pueblo-brillo-3",
+ "name": "Herbolario Brillo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.pueblo-brillo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.pueblo-brillo",
+   "tx": 10,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.pueblo-brillo",
+   "tx": 10,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "shop",
+   "shop": "herbolario",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Herbolario Brillo",
+   "text": "En mi herbolario hay bayas y hierbas medicinales.\nCuantas más medallas tengas, más variedades te podré traer del campo."
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "HERBOLARIO BRILLO\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

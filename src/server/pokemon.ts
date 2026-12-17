@@ -23,6 +23,10 @@ export interface Mon {
   linked?: string | null;
   /** Mote que le ha puesto su Entrenador (en el Nuzlocke se recomienda ponérselo a todos). */
   nickname?: string;
+  /** Objeto equipado (su efecto lo hace el combate; algunos también fuera, como el Huevo Suerte). */
+  item?: string;
+  /** Poké Ball con la que se capturó. */
+  ball?: string;
 }
 
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
@@ -144,6 +148,7 @@ export function toView(m: Mon, cap: number): PokemonView {
     gender: m.gender,
     shiny: m.shiny,
     ...(m.nickname ? { nickname: m.nickname } : {}),
+    ...(m.item ? { item: m.item } : {}),
     status: m.status,
     moves: m.moves.map((x) => ({ id: x.id, pp: x.pp, maxpp: maxPP(x.id) })),
     dead: !!m.dead,
@@ -213,6 +218,7 @@ function learnAt(m: Mon, level: number): GrowthEvent[] {
 
 /** Evolución por nivel (también por amistad a partir del nivel 20, ya que no hay amistad en el juego). */
 export function levelEvolution(m: Mon): string | null {
+  if (m.item === 'everstone') return null; // la Piedra Eterna impide evolucionar
   const sp = Dex.species.get(m.species);
   for (const e of sp.evos) {
     const ev = Dex.species.get(e);
@@ -228,7 +234,11 @@ export function levelEvolution(m: Mon): string | null {
   return null;
 }
 
-/** Evolución con objeto: piedras, o el Cordón Unión para las que no son por nivel (intercambio, etc.). */
+/**
+ * Evolución con objeto: piedras y objetos de evolución (los que en los juegos se equipan para intercambiar o
+ * subir de nivel, aquí se usan directamente, como en muchos fan games), o el Cordón Unión para las que no son por
+ * nivel (intercambio, etc.).
+ */
 export function itemEvolution(m: Mon, item: string): string | null {
   const sp = Dex.species.get(m.species);
   for (const e of sp.evos) {
@@ -236,7 +246,7 @@ export function itemEvolution(m: Mon, item: string): string | null {
     if (ev.num > 1025) continue;
     if (item === 'linkingcord') {
       if (ev.evoType && ev.evoType !== 'useItem') return ev.id;
-    } else if (ev.evoType === 'useItem' && Dex.toID(ev.evoItem) === item) {
+    } else if (ev.evoItem && Dex.toID(ev.evoItem) === item && ['useItem', 'trade', 'levelHold'].includes(ev.evoType ?? '')) {
       return ev.id;
     }
   }

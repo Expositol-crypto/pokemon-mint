@@ -37,14 +37,34 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 4,
-   "y": 3
+   "y": 7
   },
   {
    "sprite": "obj-gym",
-   "x": 21,
+   "x": 20,
    "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 25,
+   "y": 14
   }
  ],
  "warps": [
@@ -54,6 +74,34 @@
    "to": "map.centro-meseta-baraja",
    "tx": 6,
    "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-4",
+   "tx": 3,
+   "ty": 9
   },
   {
    "x": 15,
@@ -70,7 +118,7 @@
    "ty": 1
   },
   {
-   "x": 24,
+   "x": 23,
    "y": 11,
    "to": "map.liga-1",
    "tx": 10,
@@ -116,13 +164,13 @@
   },
   {
    "type": "npc",
-   "x": 18,
+   "x": 13,
    "y": 18,
-   "dir": "down",
+   "dir": "left",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
-   "walk": "DD..UU...."
+   "idle": "look"
   },
   {
    "type": "npc",
@@ -133,7 +181,7 @@
     "not": "medal.14"
    },
    "text": "Solo los entrenadores con las 14 medallas pueden entrar en la Liga.",
-   "x": 24,
+   "x": 23,
    "y": 12
   }
  ],
@@ -145,27 +193,27 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT...FFFFF..TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT....F..F.....,,...HHHHHHH...TT",
+  "TT.............,,...HHHHHHH...TT",
+  "TTTT.........F.,,...HHHHHHH...TT",
+  "TTTT..F........,,...HHHHHHH...TT",
+  "TTTTHHHHHHH....,,...HHHHHHH...TT",
+  "TTTTHHHHHHH....,,...HHHHHHH...TT",
+  "TT..HHHDHHH....,,...HHHDHHH...TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.............,,.............TT",
-  "TT.............,,.........TT..TT",
-  "TT.............,,.........TT..TT",
   "TT.............,,.............TT",
-  "TT.F...........,,.............TT",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.............TT",
+  "TT.............,,........HHHHHTT",
+  "TT......HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHDHH.HHDHH..,,.HHDHHH.HDHHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
  ],

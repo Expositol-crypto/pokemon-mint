@@ -602,7 +602,7 @@ export class BattleScene extends Phaser.Scene {
     const bag = session.me.bag;
     const ids = Object.keys(bag).filter((id) => {
       const k = ITEMS[id]?.kind;
-      return bag[id] > 0 && (k === 'heal' || k === 'status' || k === 'revive' || k === 'pp' || (k === 'ball' && b.kind === 'wild'));
+      return bag[id] > 0 && (k === 'heal' || k === 'status' || k === 'revive' || k === 'pp' || k === 'battle' || (k === 'ball' && b.kind === 'wild'));
     }).sort((a, c) => (ITEMS[a].kind === 'ball' ? -1 : 0) - (ITEMS[c].kind === 'ball' ? -1 : 0));
     if (!ids.length) { this.logText.setText('No tienes objetos que usar en combate.'); return; }
     this.setList([...ids.map((id) => ({ label: itemName(id), right: `×${bag[id]}` })), { label: 'Atrás' }], (i) => {
@@ -618,6 +618,11 @@ export class BattleScene extends Phaser.Scene {
           return;
         }
         return this.send(slot, { kind: 'ball', item: id, target: foes[0]?.active ?? 0 });
+      }
+      if (ITEMS[id].kind === 'battle') {
+        // Objetos de combate (Ataque X...): para el Pokémon que está luchando en este hueco.
+        const here = b.allies.find((m) => m.active === slot);
+        return here?.uid ? this.send(slot, { kind: 'item', item: id, uid: here.uid }) : undefined;
       }
       const mons = b.allies.filter((m) => m.owner === session.you);
       this.logText.setText(`¿En quién usar ${itemName(id)}?`);

@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 10;
+export const PROTOCOL_VERSION = 11;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -65,6 +65,8 @@ export interface PokemonView {
   species: string;
   /** Mote (si tiene). */
   nickname?: string;
+  /** Objeto equipado (si lleva). */
+  item?: string;
   num: number;
   level: number;
   exp: number;
@@ -100,6 +102,8 @@ export interface PlayerState {
   vial: { uses: number; max: number };
   expShare: boolean;
   visited: string[];
+  /** Pasos que le quedan al Repelente (0 = sin efecto). */
+  repel: number;
 }
 
 export interface WorldView {
@@ -168,7 +172,10 @@ export type ClientMsg =
   | { t: 'learn'; uid: string; move: string; replace: number }
   | { t: 'order'; from: number; to: number }
   | { t: 'box'; uid: string }
-  | { t: 'buy'; item: string; qty: number }
+  | { t: 'buy'; item: string; qty: number; shop?: string }
+  | { t: 'sell'; item: string; qty: number }
+  /** Equipar un objeto a un Pokémon (item null: quitárselo y guardarlo en la Mochila). */
+  | { t: 'hold'; uid: string; item: string | null }
   | { t: 'vial' }
   | { t: 'travel'; map: string }
   /** Don Prodigio en (x, y): entrega `uid` y pide `species`. */
@@ -187,7 +194,7 @@ export type ServerMsg =
   | { t: 'me'; me: PlayerState }
   | { t: 'world'; world: WorldView }
   /** Texto para mostrar en un cuadro de diálogo. open abre una pantalla después (tienda, Caja). */
-  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter' }
+  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter'; shop?: string }
   | { t: 'battleStart'; battle: BattleView; at: { map: string; x: number; y: number }; by: string; log: string[] }
   | { t: 'battle'; battle: BattleView; log: string[] }
   | { t: 'error'; code: 'full' | 'version' | 'bad' | 'notmember'; message: string }

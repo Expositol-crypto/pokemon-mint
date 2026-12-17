@@ -204,3 +204,19 @@ test('combate doble: una Poké Ball fallida no bloquea el turno', () => {
   assert.ok(r.played);
   assert.ok(r.log.some((l) => l.startsWith('|turn|2')), r.log.join('\n'));
 });
+
+test('objetos de combate (Ataque X) y objetos equipados entran en el combate', () => {
+  const ps = players(false);
+  ps[0].team[0].item = 'leftovers';
+  ps[0].bag.xattack = 1;
+  const { battle, meta } = startBattle({ id: 'x', kind: 'wild', allies: alliesFor(ps), foes: [createMon('rattata', 3)], zone: 'map.ruta-1', seed: [1, 2, 3, 4] });
+  drainLog(battle, meta);
+  const lead = battle.sides[0].active[0]!;
+  assert.equal(lead.item, 'leftovers', 'lleva su objeto en el combate');
+  const r = submitAction(battle, meta, { id: 'a', name: 'Juan', bag: ps[0].bag }, 0, { kind: 'item', item: 'xattack', uid: lead.set.name }, seq(3));
+  assert.ok(r.ok, r.error);
+  assert.ok(r.log.some((l) => l.startsWith('|-boost|') && l.includes('|atk|2')), r.log.join('\n'));
+  assert.deepEqual(meta.usedItems, [{ owner: 'a', item: 'xattack' }]);
+  const res = allyResults(battle).find((x) => x.uid === lead.set.name)!;
+  assert.equal(res.item, 'leftovers');
+});

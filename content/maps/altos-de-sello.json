@@ -37,19 +37,29 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 21,
-   "y": 3
+   "y": 7
   },
   {
-   "sprite": "obj-gym",
-   "x": 4,
-   "y": 3
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
   },
   {
    "sprite": "house-small",
-   "x": 3,
-   "y": 16
+   "x": 18,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 24,
+   "y": 14
   }
  ],
  "warps": [
@@ -68,9 +78,23 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 19,
+   "y": 22,
    "to": "map.casa-altos-de-sello-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "to": "map.casa-altos-de-sello-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 25,
+   "y": 22,
+   "to": "map.casa-altos-de-sello-3",
    "tx": 3,
    "ty": 9
   },
@@ -145,13 +169,13 @@
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
-   "dir": "down",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
-   "walk": "DD..UU...."
+   "walk": "LLL...RRR..."
   }
  ],
  "flyPoint": {
@@ -162,27 +186,27 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
-  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,........F..TTTT",
+  "TT.HHHHHHHHH...,,......F....TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH.F.,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.............,,.............TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HHHHH.......,,.........\"\"\".TT",
-  "TT.HDHHH.......,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.....\"\"\"\"\"\"\".TT",
+  "TT.............,,.........F...TT",
+  "TT.............,,.......HHHHH.TT",
+  "TTHHHHH........,,.......HHHHH.TT",
+  "TTHHHHH........,,.......HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHDHH........,,.HDHHH.HDHHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
  ],

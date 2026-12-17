@@ -23,7 +23,8 @@ export const FIELD_SPRITES: Record<string, string> = { bush: 'bw.obj-bush', rock
 
 /** Carga los gráficos del mundo. Llamar desde preload(). */
 export function loadWorldAssets(scene: Phaser.Scene) {
-  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'house-small', 'obj-center', 'obj-gym', 'cave']) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave']) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of Object.keys(OBJECT_SPRITES)) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const k of ['obj-bush', 'obj-rock']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
   for (const k of ['hero-surf', 'heroine-surf']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
   for (const k of INTERIORS) { scene.load.image(`bw.${k}`, `${BASE}${k}.png`); scene.load.image(`bw.${k}-hi`, `${BASE}${k}-hi.png`); }

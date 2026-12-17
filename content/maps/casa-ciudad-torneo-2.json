@@ -1,0 +1,76 @@
+{
+ "id": "map.casa-ciudad-torneo-2",
+ "name": "Tienda del Torneo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 12,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 12,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "shop",
+   "shop": "torneo",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Tienda del Torneo",
+   "text": "Material de entrenamiento para los torneos: vitaminas, objetos de combate y más.\nLo mejor solo se vende a quien ya tiene muchas medallas."
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "TIENDA DEL TORNEO\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

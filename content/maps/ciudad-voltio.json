@@ -37,19 +37,34 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
    "y": 3
   },
   {
-   "sprite": "obj-gym",
-   "x": 21,
-   "y": 3
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 8,
+   "y": 14
   },
   {
    "sprite": "house-small",
-   "x": 3,
-   "y": 16
+   "x": 25,
+   "y": 17
   }
  ],
  "warps": [
@@ -68,9 +83,30 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 20,
+   "y": 22,
    "to": "map.casa-ciudad-voltio-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 6,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-4",
    "tx": 3,
    "ty": 9
   },
@@ -142,13 +178,13 @@
   },
   {
    "type": "npc",
-   "x": 18,
+   "x": 13,
    "y": 18,
-   "dir": "down",
+   "dir": "left",
    "sprite": "npc-montanero",
    "name": "Montañero",
    "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
-   "walk": "DD..UU...."
+   "idle": "look"
   }
  ],
  "flyPoint": {
@@ -159,27 +195,27 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,.FTT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
-  "TT..HHHDHHH..F.,,....HHHDHHH..TT",
+  "TT...FFFFF..TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH..F.,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH..F.,,...HHHHDHHHH.TT",
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT...F.........,,.............TT",
-  "TT.............,,.........TT..TT",
-  "TT.............,,.........TT..TT",
   "TT.............,,.............TT",
-  "TT.HHHHHF......,,.............TT",
-  "TT.HHHHH.......,,.............TT",
-  "TT.HHHHH.......,,.............TT",
-  "TT.HDHHH.......,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHD.HDHHH..,,.HHDHHH.HDHHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
  ],

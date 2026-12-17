@@ -41,14 +41,14 @@
    "x": 3,
    "y": 10,
    "to": "map.pueblo-barajas",
-   "tx": 7,
+   "tx": 8,
    "ty": 15
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.pueblo-barajas",
-   "tx": 7,
+   "tx": 8,
    "ty": 15
   }
  ],
@@ -65,6 +65,24 @@
     "not": "medal.1"
    },
    "text": "¡Por fin llegas! Esta mañana han entrado en El Comodín y se han llevado mi carta más antigua.\nLlevaban el uniforme azul y rojo del Sindicato Holo... la gente de la Grading Company.\nEsa carta no es una carta cualquiera. Síguelos hacia el norte, por Ciudad Sobre. ¡Y ten mucho cuidado!\nAntes de irte, pasa a ver a la Profesora Valeria: te dará tu primer Pokémon."
+  },
+  {
+   "type": "gift",
+   "id": "gift.abuela.calco",
+   "x": 5,
+   "y": 7,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Remedios",
+   "sets": "story.calco",
+   "if": {
+    "flag": "medal.10",
+    "not": "trainer.liga.lacre"
+   },
+   "item": "luckyegg",
+   "qty": 1,
+   "text": "¡Cariño, qué alegría verte! ¿Un grabado de las ruinas de Villa Arcilla? A ver, a ver...\nEs escritura antigua. Dice: «Dieciocho cartas, un solo corazón. Arceus acude a quien las gana, nunca a quien las compra».\n¡Lacre no podrá mandar sobre Arceus con dinero! Cuéntaselo al arqueólogo. Y toma, esto es para ti.",
+   "after": "Un Pokémon que lleve el Huevo Suerte gana más experiencia.\nY ve con cuidado, que Lacre no se rinde fácilmente."
   },
   {
    "type": "npc",

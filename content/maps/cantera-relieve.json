@@ -37,24 +37,34 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 21,
-   "y": 3
+   "y": 7
   },
   {
-   "sprite": "obj-gym",
-   "x": 4,
-   "y": 3
-  },
-  {
-   "sprite": "house-small",
+   "sprite": "bld-gym-b",
    "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 18,
    "y": 16
   },
   {
+   "sprite": "bld-house-dark",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 24,
+   "y": 14
+  },
+  {
    "sprite": "house-small",
-   "x": 9,
-   "y": 16
+   "x": 8,
+   "y": 17
   }
  ],
  "warps": [
@@ -73,16 +83,30 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 20,
+   "y": 22,
    "to": "map.casa-cantera-relieve-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 21,
+   "x": 4,
+   "y": 22,
    "to": "map.casa-cantera-relieve-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 25,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-4",
    "tx": 3,
    "ty": 9
   },
@@ -113,6 +137,20 @@
    "to": "map.ruta-9",
    "tx": 12,
    "ty": 1
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-23",
+   "tx": 49,
+   "ty": 16
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-23",
+   "tx": 49,
+   "ty": 17
   }
  ],
  "events": [
@@ -143,6 +181,23 @@
    "idle": "still"
   },
   {
+   "type": "gift",
+   "id": "gift.cantera.tabla",
+   "x": 9,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-l8",
+   "name": "Gonzalo",
+   "item": "masterball",
+   "qty": 1,
+   "text": "¡Por fin llegas! Tallando una estatua encontré esto enterrado: un trozo de la Tabla Origen.\nDice: «Arceus solo acude a quien gana las cartas, nunca a quien las compra». Lacre no lo sabe... y no debe saberlo.\nY toma esto: el Sindicato lo escondía en la cantera. Úsala bien.",
+   "after": "Con la Master Ball atraparás a cualquier Pokémon. Guárdala para alguien muy especial.",
+   "sets": "story.tabla",
+   "if": {
+    "flag": "medal.11"
+   }
+  },
+  {
    "type": "npc",
    "x": 19,
    "y": 15,
@@ -154,13 +209,13 @@
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
-   "dir": "down",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
-   "walk": "DD..UU...."
+   "walk": "LLL...RRR..."
   }
  ],
  "flyPoint": {
@@ -171,27 +226,27 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT........FTT..,,..TT.........TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH..F.,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,.F..HHHHHHH..TT",
-  "TT..HHHDHHH....,,....HHHDHHH..TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT........F.TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,...F.........TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH.F.,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,.F..HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
   "TT.............,,..........F..TT",
-  "TT.............,,.........TT..TT",
-  "TT.............,,.........TT..TT",
-  "TT.........F...,,..........F..TT",
-  "TT.HHHHH.HHHHH.,,.............TT",
-  "TT.HHHHH.HHHHH.,,.............TT",
-  "TT.HHHHH.HHHHH.,,.............TT",
-  "TT.HDHHH.HDHHH.,,.............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.............TT",
+  "TT.............,,.........F...TT",
+  "TT.............,,.......HHHHH.TT",
+  "TTHHHHH....F...,,.......HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHDHH.HDHHH..,,.HHDHH.HDHHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
  ],

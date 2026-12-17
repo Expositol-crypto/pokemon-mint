@@ -556,6 +556,32 @@
    },
    "x": 65,
    "y": 12
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "if": {
+    "flag": "medal.11",
+    "not": "story.tabla"
+   },
+   "text": "¡Espera! Gonzalo ha llamado desde Cantera Relieve: ha encontrado algo enterrado en la cantera.\nDice que es importante para parar a Lacre. Ve por la Ruta 23, al este de la ciénaga: ¡ahora que Olga ha cerrado el grifo de tinta, ya se puede pasar!",
+   "x": 65,
+   "y": 11
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "if": {
+    "flag": "medal.11",
+    "not": "story.tabla"
+   },
+   "text": "Dani dice que primero vayas a ver a Gonzalo a Cantera Relieve. ¡Por la Ruta 23, al este!",
+   "x": 65,
+   "y": 12
   }
  ],
  "rows": [

@@ -37,24 +37,29 @@
  ],
  "objects": [
   {
-   "sprite": "obj-center",
+   "sprite": "bld-center",
    "x": 21,
-   "y": 3
+   "y": 7
   },
   {
-   "sprite": "obj-gym",
-   "x": 4,
-   "y": 3
-  },
-  {
-   "sprite": "house-small",
+   "sprite": "bld-gym-b",
    "x": 3,
-   "y": 16
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-orange",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 2,
+   "y": 14
   },
   {
    "sprite": "house-small",
-   "x": 9,
-   "y": 16
+   "x": 8,
+   "y": 17
   }
  ],
  "warps": [
@@ -73,16 +78,23 @@
    "ty": 11
   },
   {
-   "x": 4,
-   "y": 21,
+   "x": 22,
+   "y": 22,
    "to": "map.casa-ciudad-ilustre-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 21,
+   "x": 3,
+   "y": 22,
    "to": "map.casa-ciudad-ilustre-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-ciudad-ilustre-3",
    "tx": 3,
    "ty": 9
   },
@@ -136,23 +148,23 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
-   "walk": "RRR...LLL..."
+   "walk": "LLL...RRR..."
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 18,
-   "dir": "down",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-montanero",
    "name": "Montañero",
    "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
-   "walk": "DD..UU...."
+   "idle": "still"
   }
  ],
  "flyPoint": {
@@ -163,27 +175,27 @@
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TT.............,,.............TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT.........TT..,,..TT.........TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH....,,....HHHHHHH..TT",
-  "TT..HHHHHHH.F..,,....HHHHHHH..TT",
-  "TT..HHHDHHH....,,....HHHDHHH..TT",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,.......F.....TT",
+  "TT.HHHHHHHHH...,,......F......TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...F.......TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHHF..,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "TT.......F.....,,.............TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT.............,,.........\"\"\".TT",
-  "TT...........F.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.........\"\"\".TT",
-  "TT.HHHHH.HHHHH.,,.F.......\"\"\".TT",
-  "TT.HDHHH.HDHHH.,,F............TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.FFFFFFFFFF..,,.....\"\"\"\"\"\"\".TT",
+  "TT.............,,..........\"\"\"TT",
+  "TTHHHHH........,,..........\"\"\"TT",
+  "TTHHHHH......F.,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH........,,.HHHHHHHHF\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHDHHH.HDHHH..,,.HHHHDHHH....TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

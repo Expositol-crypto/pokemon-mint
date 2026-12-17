@@ -8,7 +8,7 @@
 // - Capturar: el Pokémon salvaje se retira del combate (se debilita sin mostrarlo) y pasa al equipo.
 import { Battle, Dex, Teams } from '@pkmn/sim';
 import type { PokemonSet } from '@pkmn/sim';
-import { ENCOUNTERS, ITEMS, RULES, itemName, speciesName, type EncounterTable, type Prize } from '../shared/content';
+import { ENCOUNTERS, ITEMS, MAPS, RULES, itemName, speciesName, type EncounterTable, type Prize } from '../shared/content';
 import type { BattleAction, BattleView, MonView } from '../shared/protocol';
 import { createMon, currentHp, isAble, maxPP, tryCatch, type Mon, type Rand } from './pokemon';
 
@@ -52,6 +52,8 @@ export interface BattleMeta {
   ghost?: string;
   /** Mensajes que esperan al final del combate (evoluciones, como en los juegos). */
   after?: string[];
+  /** Especies que ya ha capturado cada jugador (para la Acopio Ball). */
+  dex?: Record<string, string[]>;
 }
 
 export interface ItemUse { owner: string; item: string }
@@ -63,7 +65,7 @@ export function toSet(m: Mon): PokemonSet {
   return {
     name: SHOWDOWN_NAME(m.uid),
     species: sp.name,
-    item: '',
+    item: m.item ?? '',
     ability: m.ability || Dex.toID(sp.abilities[0]),
     moves: m.moves.map((x) => x.id),
     nature: m.nature,
@@ -111,6 +113,7 @@ export function alliesFor(players: { id: string; name?: string; team: Mon[] }[])
 export function startBattle(opts: {
   id: string; kind: 'wild' | 'trainer'; allies: Fighter[]; foes: Mon[]; zone: string;
   trainer?: BattleMeta['trainer']; ai?: AiLevel; noCatch?: string[]; seed?: number[]; doubles?: boolean; legend?: string;
+  dex?: Record<string, string[]>;
 }): { battle: Battle; meta: BattleMeta } {
   // Dobles en cooperativo (un Pokémon de cada jugador) y en los combates importantes (`doubles`),
   // donde en solitario se controlan dos Pokémon; si no, combates individuales. En cooperativo, un
@@ -140,6 +143,7 @@ export function startBattle(opts: {
     nicks: Object.fromEntries(opts.allies.filter((a) => a.mon.nickname).map((a) => [a.mon.uid, a.mon.nickname!])),
   };
   if (opts.legend) meta.legend = opts.legend;
+  if (opts.dex) meta.dex = opts.dex;
   if (ghost) {
     meta.ghost = ghost.uid;
     const g = battle.sides[1].pokemon.find((p) => uidOf(p) === ghost.uid);
@@ -382,7 +386,8 @@ export function submitAction(b: Battle, meta: BattleMeta, player: { id: string; 
     if (action.kind === 'ball') {
       if (def.kind !== 'ball') return fail('Eso no es una Poké Ball.');
       if (meta.kind === 'trainer') return fail('¡No se pueden capturar los Pokémon de otro entrenador!');
-    } else if (!['heal', 'status', 'revive', 'pp'].includes(def.kind)) return fail('Ese objeto no se puede usar en combate.');
+    } else if (!['heal', 'status', 'revive', 'pp', 'battle'].includes(def.kind)) return fail('Ese objeto no se puede usar en combate.');
+    else if (def.kind === 'battle' && !side.pokemon.find((p) => uidOf(p) === action.uid)?.isActive) return fail('Solo sirve con un Pokémon que esté luchando.');
   }
   meta.pending[slot] = action;
 
@@ -513,7 +518,58 @@ function useItemInBattle(b: Battle, item: string, uid: string, who: string) {
       b.add('-message', `${name} ha recuperado PP.`);
       return;
     }
+    case 'battle': {
+      if (!p.isActive || p.fainted) return nothing();
+      if (item === 'direhit') {
+        if (p.volatiles['focusenergy']) return nothing();
+        p.addVolatile('focusenergy');
+        return;
+      }
+      if (item === 'guardspec') {
+        if (!p.side.addSideCondition('mist')) return nothing();
+        return;
+      }
+      const boosts = def.boosts ?? {};
+      const changed = p.boostBy(boosts as any);
+      if (!changed) return nothing();
+      for (const [stat, n] of Object.entries(boosts)) b.add('-boost', p, stat, String(n));
+      return;
+    }
   }
+}
+
+const DUSK_HOURS = (h: number) => h >= 21 || h < 5;
+function hourInSpain(): number {
+  try {
+    return Number(new Intl.DateTimeFormat('es-ES', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Madrid' }).format(new Date()));
+  } catch {
+    return new Date().getUTCHours() + 1;
+  }
+}
+
+/** Multiplicador de captura de cada Poké Ball (las especiales dependen del Pokémon, del turno o del sitio). */
+export function ballMult(b: Battle, meta: BattleMeta, item: string, foe: { species: { id: string; types: string[]; baseStats: { spe: number }; weightkg: number; evos: string[] }; level: number; gender: string }, owner: string, hour = hourInSpain()): number {
+  const def = ITEMS[item];
+  const sp = foe.species;
+  const mine = b.sides[0].active.filter((p) => p && !p.fainted && meta.owners[uidOf(p)] === owner);
+  switch (def.ball) {
+    case 'net': return sp.types.includes('Water') || sp.types.includes('Bug') ? 3.5 : 1;
+    case 'nest': return foe.level < 30 ? Math.max(1, (41 - foe.level) / 10) : 1;
+    case 'repeat': return meta.dex?.[owner]?.some((s) => Dex.toID(s) === sp.id) ? 3.5 : 1;
+    case 'timer': return Math.min(4, 1 + (Math.max(1, b.turn) - 1) * 0.3);
+    case 'quick': return b.turn <= 1 ? 5 : 1;
+    case 'dusk': return MAPS[meta.zone]?.theme === 'cave' || DUSK_HOURS(hour) ? 3 : 1;
+    case 'fast': return sp.baseStats.spe >= 100 ? 4 : 1;
+    case 'level': {
+      const lv = Math.max(0, ...mine.map((p) => p.level));
+      return lv >= foe.level * 4 ? 8 : lv >= foe.level * 2 ? 4 : lv > foe.level ? 2 : 1;
+    }
+    case 'moon': return sp.evos.some((e) => Dex.species.get(e).evoItem === 'Moon Stone') ? 4 : 1;
+    case 'heavy': return sp.weightkg >= 300 ? 3 : sp.weightkg >= 200 ? 2.5 : sp.weightkg >= 100 ? 2 : 1;
+    case 'love': return mine.some((p) => p.species.baseSpecies === Dex.species.get(sp.id).baseSpecies && p.gender && foe.gender && p.gender !== foe.gender) ? 8 : 1;
+    case 'master': return 255;
+  }
+  return def.mult ?? 1;
 }
 
 function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, owner: string, who: string, rand: Rand) {
@@ -527,7 +583,7 @@ function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, ow
     b.add('-message', 'Nuzlocke: ya tuviste tu encuentro en esta zona. La Poké Ball no sirve aquí.');
     return;
   }
-  const { caught, shakes } = tryCatch(foe.species.id, foe.hp, foe.maxhp, foe.status, ITEMS[item].mult ?? 1, rand);
+  const { caught, shakes } = tryCatch(foe.species.id, foe.hp, foe.maxhp, foe.status, ballMult(b, meta, item, foe, owner), rand);
   const name = speciesName(foe.species.id);
   for (let i = 0; i < shakes; i++) b.add('-message', '...');
   if (!caught) {
@@ -541,6 +597,9 @@ function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, ow
   mon.status = foe.status;
   mon.moves = foe.moveSlots.map((ms) => ({ id: ms.id, pp: Math.min(ms.pp, maxPP(ms.id)) }));
   mon.zone = meta.zone;
+  mon.ball = item;
+  if (ITEMS[item].ball === 'heal') { mon.hp = -1; mon.status = ''; for (const m of mon.moves) m.pp = maxPP(m.id); }
+  delete mon.item;
   meta.caught.push({ by: owner, mon });
   // Se retira del combate sin experiencia: se marca como debilitado y se resuelve.
   foe.hp = 0;
@@ -550,9 +609,10 @@ function throwBall(b: Battle, meta: BattleMeta, item: string, target: number, ow
 }
 
 /** Lo que queda de cada aliado al terminar (para copiarlo a su Pokémon guardado). */
-export function allyResults(b: Battle): { uid: string; hp: number; maxhp: number; status: string; pp: number[] }[] {
+export function allyResults(b: Battle): { uid: string; hp: number; maxhp: number; status: string; pp: number[]; item: string; lastItem: string }[] {
   return b.sides[0].pokemon.map((p) => ({
     uid: uidOf(p), hp: p.fainted ? 0 : p.hp, maxhp: p.maxhp, status: p.fainted ? '' : p.status, pp: p.moveSlots.map((m) => m.pp),
+    item: p.item ?? '', lastItem: p.lastItem ?? '',
   }));
 }
 

@@ -176,8 +176,8 @@ export class WorldScene extends Phaser.Scene {
         break;
       }
       case 'dialog':
-        this.dialog.show(m.lines, () => { if (m.open) this.openMenu(m.open); });
-        if (!m.lines.length && m.open) this.openMenu(m.open);
+        this.dialog.show(m.lines, () => { if (m.open) this.openMenu(m.open, m.shop); });
+        if (!m.lines.length && m.open) this.openMenu(m.open, m.shop);
         this.refreshEvents();
         break;
       case 'battleStart': {
@@ -243,11 +243,11 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch('battle', { log });
   }
 
-  private openMenu(screen?: 'shop' | 'pc' | 'trade' | 'starter') {
+  private openMenu(screen?: 'shop' | 'pc' | 'trade' | 'starter', shop?: string) {
     const at = screen === 'trade' || screen === 'starter' ? this.eventAhead() : null;
     this.scene.pause();
     const pos = at ? eventPos(at) : null;
-    this.scene.launch('menu', { screen, at: pos ? { x: pos.x, y: pos.y } : undefined });
+    this.scene.launch('menu', { screen, at: pos ? { x: pos.x, y: pos.y } : undefined, shop });
   }
 
   // ---- personas, carteles y objetos del mapa ----
