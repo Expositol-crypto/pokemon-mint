@@ -51,15 +51,15 @@
    "ty": 24
   },
   {
-   "x": 10,
-   "y": 32,
+   "x": 4,
+   "y": 30,
    "to": "map.cueva-relieve",
    "tx": 11,
    "ty": 1
   },
   {
-   "x": 11,
-   "y": 32,
+   "x": 5,
+   "y": 30,
    "to": "map.cueva-relieve",
    "tx": 12,
    "ty": 1
@@ -69,39 +69,39 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-8.o1",
-   "x": 20,
-   "y": 17,
-   "dir": "left",
+   "x": 18,
+   "y": 16,
+   "dir": "right",
    "sight": 2,
    "sprite": "npc-t3",
-   "name": "Ciclista Clara",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "name": "Ciclista Nora",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 2692,
    "team": [
     {
-     "species": "manectric",
-     "level": 49,
+     "species": "pincurchin",
+     "level": 50,
      "moves": [
-      "wildcharge",
-      "firefang",
-      "bite",
-      "thunderwave"
+      "zingzap",
+      "poisonjab",
+      "bubblebeam",
+      "recover"
      ]
     },
     {
-     "species": "dracozolt",
-     "level": 50,
+     "species": "boltund",
+     "level": 51,
      "moves": [
-      "dragontail",
-      "thundershock",
-      "stomp",
-      "aerialace"
+      "wildcharge",
+      "crunch",
+      "tackle",
+      "spark"
      ]
     },
     {
      "species": "togedemaru",
-     "level": 50,
+     "level": 52,
      "moves": [
       "wildcharge",
       "fellstinger",
@@ -110,23 +110,13 @@
      ]
     },
     {
-     "species": "dedenne",
-     "level": 51,
-     "moves": [
-      "playrough",
-      "discharge",
-      "superfang",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "eelektross",
+     "species": "rotom",
      "level": 53,
      "moves": [
-      "wildcharge",
-      "thrash",
-      "crunch",
-      "discharge"
+      "discharge",
+      "hex",
+      "uproar",
+      "thunderwave"
      ]
     }
    ]
@@ -134,81 +124,16 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-8.1",
-   "x": 20,
-   "y": 24,
-   "dir": "left",
-   "sight": 1,
-   "sprite": "npc-t8",
-   "name": "Explorador Samuel",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 2260,
-   "team": [
-    {
-     "species": "mudsdale",
-     "level": 48,
-     "moves": [
-      "earthquake",
-      "megakick",
-      "counter",
-      "highhorsepower"
-     ]
-    },
-    {
-     "species": "steelix",
-     "level": 49,
-     "moves": [
-      "irontail",
-      "sandtomb",
-      "doubleedge",
-      "stealthrock"
-     ]
-    },
-    {
-     "species": "golem",
-     "level": 51,
-     "moves": [
-      "earthquake",
-      "stoneedge",
-      "doubleedge",
-      "stealthrock"
-     ]
-    },
-    {
-     "species": "diggersby",
-     "level": 52,
-     "moves": [
-      "earthquake",
-      "takedown",
-      "hammerarm",
-      "swordsdance"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-8.2",
-   "x": 17,
-   "y": 23,
+   "x": 18,
+   "y": 19,
    "dir": "right",
    "sight": 1,
-   "sprite": "npc-t9",
-   "name": "Científica Julia",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-t10",
+   "name": "Científico Hugo",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
    "reward": 2260,
    "team": [
-    {
-     "species": "arctozolt",
-     "level": 50,
-     "moves": [
-      "freezedry",
-      "thundershock",
-      "ancientpower",
-      "avalanche"
-     ]
-    },
     {
      "species": "rotom",
      "level": 50,
@@ -220,39 +145,105 @@
      ]
     },
     {
-     "species": "dedenne",
+     "species": "toxtricity",
+     "level": 50,
+     "moves": [
+      "discharge",
+      "poisonjab",
+      "boomburst",
+      "toxic"
+     ]
+    },
+    {
+     "species": "vikavolt",
      "level": 52,
+     "moves": [
+      "bugbuzz",
+      "thunderbolt",
+      "crunch",
+      "discharge"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.2",
+   "x": 18,
+   "y": 20,
+   "dir": "right",
+   "sight": 1,
+   "sprite": "npc-t9",
+   "name": "Científica Elena",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "dracozolt",
+     "level": 48,
+     "moves": [
+      "dragontail",
+      "thundershock",
+      "stomp",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "minun",
+     "level": 49,
+     "moves": [
+      "discharge",
+      "swift",
+      "nastyplot",
+      "thunder"
+     ]
+    },
+    {
+     "species": "dedenne",
+     "level": 50,
      "moves": [
       "playrough",
       "discharge",
       "superfang",
       "thunderwave"
      ]
+    },
+    {
+     "species": "emolga",
+     "level": 52,
+     "moves": [
+      "discharge",
+      "acrobatics",
+      "quickattack",
+      "voltswitch"
+     ]
     }
    ]
   },
   {
    "type": "item",
-   "id": "item.ruta-8.1",
+   "id": "item.ruta-8.oculto1",
    "x": 10,
+   "y": 6,
+   "item": "ultraball",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.1",
+   "x": 20,
    "y": 9,
-   "item": "greatball",
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-8.2",
-   "x": 13,
-   "y": 10,
-   "item": "ultraball",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-8.escondido1",
-   "x": 12,
-   "y": 21,
-   "item": "dawnstone",
+   "x": 21,
+   "y": 19,
+   "item": "superpotion",
    "qty": 1
   },
   {
@@ -290,35 +281,33 @@
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,........TTTTT",
-  "TTTTTTTTTT.,,,,,,,,,.TTTTT",
-  "TTTTTTTTTT.,,,,,,,,,.TTTTT",
-  "TTTTTTTTTT........,,.TTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,.TTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTT..TTT.,,.TTTTT",
-  "TTTTTTTTTTTT....~\"\"\"\"TTTTT",
-  "TTTTTTTTTTTT....~\"\"\"\"TTTTT",
-  "TTTTTTTTTTTT\"\"TTT.\"\"\"TTTTT",
-  "TTTTTTTTTTTTTTTTT\"\"\".TTTTT",
-  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
-  "TTTTTTTTT.........,,.TTTTT",
-  "TTTTTTTTT.,,,,,,,,,,.TTTTT",
-  "TTTTTTTTT.,,,,,,,,,,.TTTTT",
-  "TTTTTTTTT.,,.........TTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT"
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T__TTTTTTTTT",
+  "TTTTTTTTTT.,,.TF.TTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTT...,,F........TTTT",
+  "TTTTTTTT...,,.........TTTT",
+  "TTTTTTTT...,,,,,,,,,,.TTTT",
+  "TTTTTTTT...,,,,,,,,,,.TTTT",
+  "TTTTTTTT..\"\"\".\"\"\"\".,,.TTTT",
+  "TTTTTTTT.\"\"\"\".\"\"\"\".,,FTTTT",
+  "TTTTTTTT.\"\"\"\"......,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTT.,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTT....,,.TTTT",
+  "TTTTTTTTTTTTTTTF.T.,,.TTTT",
+  "TTTTTTTTTTTTTTT..T.,,.TTTT",
+  "TTTTTTTTTTTTTTT__T\"\"\"\"TTTT",
+  "TTTTTTTTTTTTTTT..T\"\"\"\"TTTT",
+  "TTTTTTTTTTTTTTT....,,.TTTT",
+  "TTT................,,.TTTT",
+  "TTT.,,,,,,,,,,,,,,,,,.TTTT",
+  "TTT.,,,,,,,,,,,,,,,,,.TTTT",
+  "TTT.,,................TTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT"
  ]
 }

@@ -40,25 +40,25 @@
    "x": 0,
    "y": 11,
    "to": "map.ruta-4",
-   "tx": 66,
+   "tx": 65,
    "ty": 5
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-4",
-   "tx": 66,
+   "tx": 65,
    "ty": 6
   },
   {
-   "x": 34,
+   "x": 33,
    "y": 5,
    "to": "map.puerto-mazo",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 34,
+   "x": 33,
    "y": 6,
    "to": "map.puerto-mazo",
    "tx": 1,
@@ -70,51 +70,53 @@
    "type": "trainer",
    "id": "trainer.ruta-15.o1",
    "x": 17,
-   "y": 21,
-   "dir": "up",
+   "y": 18,
+   "dir": "down",
    "sight": 2,
    "sprite": "npc-t2",
-   "name": "Joven Samuel",
+   "name": "Joven Hugo",
    "intro": "¡Mis Pokémon son los más chulos del barrio!",
    "defeat": "Vale, los tuyos son más chulos...",
    "reward": 1636,
    "team": [
     {
-     "species": "rufflet",
+     "species": "whirlipede",
+     "level": 27,
+     "moves": [
+      "venoshock",
+      "bugbite",
+      "rollout",
+      "protect"
+     ]
+    },
+    {
+     "species": "doduo",
      "level": 28,
      "moves": [
-      "slash",
-      "aerialace",
-      "tailwind",
-      "wingattack"
+      "uproar",
+      "pluck",
+      "triattack",
+      "doublehit"
      ]
     },
     {
-     "species": "igglybuff",
+     "species": "jigglypuff",
      "level": 29,
      "moves": [
+      "bodyslam",
       "disarmingvoice",
-      "pound"
+      "rollout",
+      "covet"
      ]
     },
     {
-     "species": "dubwool",
-     "level": 29,
-     "moves": [
-      "takedown",
-      "doublekick",
-      "headbutt",
-      "tackle"
-     ]
-    },
-    {
-     "species": "dolliv",
+     "species": "ribombee",
      "level": 31,
      "moves": [
-      "seedbomb",
-      "flail",
-      "razorleaf",
-      "megadrain"
+      "bugbuzz",
+      "drainingkiss",
+      "covet",
+      "pollenpuff"
      ]
     }
    ]
@@ -122,34 +124,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-15.1",
-   "x": 7,
-   "y": 10,
-   "dir": "down",
+   "x": 23,
+   "y": 21,
+   "dir": "up",
    "sight": 1,
-   "sprite": "npc-t4",
-   "name": "Dama Julia",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
+   "sprite": "npc-t3",
+   "name": "Ciclista Nora",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 1380,
    "team": [
     {
-     "species": "vigoroth",
-     "level": 28,
+     "species": "chatot",
+     "level": 27,
      "moves": [
-      "uproar",
-      "throatchop",
-      "reversal",
-      "slash"
+      "hypervoice",
+      "peck",
+      "furyattack"
      ]
     },
     {
-     "species": "diggersby",
-     "level": 30,
+     "species": "stantler",
+     "level": 29,
      "moves": [
       "takedown",
-      "bulldoze",
-      "hammerarm",
-      "swordsdance"
+      "astonish",
+      "calmmind",
+      "stomp"
+     ]
+    },
+    {
+     "species": "drampa",
+     "level": 30,
+     "moves": [
+      "dragonbreath",
+      "echoedvoice",
+      "extrasensory",
+      "protect"
      ]
     }
    ]
@@ -157,62 +168,61 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-15.2",
-   "x": 30,
-   "y": 3,
+   "x": 8,
+   "y": 10,
    "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Luna",
-   "intro": "¡La nieve es mi elemento!",
-   "defeat": "Me derrito de vergüenza...",
+   "sight": 1,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Sara",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
    "reward": 1380,
    "team": [
     {
-     "species": "slowking",
-     "level": 28,
-     "moves": [
-      "zenheadbutt",
-      "waterpulse",
-      "powergem",
-      "nastyplot"
-     ]
-    },
-    {
-     "species": "clauncher",
+     "species": "alomomola",
      "level": 29,
      "moves": [
-      "bubblebeam",
-      "flail",
-      "smackdown",
-      "swordsdance"
+      "hydropump",
+      "pound",
+      "protect",
+      "waterpulse"
      ]
     },
     {
-     "species": "lanturn",
+     "species": "dewott",
      "level": 30,
      "moves": [
-      "discharge",
-      "bubblebeam",
-      "takedown",
-      "thunderwave"
+      "razorshell",
+      "aerialace",
+      "tackle",
+      "waterpulse"
      ]
     }
    ]
   },
   {
    "type": "item",
+   "id": "item.ruta-15.oculto1",
+   "x": 26,
+   "y": 21,
+   "item": "elixir",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
    "id": "item.ruta-15.1",
-   "x": 29,
-   "y": 22,
-   "item": "hyperpotion",
+   "x": 7,
+   "y": 10,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-15.2",
-   "x": 27,
+   "x": 10,
    "y": 13,
-   "item": "elixir",
+   "item": "greatball",
    "qty": 1
   },
   {
@@ -220,7 +230,7 @@
    "id": "item.ruta-15.escondido1",
    "x": 4,
    "y": 20,
-   "item": "icestone",
+   "item": "leafstone",
    "qty": 1
   },
   {
@@ -231,31 +241,31 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTF.,,,,,,,",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT.F,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT..,,..TTT",
-  "TTT.............TTTTTTTTTT..,,..TTT",
-  ",,,,,,,,,,,,,,,.TTTTTTTTTT..,,..TTT",
-  ",,,,,,,,,,,,,,,.TTTTTTTTTT..,,..TTT",
-  "TTT..........,,.TTTTTTTTTT..,,..TTT",
-  "TTTTBBTTTTTT.,,.TTTTTTTTTT..,,..TTT",
-  "TTTT..TTTTTT.,,.TTTTTTTTTT.F,,\"\"TTT",
-  "TTTT..TTTTTT.,,.TTTTTTTTTT..,,\"\"TTT",
-  "TTTT..TTTTTT.,,.TTTTTTTTTT..,,\"\"TTT",
-  "TTTT..TTTTTT.,,.TTTT.\"\"\"\"...,,..TTT",
-  "TTT....TTTTT.,,,,,,,,\"\"\"\",,,,,..TTT",
-  "TTT....TTTTT.,,,,,,,,\"\"\"\",,,,,..TTT",
-  "TTTTTTTTTTTT....T.TT.\"\"\"\".......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT.,,,,,,",
+  "TTTT.....F..TTTTTTTTTTTTTTT.,,,,,,",
+  "TTTT........TTTTTTTTTTTTTTT.,,.TTT",
+  "TTTT........TTTTTTTTTTTTTTT.,,.TTT",
+  "TTTT___TT__.TTTTTTTTTTTTTTT.,,.TTT",
+  "TTT.\"\"\".........TTTTTTTTTTT.,,.TTT",
+  ",,,,\"\"\",,,,,,,,.TTTTTTTTTTT.,,.TTT",
+  ",,,,\"\"\",,,,,,,,.TTTTTTTTTTT.,,.TTT",
+  "TTT.\"\"\"......,,.TTTTTTTTTTT.,,.TTT",
+  "TTTTBBTTTTTT.,,.TTTTT.\".....,,.TTT",
+  "TTTT..TTTTTT.,,.TTTTT.\".....,,.TTT",
+  "TTTT..TTTTTT.,,.TTTTT...F...,,.TTT",
+  "TTTT..TTTTTT.,,.TTTTT_____..,,.TTT",
+  "TTTT..TTTTTT.,,.T.TT.\"\"\"....,,.TTT",
+  "TTT....TTTTT.,,,,,,,,\"\"\",,,,,,.TTT",
+  "TTT....TTTTT.,,,,,,,,\"\"\",,,,,,.TTT",
+  "TTTTTTTTTTTT....TTTT.\"\"........TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

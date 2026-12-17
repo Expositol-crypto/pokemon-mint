@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 34
+   "y": 36
   },
   {
    "x": 12,
-   "y": 34
+   "y": 36
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 35,
+   "y": 37,
    "to": "map.ruta-11",
-   "tx": 13,
+   "tx": 19,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 35,
+   "y": 37,
    "to": "map.ruta-11",
-   "tx": 14,
+   "tx": 20,
    "ty": 1
   },
   {
-   "x": 9,
+   "x": 7,
    "y": 0,
    "to": "map.cienaga-toner",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 10,
+   "x": 8,
    "y": 0,
    "to": "map.cienaga-toner",
    "tx": 16,
@@ -69,62 +69,52 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-21.o1",
-   "x": 16,
-   "y": 20,
-   "dir": "right",
+   "x": 19,
+   "y": 18,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Dama Sara",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
+   "sprite": "npc-t10",
+   "name": "Científico Adrián",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
    "reward": 3652,
    "team": [
     {
-     "species": "torterra",
-     "level": 69,
-     "moves": [
-      "headlongrush",
-      "woodhammer",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "roserade",
+     "species": "venusaur",
      "level": 69,
      "moves": [
       "petaldance",
       "sludgebomb",
-      "uproar",
-      "protect"
-     ]
-    },
-    {
-     "species": "serperior",
-     "level": 71,
-     "moves": [
-      "leafstorm",
       "doubleedge",
-      "outrage",
       "protect"
      ]
     },
     {
-     "species": "tsareena",
+     "species": "dragalge",
+     "level": 70,
+     "moves": [
+      "outrage",
+      "gunkshot",
+      "surf",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxicroak",
      "level": 72,
      "moves": [
-      "leafstorm",
-      "highjumpkick",
-      "megakick",
+      "closecombat",
+      "gunkshot",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "shiftry",
+     "species": "qwilfish",
      "level": 73,
      "moves": [
-      "leafstorm",
-      "foulplay",
+      "gunkshot",
+      "surf",
       "doubleedge",
       "protect"
      ]
@@ -134,53 +124,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-21.1",
-   "x": 16,
-   "y": 14,
+   "x": 11,
+   "y": 12,
    "dir": "right",
-   "sight": 1,
+   "sight": 2,
    "sprite": "npc-nino",
-   "name": "Joven Diego",
+   "name": "Joven Óscar",
    "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
    "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 3060,
    "team": [
     {
-     "species": "galvantula",
+     "species": "illumise",
      "level": 69,
      "moves": [
       "bugbuzz",
+      "doubleedge",
       "thunderbolt",
-      "energyball",
       "protect"
      ]
     },
     {
-     "species": "vespiquen",
+     "species": "armaldo",
      "level": 70,
      "moves": [
-      "attackorder",
-      "hurricane",
-      "sludgebomb",
+      "stoneedge",
+      "xscissor",
+      "superpower",
       "protect"
      ]
     },
     {
-     "species": "butterfree",
-     "level": 71,
-     "moves": [
-      "bugbuzz",
-      "hurricane",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "yanmega",
+     "species": "vivillon",
      "level": 72,
      "moves": [
       "bugbuzz",
-      "dualwingbeat",
-      "doubleedge",
+      "hurricane",
+      "energyball",
       "protect"
      ]
     }
@@ -189,39 +169,19 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-21.2",
-   "x": 7,
-   "y": 8,
-   "dir": "right",
-   "sight": 3,
-   "sprite": "npc-t8",
-   "name": "Explorador Nora",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "x": 13,
+   "y": 31,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-t4",
+   "name": "Dama Sara",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
    "reward": 3060,
    "team": [
     {
-     "species": "centiskorch",
-     "level": 69,
-     "moves": [
-      "flareblitz",
-      "bugbuzz",
-      "powerwhip",
-      "protect"
-     ]
-    },
-    {
-     "species": "arboliva",
-     "level": 69,
-     "moves": [
-      "petaldance",
-      "hypervoice",
-      "earthpower",
-      "protect"
-     ]
-    },
-    {
      "species": "maractus",
-     "level": 70,
+     "level": 68,
      "moves": [
       "petaldance",
       "hypervoice",
@@ -230,82 +190,119 @@
      ]
     },
     {
-     "species": "ribombee",
+     "species": "arboliva",
+     "level": 70,
+     "moves": [
+      "petaldance",
+      "hypervoice",
+      "earthpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "abomasnow",
+     "level": 71,
+     "moves": [
+      "woodhammer",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "chesnaught",
      "level": 72,
      "moves": [
-      "bugbuzz",
-      "playrough",
-      "energyball",
+      "closecombat",
+      "woodhammer",
+      "doubleedge",
       "protect"
      ]
     }
    ]
   },
   {
+   "type": "sign",
+   "x": 16,
+   "y": 14,
+   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino."
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.oculto1",
+   "x": 13,
+   "y": 27,
+   "item": "linkingcord",
+   "qty": 1,
+   "hidden": true
+  },
+  {
    "type": "item",
    "id": "item.ruta-21.1",
-   "x": 10,
-   "y": 27,
-   "item": "ultraball",
+   "x": 11,
+   "y": 13,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-21.2",
-   "x": 15,
-   "y": 8,
-   "item": "elixir",
+   "x": 13,
+   "y": 28,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-21.escondido1",
-   "x": 11,
-   "y": 15,
-   "item": "moonstone",
+   "x": 19,
+   "y": 31,
+   "item": "duskstone",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 32,
+   "y": 34,
    "text": "RUTA 21\nRuta 11 · Ciénaga Tóner (el pantano)"
   }
  ],
  "rows": [
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTT..,,.\"\"\"\"\"\"...TTTTT",
-  "TTTTTTT..,,.\"\"\"\"\"\"...TTTTT",
-  "TTTTTTT..,,.\"\"\"\"\"\"...TTTTT",
-  "TTTTTTT..,,,,,,,,,,..TTTTT",
-  "TTTTTTT..,,,,,,,,,,..TTTTT",
-  "TTTTTTT..........,,..TTTTT",
-  "TTTTTTT..........,,..TTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTT\"\"TTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTT....~.,,.TTTTTT",
-  "TTTTTTTTTTT....~.,,.TTTTTT",
-  "TTTTTTTTTTT..TTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,...........TTTTTT",
+  "TTTTTT.,,,,,,,,,,,,.TTTTTT",
+  "TTTTTT.,,,,,,,,,,,,.TTTTTT",
+  "TTTTTT...........,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,....TTT",
+  "TTTTTTTTTTTTTTTT.,,.T..TTT",
+  "TTTTTTTTTTTTTTTT.,,.T..TTT",
+  "TTTTTTTTTTTTTTTT\"\"\"\"T..TTT",
+  "TTTTTTTTTTT\"\"TTT\"\"\"\"T..TTT",
+  "TTTTTTTTTTT.....\"\"\"\"T..TTT",
+  "TTTTTTTTTTT......,,.T..TTT",
+  "TTTTTTTTTTT..TTT.,,.T..TTT",
+  "TTTTTTTTTTTTTTTT.,,....TTT",
   "TTTTTTTTTTTTTTTTT,,TTTTTTT",
   "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTT",
   "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT.,,.......TTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTT.........,,..TTTTT",
+  "TTTTTTTT.........,,..TTTTT",
+  "TTTTTTTT.........,,..TTTTT",
+  "TTTTTTTT...,,,,,,,,\".TTTTT",
+  "TTTTTTTT\"\"\",,,,,,,,\".TTTTT",
+  "TTTTTTTT\"\"\",,..\"\"\"\"\".TTTTT",
+  "TTTTTTTT\"\"\",,........TTTTT",
+  "TTTTTTT....,,.TTTTTTTTTTTT",
+  "TTTTTTT..T.,,.TTTTTTTTTTTT",
+  "TTTTTTT..T.,,.TTTT\"\"TTTTTT",
+  "TTTTTTTF.T.,,.~.....TTTTTT",
+  "TTTTTTT..T\"\"\".~.....TTTTTT",
+  "TTTTTTT..T\"\"\"\"TTTT..TTTTTT",
+  "TTTTTTT..T.,,.TTTTTTTTTTTT",
+  "TTTTTTT....,,.TTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT"

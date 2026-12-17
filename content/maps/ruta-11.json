@@ -28,41 +28,41 @@
  "spawn": [
   {
    "x": 11,
-   "y": 53
+   "y": 48
   },
   {
    "x": 12,
-   "y": 53
+   "y": 48
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 54,
+   "y": 49,
    "to": "map.villa-arcilla",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 54,
+   "y": 49,
    "to": "map.villa-arcilla",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 13,
+   "x": 19,
    "y": 0,
    "to": "map.ruta-21",
    "tx": 11,
-   "ty": 34
+   "ty": 36
   },
   {
-   "x": 14,
+   "x": 20,
    "y": 0,
    "to": "map.ruta-21",
    "tx": 12,
-   "ty": 34
+   "ty": 36
   }
  ],
  "events": [
@@ -70,52 +70,62 @@
    "type": "trainer",
    "id": "trainer.ruta-11.o1",
    "x": 19,
-   "y": 37,
+   "y": 32,
    "dir": "left",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Rubén",
+   "name": "Explorador Óscar",
    "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
    "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 3604,
    "team": [
     {
-     "species": "hippowdon",
-     "level": 69,
+     "species": "flygon",
+     "level": 67,
      "moves": [
+      "outrage",
       "earthquake",
-      "doubleedge",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "steelix",
-     "level": 69,
-     "moves": [
-      "earthquake",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "golem",
-     "level": 70,
-     "moves": [
-      "earthquake",
-      "stoneedge",
       "doubleedge",
       "protect"
      ]
     },
     {
      "species": "gliscor",
-     "level": 72,
+     "level": 69,
      "moves": [
       "earthquake",
       "dualwingbeat",
       "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "dugtrio",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "krookodile",
+     "level": 71,
+     "moves": [
+      "earthquake",
+      "foulplay",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 72,
+     "moves": [
+      "earthquake",
+      "thunderbolt",
+      "foulplay",
       "protect"
      ]
     }
@@ -128,80 +138,35 @@
    "y": 44,
    "dir": "left",
    "sight": 4,
-   "sprite": "npc-t9",
-   "name": "Científica Irene",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-montanero",
+   "name": "Montañero Álex",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 3604,
    "team": [
     {
-     "species": "toxapex",
+     "species": "rampardos",
      "level": 68,
      "moves": [
-      "gunkshot",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "drapion",
-     "level": 70,
-     "moves": [
-      "sludgebomb",
-      "crunch",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "seviper",
-     "level": 70,
-     "moves": [
-      "gunkshot",
+      "headsmash",
       "doubleedge",
-      "earthquake",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "tentacruel",
-     "level": 72,
+     "species": "ursaluna",
+     "level": 70,
      "moves": [
-      "gunkshot",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-11.1",
-   "x": 10,
-   "y": 32,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Pablo",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
-   "reward": 3020,
-   "team": [
-    {
-     "species": "flygon",
-     "level": 69,
-     "moves": [
-      "outrage",
-      "earthquake",
-      "boomburst",
+      "doubleedge",
+      "headlongrush",
+      "closecombat",
       "protect"
      ]
     },
     {
      "species": "hippowdon",
-     "level": 69,
+     "level": 70,
      "moves": [
       "earthquake",
       "doubleedge",
@@ -210,53 +175,113 @@
      ]
     },
     {
-     "species": "aggron",
-     "level": 71,
+     "species": "krookodile",
+     "level": 72,
      "moves": [
-      "flashcannon",
-      "stoneedge",
-      "doubleedge",
+      "earthquake",
+      "foulplay",
+      "closecombat",
       "protect"
      ]
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.ruta-11.1",
+   "x": 11,
+   "y": 25,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Rubén",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "overqwil",
+     "level": 68,
+     "moves": [
+      "gunkshot",
+      "crunch",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxtricity",
+     "level": 69,
+     "moves": [
+      "gunkshot",
+      "thunderbolt",
+      "boomburst",
+      "protect"
+     ]
+    },
+    {
+     "species": "salazzle",
+     "level": 71,
+     "moves": [
+      "flareblitz",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 29,
+   "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. ¡Camina por donde no te mire si no quieres luchar!"
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.oculto1",
+   "x": 16,
+   "y": 24,
+   "item": "waterstone",
+   "qty": 1,
+   "hidden": true
+  },
+  {
    "type": "item",
    "id": "item.ruta-11.1",
-   "x": 10,
-   "y": 33,
-   "item": "hyperpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-11.2",
-   "x": 13,
-   "y": 15,
-   "item": "maxrevive",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-11.3",
-   "x": 4,
+   "x": 11,
    "y": 26,
    "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
+   "id": "item.ruta-11.2",
+   "x": 5,
+   "y": 12,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.3",
+   "x": 10,
+   "y": 9,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
    "id": "item.ruta-11.escondido1",
    "x": 3,
-   "y": 50,
-   "item": "waterstone",
+   "y": 42,
+   "item": "sunstone",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 51,
+   "y": 46,
    "text": "RUTA 11\nVilla Arcilla · Ruta 21"
   },
   {
@@ -269,7 +294,7 @@
     "not": "medal.10"
    },
    "x": 11,
-   "y": 52
+   "y": 47
   },
   {
    "type": "npc",
@@ -281,45 +306,40 @@
     "not": "medal.10"
    },
    "x": 12,
-   "y": 52
+   "y": 47
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTT",
-  "TT...........,,...TTTTTTTT",
-  "TT...........,,TT.TTTTTTTT",
-  "TT...........,,TT.TTTTTTTT",
-  "TT..,,,,,,,,,,,...TTTTTTTT",
-  "TT..,,,,,,,,,,,...TTTTTTTT",
-  "TT.F,,............TTTTTTTT",
-  "TT..,,\"\"\"\"\"\"......TTTTTTTT",
-  "TT.F,,\"\"\"\"\"\"......TTTTTTTT",
-  "TTT.,,.TTTTTTTTTTTTTTTTTTT",
-  "TTT.,,.TTTTTTTTTTTTTTTTTTT",
-  "TTT.,,.TTTTT\"\"TTTTTTTTTTTT",
-  "TTT.,,........TTTTTTTTTTTT",
-  "TTT.,,........TTTTTTTTTTTT",
-  "TTT.,,.TTTTT..TTTTTTTTTTTT",
-  "TTT.,,.TTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTTTT",
-  "TT..,,.......\"\"\"\".....TTTT",
-  "TT..,,.\"\"\"\"..\"\"\"\".....TTTT",
-  "TT..,,,,,,,,,,,,,,,...TTTT",
-  "TT..,,,,,,,,,,,,,,,...TTTT",
-  "TT....F..........,,...TTTT",
-  "TTF...........F..,,...TTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTT\"\"TTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTT.........,,.TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,.........TTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTT..TTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTT.....\"\"\"\"T__TTTTTTTTT",
+  "TTTTT.....\"\"\"\"TF.TTTTTTTTT",
+  "TTTTT..TTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTTTCCTTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.......TTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
   "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT..TTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTT..TTT.,,.TTTTTT",
+  "TTTTTTTTTTT.....\"\"\"\"TTTTTT",
+  "TTTTTTTTTTT.....\"\"\"\"TTTTTT",
+  "TTTTTTTTTTT..TTT\"\"\"\"TTTTTT",
+  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
   "TTTTTTTTTTTTTTTT.,,.TTTTTT",
   "TTTTTTTTTTTTTTTTT,,TTTTTTT",
   "TTTTTTTTTTTTTTTTT,,.TTTTTT",
@@ -328,15 +348,15 @@
   "TTTTTTTTTT.,,,,,,,,.TTTTTT",
   "TTTTTTTTTT.,,,,,,,,.TTTTTT",
   "TTTTTTTTTT.,,.......TTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,..TTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTT\"\"TTTTT.,,.TTTTTTTTTTTT",
-  "TTT......R.,,.TTTTTTTTTTTT",
-  "TTT......R.,,.TTTTTTTTTTTT",
-  "TTT..TTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTT\"\"TTTTT.,,.T..TTTTTTTTT",
+  "TTT......R.,,.T..TTTTTTTTT",
+  "TTT......R.,,.T..TTTTTTTTT",
+  "TTT..TTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\".__TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT"

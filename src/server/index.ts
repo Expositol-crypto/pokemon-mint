@@ -510,7 +510,7 @@ export class Room extends DurableObject<Env> {
     const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
     const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal, sets: t.sets, prizes: t.prizes };
     // Los líderes, el rival, el Sindicato y la Liga piensan siempre con la IA experta.
-    const ai = t.doubles ? 'expert' : diff.ai;
+    const ai = t.doubles && !t.casual ? 'expert' : diff.ai;
     await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], t.intro.split('\n').map((l) => `${t.name}: ${l}`), ai, { doubles: t.doubles });
   }
 

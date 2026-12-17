@@ -27,24 +27,24 @@
  "area": "map.ruta-2",
  "spawn": [
   {
-   "x": 37,
+   "x": 26,
    "y": 11
   },
   {
-   "x": 37,
+   "x": 26,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 38,
+   "x": 27,
    "y": 11,
    "to": "map.ciudad-sobre",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 38,
+   "x": 27,
    "y": 12,
    "to": "map.ciudad-sobre",
    "tx": 1,
@@ -52,14 +52,14 @@
   },
   {
    "x": 0,
-   "y": 9,
+   "y": 11,
    "to": "map.pueblo-brillo",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 10,
+   "y": 12,
    "to": "map.pueblo-brillo",
    "tx": 30,
    "ty": 13
@@ -69,22 +69,26 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.o1",
-   "x": 21,
-   "y": 16,
-   "dir": "down",
+   "x": 14,
+   "y": 20,
+   "dir": "up",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Elena",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "sprite": "npc-chico",
+   "name": "Coleccionista Luna",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
    "reward": 1012,
    "team": [
     {
-     "species": "ledyba",
+     "species": "spearow",
      "level": 16
     },
     {
-     "species": "venipede",
+     "species": "sentret",
+     "level": 16
+    },
+    {
+     "species": "swablu",
      "level": 18
     }
    ]
@@ -92,41 +96,50 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.1",
-   "x": 33,
-   "y": 19,
+   "x": 10,
+   "y": 20,
    "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Julia",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sight": 1,
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 860,
    "team": [
     {
-     "species": "ditto",
+     "species": "anorith",
      "level": 17
     }
    ]
   },
   {
    "type": "item",
+   "id": "item.ruta-2.oculto1",
+   "x": 11,
+   "y": 20,
+   "item": "greatball",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
    "id": "item.ruta-2.1",
-   "x": 34,
-   "y": 19,
+   "x": 10,
+   "y": 17,
    "item": "ether",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-2.2",
-   "x": 17,
-   "y": 11,
-   "item": "greatball",
+   "x": 23,
+   "y": 10,
+   "item": "potion",
    "qty": 1
   },
   {
    "type": "sign",
-   "x": 35,
+   "x": 24,
    "y": 10,
    "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo"
   },
@@ -139,7 +152,7 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 36,
+   "x": 25,
    "y": 11
   },
   {
@@ -151,7 +164,7 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 36,
+   "x": 25,
    "y": 12
   },
   {
@@ -179,36 +192,36 @@
      "level": 17
     }
    ],
-   "x": 37,
+   "x": 26,
    "y": 10
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  ",,,,,,,,...TTTTTTTTTTTT........TTTTTTTT",
-  ",,,,,,,,...TTTTTTTTTTTT.............T.T",
-  "TTT\"\"\",,...TTTT\"...TTTT...,,,,,,,,,,,,,",
-  "TTT\"\"\",,...TTTT\"...TTTT...,,,,,,,,,,,,,",
-  "TTT\"\"\",,...TTTTT..TTTTT...,,........TTT",
-  "TTT\"\"\",,...TTTTT..TTTTT..\",,...TT..TTTT",
-  "TTT...,,\"..TTTTT..TTTTTF.\",,...TT..TTTT",
-  "TTTF..,,\"......\"\"\".TT.T..\",,...TT..TTTT",
-  "TTT..F,,,,,,,,,\"\"\",,,,,,,,,,...TT..TTTT",
-  "TTT...,,,,,,,,,\"\"\",,,,,,,,,,...T....TTT",
-  "TTT............\"\"\".TTTT........T....TTT",
-  "TTT........TTTTTTTTTTTTF.......TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT..\"\"TTTT",
+  "TTTTTTTTTTTTTTTTTTTT..F\"TTTT",
+  "TTTTTTTTTTTTTTTTTTTT....TTTT",
+  "TTTTTTTTTTTTTTTTTTTT.__TTTTT",
+  "TTT....TTTTTTTTT.....\"\"..T.T",
+  ",,,,,,.TTTTTTTTT.,,,,\"\",,,,,",
+  ",,,,,,.TTTTTTTTT.,,,,\"\",,,,,",
+  "TTT.,,...\"\"TTTTT.,,..\"\"..TTT",
+  "TTT.,,...F\"TTTTT.,,.TTTTTTTT",
+  "TTT.,,.....TTTTT.,,.TTTTTTTT",
+  "TTT.,,..__TTTTTT.,,.TTTTTTTT",
+  "TTT.,,..\"\"..TTTT.,,.TTTTTTTT",
+  "TTT.,,,,\"\",,,,,,,,,.TTTTTTTT",
+  "TTT.,,,,\"\",,,,,,,,,.TTTTTTTT",
+  "TTT.....\"\"..TT.T....TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

@@ -269,6 +269,14 @@ export class WorldScene extends Phaser.Scene {
         g.lineStyle(1, 0x6b4a2b, 1); g.strokeRect(2, 2, 12, 8);
         if (this.map.interior) g.setVisible(false); // en casa son cuadros de la pared
         this.eventObjs.set(e, g);
+      } else if (e.type === 'item' && e.hidden) {
+        // Objeto escondido: un destello de vez en cuando delata dónde está.
+        const g = this.add.graphics().setDepth(py(e.y) + 1).setPosition(px(e.x), py(e.y) - TS / 2).setAlpha(0);
+        g.fillStyle(0xffffff, 1);
+        g.fillRect(-1, -7, 2, 14); g.fillRect(-7, -1, 14, 2);
+        g.fillStyle(0xfff6a0, 1); g.fillRect(-2, -2, 4, 4);
+        this.tweens.add({ targets: g, alpha: 1, scale: { from: 0.4, to: 1.1 }, yoyo: true, duration: 260, repeat: -1, repeatDelay: 2600 + Math.random() * 2400, ease: 'Sine.out' });
+        this.eventObjs.set(e, g);
       } else if (e.type === 'item') {
         const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
         const cx = 8, cy = 9;

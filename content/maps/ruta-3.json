@@ -28,24 +28,24 @@
  "spawn": [
   {
    "x": 11,
-   "y": 50
+   "y": 47
   },
   {
    "x": 12,
-   "y": 50
+   "y": 47
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 51,
+   "y": 48,
    "to": "map.pueblo-brillo",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 51,
+   "y": 48,
    "to": "map.pueblo-brillo",
    "tx": 16,
    "ty": 1
@@ -69,30 +69,26 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.o1",
-   "x": 19,
-   "y": 36,
+   "x": 21,
+   "y": 32,
    "dir": "left",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Irene",
+   "name": "Explorador Nora",
    "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
    "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 1300,
    "team": [
     {
-     "species": "pansage",
-     "level": 21
-    },
-    {
-     "species": "beautifly",
-     "level": 21
-    },
-    {
-     "species": "joltik",
+     "species": "dartrix",
      "level": 22
     },
     {
-     "species": "mothim",
+     "species": "swadloon",
+     "level": 23
+    },
+    {
+     "species": "kricketune",
      "level": 24
     }
    ]
@@ -100,30 +96,30 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.o2",
-   "x": 11,
-   "y": 20,
+   "x": 13,
+   "y": 19,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-nino",
-   "name": "Joven Rubén",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
+   "sprite": "npc-senora",
+   "name": "Dama Nerea",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
    "reward": 1300,
    "team": [
     {
-     "species": "masquerain",
-     "level": 20
-    },
-    {
-     "species": "swellow",
+     "species": "phantump",
      "level": 21
     },
     {
-     "species": "indeedee",
+     "species": "tauros",
+     "level": 22
+    },
+    {
+     "species": "munchlax",
      "level": 23
     },
     {
-     "species": "lickitung",
+     "species": "steenee",
      "level": 24
     }
    ]
@@ -131,22 +127,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.1",
-   "x": 19,
-   "y": 44,
-   "dir": "left",
+   "x": 4,
+   "y": 12,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Nora",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t6",
+   "name": "Chica Sara",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
    "reward": 1100,
    "team": [
     {
-     "species": "squawkabilly",
+     "species": "shelmet",
      "level": 22
     },
     {
-     "species": "pidove",
+     "species": "linoone",
      "level": 23
     }
    ]
@@ -154,54 +150,106 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.2",
-   "x": 16,
-   "y": 13,
+   "x": 13,
+   "y": 15,
    "dir": "left",
-   "sight": 2,
+   "sight": 1,
    "sprite": "npc-t3",
-   "name": "Ciclista Pablo",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "name": "Ciclista Irene",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 1100,
    "team": [
     {
-     "species": "whismur",
+     "species": "pidgeotto",
+     "level": 20
+    },
+    {
+     "species": "bibarel",
      "level": 21
     },
     {
-     "species": "tauros",
+     "species": "swablu",
      "level": 23
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.ruta-3.pareja",
+   "x": 22,
+   "y": 7,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-chica",
+   "name": "Gemelas Elena y Irene",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 1220,
+   "team": [
+    {
+     "species": "cramorant",
+     "level": 23
+    },
+    {
+     "species": "remoraid",
+     "level": 22
+    },
+    {
+     "species": "quaxwell",
+     "level": 22
+    },
+    {
+     "species": "basculin",
+     "level": 23
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 15,
+   "text": "CONSEJO DEL ENTRENADOR\nUn Pokémon debilitado no gana experiencia. ¡Cámbialo antes de que caiga!"
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-3.oculto1",
+   "x": 21,
+   "y": 9,
+   "item": "greatball",
+   "qty": 1,
+   "hidden": true
+  },
+  {
    "type": "item",
    "id": "item.ruta-3.1",
-   "x": 19,
-   "y": 45,
-   "item": "potion",
+   "x": 4,
+   "y": 13,
+   "item": "ether",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-3.2",
-   "x": 16,
-   "y": 14,
-   "item": "antidote",
+   "x": 18,
+   "y": 28,
+   "item": "potion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-3.3",
-   "x": 15,
-   "y": 23,
-   "item": "antidote",
+   "x": 21,
+   "y": 4,
+   "item": "potion",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 48,
+   "y": 45,
    "text": "RUTA 3\nPueblo Brillo · Ciudad Folio"
   },
   {
@@ -214,7 +262,7 @@
     "not": "medal.2"
    },
    "x": 11,
-   "y": 49
+   "y": 46
   },
   {
    "type": "npc",
@@ -226,59 +274,56 @@
     "not": "medal.2"
    },
    "x": 12,
-   "y": 49
+   "y": 46
   }
  ],
  "rows": [
   "TTTTTTTTTTTTTTTTTT,,TTTTTT",
   "TTTTTTTTTTTTTTTTTT,,TTTTTT",
   "TTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTT....F.....,,.TTTTT",
-  "TTTTTTTT...\"\"\"....,,.TTTTT",
-  "TTTTTTTT.,,,,,,,,,,,.TTTTT",
-  "TTTTTTTT.,,,,,,,,,,,.TTTTT",
-  "TTTTTTTT.,,...\"\"\"\"\"..TTTTT",
-  "TTTTTTTT.,,..........TTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTT",
-  "TTTTTTTT\"\"\"\"TTTTTTTTTTTTTT",
-  "TTTTTTTT\"\"\"\"TTT\"\"TTTTTTTTT",
-  "TTTTTTTT\"\"\"\".....TTTTTTTTT",
-  "TTTTTTTT\"\"\"\".....TTTTTTTTT",
-  "TTTTTTTT.,,.TTT..TTTTTTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,.TTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,\"\"........TTTTT",
-  "TTTTTTTT.,,\"\"...F....TTTTT",
-  "TTTTTTTT.,,..........TTTTT",
-  "TTTTTTTT.,,,,,,,,,,..TTTTT",
-  "TTTTTTTT.,,,,,,,,,,..TTTTT",
-  "TTTTTTTT.........,,..TTTTT",
-  "TTTTTTTT...\"\"\"\"\".,,..TTTTT",
-  "TTTTTTTT.F.\"\"\"\"\".,,..TTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTTTTTTT\"\"\"\"TTTTTT",
-  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,.TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTT.......,,.TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
-  "TTTTTTTTTT.,,.......TTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTT\"\"TTTTTT",
-  "TTTTTTTTTT\"\"\"\"......TTTTTT",
-  "TTTTTTTTTT\"\"\"\"......TTTTTT",
-  "TTTTTTTTTT\"\"\"\"TTTT..TTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTT..........,,...TTT",
+  "TTTTTTTT........\"\",,...TTT",
+  "TTTTTTTT........\"\",,...TTT",
+  "TTTTTTTT...,,,,,,,,,\"..TTT",
+  "TTTTTTTT...,,,,,,,,,\"..TTT",
+  "TTTTTTTT...,,...\"\"\"\"\"..TTT",
+  "TTTTTTTT...,,F.........TTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTT\"\"TTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTT......\"\"\"\"T..TTTTTTTTT",
+  "TTTT......\"\"\"\"T..TTTTTTTTT",
+  "TTTT..TTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT.,,.TF.TTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.........TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.........,,.TTTT",
+  "TTTTTTTTTTTTTTT....,,.TTTT",
+  "TTTTTTTTTTTTTTT..T\"\"\"\"TTTT",
+  "TTTTTTTTTTTTTTT..T\"\"\"\"TTTT",
+  "TTTTTTTTTTTTTTT..T.,,.TTTT",
+  "TTTTTTTTTTTTTTT....,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTT..\"\"......,,..TTT",
+  "TTTTTTTTT..\"\"\"F....,,..TTT",
+  "TTTTTTTTT..,,,,,,,,,,..TTT",
+  "TTTTTTTTT..,,,,,,,,,,..TTT",
+  "TTTTTTTTT..,,.\"\"\"\"\"\"\"..TTT",
+  "TTTTTTTTT..,,.\"\"\"\"\"\"\"..TTT",
+  "TTTTTTT....,,.TTTTTTTTTTTT",
+  "TTTTTTT..T\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTT..T\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTF.T\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTT..T.,,.TTTTTTTTTTTT",
+  "TTTTTTT....,,.TTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT"

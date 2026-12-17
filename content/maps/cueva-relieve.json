@@ -40,26 +40,26 @@
    "x": 11,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 10,
-   "ty": 31
+   "tx": 4,
+   "ty": 29
   },
   {
    "x": 12,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 11,
-   "ty": 31
+   "tx": 5,
+   "ty": 29
   },
   {
    "x": 16,
-   "y": 49,
+   "y": 43,
    "to": "map.cantera-relieve",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 17,
-   "y": 49,
+   "y": 43,
    "to": "map.cantera-relieve",
    "tx": 16,
    "ty": 1
@@ -69,63 +69,63 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o1",
-   "x": 18,
-   "y": 14,
+   "x": 17,
+   "y": 17,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Clara",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Irene",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 2740,
    "team": [
     {
-     "species": "clodsire",
+     "species": "excadrill",
      "level": 49,
      "moves": [
       "earthquake",
-      "gunkshot",
+      "ironhead",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "rhyperior",
+     "species": "orthworm",
+     "level": 50,
+     "moves": [
+      "flashcannon",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "klinklang",
      "level": 51,
      "moves": [
-      "earthquake",
-      "stoneedge",
-      "doubleedge",
+      "flashcannon",
+      "thunderbolt",
+      "uproar",
       "protect"
      ]
     },
     {
-     "species": "palossand",
-     "level": 52,
-     "moves": [
-      "earthquake",
-      "poltergeist",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "nidoqueen",
+     "species": "steelix",
      "level": 53,
      "moves": [
       "earthquake",
-      "sludgewave",
-      "outrage",
+      "flashcannon",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "marowak",
+     "species": "empoleon",
      "level": 54,
      "moves": [
-      "earthquake",
+      "surf",
+      "flashcannon",
       "doubleedge",
-      "outrage",
       "protect"
      ]
     }
@@ -134,53 +134,53 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o2",
-   "x": 5,
-   "y": 31,
+   "x": 8,
+   "y": 30,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Mario",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-t8",
+   "name": "Explorador Clara",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 2740,
    "team": [
     {
-     "species": "bronzong",
-     "level": 50,
+     "species": "krookodile",
+     "level": 51,
      "moves": [
-      "psychic",
-      "flashcannon",
       "earthquake",
+      "foulplay",
+      "closecombat",
       "protect"
      ]
     },
     {
-     "species": "ferrothorn",
+     "species": "mamoswine",
      "level": 52,
      "moves": [
-      "powerwhip",
-      "flashcannon",
-      "thunderbolt",
-      "protect"
-     ]
-    },
-    {
-     "species": "ironcrown",
-     "level": 52,
-     "moves": [
-      "psychic",
-      "flashcannon",
+      "earthquake",
+      "icebeam",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "perrserker",
+     "species": "clodsire",
+     "level": 52,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "sandslash",
      "level": 54,
      "moves": [
-      "flashcannon",
-      "closecombat",
+      "earthquake",
       "doubleedge",
+      "gunkshot",
       "protect"
      ]
     }
@@ -189,80 +189,95 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.1",
-   "x": 5,
-   "y": 6,
+   "x": 12,
+   "y": 21,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Julia",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
+   "sprite": "npc-t10",
+   "name": "Científico Lucas",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 2300,
    "team": [
     {
-     "species": "aegislash",
-     "level": 50,
+     "species": "ironcrown",
+     "level": 49,
      "moves": [
-      "flashcannon",
-      "shadowball",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "kingambit",
-     "level": 51,
-     "moves": [
-      "foulplay",
-      "flashcannon",
-      "focusblast",
-      "protect"
-     ]
-    },
-    {
-     "species": "togedemaru",
-     "level": 51,
-     "moves": [
-      "thunderbolt",
-      "ironhead",
-      "poisonjab",
-      "protect"
-     ]
-    },
-    {
-     "species": "magnezone",
-     "level": 53,
-     "moves": [
-      "supercellslam",
+      "psychic",
       "flashcannon",
       "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "empoleon",
+     "level": 50,
+     "moves": [
+      "surf",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 51,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "orthworm",
+     "level": 53,
+     "moves": [
+      "flashcannon",
+      "doubleedge",
+      "earthquake",
       "protect"
      ]
     }
    ]
   },
   {
+   "type": "sign",
+   "x": 17,
+   "y": 20,
+   "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. ¡Camina por donde no te mire si no quieres luchar!"
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.oculto1",
+   "x": 20,
+   "y": 20,
+   "item": "leafstone",
+   "qty": 1,
+   "hidden": true
+  },
+  {
    "type": "item",
    "id": "item.cueva-relieve.1",
-   "x": 5,
-   "y": 5,
-   "item": "ultraball",
+   "x": 12,
+   "y": 20,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.2",
-   "x": 11,
-   "y": 18,
-   "item": "hyperpotion",
+   "x": 10,
+   "y": 10,
+   "item": "greatball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.3",
-   "x": 14,
+   "x": 11,
    "y": 35,
-   "item": "superpotion",
+   "item": "hyperpotion",
    "qty": 1
   },
   {
@@ -312,50 +327,44 @@
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
   "TTTTTTTTTT.,,TTTTTTTTTTTTT",
   "TTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTT..TTT.,,.TTTTTTTTTTTT",
-  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
-  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
-  "TTTTT..TTT\"\"\"\"TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
-  "TTTTTTTTTT.,,.........TTTT",
-  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
-  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
-  "TTTTTTTTTT.........,,.TTTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTTT.,,TTTTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
-  "TTTTTTTTTTT..TTTTT\"\"\"\"TTTT",
-  "TTTTTTTTTTT.......\"\"\"\"TTTT",
-  "TTTTTTTTTTT........,,.TTTT",
-  "TTTTTTTTTTT..TTTTT.,,.TTTT",
-  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
-  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
-  "TTTTT..............,,...TT",
-  "TTTTT...........\"\"\",,...TT",
-  "TTTTT.,,,,,,,,,,,,,,,...TT",
-  "TTTTT.,,,,,,,,,,,,,,,...TT",
-  "TTTTT.,,..\"\"\"\"\".........TT",
-  "TTTTT.,,................TT",
-  "TTTTT.,,................TT",
-  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTTT.,,TTTTTTTTTTTTTTTTTT",
-  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTTT.,,.TTTT..TTTTTTTTTTT",
-  "TTTTT.,,.......TTTTTTTTTTT",
-  "TTTTT\"\"\"\"......TTTTTTTTTTT",
-  "TTTTT\"\"\"\"TTTT\"\"TTTTTTTTTTT",
-  "TTTTT\"\"\"\"TTTTTTTTTTTTTTTTT",
-  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTT.,,...........TTTTTTT",
-  "TTTTT.,,,,,,,,,,,,.TTTTTTT",
-  "TTTTT.,,,,,,,,,,,,.TTTTTTT",
-  "TTTTT...........,,.TTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T__TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTT.,,........TTTTT",
+  "TTTTTTTTTT.,,,,,,,,,.TTTTT",
+  "TTTTTTTTTT.,,,,,,,,,.TTTTT",
+  "TTTTTTTTTT........,,.TTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT.,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTT..TTT.,,....TT",
+  "TTTTTTTTTTTT......,,.T..TT",
+  "TTTTTTTTTTTT.....\"\"\"\"T..TT",
+  "TTTTTTTTTTTT\"\"TTT\"\"\"\"T__TT",
+  "TTTTTTTTTTTTTTTTT\"\"\"\"T..TT",
+  "TTTTTTTTTTTTTTTTT\"\"\"\"...TT",
+  "TTTTTTTT..........,,.TTTTT",
+  "TTTTTTTT.,,,,,,,,,,,.TTTTT",
+  "TTTTTTTT.,,,,,,,,,,,.TTTTT",
+  "TTTTTTTT.,,..........TTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTT.,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTT.,,....TTTTTTTTTTT",
+  "TTTTTTTT\"\"\"\"T..TTTTTTTTTTT",
+  "TTTTTTTT\"\"\"\"T__TTTTTTTTTTT",
+  "TTTTTTTT.,,.T..TTTTTTTTTTT",
+  "TTTTTTTT.,,....TTTTTTTTTTT",
+  "TTTTTTTT.,,........TTTTTTT",
+  "TTTTTTTT.,,,,,,,,,.TTTTTTT",
+  "TTTTTTTT.,,,,,,,,,.TTTTTTT",
+  "TTTTTTTT........,,.TTTTTTT",
   "TTTTTTTTTTTTTTTT,,TTTTTTTT",
   "TTTTTTTTTTTTTTTT,,TTTTTTTT",
   "TTTTTTTTTTTTTTTT,,TTTTTTTT"

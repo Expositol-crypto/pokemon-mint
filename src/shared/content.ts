@@ -32,7 +32,8 @@ export type MapEvent = Base & (
   | { type: 'heal' | 'shop' | 'pc'; text: string; sprite?: string; dir?: Dir }
   /** Persona que regala un objeto o una MT una vez a cada jugador; después dice `after`. */
   | { type: 'gift'; id: string; dir: Dir; sprite: string; name: string; text: string; item: string; qty: number; after: string }
-  | { type: 'item'; id: string; item: string; qty: number }
+  /** Objeto en el suelo. `hidden`: escondido (no se ve; brilla de vez en cuando y se coge mirando hacia él). */
+  | { type: 'item'; id: string; item: string; qty: number; hidden?: boolean }
   /** Don Prodigio: cambia un Pokémon del equipo por la especie que se elija, al mismo nivel (una vez por jugador). */
   | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
   /** La Profesora: da el primer Pokémon (antes se elige si la partida es Nuzlocke). `after`: lo que dice luego. */
@@ -42,8 +43,10 @@ export type MapEvent = Base & (
   | {
     type: 'trainer'; id: string; dir: Dir; sight: number; sprite: string; name: string;
     intro: string; defeat: string; reward: number; team: TrainerMon[]; leader?: boolean; medal?: number;
-    /** Combate doble también en solitario (gimnasios, rival, Sindicato y Liga). */
+    /** Combate doble también en solitario (gimnasios, rival, Sindicato, Liga y parejas de las rutas). */
     doubles?: boolean;
+    /** Entrenador corriente de ruta (aunque luche en dobles, piensa según la dificultad elegida). */
+    casual?: boolean;
     /** Premios al vencerle, para cada jugador (MT, chapas; `nuzlocke`: solo en partidas Nuzlocke). */
     prizes?: Prize[];
   });
@@ -219,7 +222,7 @@ export function isBlocked(map: MapData, x: number, y: number, flags: Flags = {})
   if (isSolid(map, x, y, flags)) return true;
   const e = eventAt(map, x, y, flags);
   if (!e) return false;
-  if (e.type === 'item') return !flags[e.id];
+  if (e.type === 'item') return !flags[e.id] && !e.hidden; // los escondidos no tapan el paso
   return true;
 }
 

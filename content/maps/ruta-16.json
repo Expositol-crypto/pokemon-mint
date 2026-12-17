@@ -40,26 +40,26 @@
    "x": 0,
    "y": 11,
    "to": "map.ruta-7",
-   "tx": 60,
-   "ty": 4
+   "tx": 65,
+   "ty": 6
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-7",
-   "tx": 60,
-   "ty": 5
+   "tx": 65,
+   "ty": 7
   },
   {
-   "x": 51,
-   "y": 19,
+   "x": 43,
+   "y": 18,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 51,
-   "y": 20,
+   "x": 43,
+   "y": 19,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 13
@@ -69,54 +69,54 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-16.o1",
-   "x": 13,
+   "x": 14,
    "y": 17,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Mario",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t10",
+   "name": "Científico Hugo",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
    "reward": 2500,
    "team": [
     {
-     "species": "ironcrown",
+     "species": "rotom",
      "level": 45,
      "moves": [
-      "flashcannon",
-      "psyshock",
-      "slash",
-      "psychocut"
+      "discharge",
+      "hex",
+      "uproar",
+      "thunderwave"
      ]
     },
     {
-     "species": "escavalier",
+     "species": "minun",
      "level": 46,
      "moves": [
-      "bugbuzz",
-      "ironhead",
-      "doubleedge",
-      "swordsdance"
+      "discharge",
+      "swift",
+      "nastyplot",
+      "thunder"
      ]
     },
     {
-     "species": "kingambit",
-     "level": 48,
+     "species": "forretress",
+     "level": 47,
      "moves": [
-      "kowtowcleave",
-      "metalburst",
-      "slash",
-      "nightslash"
+      "bugbite",
+      "gyroball",
+      "takedown",
+      "protect"
      ]
     },
     {
-     "species": "klefki",
+     "species": "morpeko",
      "level": 49,
      "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "drainingkiss"
+      "spark",
+      "bite",
+      "bulletseed",
+      "thundershock"
      ]
     }
    ]
@@ -124,149 +124,29 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-16.o2",
-   "x": 30,
-   "y": 8,
-   "dir": "up",
+   "x": 28,
+   "y": 6,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Irene",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-montanero",
+   "name": "Montañero Diego",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 2500,
    "team": [
     {
-     "species": "ampharos",
+     "species": "gholdengo",
      "level": 45,
      "moves": [
-      "discharge",
-      "dragonpulse",
-      "powergem",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "revavroom",
-     "level": 46,
-     "moves": [
-      "ironhead",
-      "poisonjab",
-      "uproar",
-      "sludge"
-     ]
-    },
-    {
-     "species": "durant",
-     "level": 46,
-     "moves": [
-      "ironhead",
-      "xscissor",
-      "crunch",
-      "bugbite"
-     ]
-    },
-    {
-     "species": "galvantula",
-     "level": 48,
-     "moves": [
-      "discharge",
-      "leechlife",
-      "slash",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "emolga",
-     "level": 49,
-     "moves": [
-      "voltswitch",
-      "acrobatics",
-      "quickattack",
-      "spark"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.1",
-   "x": 19,
-   "y": 11,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Dama Irene",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "kangaskhan",
-     "level": 45,
-     "moves": [
-      "headbutt",
-      "outrage",
-      "crunch",
-      "megapunch"
-     ]
-    },
-    {
-     "species": "chatot",
-     "level": 47,
-     "moves": [
-      "hypervoice",
-      "peck",
-      "roost",
-      "uproar"
-     ]
-    },
-    {
-     "species": "spinda",
-     "level": 48,
-     "moves": [
-      "doubleedge",
-      "suckerpunch",
-      "psybeam",
-      "uproar"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.2",
-   "x": 37,
-   "y": 14,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Samuel",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "gumshoos",
-     "level": 45,
-     "moves": [
-      "takedown",
-      "crunch",
-      "mudslap",
-      "superfang"
-     ]
-    },
-    {
-     "species": "electrode",
-     "level": 45,
-     "moves": [
-      "discharge",
-      "swift",
-      "rollout",
-      "spark"
+      "shadowball",
+      "tackle",
+      "recover",
+      "nightshade"
      ]
     },
     {
      "species": "empoleon",
-     "level": 46,
+     "level": 47,
      "moves": [
       "brine",
       "metalclaw",
@@ -275,47 +155,166 @@
      ]
     },
     {
-     "species": "linoone",
+     "species": "magnezone",
      "level": 48,
+     "moves": [
+      "discharge",
+      "flashcannon",
+      "triattack",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "tinkaton",
+     "level": 49,
+     "moves": [
+      "gigatonhammer",
+      "playrough",
+      "skittersmack",
+      "flashcannon"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.1",
+   "x": 33,
+   "y": 9,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Coleccionista Nerea",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "wigglytuff",
+     "level": 46,
      "moves": [
       "doubleedge",
       "playrough",
-      "fling",
-      "takedown"
+      "gyroball",
+      "hypervoice"
+     ]
+    },
+    {
+     "species": "diggersby",
+     "level": 47,
+     "moves": [
+      "takedown",
+      "bulldoze",
+      "hammerarm",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "furret",
+     "level": 48,
+     "moves": [
+      "slam",
+      "suckerpunch",
+      "quickattack",
+      "scratch"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.2",
+   "x": 18,
+   "y": 17,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t9",
+   "name": "Científica Sara",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "aggron",
+     "level": 45,
+     "moves": [
+      "ironhead",
+      "rockslide",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "scizor",
+     "level": 45,
+     "moves": [
+      "ironhead",
+      "xscissor",
+      "airslash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "luxray",
+     "level": 46,
+     "moves": [
+      "voltswitch",
+      "crunch",
+      "tackle",
+      "spark"
+     ]
+    },
+    {
+     "species": "heliolisk",
+     "level": 48,
+     "moves": [
+      "thunderbolt",
+      "pound",
+      "bulldoze",
+      "thunderwave"
      ]
     }
    ]
   },
   {
    "type": "item",
-   "id": "item.ruta-16.1",
-   "x": 18,
-   "y": 11,
+   "id": "item.ruta-16.oculto1",
+   "x": 8,
+   "y": 13,
    "item": "hyperpotion",
-   "qty": 1
+   "qty": 1,
+   "hidden": true
   },
   {
    "type": "item",
-   "id": "item.ruta-16.2",
-   "x": 36,
-   "y": 14,
-   "item": "elixir",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-16.3",
-   "x": 37,
-   "y": 8,
+   "id": "item.ruta-16.1",
+   "x": 35,
+   "y": 6,
    "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
-   "id": "item.ruta-16.escondido1",
+   "id": "item.ruta-16.2",
    "x": 4,
-   "y": 4,
-   "item": "icestone",
+   "y": 10,
+   "item": "greatball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.3",
+   "x": 4,
+   "y": 13,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.escondido1",
+   "x": 32,
+   "y": 14,
+   "item": "thunderstone",
    "qty": 1
   },
   {
@@ -326,31 +325,31 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...F....TTT",
-  "TTT....TTTTTTTTTTTTTTT....F..TTT.\"\"\".....\"\"\".....TTT",
-  "TTTT..TTTTTTTTTTTTTTTT..,,,,,,,,,\"\"\",,,,,,,,,,...TTT",
-  "TTTT..TTTTTTTTTTTTTTTT..,,,,,,,,,\"\"\",,,,,,,,,,...TTT",
-  "TTTT..TTTTTTTTTTTTTTTT..,,...T.T.\"\"\".....\"\"\",,...TTT",
-  "TTTTBBTTTTTTTTTTTTTTTT..,,...TTTTTTT..TTT...,,...TTT",
-  "TTT.........TTTTTTTTTT..,,...TTTTTTT..TTT...,,...TTT",
-  ",,,,,,,,,,,.TTTTT...\"T..,,...TTTTTTT..TTT...,,...TTT",
-  ",,,,,,,,,,,.TTTTT...\"T..,,...TTTTTTT..TTT...,,F..TTT",
-  "TTT......,,.TTTTTT..TT..,,...TTTTTT....TT...,,...TTT",
-  "TTTTTTTT.,,.TTTTTT..TT..,,...TTTTTT....TT...,,...TTT",
-  "TTTTTTTT.,,.TTTTTT..TT..,,TT.TTTTTTTTTTTT...,,...TTT",
-  "TTTTTTTT.,,.TTTTTT..TT\"\",,TT.TTTTTTTTTTTT\"\"\",,...TTT",
-  "TTTTTTTT.,,.T.TT......\"\",,...TTTTTTTTTTTT\"\"\",,...TTT",
-  "TTTTTTTT.,,,,,,,,,,,,,,,,,...TTTTTTTTTTTT\"\"\",,...TTT",
-  "TTTTTTTT.,,,,,,,,,,,,,,,,,...TTTTTTTTTTTT\"\"\",,,,,,,,",
-  "TTTTTTTT....TTTT......\"\".....TTTTTTTTTTTT...,,,,,,,,",
-  "TTTTTTTTTTTTTTTTTTTTTT.....F.TTTTTTTTTTTT........TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT.\"...TTTTTTTTTTTTTT....T.TT.\"\"\"......TTT",
+  "TTTT.\"...TTTTTTTTTTTTTT.,,,,,,,,\"\"\",,,,,.TTT",
+  "TTTT.F...TTTTTTTTTTTTTT.,,,,,,,,\"\"\",,,,,.TTT",
+  "TTTTT___.TTTTTTTTTTTTTT.,,.TTTT.\".\"...,,.TTT",
+  "TTT..\"\"\".....TTTTTTTTTT.,,.TTTTTBBTTT.,,.TTT",
+  ",,,,,\"\"\",,,,.TTTTTTTTTT.,,.TTTTT..TTT.,,.TTT",
+  ",,,,,\"\"\",,,,.TTTTTTTTTT.,,.TTTTT..TTT.,,.TTT",
+  "TTT..\"\"\"..,,.TTTT....F..,,.TTTT...\"TT.,,.TTT",
+  "TTTTTTTTT.,,.TTTT.......,,.TTTT...\"TT.,,.TTT",
+  "TTTTTTTTT.,,.TTTT.......,,.TTTTTTTTTT.,,.TTT",
+  "TTTTTTTTT.,,.TTTT_T___..,,.TTTTTTTTTT.,,.TTT",
+  "TTTTTTTTT.,,.T.T.\".\"\"...,,.TTTTTTTTTT.,,.TTT",
+  "TTTTTTTTT.,,,,,,,\"\"\"\",,,,,.TTTTTTTTTT.,,,,,,",
+  "TTTTTTTTT.,,,,,,,\"\"\"\",,,,,.TTTTTTTTTT.,,,,,,",
+  "TTTTTTTTT....TTT.\"\"\"\"......TTTTTTTTTT....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

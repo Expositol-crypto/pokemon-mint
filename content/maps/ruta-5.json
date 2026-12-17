@@ -51,15 +51,15 @@
    "ty": 13
   },
   {
-   "x": 52,
-   "y": 6,
+   "x": 45,
+   "y": 5,
    "to": "map.ciudad-calcomania",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 52,
-   "y": 7,
+   "x": 45,
+   "y": 6,
    "to": "map.ciudad-calcomania",
    "tx": 1,
    "ty": 13
@@ -69,32 +69,87 @@
   {
    "type": "item",
    "id": "item.ruta-5.isla",
-   "x": 25,
-   "y": 19,
-   "item": "ultraball",
+   "x": 22,
+   "y": 15,
+   "item": "revive",
    "qty": 1
   },
   {
    "type": "trainer",
    "id": "trainer.ruta-5.o1",
-   "x": 20,
-   "y": 19,
-   "dir": "up",
+   "x": 16,
+   "y": 16,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Óscar",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "sprite": "npc-t8",
+   "name": "Explorador Clara",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 1876,
    "team": [
     {
-     "species": "pidgeot",
+     "species": "quaquaval",
      "level": 32,
      "moves": [
-      "hurricane",
-      "quickattack",
-      "twister",
-      "wingattack"
+      "aquastep",
+      "lowsweep",
+      "airslash",
+      "aquacutter"
+     ]
+    },
+    {
+     "species": "marshtomp",
+     "level": 34,
+     "moves": [
+      "earthquake",
+      "surf",
+      "takedown",
+      "protect"
+     ]
+    },
+    {
+     "species": "wugtrio",
+     "level": 35,
+     "moves": [
+      "waterpulse",
+      "headbutt",
+      "mudslap",
+      "tripledive"
+     ]
+    },
+    {
+     "species": "slowking",
+     "level": 36,
+     "moves": [
+      "psychic",
+      "surf",
+      "powergem",
+      "nastyplot"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.1",
+   "x": 12,
+   "y": 10,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Dragonero Pablo",
+   "intro": "¡Siente el rugido de mis dragones!",
+   "defeat": "Rugían un poco bajito, ¿no?",
+   "reward": 1580,
+   "team": [
+    {
+     "species": "butterfree",
+     "level": 33,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "psybeam",
+      "tailwind"
      ]
     },
     {
@@ -108,68 +163,13 @@
      ]
     },
     {
-     "species": "golbat",
+     "species": "pidgeotto",
      "level": 35,
      "moves": [
       "wingattack",
-      "poisonfang",
-      "leechlife",
-      "aircutter"
-     ]
-    },
-    {
-     "species": "archen",
-     "level": 36,
-     "moves": [
-      "rockslide",
-      "pluck",
-      "crunch",
-      "tailwind"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.1",
-   "x": 6,
-   "y": 13,
-   "dir": "up",
-   "sight": 1,
-   "sprite": "npc-t8",
-   "name": "Dragonero Iván",
-   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
-   "defeat": "Ya veo... Mis dragones te respetan.",
-   "reward": 1580,
-   "team": [
-    {
-     "species": "noctowl",
-     "level": 32,
-     "moves": [
-      "uproar",
-      "airslash",
-      "extrasensory",
-      "takedown"
-     ]
-    },
-    {
-     "species": "swoobat",
-     "level": 34,
-     "moves": [
-      "airslash",
-      "confusion",
-      "assurance",
-      "calmmind"
-     ]
-    },
-    {
-     "species": "honchkrow",
-     "level": 35,
-     "moves": [
-      "nightslash",
-      "wingattack",
-      "astonish",
-      "nastyplot"
+      "quickattack",
+      "twister",
+      "gust"
      ]
     }
    ]
@@ -177,78 +177,169 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-5.2",
-   "x": 40,
-   "y": 12,
-   "dir": "down",
+   "x": 33,
+   "y": 16,
+   "dir": "up",
    "sight": 1,
-   "sprite": "npc-montanero",
-   "name": "Pescador Diego",
-   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
-   "defeat": "Hoy no pican ni los combates.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Óscar",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 1580,
    "team": [
     {
-     "species": "whiscash",
+     "species": "bombirdier",
      "level": 33,
      "moves": [
-      "aquatail",
-      "mudslap",
-      "thrash",
-      "muddywater"
+      "pluck",
+      "thief",
+      "rocktomb",
+      "wingattack"
      ]
     },
     {
-     "species": "lumineon",
-     "level": 34,
-     "moves": [
-      "waterpulse",
-      "watergun",
-      "gust",
-      "pound"
-     ]
-    },
-    {
-     "species": "horsea",
+     "species": "corvisquire",
      "level": 35,
      "moves": [
-      "hydropump",
-      "dragonbreath",
-      "brine",
-      "bubblebeam"
+      "drillpeck",
+      "furyattack",
+      "powertrip",
+      "pluck"
      ]
     }
    ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-5.1",
-   "x": 47,
-   "y": 11,
-   "item": "superpotion",
-   "qty": 1
+   "type": "trainer",
+   "id": "trainer.ruta-5.pescador",
+   "x": 20,
+   "y": 10,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "npc-abuelo",
+   "name": "Pescador Álex",
+   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
+   "defeat": "Hoy no pican ni los combates.",
+   "reward": 1580,
+   "team": [
+    {
+     "species": "cloyster",
+     "level": 33,
+     "moves": [
+      "icebeam",
+      "hydropump",
+      "tackle",
+      "protect"
+     ]
+    },
+    {
+     "species": "marshtomp",
+     "level": 35,
+     "moves": [
+      "earthquake",
+      "surf",
+      "takedown",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.pareja",
+   "x": 10,
+   "y": 10,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-chica",
+   "name": "Gemelas Luna y Paula",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 1748,
+   "team": [
+    {
+     "species": "arctozolt",
+     "level": 34,
+     "moves": [
+      "powdersnow",
+      "thundershock",
+      "ancientpower",
+      "pluck"
+     ]
+    },
+    {
+     "species": "darumaka",
+     "level": 34,
+     "moves": [
+      "flareblitz",
+      "thrash",
+      "bite",
+      "firepunch"
+     ]
+    },
+    {
+     "species": "charizard",
+     "level": 36,
+     "moves": [
+      "flareblitz",
+      "airslash",
+      "dragonclaw",
+      "flamethrower"
+     ]
+    },
+    {
+     "species": "zebstrika",
+     "level": 35,
+     "moves": [
+      "spark",
+      "shockwave",
+      "stomp",
+      "thunderwave"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
   },
   {
    "type": "item",
-   "id": "item.ruta-5.2",
-   "x": 6,
-   "y": 10,
+   "id": "item.ruta-5.oculto1",
+   "x": 41,
+   "y": 4,
+   "item": "elixir",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-5.1",
+   "x": 11,
+   "y": 21,
    "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
-   "id": "item.ruta-5.3",
-   "x": 36,
+   "id": "item.ruta-5.2",
+   "x": 41,
    "y": 12,
-   "item": "ultraball",
+   "item": "revive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-5.3",
+   "x": 4,
+   "y": 10,
+   "item": "revive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-5.escondido1",
-   "x": 37,
-   "y": 21,
-   "item": "goldbottlecap",
+   "x": 4,
+   "y": 18,
+   "item": "dawnstone",
    "qty": 1
   },
   {
@@ -315,31 +406,31 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...\"\"...TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...\"\"...TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...\"\"...TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...,,,,,,,,",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...,,,,,,,,",
-  "TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTT...,,...TTT",
-  "TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTT\"\".,,...TTT",
-  "T.T................TTT~~~~~~~~~~TTTTTTTTTT\"\".,,...TTT",
-  ",,,,,,,,,,,,,,,,TT.TTT~~~~~~~~~~TTTTTTTTTT\"\".,,...TTT",
-  ",,,,,,,,,,,,,,,,TT.TTT~~~~~~~~~~TTT...\"\"..\"\".,,...TTT",
-  "TTT.........\"\",,...TTT~~~~~~~~~~,,,,,,\"\"\",,,,,,...TTT",
-  "TTTTTTTTTTTT..,,.\"\"TTT~~~~~~~~~~,,,,,,\"\"\",,,,,,...TTT",
-  "TTTTTTTTTTTT..,,.\"\"TTT~~~~~~~~~~TTT...\"\"\".........TTT",
-  "TTTTTTTTTTTT..,,.\"\"TTT~~~~~~~~~~TTTTT~~TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT..,,,,,,,,~~~~~~~~~~TTTTT..TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT..,,,,,,,,~~~~~~~~~~TTTTT..TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.......T.T~~~.~~~~~~TTTTT..TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.......TTT~~~~~~~~~~TTTT....TTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.......TTT~~~~~~~~~~TTTT....TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.\"\"\"..TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,",
+  "TTTT\"F..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,",
+  "TTTT\"\"..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,\".TTT",
+  "TTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,\".TTT",
+  "TTTTT__.TTTTTTTTTTTTTTTTTTTTTT.....F.\"\",,..TTT",
+  "T.T..\"\"........TTTTT.TTTTTTTTT.......\"\",,..TTT",
+  ",,,,,\"\",,,,,\"..TTT~~~~~~~~TTTT.......\"\",,..TTT",
+  ",,,,,\"\",,,,,\"\"\"TTT~~~~~~~~TTTT______..\",,..TTT",
+  "TTT..\"\"..\",,\"\"\"TTT~~~~~~~~TTT...\"\".....,,..TTT",
+  "TTTT~~TT.\",,\"\"\"TTT~~~~~~~~,,,,,,\"\",,,,,,,..TTT",
+  "TTTT..TT.\",,\"\"\"TTT~~~~.~~~,,,,,,\"\",,,,,,,..TTT",
+  "TTTT..TT..,,F..T.T~~~~~~~~TTT...\"........F.TTT",
+  "TTT....T..,,,,,,,,~~~~~~~~TTTTTTTTTTT......TTT",
+  "TTT....T..,,,,,,,,~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.......TTT~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT...F...TTT~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.......TTT~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }
