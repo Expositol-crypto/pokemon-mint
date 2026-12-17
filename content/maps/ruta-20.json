@@ -27,28 +27,28 @@
  "area": "map.ruta-20",
  "spawn": [
   {
-   "x": 37,
+   "x": 51,
    "y": 11
   },
   {
-   "x": 37,
+   "x": 51,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 38,
+   "x": 52,
    "y": 11,
    "to": "map.ruta-14",
    "tx": 1,
-   "ty": 13
+   "ty": 9
   },
   {
-   "x": 38,
+   "x": 52,
    "y": 12,
    "to": "map.ruta-14",
    "tx": 1,
-   "ty": 14
+   "ty": 10
   },
   {
    "x": 0,
@@ -69,23 +69,183 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-20.o1",
-   "x": 26,
-   "y": 12,
+   "x": 36,
+   "y": 18,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Karateka Samuel",
-   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
-   "defeat": "No volveré a bromear con eso.",
+   "sprite": "npc-t3",
+   "name": "Guitarrista Julia",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 3780,
    "team": [
     {
-     "species": "gardevoir",
+     "species": "clefable",
+     "level": 88,
+     "moves": [
+      "mistyexplosion",
+      "doubleedge",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "wigglytuff",
+     "level": 89,
+     "moves": [
+      "doubleedge",
+      "mistyexplosion",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "ribombee",
+     "level": 90,
+     "moves": [
+      "bugbuzz",
+      "playrough",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.o2",
+   "x": 20,
+   "y": 7,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Pescador Álex",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3780,
+   "team": [
+    {
+     "species": "mawile",
+     "level": 89,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "comfey",
+     "level": 90,
+     "moves": [
+      "playrough",
+      "petaldance",
+      "pollenpuff",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.1",
+   "x": 16,
+   "y": 16,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Campista Clara",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 3780,
+   "team": [
+    {
+     "species": "druddigon",
+     "level": 89,
+     "moves": [
+      "outrage",
+      "superpower",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "dragalge",
+     "level": 90,
+     "moves": [
+      "outrage",
+      "gunkshot",
+      "surf",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.2",
+   "x": 48,
+   "y": 10,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Científica Paula",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3780,
+   "team": [
+    {
+     "species": "flygon",
+     "level": 89,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "boomburst",
+      "protect"
+     ]
+    },
+    {
+     "species": "flapple",
+     "level": 90,
+     "moves": [
+      "outrage",
+      "leafstorm",
+      "terablast",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.3",
+   "x": 47,
+   "y": 13,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Adrián",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3780,
+   "team": [
+    {
+     "species": "wigglytuff",
+     "level": 88,
+     "moves": [
+      "doubleedge",
+      "mistyexplosion",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "azumarill",
      "level": 89,
      "moves": [
       "mistyexplosion",
-      "psychic",
-      "energyball",
+      "surf",
+      "doubleedge",
       "protect"
      ]
     },
@@ -102,220 +262,78 @@
    ]
   },
   {
-   "type": "trainer",
-   "id": "trainer.ruta-20.o2",
-   "x": 13,
-   "y": 12,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Dominguera Gael",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "alcremie",
-     "level": 89,
-     "moves": [
-      "mistyexplosion",
-      "energyball",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "slurpuff",
-     "level": 90,
-     "moves": [
-      "playrough",
-      "energyball",
-      "flamethrower",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-20.1",
-   "x": 21,
-   "y": 3,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t9",
-   "name": "Dominguera Nora",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "primarina",
-     "level": 88,
-     "moves": [
-      "mistyexplosion",
-      "sparklingaria",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "aromatisse",
-     "level": 89,
-     "moves": [
-      "moonblast",
-      "energyball",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "gardevoir",
-     "level": 90,
-     "moves": [
-      "mistyexplosion",
-      "psychic",
-      "energyball",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-20.2",
-   "x": 4,
-   "y": 20,
-   "dir": "up",
-   "sight": 3,
-   "sprite": "npc-joven",
-   "name": "Coleccionista Mario",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "flygon",
-     "level": 89,
-     "moves": [
-      "outrage",
-      "earthquake",
-      "boomburst",
-      "protect"
-     ]
-    },
-    {
-     "species": "druddigon",
-     "level": 90,
-     "moves": [
-      "outrage",
-      "superpower",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-20.3",
-   "x": 33,
-   "y": 21,
-   "dir": "up",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Karateka Irene",
-   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
-   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "cyclizar",
-     "level": 88,
-     "moves": [
-      "doubleedge",
-      "outrage",
-      "overheat",
-      "protect"
-     ]
-    },
-    {
-     "species": "hydrapple",
-     "level": 89,
-     "moves": [
-      "outrage",
-      "leafstorm",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "kingdra",
-     "level": 90,
-     "moves": [
-      "outrage",
-      "wavecrash",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
    "type": "item",
    "id": "item.ruta-20.1",
-   "x": 5,
-   "y": 10,
-   "item": "elixir",
+   "x": 17,
+   "y": 16,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-20.2",
-   "x": 29,
-   "y": 5,
-   "item": "ultraball",
+   "x": 14,
+   "y": 7,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-20.3",
-   "x": 6,
-   "y": 19,
+   "x": 5,
+   "y": 12,
    "item": "fullrestore",
    "qty": 1
   },
   {
+   "type": "item",
+   "id": "item.ruta-20.escondido1",
+   "x": 46,
+   "y": 18,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-20.escondido2",
+   "x": 30,
+   "y": 11,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
    "type": "sign",
-   "x": 35,
+   "x": 49,
    "y": 10,
    "text": "RUTA 20\nRuta 14 · Ciudad Ilustre (el paseo de los artistas)"
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT..T..F.TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT.........TTTTT...TT..TTT",
-  "TTTTTTTTTTTTTTT.........TTTT........TTT",
-  "TTTTTTTTTTTTTTT.........TTTTF.......TTT",
-  "TTT.......TTTTT...TT....TTTT.....\"\".TTT",
-  "TTT........TTTT...TT....TTTT.....\"\".TTT",
-  "TTTF.F\"\"...TTTT.........TTTT.....\"\".TTT",
-  "TTT...\",,,,,,,,,,,,,,,..TTTT........TTT",
-  "TTT...\",,,,,,,,,,,,,,,..TTTT..,,,,,,,,,",
-  "TTT...\",,..TT.T..\"\"\",,.FTT.T..,,,,,,,,,",
-  "TTT...\",,..TTTT..\"\"\",,,,,,,,,,,,\"\"..TTT",
-  ",,,,,,,,,..TTTT..\"\"\",,,,,,,,,,,,\"\"..TTT",
-  ",,,,,,,,,..TTTT..\"\"\"\"...TTTT........TTT",
-  "TTT...\"\"...TTTT.F.\"\"\"\"..TTTT..\"\"\"...TTT",
-  "TTT...\"\"TT.TTTT...\"\"\"\"..TTTT..\"\"\"...TTT",
-  "TTTF....TT.TTTT...\"\"\"\"..TTTT..\"\"TTF.TTT",
-  "TTT........TTTT.........TTTT....TT..TTT",
-  "TTT....T...TTTT.........TTTT........TTT",
-  "TTTTTTTTTTTTTTT..TTTTT.TTTTT......T.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT................T.T....TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT\"\".,,,,,,,,,,,,,,,,,,,.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT\"\".,,,,,,,,,,,,,,,,,,,.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT\"\".,,...........TTT.,,.TTTTTTTTTTTT........\"\"..TTT",
+  "TTT\"\".,,\".TTTTTT..TTTT.,,.TT\"...TTTTTT.,,,,,,,\"\"\",,,,",
+  "TTT...,,\".TTTTTT..TTTT.,,.TT\"...TTTTTT.,,,,,,,\"\"\",,,,",
+  "TTT...,,\".TTTTTT..TTTT.,,.TTT..TTTTTTT.,,.....\".\".TTT",
+  ",,,,,,,,\".TTTTTT..TTTT.,,.TTT..TTTTTTT.,,.TTT~~TTTTTT",
+  ",,,,,,,,F.TTTTT\"...TTT.,,.TTT..TTTTTTT.,,.TTT..TTTTTT",
+  "TTT.......TTTTT\"...TTT.,,.TTT..TTTTTTT.,,.TTT..TTTTTT",
+  "TTT....F..TTTTTTTTTTTT.,,.TTTRRTTTTTTT.,,.TT\"...TTTTT",
+  "TTT.......TTTTTTTTTTTT.,,..........T.T.,,.TT\"...TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT.,,,,,,,,,,,,,,,,,,.TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT.,,,,,,,,,,,,,,,,,,.TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT.............TTT....TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

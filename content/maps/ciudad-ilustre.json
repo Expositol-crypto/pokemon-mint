@@ -105,14 +105,14 @@
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 11,
-   "ty": 71
+   "ty": 77
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 12,
-   "ty": 71
+   "ty": 77
   }
  ],
  "events": [

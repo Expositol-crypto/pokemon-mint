@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 71
+   "y": 77
   },
   {
    "x": 12,
-   "y": 71
+   "y": 77
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 72,
+   "y": 78,
    "to": "map.ciudad-ilustre",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 72,
+   "y": 78,
    "to": "map.ciudad-ilustre",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 4,
+   "x": 6,
    "y": 0,
    "to": "map.meseta-baraja",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 5,
+   "x": 7,
    "y": 0,
    "to": "map.meseta-baraja",
    "tx": 16,
@@ -69,51 +69,41 @@
   {
    "type": "item",
    "id": "item.calle-victoria.isla",
-   "x": 9,
-   "y": 33,
-   "item": "elixir",
+   "x": 11,
+   "y": 40,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "trainer",
    "id": "trainer.calle-victoria.o1",
-   "x": 15,
-   "y": 55,
-   "dir": "right",
+   "x": 21,
+   "y": 63,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Ornitólogo Irene",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
+   "sprite": "npc-montanero",
+   "name": "Chica Iván",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
    "reward": 4020,
    "team": [
     {
-     "species": "drifblim",
-     "level": 94,
-     "moves": [
-      "shadowball",
-      "airslash",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "shedinja",
+     "species": "bronzong",
      "level": 95,
      "moves": [
-      "bugbuzz",
-      "shadowball",
-      "gigadrain",
+      "psychic",
+      "flashcannon",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "froslass",
+     "species": "skarmory",
      "level": 96,
      "moves": [
-      "poltergeist",
-      "icebeam",
-      "psychic",
+      "bravebird",
+      "flashcannon",
+      "bodypress",
       "protect"
      ]
     }
@@ -122,32 +112,67 @@
   {
    "type": "trainer",
    "id": "trainer.calle-victoria.o2",
-   "x": 12,
-   "y": 26,
+   "x": 14,
+   "y": 35,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Chica Álex",
+   "sprite": "npc-t9",
+   "name": "Coleccionista Irene",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 4020,
+   "team": [
+    {
+     "species": "mimikyu",
+     "level": 95,
+     "moves": [
+      "playrough",
+      "shadowball",
+      "woodhammer",
+      "protect"
+     ]
+    },
+    {
+     "species": "banette",
+     "level": 96,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.calle-victoria.o3",
+   "x": 14,
+   "y": 74,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Pescador Julia",
    "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
    "defeat": "¡Qué fuerte eres!",
    "reward": 4020,
    "team": [
     {
-     "species": "tinkaton",
+     "species": "greninja",
      "level": 95,
      "moves": [
-      "gigatonhammer",
-      "playrough",
-      "foulplay",
+      "surf",
+      "darkpulse",
+      "gunkshot",
       "protect"
      ]
     },
     {
-     "species": "escavalier",
+     "species": "crawdaunt",
      "level": 96,
      "moves": [
-      "megahorn",
-      "ironhead",
+      "crabhammer",
+      "crunch",
       "closecombat",
       "protect"
      ]
@@ -157,19 +182,19 @@
   {
    "type": "trainer",
    "id": "trainer.calle-victoria.1",
-   "x": 13,
-   "y": 4,
-   "dir": "left",
-   "sight": 3,
-   "sprite": "npc-t5",
-   "name": "Chica Gael",
+   "x": 5,
+   "y": 73,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Montañero Vera",
    "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
    "defeat": "¡Qué fuerte eres!",
    "reward": 4020,
    "team": [
     {
      "species": "kingdra",
-     "level": 94,
+     "level": 95,
      "moves": [
       "outrage",
       "wavecrash",
@@ -178,21 +203,11 @@
      ]
     },
     {
-     "species": "druddigon",
-     "level": 95,
-     "moves": [
-      "outrage",
-      "superpower",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "dracozolt",
+     "species": "dracovish",
      "level": 96,
      "moves": [
       "outrage",
-      "thunderbolt",
+      "surf",
       "earthquake",
       "protect"
      ]
@@ -202,42 +217,42 @@
   {
    "type": "trainer",
    "id": "trainer.calle-victoria.2",
-   "x": 21,
-   "y": 46,
-   "dir": "left",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ornitólogo Julia",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "x": 12,
+   "y": 58,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Coleccionista Mario",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
    "reward": 4020,
    "team": [
     {
-     "species": "cacturne",
+     "species": "dracozolt",
      "level": 94,
      "moves": [
-      "leafstorm",
-      "foulplay",
-      "bodyslam",
+      "outrage",
+      "thunderbolt",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "krookodile",
+     "species": "cyclizar",
      "level": 95,
      "moves": [
-      "earthquake",
-      "foulplay",
-      "closecombat",
+      "doubleedge",
+      "outrage",
+      "overheat",
       "protect"
      ]
     },
     {
-     "species": "honchkrow",
+     "species": "archaludon",
      "level": 96,
      "moves": [
-      "bravebird",
-      "foulplay",
+      "outrage",
+      "flashcannon",
       "doubleedge",
       "protect"
      ]
@@ -247,47 +262,47 @@
   {
    "type": "item",
    "id": "item.calle-victoria.1",
-   "x": 6,
-   "y": 16,
-   "item": "fullrestore",
+   "x": 5,
+   "y": 74,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.calle-victoria.2",
-   "x": 3,
-   "y": 21,
-   "item": "fullrestore",
+   "x": 12,
+   "y": 59,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.calle-victoria.3",
-   "x": 12,
-   "y": 9,
-   "item": "fullrestore",
+   "x": 20,
+   "y": 32,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.calle-victoria.4",
-   "x": 4,
-   "y": 22,
-   "item": "ultraball",
+   "x": 11,
+   "y": 10,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.calle-victoria.5",
-   "x": 7,
-   "y": 9,
-   "item": "elixir",
+   "x": 17,
+   "y": 14,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 69,
+   "y": 75,
    "text": "CALLE VICTORIA\nSolo para quien tenga las 14 medallas."
   },
   {
@@ -300,7 +315,7 @@
     "not": "medal.14"
    },
    "x": 11,
-   "y": 70
+   "y": 76
   },
   {
    "type": "npc",
@@ -312,83 +327,89 @@
     "not": "medal.14"
    },
    "x": 12,
-   "y": 70
+   "y": 76
   }
  ],
  "rows": [
-  "TTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTT.,,.......TTTTTTTTTTT",
-  "TT..,,.\"\"TT\"..TTTTTTTTTT",
-  "TTT\",,\"\"\"TT\"..TTTTTTTTTT",
-  "TT.\",,\"\"\"\"\"\".TTTTTTTTTTT",
-  "TTT\",,\"\"\"\"\"\".TTTTTTTTTTT",
-  "TT.\",,\"\"\".....TTTTTTTTTT",
-  "TT..,,.......TTTTTTTTTTT",
-  "TTT.,,........TTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTT",
-  "TTTTCCTTTTTTTTTTTTTTTTTT",
-  "TT..,,..........TTTTTTTT",
-  "TTT.,,..........TTTTTTTT",
-  "TT..,,...TT....TTTTTTTTT",
-  "TT..,,\"..TT....TTTTTTTTT",
-  "TT..,,\"\"\"\"\"....TTTTTTTTT",
-  "TT..,,,,,,,,....TTTTTTTT",
-  "TTT.,,,,,,,,...TTTTTTTTT",
-  "TT....\"\"\"\",,...TTTTTTTTT",
-  "TT........,,...TTTTTTTTT",
-  "TT........,,...TTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTT................TT",
-  "TTTTTT~~~~~~~~~~~~~~~~TT",
-  "TTTTTT~~~~~~~~~~~~~~~~TT",
-  "TTTTTT~~...~~~~~~~~~~~TT",
-  "TTTTTT~~...~~~~~~~~~~~TT",
-  "TTTTTT~~~~~~~~~~~~~~~~TT",
-  "TTTTTT~~~~~~~~~~~~~~~~TT",
-  "TTTTTT................TT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTTRRTTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTT.........,,TTT",
-  "TTTTTTTTT.......,,,,,.TT",
-  "TTTTTTTTT...TT..,,,,,.TT",
-  "TTTTTTTTT...TT\"\",,\"\"..TT",
-  "TTTTTTTTT.....\"\",,\"\"\".TT",
-  "TTTTTTTTTT.TT\"\".,,\"\"\"TTT",
-  "TTTTTTTTT..TT\"\".,,....TT",
-  "TTTTTTTTTT.\"\"\"\".,,...TTT",
-  "TTTTTTTTTT.\"\"\"\".,,....TT",
-  "TTTTTTTTTT......,,....TT",
-  "TTTTTTTTTT......,,....TT",
-  "TTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTT.,,TTTTTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTT...........,,.TTTTT",
-  "TTTTTT......TT\".,,TTTTTT",
-  "TTTTT.......TT\".,,.TTTTT",
-  "TTTTT.......\"\"\".,,.TTTTT",
-  "TTTTTT....\"\"\"\"\"\",,.TTTTT",
-  "TTTTTT....\"\"\"\"\"\",,.TTTTT",
-  "TTTTT.....\"\"\"\"\"\",,TTTTTT",
-  "TTTTTT....\"\"\"\"\"\",,.TTTTT",
-  "TTTTT...\"\"\",,,,,,,TTTTTT",
-  "TTTTT...\"\"\",,,,,,,.TTTTT",
-  "TTTTTT.....,,.....TTTTTT",
-  "TTTTT......,,......TTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT"
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTT.,,.............TTTTT",
+  "TTTTT.,,,,,,,,,,,,,,.TTTTT",
+  "TTTTT.,,,,,,,,,,,,,,.TTTTT",
+  "TTTTT.............,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTT..TTTT.,,.TTTTT",
+  "TTTTTTTTTTT.......,,.TTTTT",
+  "TTTTTTTTTTT.......,,.TTTTT",
+  "TTTTTTTTTTT..TTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTTTTTTTTTTTCCTTTTTT",
+  "TTTTTTTTT.........,,...TTT",
+  "TTTTTTTTT.........,,...TTT",
+  "TTTTTTTTT.........,,...TTT",
+  "TTTTTTTTT...,,,,,,,,...TTT",
+  "TTTTTTTTT...,,,,,,,,\"..TTT",
+  "TTTTTTTTT...,,\"\"\"\"\"\"\"..TTT",
+  "TTTTTTTTT...,,\"\"\"\".....TTT",
+  "TTTTTTTTTTT.,,.TTTTTTTTTTT",
+  "TTTTTTTTTTT.,,.TTTTTTTTTTT",
+  "TTTTTTTTTTT.,,.TTTTTTTTTTT",
+  "TTTTTTTTTTT.,,.TTTT\"\"TTTTT",
+  "TTTTTTTTTTT\"\"\"\"......TTTTT",
+  "TTTTTTTTTTT\"\"\"\"......TTTTT",
+  "TTTTTTTTTTT.,,.TTTT..TTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,.TTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~.~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTT~~~~~~~~~~~~~~TTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTTTTRRTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT..,,.......TTTT",
+  "TTTTTTTTTTT..,,\"\"\".TT.TTTT",
+  "TTTTTTTTTTT..,,\"\"\".TT.TTTT",
+  "TTTTTTTTTTT..,,,,,,,,.TTTT",
+  "TTTTTTTTTTT..,,,,,,,,.TTTT",
+  "TTTTTTTTTTT....\"\"\".,,.TTTT",
+  "TTTTTTTTTTT....\"\"\".,,.TTTT",
+  "TTTTTTTTTTT....\"\"\".,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTTT\"\"TTTT.,,.TTTT",
+  "TTTTTTTTTTTT......\"\"\"\"TTTT",
+  "TTTTTTTTTTTT......\"\"\"\"TTTT",
+  "TTTTTTTTTTTT..TTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTT......\"\"\",,.TTTT",
+  "TTTTTTTTTT\"\"\"\"..\"\"\",,.TTTT",
+  "TTTTTTTTTT\",,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,,,,,,,,,.TTTT",
+  "TTTTTTTTTT.,,.........TTTT",
+  "TTTTTTTTTT.,,.........TTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTT\"\"TTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\".TTTTTTTTTTT",
+  "TTTTT..TTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT"
  ],
  "theme": "cave"
 }

@@ -40,26 +40,26 @@
    "x": 11,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 11,
-   "ty": 31
+   "tx": 6,
+   "ty": 32
   },
   {
    "x": 12,
    "y": 0,
    "to": "map.ruta-8",
-   "tx": 12,
-   "ty": 31
+   "tx": 7,
+   "ty": 32
   },
   {
-   "x": 11,
-   "y": 45,
+   "x": 12,
+   "y": 52,
    "to": "map.cantera-relieve",
    "tx": 15,
    "ty": 1
   },
   {
-   "x": 12,
-   "y": 45,
+   "x": 13,
+   "y": 52,
    "to": "map.cantera-relieve",
    "tx": 16,
    "ty": 1
@@ -69,34 +69,44 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o1",
-   "x": 12,
-   "y": 16,
-   "dir": "left",
+   "x": 16,
+   "y": 19,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Pescador Nerea",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t6",
+   "name": "Esquiadora Julia",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
    "reward": 2300,
    "team": [
     {
-     "species": "aegislash",
-     "level": 52,
+     "species": "sandaconda",
+     "level": 51,
      "moves": [
-      "ironhead",
-      "shadowsneak",
-      "headsmash",
-      "swordsdance"
+      "bulldoze",
+      "sandtomb",
+      "headbutt",
+      "brutalswing"
      ]
     },
     {
-     "species": "bastiodon",
+     "species": "stunfisk",
+     "level": 52,
+     "moves": [
+      "thunderbolt",
+      "mudshot",
+      "muddywater",
+      "discharge"
+     ]
+    },
+    {
+     "species": "steelix",
      "level": 53,
      "moves": [
-      "ironhead",
-      "ancientpower",
-      "takedown",
-      "protect"
+      "irontail",
+      "sandtomb",
+      "doubleedge",
+      "stealthrock"
      ]
     }
    ]
@@ -104,44 +114,34 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.o2",
-   "x": 10,
-   "y": 32,
-   "dir": "left",
+   "x": 4,
+   "y": 35,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Campista Nora",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "sprite": "npc-montanero",
+   "name": "Pescador Elena",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
    "reward": 2300,
    "team": [
     {
-     "species": "klang",
-     "level": 51,
-     "moves": [
-      "discharge",
-      "visegrip",
-      "zapcannon",
-      "chargebeam"
-     ]
-    },
-    {
-     "species": "klefki",
+     "species": "excadrill",
      "level": 52,
      "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "drainingkiss"
+      "earthquake",
+      "metalclaw",
+      "crushclaw",
+      "swordsdance"
      ]
     },
     {
-     "species": "gholdengo",
+     "species": "togedemaru",
      "level": 53,
      "moves": [
-      "shadowball",
-      "powergem",
+      "wildcharge",
+      "fellstinger",
       "tackle",
-      "recover"
+      "discharge"
      ]
     }
    ]
@@ -150,33 +150,33 @@
    "type": "trainer",
    "id": "trainer.cueva-relieve.1",
    "x": 4,
-   "y": 6,
+   "y": 8,
    "dir": "right",
-   "sight": 3,
-   "sprite": "npc-chico",
-   "name": "Joven Adrián",
-   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
-   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Coleccionista Clara",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
    "reward": 2300,
    "team": [
     {
-     "species": "sudowoodo",
+     "species": "crustle",
      "level": 52,
      "moves": [
-      "headsmash",
-      "doubleedge",
-      "woodhammer",
-      "stoneedge"
+      "xscissor",
+      "rockslide",
+      "slash",
+      "shellsmash"
      ]
     },
     {
-     "species": "lunatone",
+     "species": "rampardos",
      "level": 53,
      "moves": [
-      "psychic",
-      "powergem",
-      "moonblast",
-      "psyshock"
+      "headsmash",
+      "ancientpower",
+      "takedown",
+      "zenheadbutt"
      ]
     }
    ]
@@ -184,25 +184,25 @@
   {
    "type": "item",
    "id": "item.cueva-relieve.1",
-   "x": 17,
-   "y": 13,
-   "item": "greatball",
+   "x": 4,
+   "y": 7,
+   "item": "revive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.2",
-   "x": 17,
-   "y": 21,
-   "item": "elixir",
+   "x": 10,
+   "y": 25,
+   "item": "greatball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.3",
-   "x": 7,
-   "y": 38,
-   "item": "greatball",
+   "x": 14,
+   "y": 40,
+   "item": "hyperpotion",
    "qty": 1
   },
   {
@@ -249,52 +249,59 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTT.,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTT.......,,........TTT",
-  "TTTT.......,,........TTT",
-  "TTTT.......,,.........TT",
-  "TTTT.......,,.........TT",
-  "TTTT......,,,\"\"\"\"\"\"\"\".TT",
-  "TTTTT.....,,,\"\"\"\"\"\"\"\"TTT",
-  "TTTTT.....,,.\"\"\"\"\"\"\"\".TT",
-  "TTTT......,,.\"\"\"\"\"\"..TTT",
-  "TTTT......,,..........TT",
-  "TTTT......,,..........TT",
-  "TTTT......,,.........TTT",
-  "TTTTT.....,,..........TT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTT...,,.........TTT",
-  "TTTTTTT...,,.........TTT",
-  "TTTTTTT...,,.........TTT",
-  "TTTTTTTT..,,........TTTT",
-  "TTTTTTT...,,.\"\"\"\"....TTT",
-  "TTTTTTTT,,,,\"\"\"\"\".TTTTTT",
-  "TTTTTTTT,,,,\"\"\"\"\".TTTTTT",
-  "TTTTTTTT,,..\"\"\".....TTTT",
-  "TTTTTTT.,,..\"\"\"......TTT",
-  "TTTTTTT.,,...........TTT",
-  "TTTTTTT.,,..........TTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTT,,.TTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTT.....,,........TTTTTT",
-  "TTT.....,,TT.....TTTTTTT",
-  "TTT.TT..,,TT......TTTTTT",
-  "TTT.TT..,,\"\"......TTTTTT",
-  "TTT....\",,,,,.....TTTTTT",
-  "TTT.\"\"\"\",,,,,.....TTTTTT",
-  "TTT.\"\"\"\"\"\"\",,.....TTTTTT",
-  "TTT........,,.....TTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT"
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTT..TTTT.,,.TTTTTTTTTTTT",
+  "TTTT.......,,.TTTTTTTTTTTT",
+  "TTTT......\"\"\"\"TTTTTTTTTTTT",
+  "TTTT\"\"TTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.\"\"\"...TTTTTT",
+  "TTTTTTTTTT.,,.\"\"\"...TTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
+  "TTTTTTTTTT...\"\"\"\",,.TTTTTT",
+  "TTTTTTTTTT...\"\"\"\",,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTT..TTTT.,,.TTTTTT",
+  "TTTTTTTTTT.......,,.TTTTTT",
+  "TTTTTTTTTT.......,,.TTTTTT",
+  "TTTTTTTTTT\"\"TTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTT.............,,.TTTTTT",
+  "TTTT.,,,,,,,,,,,,,,.TTTTTT",
+  "TTTT.,,,,,,,,,,,,,,.TTTTTT",
+  "TTTT.,,.............TTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT.,,TTTTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
+  "TTTT\"\"\"\"TTTTT..TTTTTTTTTTT",
+  "TTTT\"\"\"\".......TTTTTTTTTTT",
+  "TTTT\"\"\"\".......TTTTTTTTTTT",
+  "TTTT.,,.TTTTT..TTTTTTTTTTT",
+  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
+  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
+  "TTTT.,,.TTTTTTTTTTTTTTTTTT",
+  "TTTT.,,........TTTTTTTTTTT",
+  "TTTT.,,,,,,,,,.TTTTTTTTTTT",
+  "TTTT.,,,,,,,,,.TTTTTTTTTTT",
+  "TTTT........,,.TTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT"
  ],
  "theme": "cave"
 }

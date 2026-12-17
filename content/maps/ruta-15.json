@@ -40,26 +40,26 @@
    "x": 0,
    "y": 11,
    "to": "map.ruta-4",
-   "tx": 55,
-   "ty": 13
+   "tx": 68,
+   "ty": 9
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-4",
-   "tx": 55,
-   "ty": 14
+   "tx": 68,
+   "ty": 10
   },
   {
-   "x": 27,
-   "y": 15,
+   "x": 35,
+   "y": 8,
    "to": "map.puerto-mazo",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 27,
-   "y": 16,
+   "x": 35,
+   "y": 9,
    "to": "map.puerto-mazo",
    "tx": 1,
    "ty": 13
@@ -69,26 +69,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-15.o1",
-   "x": 14,
-   "y": 19,
-   "dir": "up",
+   "x": 18,
+   "y": 18,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Ornitólogo Samuel",
+   "sprite": "npc-t7",
+   "name": "Pescador Samuel",
    "intro": "¡Este es mi sitio favorito para entrenar!",
    "defeat": "Hoy no era mi día.",
    "reward": 1380,
    "team": [
     {
-     "species": "araquanid",
-     "level": 28
-    },
-    {
-     "species": "illumise",
+     "species": "horsea",
      "level": 29
     },
     {
-     "species": "kleavor",
+     "species": "clauncher",
      "level": 30
     }
    ]
@@ -96,18 +92,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-15.1",
-   "x": 6,
-   "y": 21,
-   "dir": "up",
-   "sight": 3,
-   "sprite": "npc-joven",
-   "name": "Chica Paula",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
+   "x": 22,
+   "y": 11,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Campista Luna",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 1380,
    "team": [
     {
-     "species": "pinsir",
+     "species": "grafaiai",
      "level": 30
     }
    ]
@@ -115,18 +111,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-15.2",
-   "x": 5,
-   "y": 8,
+   "x": 12,
+   "y": 9,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-montanero",
-   "name": "Dominguera Paula",
-   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
-   "defeat": "¡Qué fuerte eres!",
+   "sprite": "npc-t7",
+   "name": "Ornitólogo Paula",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
    "reward": 1380,
    "team": [
     {
-     "species": "anorith",
+     "species": "wimpod",
      "level": 30
     }
    ]
@@ -134,25 +130,25 @@
   {
    "type": "item",
    "id": "item.ruta-15.1",
-   "x": 8,
-   "y": 16,
-   "item": "hyperpotion",
+   "x": 21,
+   "y": 11,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-15.2",
-   "x": 8,
-   "y": 9,
-   "item": "ultraball",
+   "x": 27,
+   "y": 14,
+   "item": "elixir",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-15.escondido1",
-   "x": 8,
-   "y": 5,
-   "item": "linkingcord",
+   "x": 4,
+   "y": 3,
+   "item": "thunderstone",
    "qty": 1
   },
   {
@@ -163,29 +159,31 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTT....T..TTTTT",
-  "TTTTTTT...TTTTTT.........TTT",
-  "TTTTTTT...TTTTTT.........TTT",
-  "TTTTTTT...TTTTTT.........TTT",
-  "TTTTTTTTBTTTTTTT.....F...TTT",
-  "TTT......TTT.TTT.........TTT",
-  "TTT..........TTT.........TTT",
-  "TTT....F.\"\"..TTT.........TTT",
-  ",,,,,,,.TT\"..TTT.........TTT",
-  ",,,,,,,.TT\"..TTT....\"\"\"\".TTT",
-  "TTT..,,..\"\"..TTT....\"\"\"\".TTT",
-  "TTT..,,\".\"\"..TTTF...\"\"\"\".TTT",
-  "TTT..,,\".\"\"..TTT....\",,,,,,,",
-  "TTT..,,\".....TTT.....,,,,,,,",
-  "TTT..,,,,,,,,,,,,,,,,,,\".TTT",
-  "TTT..,,,,,,,,,,,,,,,,,,\".TTT",
-  "TTT..\"\"\".....T.T.....\"\"\".TTT",
-  "TTT..........TTT......\"\".TTT",
-  "TTT.TT.T.T...TTT.TTTTT..TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT...\"TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT...\"TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTT.......TTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTT..,,,,,,,,",
+  "TTTTBBTTT........TTTTTTTTT..,,,,,,,,",
+  "TTT..............TTTTTTTTT.F,,...TTT",
+  ",,,,,,,,,,,,,,...TTT....TT..,,...TTT",
+  ",,,,,,,,,,,,,,...TTT....TT..,,...TTT",
+  "TTT......\"\"\",,...TTTT..TTT..,,\"\".TTT",
+  "TTTTTTTTT\"\"\",,...TTTT..TTT..,,\"\".TTT",
+  "TTTTTTTTT\"TT,,\"..TTTT..TTT..,,\"\".TTT",
+  "TTTTTTTTT\"TT,,\".FTTTT..TTT..,,...TTT",
+  "TTTTTTTTT...,,\"..TTTT..TTT.\",,...TTT",
+  "TTTTTTTTT...,,...T.T.......\",,...TTT",
+  "TTTTTTTTT...,,,,,,,,,,,,,,,,,,...TTT",
+  "TTTTTTTTT...,,,,,,,,,,,,,,,,,,...TTT",
+  "TTTTTTTTT........TTT.............TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT.F.....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT.......TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

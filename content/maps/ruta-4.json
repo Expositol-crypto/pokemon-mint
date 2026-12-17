@@ -51,15 +51,15 @@
    "ty": 13
   },
   {
-   "x": 56,
-   "y": 13,
+   "x": 69,
+   "y": 9,
    "to": "map.ruta-15",
    "tx": 1,
    "ty": 11
   },
   {
-   "x": 56,
-   "y": 14,
+   "x": 69,
+   "y": 10,
    "to": "map.ruta-15",
    "tx": 1,
    "ty": 12
@@ -69,22 +69,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.o1",
-   "x": 15,
-   "y": 6,
+   "x": 17,
+   "y": 21,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Montañero Samuel",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "sprite": "npc-t4",
+   "name": "Científica Samuel",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 1340,
    "team": [
     {
-     "species": "hawlucha",
+     "species": "chatot",
      "level": 28
     },
     {
-     "species": "noctowl",
+     "species": "butterfree",
      "level": 29
     }
    ]
@@ -92,22 +92,26 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.o2",
-   "x": 42,
-   "y": 20,
-   "dir": "up",
+   "x": 52,
+   "y": 15,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Chica Clara",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "sprite": "npc-t9",
+   "name": "Joven Luna",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
    "reward": 1340,
    "team": [
     {
-     "species": "ninjask",
+     "species": "corvisquire",
+     "level": 27
+    },
+    {
+     "species": "farfetchd",
      "level": 28
     },
     {
-     "species": "natu",
+     "species": "vivillon",
      "level": 29
     }
    ]
@@ -115,18 +119,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.1",
-   "x": 35,
-   "y": 7,
+   "x": 58,
+   "y": 9,
    "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t4",
-   "name": "Pescador Celia",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Montañero Lucas",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
    "reward": 1340,
    "team": [
     {
-     "species": "pidgeotto",
+     "species": "luvdisc",
+     "level": 28
+    },
+    {
+     "species": "finneon",
      "level": 29
     }
    ]
@@ -134,22 +142,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.2",
-   "x": 50,
-   "y": 21,
+   "x": 38,
+   "y": 8,
    "dir": "up",
-   "sight": 3,
-   "sprite": "npc-t8",
-   "name": "Montañero Adrián",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "sight": 1,
+   "sprite": "npc-chico",
+   "name": "Campista Irene",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
    "reward": 1340,
    "team": [
     {
-     "species": "huntail",
+     "species": "archen",
      "level": 28
     },
     {
-     "species": "pyukumuku",
+     "species": "emolga",
      "level": 29
     }
    ]
@@ -157,41 +165,41 @@
   {
    "type": "item",
    "id": "item.ruta-4.1",
-   "x": 5,
-   "y": 6,
-   "item": "superpotion",
+   "x": 57,
+   "y": 9,
+   "item": "greatball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-4.2",
    "x": 11,
-   "y": 11,
-   "item": "superpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.3",
-   "x": 52,
-   "y": 20,
-   "item": "hyperpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.4",
-   "x": 21,
-   "y": 7,
+   "y": 9,
    "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
+   "id": "item.ruta-4.3",
+   "x": 41,
+   "y": 5,
+   "item": "revive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.4",
+   "x": 59,
+   "y": 15,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
    "id": "item.ruta-4.escondido1",
-   "x": 36,
+   "x": 4,
    "y": 4,
-   "item": "moonstone",
+   "item": "ultraball",
    "qty": 1
   },
   {
@@ -258,29 +266,31 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT.TTT.TTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT...TTF.T.TTTTTT..F..\"\"\"\"...TTTTT...TTTTTTTTTTTTTTTTTTT",
-  "TTT...,,,,,,,,,,,,,,,,,,,,,,,FTTTTT...TTTTTTTTTTTTTTTTTTT",
-  "TTT...,,,,,,,,,,,,,,,,,,,,,,,.TTTTT...TTTTTTTTTTTTTTTTTTT",
-  "TTT...,,\"....TT.TT.....\"\"\"\",,.TTTTTTBTTTTTTTT....T.T..TTT",
-  "TTT...,,\"....TTTTT.....\"\"\"\",,.TTTTT......TTTT..\"\"\"....TTT",
-  "TTTF\"\",,\"....TTTTT.........,,.TTT........TTTT..\"\"\"....TTT",
-  "TTT.\"\",,TT...TTTTT.\"\"\".....,,.TTT........TTTT..\"\"\"....TTT",
-  "T.T.\"\",,TT...TTTTT.\"\"\".....,,.TTT....\"\"F.TTTT..\"TT....TTT",
-  ",,,,,,,,\"....TTTTT.\"\"\"...\"\",,.TTT.\"\"\"\"\"..TTTT..\"TT....TTT",
-  ",,,,,,,,\"....TTTTT.\"\"TT..\"\",,.TTT.\"\"TT\"..TTTT..F......TTT",
-  "TTTF..\"\"\"....TTTTT...TT..\"\",,.TTT.\"\"TT\"..TTTT......,,,,,,",
-  "TTT..T..TT...TTTTT.......\"\",,,,B,,,,,\"\"..TTTT..\"\"..,,,,,,",
-  "TTTTTTTTTTTTTTTTTT.........,,,,B,,,,,\"...TTTTF.\"\"..,,.TTT",
-  "TTTTTTTTTTTTTTTTTT............TTT..,,\"...TTTT..\"\"..,,.TTT",
-  "TTTTTTTTTTTTTTTTTT..TT........TTT..,,\"...TTTT..\"\"..,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT........T.TT..F......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..FTT.T.TTTTT...T...TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.\"\".....TTTTTTTTTTTTTTTTTTT",
+  "TTT....TTTTTTTTTTTTTTTTTTT....TTTT.\"\".......\"\".....TTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTT.,,,,B,,,\"\",,,,,,,,,,,...TTTTTTTTTT......TTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTT.,,,,B,,,\"\",,,,,,,,,,,...TTTTTTTTTT...F..TTT",
+  "TTTT..TT...F....TTTTTTTTTT.,,.TTTT.\"\".........,,...TTTTTTTTTT......TTT",
+  "TTTTBBTT........TTTTTTTTTT.,,.TTTTTTTTTTTTT...,,...TTTTT....T..,,,,,,,",
+  "T.T.\"\"\".........TTTTTTTTTT.,,.TTTTTTTTTTTTT...,,TT.TTTTT....T..,,,,,,,",
+  ",,,,\"\"\",,,,,,...TTTTTTTTTT.,,.TTTTTTTTTTTTT..F,,TT.TTTTTT..TT..,,..TTT",
+  ",,,,\"\"\",,,,,,...TTTTTTTTTT.,,.TTTTTTTTTTTTT...,,.F.TTTTTT..TT..,,..TTT",
+  "TTT.\"\"\"..TT,,.F.TTTTTTTTTT.,,.TTTTTTTTTTTTT\"\"\",,...TTTTTT..TT.\",,..TTT",
+  "TTTTTTTT.TT,,...TTTTTTTTTT.,,.TTTTTTTTTTTTT\"\"\",,...TTTTTT..TT.\",,..TTT",
+  "TTTTTTTT...,,\"\".TTTTTTTTTT.,,.TTTTTTTTTTTTT\"\"\",,...T.TT.......\",,..TTT",
+  "TTTTTTTT...,,\"\".TTTTTTTTTT.,,.TTTTTTTTTTTTT...,,,,,,,,,,,,,,,,,,,..TTT",
+  "TTTTTTTT...,,\"\".TTTTTTTTTT.,,.TTTTTTTTTTTTT...,,,,,,,,,,,,,,,,,,,..TTT",
+  "TTTTTTTT...,,\"\".TTTT.\"\"\"...,,.TTTTTTTTTTTTT........TTTT............TTT",
+  "TTTTTTTT...,,,,,,,,,,\"\"\",,,,,.TTTTTTTTTTTTT........TTTTTTTTTT......TTT",
+  "TTTTTTTT...,,,,,,,,,,\"\"\",,,,,.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....F.TTT",
+  "TTTTTTTT........T.TT.\"\"\"......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

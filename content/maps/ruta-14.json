@@ -27,24 +27,24 @@
  "area": "map.ruta-14",
  "spawn": [
   {
-   "x": 25,
+   "x": 34,
    "y": 11
   },
   {
-   "x": 25,
+   "x": 34,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 26,
+   "x": 35,
    "y": 11,
    "to": "map.ciudad-gradua",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 26,
+   "x": 35,
    "y": 12,
    "to": "map.ciudad-gradua",
    "tx": 1,
@@ -52,16 +52,16 @@
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 9,
    "to": "map.ruta-20",
-   "tx": 37,
+   "tx": 51,
    "ty": 11
   },
   {
    "x": 0,
-   "y": 14,
+   "y": 10,
    "to": "map.ruta-20",
-   "tx": 37,
+   "tx": 51,
    "ty": 12
   }
  ],
@@ -69,14 +69,59 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-14.o1",
-   "x": 13,
-   "y": 8,
-   "dir": "down",
+   "x": 16,
+   "y": 19,
+   "dir": "up",
    "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Ornitólogo Celia",
-   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
-   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t3",
+   "name": "Científica Luna",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3740,
+   "team": [
+    {
+     "species": "claydol",
+     "level": 87,
+     "moves": [
+      "earthquake",
+      "psychic",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrmime",
+     "level": 88,
+     "moves": [
+      "psychic",
+      "dazzlinggleam",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "bronzong",
+     "level": 89,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-14.o2",
+   "x": 30,
+   "y": 14,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t7",
+   "name": "Pescador Clara",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
    "reward": 3740,
    "team": [
     {
@@ -90,22 +135,22 @@
      ]
     },
     {
-     "species": "slowking",
+     "species": "klefki",
      "level": 88,
      "moves": [
-      "psychic",
-      "surf",
-      "earthquake",
+      "playrough",
+      "flashcannon",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "ironboulder",
+     "species": "sylveon",
      "level": 89,
      "moves": [
-      "mightycleave",
+      "mistyexplosion",
+      "doubleedge",
       "psychic",
-      "closecombat",
       "protect"
      ]
     }
@@ -114,33 +159,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-14.1",
-   "x": 6,
-   "y": 6,
+   "x": 30,
+   "y": 5,
    "dir": "down",
-   "sight": 3,
-   "sprite": "npc-joven",
-   "name": "Científica Álex",
-   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
-   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Joven Vera",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
    "reward": 3740,
    "team": [
     {
-     "species": "malamar",
+     "species": "aromatisse",
      "level": 88,
      "moves": [
-      "foulplay",
+      "moonblast",
+      "energyball",
       "psychic",
-      "superpower",
       "protect"
      ]
     },
     {
-     "species": "beheeyem",
+     "species": "ribombee",
      "level": 89,
      "moves": [
-      "psychic",
+      "bugbuzz",
+      "playrough",
       "energyball",
-      "thunderbolt",
       "protect"
      ]
     }
@@ -149,22 +194,22 @@
   {
    "type": "item",
    "id": "item.ruta-14.1",
-   "x": 16,
-   "y": 12,
+   "x": 31,
+   "y": 5,
    "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-14.2",
-   "x": 21,
-   "y": 8,
-   "item": "ultraball",
+   "x": 23,
+   "y": 10,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "sign",
-   "x": 23,
+   "x": 32,
    "y": 10,
    "text": "RUTA 14\nCiudad Gradua · Ruta 20"
   },
@@ -177,7 +222,7 @@
    "if": {
     "not": "medal.13"
    },
-   "x": 24,
+   "x": 33,
    "y": 11
   },
   {
@@ -189,34 +234,36 @@
    "if": {
     "not": "medal.13"
    },
-   "x": 24,
+   "x": 33,
    "y": 12
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT.T.T.TT..TTT",
-  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
-  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
-  "TTTTTTTTTTTTTTT...\"\"\"\"..TTT",
-  "TTTT.T..T..TTTTF\"\"\"\"\"\"..TTT",
-  "TTT......F.TTTT.\"\"......TTT",
-  "TTT....\"\"\".TT.T.\"\"......TTT",
-  "TTT..,,,,,,,,,,,,,,,,,..TTT",
-  "TTT..,,,,,,,,,,,,,,,,,\".TTT",
-  "TTT..,,TT\".TTTT....\",,,,,,,",
-  "TTT..,,TT\".TTTT...TT,,,,,,,",
-  ",,,,,,,\"\"..TTTT...TT....TTT",
-  ",,,,,,,....TTTT...F.....TTT",
-  "TTT.\"\".....TTTTT......TFTTT",
-  "TTT..TTF..FTTTTTTTTTTTTTTTT",
-  "TTT..TT....TTTTTTTTTTTTTTTT",
-  "TTTT..T..T.TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT\"...TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT\"...TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTT",
+  "TTT....TTTTTTTTTTT..\"\"\"...TTTT..TTTT",
+  ",,,,,,.TTTTTTTTTTT..\"\"\"...TTTT..TTTT",
+  ",,,,,,.TTTTTTTTTTT..\"\"\".....\"\"\"\".TTT",
+  "TTT.,,.TTTTTTTTTTT..\",,,,,,,\"\"\"\",,,,",
+  "TTT.,,.TTTTTTTTTTT..\",,,,,,,\"\"\"\",,,,",
+  "TTT.,,.TTTTTTTTTTT..\",,.....\"\"\"\".TTT",
+  "TTT.,,.TTTTTTTTTTT...,,...TTTT.TTTTT",
+  "TTT.,,.TTTTTTTTTTT...,,...TTTTTTTTTT",
+  "TTT.,,...\"\"\"\".TTTT...,,...TTTTTTTTTT",
+  "TTT.,,,,,\"\"\"\",,,,,,,,,,...TTTTTTTTTT",
+  "TTT.,,,,,\"\"\"\",,,,,,,,,,...TTTTTTTTTT",
+  "TTT......\"\"\"\".TT.T........TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.F......TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

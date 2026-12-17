@@ -27,39 +27,39 @@
  "area": "map.ruta-18",
  "spawn": [
   {
-   "x": 38,
+   "x": 45,
    "y": 11
   },
   {
-   "x": 38,
+   "x": 45,
    "y": 12
   }
  ],
  "warps": [
   {
-   "x": 39,
+   "x": 46,
    "y": 11,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 15
+   "ty": 11
   },
   {
-   "x": 39,
+   "x": 46,
    "y": 12,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 16
+   "ty": 12
   },
   {
    "x": 0,
-   "y": 14,
+   "y": 17,
    "to": "map.ciudad-escarcha",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 15,
+   "y": 18,
    "to": "map.ciudad-escarcha",
    "tx": 30,
    "ty": 13
@@ -69,43 +69,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-18.o1",
-   "x": 25,
-   "y": 8,
+   "x": 29,
+   "y": 21,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Ornitólogo Rubén",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
+   "sprite": "npc-t2",
+   "name": "Coleccionista Gael",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
    "reward": 3300,
    "team": [
     {
-     "species": "arctovish",
-     "level": 76,
-     "moves": [
-      "icebeam",
-      "surf",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "walrein",
+     "species": "araquanid",
      "level": 77,
      "moves": [
-      "icebeam",
+      "bugbuzz",
       "surf",
-      "earthquake",
+      "icebeam",
       "protect"
      ]
     },
     {
-     "species": "frosmoth",
+     "species": "slowking",
      "level": 78,
      "moves": [
-      "bugbuzz",
-      "icebeam",
-      "playrough",
+      "psychic",
+      "surf",
+      "earthquake",
       "protect"
      ]
     }
@@ -114,33 +104,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-18.o2",
-   "x": 14,
-   "y": 9,
+   "x": 17,
+   "y": 13,
    "dir": "up",
    "sight": 2,
    "sprite": "npc-montanero",
-   "name": "Ornitólogo Irene",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
+   "name": "Karateka Óscar",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
    "reward": 3300,
    "team": [
     {
-     "species": "arctozolt",
-     "level": 77,
+     "species": "aurorus",
+     "level": 76,
      "moves": [
       "icebeam",
-      "thunderbolt",
-      "hypervoice",
+      "stoneedge",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "glalie",
+     "species": "delibird",
+     "level": 77,
+     "moves": [
+      "bravebird",
+      "icebeam",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "cryogonal",
      "level": 78,
      "moves": [
       "icebeam",
-      "earthquake",
-      "foulplay",
+      "bodyslam",
+      "flashcannon",
       "protect"
      ]
     }
@@ -149,43 +149,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-18.1",
-   "x": 34,
-   "y": 4,
+   "x": 9,
+   "y": 5,
    "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t9",
-   "name": "Esquiadora Clara",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Ornitólogo Lucas",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
    "reward": 3300,
    "team": [
     {
-     "species": "crawdaunt",
+     "species": "aurorus",
      "level": 76,
      "moves": [
-      "crabhammer",
-      "crunch",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "mabosstiff",
-     "level": 77,
-     "moves": [
-      "crunch",
-      "doubleedge",
+      "icebeam",
+      "stoneedge",
       "outrage",
       "protect"
      ]
     },
     {
-     "species": "honchkrow",
+     "species": "cetitan",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "crabominable",
      "level": 78,
      "moves": [
-      "bravebird",
-      "foulplay",
-      "doubleedge",
+      "closecombat",
+      "icebeam",
+      "earthquake",
       "protect"
      ]
     }
@@ -194,33 +194,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-18.2",
-   "x": 22,
-   "y": 3,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Campista Celia",
-   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
-   "defeat": "Está bien, puedes pasar.",
+   "x": 11,
+   "y": 13,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Guitarrista Lucas",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
    "reward": 3300,
    "team": [
     {
-     "species": "abomasnow",
-     "level": 77,
+     "species": "drednaw",
+     "level": 76,
      "moves": [
-      "woodhammer",
-      "icebeam",
+      "headsmash",
+      "surf",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "froslass",
-     "level": 78,
+     "species": "alomomola",
+     "level": 77,
      "moves": [
-      "poltergeist",
+      "surf",
       "icebeam",
       "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "luvdisc",
+     "level": 78,
+     "moves": [
+      "surf",
+      "icebeam",
+      "terablast",
       "protect"
      ]
     }
@@ -229,66 +239,76 @@
   {
    "type": "item",
    "id": "item.ruta-18.1",
-   "x": 32,
-   "y": 14,
-   "item": "ultraball",
+   "x": 10,
+   "y": 5,
+   "item": "maxrevive",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-18.2",
-   "x": 35,
-   "y": 7,
+   "x": 24,
+   "y": 18,
    "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-18.3",
-   "x": 34,
-   "y": 13,
-   "item": "fullrestore",
+   "x": 33,
+   "y": 14,
+   "item": "ultraball",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-18.escondido1",
-   "x": 19,
-   "y": 18,
-   "item": "thunderstone",
+   "x": 41,
+   "y": 3,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.escondido2",
+   "x": 26,
+   "y": 12,
+   "item": "goldbottlecap",
    "qty": 1
   },
   {
    "type": "sign",
-   "x": 36,
+   "x": 43,
    "y": 10,
    "text": "RUTA 18\nRuta 12 · Ciudad Escarcha (el puerto helado)"
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT....T....TTTTTT.TTT..TTTTTTTTTTTTTTTT",
-  "TTT.........TTTT.......FTTT...TT.T...TTT",
-  "TTT...\"\"\"\"..TTTT........TTT..\"\"\".....TTT",
-  "TTT.F.\"\"\"\"..TTTT.,,,,,,,,,,,,,,,,....TTT",
-  "TTT...,,,,,,,,,,,,,,,,,,,,,,,,,,,....TTT",
-  "TTT...,,,,,,,,,,,,,....FT.T.TT\",,....TTT",
-  "TTT...,,\"\"\".TT.T..\"\"\"...TTT.TT\",,TT..TTT",
-  "TTT...,,\"\"\".TTTT..\"\"\"\"..TTT....,,TT..TTT",
-  "TTT...,,....TTTT..\"\"\"\"..TTT....,,,,,,,,,",
-  "TTT...,,....TTTT..\"\"\"\"..TTT....,,,,,,,,,",
-  "TTT..\",,\"..FTTTT.TT\"\"...TTT.........FTTT",
-  ",,,,,,,,\"...TTTT.TT\"\".F.TTT..........TTT",
-  ",,,,,,,,\"...TTTT.......TTTT.\"\"\"\".\"\"\".TTT",
-  "TTT.........TTTTTTT~TTTTTTT.\"\"\"\".\"\"\".TTT",
-  "TTT.........TTTTTT...TTTTTT.\"\"\"\".\"\"\".TTT",
-  "TTT..TT..TFTTTTTTT...TTTTTT..........TTT",
-  "TTTTTTTTTTTTTTTTTT...TTTTTT..TF....T.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
+  "TTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT",
+  "TTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTT",
+  "TTT.......\"\"\"..TTTT....TTTTTTTT........\"\"\"\".TTT",
+  "TTT.,,,,,,\"\"\",,,,,,,,,.TTTTTTTT...,,,,,\"\"\"\",,,,",
+  "TTT.,,,,,,\"\"\",,,,,,,,,.T....TTT\"TT,,,,,\"\"\"\",,,,",
+  "TTT.,,....\".\"..TT.T.,,.T....TTT\"TT,,...\"\"\"\".TTT",
+  "TTT.,,.TTTTTTTTTTTT.,,.TT..TTTT\"\".,,..TTTTTTTTT",
+  "TTT.,,.TTTTTTTTTTTT.,,.TT..TTTT\"\".,,..TTTTTTTTT",
+  "TTT.,,.TTTTTTTTTTTT.,,.TT..TTTT..F,,\"\"TTTTTTTTT",
+  ",,,,,,.TTTTTTTTTTTT.,,.TTRRTTTT...,,\"\"TTTTTTTTT",
+  ",,,,,,.TTTTTTTTTTTT.,,...\"\".TTT...,,\"\"TTTTTTTTT",
+  "TTT....TTTTTTTTTTTT.,,,,,\"\",,,,,,,,,\"\"TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT.,,,,,\"\",,,,,,,,,..TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT......\"\".T.T.......TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTF......TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

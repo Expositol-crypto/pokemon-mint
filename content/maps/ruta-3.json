@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 41
+   "y": 53
   },
   {
    "x": 12,
-   "y": 41
+   "y": 53
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 42,
+   "y": 54,
    "to": "map.pueblo-brillo",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 42,
+   "y": 54,
    "to": "map.pueblo-brillo",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 11,
+   "x": 18,
    "y": 0,
    "to": "map.ciudad-folio",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 12,
+   "x": 19,
    "y": 0,
    "to": "map.ciudad-folio",
    "tx": 16,
@@ -69,49 +69,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.o1",
-   "x": 11,
-   "y": 27,
+   "x": 19,
+   "y": 35,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Montañero Lucas",
-   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
-   "defeat": "No volveré a bromear con eso.",
+   "sprite": "npc-t2",
+   "name": "Joven Mario",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
    "reward": 1100,
    "team": [
     {
-     "species": "pansage",
-     "level": 21
-    },
-    {
-     "species": "petilil",
-     "level": 22
-    },
-    {
-     "species": "cottonee",
-     "level": 23
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-3.o2",
-   "x": 18,
-   "y": 13,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Coleccionista Irene",
-   "intro": "¡Este es mi sitio favorito para entrenar!",
-   "defeat": "Hoy no era mi día.",
-   "reward": 1100,
-   "team": [
-    {
-     "species": "porygon",
-     "level": 21
-    },
-    {
-     "species": "pidove",
+     "species": "bibarel",
      "level": 22
     },
     {
@@ -122,23 +91,46 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-3.1",
-   "x": 21,
-   "y": 19,
-   "dir": "left",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Esquiadora Diego",
-   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
-   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "id": "trainer.ruta-3.o2",
+   "x": 6,
+   "y": 20,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Ornitólogo Mario",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
    "reward": 1100,
    "team": [
     {
-     "species": "furfrou",
+     "species": "toedscool",
      "level": 22
     },
     {
-     "species": "meowth",
+     "species": "budew",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.1",
+   "x": 3,
+   "y": 47,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Coleccionista Óscar",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 1100,
+   "team": [
+    {
+     "species": "miltank",
+     "level": 22
+    },
+    {
+     "species": "lechonk",
      "level": 23
     }
    ]
@@ -146,22 +138,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.2",
-   "x": 5,
-   "y": 9,
+   "x": 11,
+   "y": 30,
    "dir": "right",
-   "sight": 3,
-   "sprite": "npc-t1",
-   "name": "Científica Clara",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Diego",
    "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
    "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
    "reward": 1100,
    "team": [
     {
-     "species": "hoppip",
+     "species": "ninjask",
      "level": 22
     },
     {
-     "species": "gloom",
+     "species": "larvesta",
      "level": 23
     }
    ]
@@ -169,31 +161,31 @@
   {
    "type": "item",
    "id": "item.ruta-3.1",
-   "x": 14,
-   "y": 4,
-   "item": "antidote",
+   "x": 3,
+   "y": 48,
+   "item": "ether",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-3.2",
-   "x": 16,
-   "y": 37,
-   "item": "potion",
+   "x": 11,
+   "y": 31,
+   "item": "antidote",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-3.3",
-   "x": 6,
-   "y": 6,
-   "item": "ether",
+   "x": 14,
+   "y": 14,
+   "item": "greatball",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 39,
+   "y": 51,
    "text": "RUTA 3\nPueblo Brillo · Ciudad Folio"
   },
   {
@@ -206,7 +198,7 @@
     "not": "medal.2"
    },
    "x": 11,
-   "y": 40
+   "y": 52
   },
   {
    "type": "npc",
@@ -218,52 +210,64 @@
     "not": "medal.2"
    },
    "x": 12,
-   "y": 40
+   "y": 52
   }
  ],
  "rows": [
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTT......,,.........TT",
-  "TTTTTTTT...,,..F..\"\"\"TTT",
-  "TTTTT.TT.\"\",,,,,,,,,,TTT",
-  "TTTTT...___,,,,,,,,,,TTT",
-  "TTTTTF...\"\"\"\"\"\"\"...,,.TT",
-  "TTTTTT...\"\"\"\"\"\"\"...,,.TT",
-  "TTTTT..............,,.TT",
-  "TTTTT..............,,.TT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTTTTTTTTTTTTTT.,,TTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTT",
-  "TTTTTT.............,,.TT",
-  "TTTTT....,,,,,,,,,,,,.TT",
-  "TTTTT..\"\",,,,,,,,,,,,.TT",
-  "TTTTT..\"\",,TT..\"\"\"\"\"\".TT",
-  "TTTTTT.\"\",,TTF.\"\"\"\"\"\".TT",
-  "TTTTT..\"\",,...\"\"\"\"\"...TT",
-  "TTTTT....,,...\"\"\"\"\"...TT",
-  "TTTTTT...,,...\"\"\"\"\"...TT",
-  "TTTTT....,,...\"\"\"\"\"..TTT",
-  "TTTTTT...,,..........TTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTT,,.TTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTF.,,.......TTTTTT",
-  "TTTTTT...,,.......TTTTTT",
-  "TTTTTT...,,TT.....TTTTTT",
-  "TTTTTT...,,TT.....TTTTTT",
-  "TTTTTT...,,\"\"\"\"...TTTTTT",
-  "TTTTTT...,,\"\"\"\"...TTTTTT",
-  "TTTTTT...,,,,\"\"\"..TTTTTT",
-  "TTTTTTT..,,,,__\"..TTTTTT",
-  "TTTTTTT....,,\"\"\"..TTTTTT",
-  "TTTTTTT.F..,,..F..TTTTTT",
-  "TTTTTT.....,,....TTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTT....F.......,,.TTTTT",
+  "TTTTTT....\"\"\".....,,.TTTTT",
+  "TTTTTT.,,,,,,,,,,,,,.TTTTT",
+  "TTTTTT.,,,,,,,,,,,,,.TTTTT",
+  "TTTTTT.,,.....\"\"\"\"\"..TTTTT",
+  "TTTTTT.,,............TTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"\"\"TTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"\"\"TTT\"\"TTTTTTTTTTT",
+  "TTTTTT\"\"\"\".....TTTTTTTTTTT",
+  "TTTTTT\"\"\"\".....TTTTTTTTTTT",
+  "TTTTTT.,,.TTT..TTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,...........TTTTTT",
+  "TTTTTT.,,,,,,,,,,,,.TTTTTT",
+  "TTTTTT.,,,,,,,,,,,,.TTTTTT",
+  "TTTTTT...........,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTT\"\"TTT.,,.TTTTTT",
+  "TTTTTTTTTTT......,,.TTTTTT",
+  "TTTTTTTTTTT......,,.TTTTTT",
+  "TTTTTTTTTTT..TTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTT....\"\"\",,.TTTTTT",
+  "TTTTTTTTTT....\"\"\",,.TTTTTT",
+  "TTTTTTTTTT.......,,FTTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
+  "TTTTTTTTTT.,,,,,,,,.TTTTTT",
+  "TTTTTTTTTT.,,.......TTTTTT",
+  "TTTTTTTTTT.,,\"\"\"\"\"..TTTTTT",
+  "TTTTTTTTTT.,,\"\"\"\"\"..TTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTT..TTTTT.,,.TTTTTTTTTTTT",
+  "TTT........,,.TTTTTTTTTTTT",
+  "TTT.......\"\"\"\"TTTTTTTTTTTT",
+  "TTT..TTTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT"
  ]
 }

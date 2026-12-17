@@ -473,16 +473,19 @@ const league: Boss[] = [
 // Mapa de la región: posición de cada sitio en la pantalla del mapa (512 x 330) y caminos.
 const node = (x: number, y: number, name: string, map: string, town = true) => ({ x, y, name, map, town, fly: town });
 // Ciudades en el mapa; las rutas de cada tramo se reparten en línea recta entre las dos ciudades.
-const TOWN_AT: [string, string, number, number][] = [
-  ['pueblo-barajas', 'Pueblo Barajas', 250, 300], ['ciudad-sobre', 'Ciudad Sobre', 250, 224], ['pueblo-brillo', 'Pueblo Brillo', 134, 224],
-  ['ciudad-folio', 'Ciudad Folio', 134, 136], ['puerto-mazo', 'Puerto Mazo', 226, 104], ['ciudad-calcomania', 'Ciudad Calcomanía', 318, 76],
-  ['altos-de-sello', 'Altos de Sello', 360, 34], ['ciudad-voltio', 'Ciudad Voltio', 444, 74], ['cantera-relieve', 'Cantera Relieve', 456, 158],
-  ['ciudad-torneo', 'Ciudad Torneo', 452, 242], ['villa-arcilla', 'Villa Arcilla', 364, 282], ['cienaga-toner', 'Ciénaga Tóner', 364, 198],
-  ['ciudad-escarcha', 'Ciudad Escarcha', 276, 178], ['ciudad-gradua', 'Ciudad Gradua', 260, 128], ['ciudad-ilustre', 'Ciudad Ilustre', 70, 128],
-  ['meseta-baraja', 'Meseta Baraja', 96, 40],
+// El quinto valor 'v' obliga a ir primero en vertical (para que dos caminos no se pisen).
+const TOWN_AT: [string, string, number, number, ('v' | 'h')?][] = [
+  ['pueblo-barajas', 'Pueblo Barajas', 256, 308], ['ciudad-sobre', 'Ciudad Sobre', 256, 262], ['pueblo-brillo', 'Pueblo Brillo', 110, 262],
+  ['ciudad-folio', 'Ciudad Folio', 110, 160], ['puerto-mazo', 'Puerto Mazo', 170, 80], ['ciudad-calcomania', 'Ciudad Calcomanía', 270, 50],
+  ['altos-de-sello', 'Altos de Sello', 370, 50], ['ciudad-voltio', 'Ciudad Voltio', 460, 84], ['cantera-relieve', 'Cantera Relieve', 460, 172],
+  ['ciudad-torneo', 'Ciudad Torneo', 460, 262, 'v'], ['villa-arcilla', 'Villa Arcilla', 380, 302], ['cienaga-toner', 'Ciénaga Tóner', 380, 220],
+  ['ciudad-escarcha', 'Ciudad Escarcha', 300, 220], ['ciudad-gradua', 'Ciudad Gradua', 300, 140], ['ciudad-ilustre', 'Ciudad Ilustre', 200, 140],
+  ['meseta-baraja', 'Meseta Baraja', 200, 206],
 ];
-const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[], roads: [] as [number, number][] };
+const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[], roads: [] as [number, number][], lines: [] as [number, number][][] };
 {
+  // Caminos en ángulo recto (como en los mapas de los juegos): de cada ciudad a la siguiente, primero en la
+  // dirección más larga y luego en la otra. Las rutas del tramo se reparten a lo largo del camino.
   const towns = new Set(TOWN_AT.map((t) => t[0]));
   const chainFrom = (start: string) => {
     const out: { slug: string; name: string }[] = [];
@@ -490,14 +493,27 @@ const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[
     while (r) { out.push(r); r = towns.has(r.to) ? undefined : routes.find((x) => x.slug === r!.to); }
     return out;
   };
+  const along = (pts: [number, number][], f: number): [number, number] => {
+    const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+    let d = f * seg.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < seg.length; i++) {
+      if (d <= seg[i] || i === seg.length - 1) { const t = seg[i] ? d / seg[i] : 0; return [Math.round(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t), Math.round(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)]; }
+      d -= seg[i];
+    }
+    return pts[pts.length - 1];
+  };
   TOWN_AT.forEach(([slug, name, x, y], i) => {
     region.nodes.push(node(x, y, name, `map.${slug}`));
     const next = TOWN_AT[i + 1];
     if (!next) return;
+    const [nx, ny] = [next[2], next[3]];
+    const corner: [number, number] = TOWN_AT[i][4] !== 'v' && Math.abs(nx - x) >= Math.abs(ny - y) ? [nx, y] : [x, ny];
+    const path: [number, number][] = x === nx || y === ny ? [[x, y], [nx, ny]] : [[x, y], corner, [nx, ny]];
+    region.lines.push(path);
     const chain = slug === 'pueblo-barajas' ? [{ slug: 'ruta-1', name: 'Ruta 1' }] : chainFrom(slug);
     chain.forEach((r, k) => {
-      const f = (k + 1) / (chain.length + 1);
-      region.nodes.push(node(Math.round(x + (next[2] - x) * f), Math.round(y + (next[3] - y) * f), r.name, `map.${r.slug}`, false));
+      const [px, py] = along(path, (k + 1) / (chain.length + 1));
+      region.nodes.push(node(px, py, r.name, `map.${r.slug}`, false));
     });
   });
   for (let i = 0; i < region.nodes.length - 1; i++) region.roads.push([i, i + 1]);

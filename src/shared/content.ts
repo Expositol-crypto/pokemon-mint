@@ -96,7 +96,7 @@ export const GAME = game;
 export const MAPS: Record<string, MapData> = Object.fromEntries((MAP_FILES as MapData[]).map((m) => [m.id, m]));
 export const ENCOUNTERS: Record<string, EncounterTable> = Object.fromEntries((ENCOUNTER_FILES as EncounterTable[]).map((e) => [e.id, e]));
 /** Mapa de la región para el menú: lugares (con su posición en pantalla) y caminos. */
-export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][] };
+export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][] };
 /** El lugar del mapa de la región al que pertenece un mapa (las casas y Centros, a su ciudad). */
 export function areaOf(mapId: string): string {
   const m = MAPS[mapId];

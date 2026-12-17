@@ -14,6 +14,7 @@ import { options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
+import { drawRegionArt } from '../regionArt';
 import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
@@ -875,54 +876,44 @@ export class MenuScene extends Phaser.Scene {
     type Node = { x: number; y: number; name: string; map?: string; town: boolean; fly?: boolean };
     const nodes: Node[] = REGION.nodes;
     const roads = REGION.roads;
-    // Mar, aguas poco profundas y la isla (con relieve hecho a mano y montañas).
-    const g = this.add.graphics();
-    g.fillStyle(0x183c78, 1); g.fillRect(0, 0, W, H);
-    let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const blob = (grow: number) => {
-      const pts: Phaser.Math.Vector2[] = [];
-      for (let k = 0; k < 64; k++) {
-        const a = (k / 64) * Math.PI * 2;
-        const r = 1 + 0.12 * Math.sin(a * 3 + 1) + 0.08 * Math.sin(a * 5 + 2) + 0.05 * Math.sin(a * 9);
-        pts.push(new Phaser.Math.Vector2(262 + Math.cos(a) * (215 + grow) * r, 176 + Math.sin(a) * (128 + grow) * r));
-      }
-      return pts;
-    };
-    g.fillStyle(0x2858a0, 1); g.fillPoints(blob(34), true);
-    g.fillStyle(0x3874b8, 1); g.fillPoints(blob(16), true);
-    g.fillStyle(0xd8c890, 1); g.fillPoints(blob(4), true);
-    const land = blob(0);
-    g.fillStyle(0x3c7838, 1); g.fillPoints(land, true);
-    const poly = new Phaser.Geom.Polygon(land);
-    for (let k = 0; k < 900; k++) {
-      const x = 40 + rnd() * 450, y = 40 + rnd() * 280;
-      if (!Phaser.Geom.Polygon.Contains(poly, x, y)) continue;
-      g.fillStyle(rnd() < 0.5 ? 0x2c6028 : 0x4c8c44, 1); g.fillRect(Math.floor(x), Math.floor(y), 4, 4);
+    // Terreno en pixel art (se dibuja una vez y se guarda como textura).
+    const lines: [number, number][][] = REGION.lines ?? roads.map(([a, b]) => [[nodes[a].x, nodes[a].y], [nodes[b].x, nodes[b].y]]);
+    if (!this.textures.exists('region-art')) {
+      const mountainMaps = ['map.altos-de-sello', 'map.cueva-relieve', 'map.cantera-relieve', 'map.calle-victoria', 'map.meseta-baraja', 'map.ruta-11'];
+      const art = drawRegionArt({
+        width: W, height: 330, lines,
+        towns: nodes.filter((n) => n.town).map((n) => [n.x, n.y]),
+        mountains: nodes.filter((n) => mountainMaps.includes(n.map ?? '')).map((n) => [n.x, n.y]),
+      });
+      this.textures.addCanvas('region-art', art);
     }
-    for (const [mx, my] of [[134, 36], [56, 40], [392, 26], [204, 64], [412, 196], [300, 230]]) {
-      g.fillStyle(0x8c8c98, 1); g.fillTriangle(mx - 18, my + 14, mx + 18, my + 14, mx, my - 16);
-      g.fillStyle(0xe8e8f0, 1); g.fillTriangle(mx - 6, my - 6, mx + 6, my - 6, mx, my - 16);
-    }
-    g.fillStyle(0x3874b8, 1); g.fillEllipse(196, 172, 50, 22); // lago
-    root.add(g);
+    const bgFill = this.add.graphics();
+    bgFill.fillStyle(0x1f4a98, 1); bgFill.fillRect(0, 0, W, H);
+    root.add([bgFill, this.add.image(0, 0, 'region-art').setOrigin(0)]);
     const visited = (n: Node) => !!n.map && session.me.visited.includes(n.map);
     const here = areaOf(mePlayer()?.map ?? '');
     // Rutas y ciudades.
     const roadsG = this.add.graphics();
-    for (const [a, b] of roads) {
-      const on = visited(nodes[a]) && visited(nodes[b]);
-      roadsG.lineStyle(10, 0x6a4010, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
-      roadsG.lineStyle(6, on ? 0xf8b030 : 0xb09060, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
-    }
+    // Caminos en ángulo recto; en naranja los tramos entre sitios ya visitados.
+    lines.forEach((pl, li) => {
+      const a = nodes.findIndex((n) => n.town && n.x === pl[0][0] && n.y === pl[0][1]);
+      const b = nodes.findIndex((n) => n.town && n.x === pl[pl.length - 1][0] && n.y === pl[pl.length - 1][1]);
+      const on = a >= 0 && b >= 0 && visited(nodes[a]) && visited(nodes[b]);
+      void li;
+      for (const [w, col] of [[8, 0x6a4010], [4, on ? 0xf8b030 : 0xc0a070]] as [number, number][]) {
+        roadsG.lineStyle(w, col, 1);
+        for (let i = 1; i < pl.length; i++) roadsG.lineBetween(pl[i - 1][0], pl[i - 1][1], pl[i][0], pl[i][1]);
+        for (const [x, y] of pl) { roadsG.fillStyle(col, 1); roadsG.fillRect(x - w / 2, y - w / 2, w, w); }
+      }
+    });
     for (const n of nodes) {
       if (n.town) {
-        roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 14);
-        roadsG.fillStyle(visited(n) ? 0xf8b030 : 0xb09060, 1); roadsG.fillCircle(n.x, n.y, 12);
-        roadsG.fillStyle(visited(n) ? 0x2898c8 : 0x506070, 1); roadsG.fillCircle(n.x, n.y, 7);
+        roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 12);
+        roadsG.fillStyle(visited(n) ? 0xf8b030 : 0xc0a070, 1); roadsG.fillCircle(n.x, n.y, 10);
+        roadsG.fillStyle(visited(n) ? 0x2898c8 : 0x506070, 1); roadsG.fillCircle(n.x, n.y, 6);
       } else {
-        roadsG.fillStyle(0x184818, 1); roadsG.fillRect(n.x - 7, n.y - 7, 14, 14);
-        roadsG.fillStyle(visited(n) ? 0x40d040 : 0x709070, 1); roadsG.fillRect(n.x - 5, n.y - 5, 10, 10);
+        roadsG.fillStyle(0x184818, 1); roadsG.fillRect(n.x - 6, n.y - 6, 12, 12);
+        roadsG.fillStyle(visited(n) ? 0x40d040 : 0x709070, 1); roadsG.fillRect(n.x - 4, n.y - 4, 8, 8);
       }
     }
     root.add(roadsG);

@@ -28,37 +28,37 @@
  "spawn": [
   {
    "x": 11,
-   "y": 29
+   "y": 36
   },
   {
    "x": 12,
-   "y": 29
+   "y": 36
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 30,
+   "y": 37,
    "to": "map.ciudad-calcomania",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 30,
+   "y": 37,
    "to": "map.ciudad-calcomania",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 14,
+   "x": 8,
    "y": 0,
    "to": "map.altos-de-sello",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 15,
+   "x": 9,
    "y": 0,
    "to": "map.altos-de-sello",
    "tx": 16,
@@ -69,44 +69,44 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-6.o1",
-   "x": 15,
-   "y": 15,
-   "dir": "left",
+   "x": 17,
+   "y": 18,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Guitarrista Irene",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
+   "sprite": "npc-chico",
+   "name": "Joven Álex",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
    "reward": 1820,
    "team": [
     {
-     "species": "talonflame",
+     "species": "boldore",
      "level": 39,
      "moves": [
-      "bravebird",
-      "flareblitz",
-      "flail",
-      "roost"
+      "powergem",
+      "headbutt",
+      "mudslap",
+      "stealthrock"
      ]
     },
     {
-     "species": "camerupt",
+     "species": "corsola",
      "level": 40,
      "moves": [
-      "eruption",
-      "earthquake",
-      "takedown",
-      "earthpower"
+      "powergem",
+      "brine",
+      "flail",
+      "recover"
      ]
     },
     {
-     "species": "pyroar",
+     "species": "rhyhorn",
      "level": 41,
      "moves": [
-      "flamethrower",
+      "stoneedge",
+      "drillrun",
       "takedown",
-      "headbutt",
-      "firefang"
+      "bulldoze"
      ]
     }
    ]
@@ -115,23 +115,23 @@
    "type": "trainer",
    "id": "trainer.ruta-6.1",
    "x": 5,
-   "y": 11,
+   "y": 31,
    "dir": "right",
-   "sight": 3,
-   "sprite": "npc-t10",
-   "name": "Montañero Rubén",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Esquiadora Celia",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
    "reward": 1820,
    "team": [
     {
-     "species": "amaura",
+     "species": "solrock",
      "level": 41,
      "moves": [
-      "icebeam",
-      "ancientpower",
-      "takedown",
-      "thunderwave"
+      "psychic",
+      "stoneedge",
+      "flareblitz",
+      "zenheadbutt"
      ]
     }
    ]
@@ -139,23 +139,23 @@
   {
    "type": "item",
    "id": "item.ruta-6.1",
-   "x": 8,
-   "y": 18,
+   "x": 5,
+   "y": 32,
    "item": "hyperpotion",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-6.2",
-   "x": 17,
-   "y": 20,
-   "item": "hyperpotion",
+   "x": 10,
+   "y": 29,
+   "item": "greatball",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 27,
+   "y": 34,
    "text": "RUTA 6\nCiudad Calcomanía · Altos de Sello"
   },
   {
@@ -168,7 +168,7 @@
     "not": "medal.5"
    },
    "x": 11,
-   "y": 28
+   "y": 35
   },
   {
    "type": "npc",
@@ -180,7 +180,7 @@
     "not": "medal.5"
    },
    "x": 12,
-   "y": 28
+   "y": 35
   },
   {
    "type": "trainer",
@@ -212,40 +212,47 @@
     }
    ],
    "x": 10,
-   "y": 29
+   "y": 36
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTT,,TTTTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTT",
-  "TTTTT.........,,..TTTTTT",
-  "TTTTT.....\"\"\"\",,\"TTTTTTT",
-  "TTTTT.....\"\"\"\",,\".TTTTTT",
-  "TTTTT.....\"\"\"\",,\"TTTTTTT",
-  "TTTTT...______,,\".TTTTTT",
-  "TTTTTT...\"\"\"\"\",,.TTTTTTT",
-  "TTTTTTTT.\"\"\"\"\",,..TTTTTT",
-  "TTTTTTTT.\"\"\"\",,,..TTTTTT",
-  "TTTTT........,,,..TTTTTT",
-  "TTTTT......F.,,..FTTTTTT",
-  "TTTTTT.......,,...TTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTT",
-  "TTTTTTTTTTTTT,,.TTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTT",
-  "TTTTTTTT...F.,,......TTT",
-  "TTTTTTT..F...,,.....TTTT",
-  "TTTTTTT......,,......TTT",
-  "TTTTTTT....,,,,\"\"...TTTT",
-  "TTTTTTT..TT,,,,\"\"....TTT",
-  "TTTTTTTT.TT,,\"\"\"\"....TTT",
-  "TTTTTTTT.F.,,\"TT\"....TTT",
-  "TTTTTTT.\"\"\",,\"TT\"....TTT",
-  "TTTTTTTT\"\"\",,\".......TTT",
-  "TTTTTTT....,,........TTT",
-  "TTTTTTTT...,,........TTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTT.,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT"
+  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTT.,,............TTTT",
+  "TTTTTTT.,,............TTTT",
+  "TTTTTTT.,,...\"\"\"\"...F.TTTT",
+  "TTTTTTT.,,,,,,,,,,,,..TTTT",
+  "TTTTTTT.,,,,,,,,,,,,..TTTT",
+  "TTTTTTT....\"\"\"\"\"..,,..TTTT",
+  "TTTTTTT....\"\"\"\"\"..,,..TTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
+  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
+  "TTTTTTTTTTTTTTTTT\"\"\"\"TTTTT",
+  "TTTTTTTTTTTTTTTTT.,,.TTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT.,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTT......\"\"\",,...TTT",
+  "TTTTTTTTT......\"\"\",,...TTT",
+  "TTTTTTTTT....\"\"\"..,,...TTT",
+  "TTTTTTTTT..,,,,,,,,,...TTT",
+  "TTTTTTTTT..,,,,,,,,,...TTT",
+  "TTTTTTTTT..,,F.........TTT",
+  "TTTTTTTTT..,,..........TTT",
+  "TTTTTTTTT..,,.....F....TTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTT..TTT.,,.TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT.....\"\"\"\"TTTTTTTTTTTT",
+  "TTTTT..TTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT"
  ]
 }

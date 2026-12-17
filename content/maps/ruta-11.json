@@ -28,64 +28,154 @@
  "spawn": [
   {
    "x": 11,
-   "y": 46
+   "y": 43
   },
   {
    "x": 12,
-   "y": 46
+   "y": 43
   }
  ],
  "warps": [
   {
    "x": 11,
-   "y": 47,
+   "y": 44,
    "to": "map.villa-arcilla",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 12,
-   "y": 47,
+   "y": 44,
    "to": "map.villa-arcilla",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 7,
+   "x": 15,
    "y": 0,
    "to": "map.ruta-21",
    "tx": 11,
-   "ty": 26
+   "ty": 28
   },
   {
-   "x": 8,
+   "x": 16,
    "y": 0,
    "to": "map.ruta-21",
    "tx": 12,
-   "ty": 26
+   "ty": 28
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.ruta-11.o1",
-   "x": 12,
-   "y": 30,
+   "x": 21,
+   "y": 28,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Karateka Nora",
-   "intro": "¡Un combate rápido antes de seguir!",
-   "defeat": "Demasiado rápido para mí...",
+   "sprite": "npc-t5",
+   "name": "Karateka Óscar",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
    "reward": 3020,
    "team": [
     {
-     "species": "kleavor",
+     "species": "excadrill",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ursaluna",
      "level": 70,
      "moves": [
-      "bugbuzz",
-      "stoneedge",
+      "doubleedge",
+      "headlongrush",
       "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 71,
+     "moves": [
+      "earthquake",
+      "thunderbolt",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.o2",
+   "x": 9,
+   "y": 37,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-montanero",
+   "name": "Ases Iván",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "toxapex",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "qwilfish",
+     "level": 71,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.1",
+   "x": 12,
+   "y": 23,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Científica Rubén",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "lunatone",
+     "level": 69,
+     "moves": [
+      "psychic",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "glimmora",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "powergem",
+      "earthpower",
       "protect"
      ]
     },
@@ -102,78 +192,41 @@
    ]
   },
   {
-   "type": "trainer",
-   "id": "trainer.ruta-11.1",
-   "x": 5,
-   "y": 10,
-   "dir": "right",
-   "sight": 3,
-   "sprite": "npc-t1",
-   "name": "Campista Clara",
-   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
-   "defeat": "No volveré a bromear con eso.",
-   "reward": 3020,
-   "team": [
-    {
-     "species": "cradily",
-     "level": 69,
-     "moves": [
-      "powerwhip",
-      "stoneedge",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "carbink",
-     "level": 70,
-     "moves": [
-      "mistyexplosion",
-      "powergem",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "rampardos",
-     "level": 71,
-     "moves": [
-      "headsmash",
-      "doubleedge",
-      "outrage",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
    "type": "item",
    "id": "item.ruta-11.1",
-   "x": 3,
-   "y": 40,
-   "item": "elixir",
+   "x": 12,
+   "y": 24,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-11.2",
-   "x": 6,
-   "y": 37,
-   "item": "hyperpotion",
+   "x": 9,
+   "y": 8,
+   "item": "fullrestore",
    "qty": 1
   },
   {
    "type": "item",
    "id": "item.ruta-11.3",
-   "x": 7,
-   "y": 37,
-   "item": "ultraball",
+   "x": 6,
+   "y": 10,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.escondido1",
+   "x": 18,
+   "y": 39,
+   "item": "moonstone",
    "qty": 1
   },
   {
    "type": "sign",
    "x": 10,
-   "y": 44,
+   "y": 41,
    "text": "RUTA 11\nVilla Arcilla · Ruta 21"
   },
   {
@@ -186,7 +239,7 @@
     "not": "medal.10"
    },
    "x": 11,
-   "y": 45
+   "y": 42
   },
   {
    "type": "npc",
@@ -198,57 +251,54 @@
     "not": "medal.10"
    },
    "x": 12,
-   "y": 45
+   "y": 42
   }
  ],
  "rows": [
-  "TTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTT..,,F....F....TTTTT",
-  "TTTTT..,,..TT..F...TTTTT",
-  "TTTTT..,,\"\"TT\".....TTTTT",
-  "TTTTT..,,\"\"\"\"\".\"\"\".TTTTT",
-  "TTTTTT.,,,,_____\"\"TTTTTT",
-  "TTTTTT.,,,,\"\"\"\"\"\"\"TTTTTT",
-  "TTTTT....,,\"\"\"\"\"...TTTTT",
-  "TTTTT....,,\"\"\"\"\"...TTTTT",
-  "TTTTT....,,...F....TTTTT",
-  "TTTTTTTTTCCTTTTTTTTTTTTT",
-  "TTTTTTTTTCCTTTTTTTTTTTTT",
-  "TTTTTTTTTCCTTTTTTTTTTTTT",
-  "TTTTTTTTTCCTTTTTTTTTTTTT",
-  "TTTTTTTTTCCTTTTTTTTTTTTT",
-  "TTTTT....,,.......TTTTTT",
-  "TTTT....F,,.......TTTTTT",
-  "TTTT.TT.\",,\"TT\"...TTTTTT",
-  "TTTT.TT.\",,\"TT\"...TTTTTT",
-  "TTTT..F..,,,\"\"\"F.TTTTTTT",
-  "TTTT.....,,,\"\"\"...TTTTTT",
-  "TTTTT..___,,___..TTTTTTT",
-  "TTTT.....\",,\"\"...TTTTTTT",
-  "TTTTT...F.,,......TTTTTT",
-  "TTTT......,,......TTTTTT",
-  "TTTT......,,.....TTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTT",
-  "TT........,,........TTTT",
-  "TT........,,..\"\"\"\"\"\".TTT",
-  "TT...F....,,..\"\"\"\"\"\".TTT",
-  "TT........,,,........TTT",
-  "TT......TT,,,........TTT",
-  "TT......TT\",,.......TTTT",
-  "TT.......\"\",,........TTT",
-  "TT...______,,_____..TTTT",
-  "TTT......\"\",,.......TTTT",
-  "TT........\",,........TTT",
-  "TT.F.......,,.......TTTT",
-  "TT.........,,.F......TTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTT"
+  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTT.........,,.TTTTTTTT",
+  "TTTTTT.,,,,,,,,,,.TTTTTTTT",
+  "TTTTTT.,,,,,,,,,,.TTTTTTTT",
+  "TTTTTT.,,.........TTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTTTCCTTTTTTTTTTTTTTTTT",
+  "TTTTTTTCCTTTTTTTTTTTTTTTTT",
+  "TTTTTTTCCTTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.............TTTT",
+  "TTTTTT.,,,,,,,,,,,,,,.TTTT",
+  "TTTTTT.,,,,,,,,,,,,,,.TTTT",
+  "TTTTTT.............,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTT.,,.TTTT",
+  "TTTTTTTTTTTT..TTTT.,,.TTTT",
+  "TTTTTTTTTTTT.......,,.TTTT",
+  "TTTTTTTTTTTT.......,,.TTTT",
+  "TTTTTTTTTTTT..TTTT.,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,.TTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTT..F......\"\",,.TTTT",
+  "TTTTTTTT.........\"\",,.TTTT",
+  "TTTTTTTT...,,,,,,,,,,.TTTT",
+  "TTTTTTTT...,,,,,,,,,,.TTTT",
+  "TTTTTTTT...,,.....\"\"\".TTTT",
+  "TTTTTTTT...,,.....\"\"\".TTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTT..,,.TTT..TTTTTTT",
+  "TTTTTTTTTT\"\"\"\"R....TTTTTTT",
+  "TTTTTTTTTT\"\"\"\"R....TTTTTTT",
+  "TTTTTTTTTT\"\"\"\"TTT..TTTTTTT",
+  "TTTTTTTTTT.,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTTTT"
  ]
 }

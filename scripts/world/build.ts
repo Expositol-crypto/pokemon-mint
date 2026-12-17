@@ -322,70 +322,116 @@ const QUOTES: [string, string][] = [
 
 function buildRoute(r: RouteDef) {
   const vertical = r.side === 'N' || r.side === 'S';
-  const Wc = 24; // anchura (de lado a lado)
-  // Habitaciones y cuellos a lo largo del recorrido (v = distancia desde la entrada).
-  type Room = { v0: number; v1: number; u0: number; u1: number; lake?: boolean };
+  const Wc = 26; // anchura (de lado a lado)
+  // Diseño como en los juegos: un camino serpenteante (curvas en S) de anchura constante, entre filas de árboles,
+  // con tramos rectos, claros, hierba alta que hay que cruzar, desvíos sin salida con objetos y cuellos estrechos.
+  // (u, v) = (de lado a lado, distancia desde la entrada).
+  type Room = { v0: number; v1: number; u0: number; u1: number; lake?: boolean; clearing?: boolean };
   type Neck = { v0: number; v1: number; u: number; w: number; gate?: string };
+  type Run = { v0: number; v1: number; u: number };
   const roomsL: Room[] = [];
   const necks: Neck[] = [];
-  let v = 0;
+  const runs: Run[] = [];
+  const cells: [number, number, string][] = [];
+  const put = (uu: number, vv: number, ch: string) => cells.push([uu, vv, ch]);
+  const box = (u0: number, v0: number, u1: number, v1: number, ch: string) => { for (let vv = v0; vv <= v1; vv++) for (let uu = u0; uu <= u1; uu++) put(uu, vv, ch); };
+  const offshoots: { u0: number; v0: number; u1: number; v1: number; mouthU: number; mouthV: number; endU: number; endV: number; faceLeft: boolean }[] = [];
   let u = 11;
   necks.push({ v0: 0, v1: 2, u, w: 2 });
-  v = 3;
+  box(u, 0, u + 1, 2, ',');
+  let v = 3;
+  const lakeAt = r.gates?.includes('water') ? Math.floor(r.rooms / 2) : -1;
   for (let i = 0; i < r.rooms; i++) {
-    const len = ri(8, 12);
-    const width = ri(12, 19);
-    let u0 = Math.max(2, Math.min(Wc - 2 - width, u - ri(2, width - 4)));
-    const room: Room = { v0: v, v1: v + len - 1, u0, u1: u0 + width - 1 };
-    if (r.gates?.includes('water') && i === Math.floor(r.rooms / 2)) room.lake = true;
-    roomsL.push(room);
-    v += len;
-    const nu = ri(room.u0 + 1, room.u1 - 2);
-    const nlen = i === r.rooms - 1 ? 3 : ri(3, 5);
-    necks.push({ v0: v, v1: v + nlen - 1, u: nu, w: 2 });
-    u = nu;
+    if (i === lakeAt) {
+      // Lago: hay que cruzarlo haciendo surf. Orillas solo junto a la entrada y la salida.
+      const len = ri(8, 11), width = ri(12, 16);
+      const u0 = Math.max(2, Math.min(Wc - 2 - width, u - ri(3, width - 5)));
+      const room: Room = { v0: v, v1: v + len - 1, u0, u1: u0 + width - 1, lake: true };
+      roomsL.push(room);
+      box(room.u0, room.v0, room.u1, room.v1, '~');
+      box(u - 1, room.v0, u + 2, room.v0, '.');
+      v += len;
+      const nu = ri(room.u0 + 2, room.u1 - 3);
+      box(nu - 1, room.v1, nu + 2, room.v1, '.');
+      const iu = ri(room.u0 + 2, room.u1 - 4), iv = ri(room.v0 + 3, room.v1 - 3);
+      box(iu, iv, iu + 2, iv + 1, '.');
+      put(iu + 1, iv, 'I');
+      u = nu;
+    } else {
+      // Tramo recto: camino de tierra de 2 con hierba corta a los lados (4 de ancho).
+      const run = ri(5, 9);
+      const rv0 = v, rv1 = v + run - 1;
+      box(u - 1, rv0, u + 2, rv1, '.');
+      box(u, rv0, u + 1, rv1, ',');
+      runs.push({ v0: rv0, v1: rv1, u });
+      roomsL.push({ v0: rv0, v1: rv1, u0: u - 1, u1: u + 2 });
+      // Hierba alta de lado a lado: no se puede esquivar.
+      if (rnd() < 0.65 && run >= 5) { const g0 = ri(rv0 + 1, rv1 - 3); box(u - 1, g0, u + 2, g0 + ri(1, 3), '"'); }
+      // Desvío sin salida con un objeto (a veces tras un obstáculo).
+      if (rnd() < 0.7) {
+        const left = u - 1 > 8 ? (u + 2 < Wc - 9 ? rnd() < 0.5 : true) : false;
+        const right = !left && u + 2 < Wc - 9;
+        if (left || right) {
+          const ov = ri(rv0 + 1, Math.max(rv0 + 1, rv1 - 3));
+          const len = ri(3, 5);
+          const a = left ? u - 1 - len : u + 3, b = left ? u - 2 : u + 2 + len;
+          box(a, ov, b, ov + 1, '.');
+          const ea = left ? a - 2 : b + 1, eb = left ? a - 1 : b + 2;
+          box(Math.min(ea, eb), ov - 1, Math.max(ea, eb), ov + 2, '.');
+          if (rnd() < 0.5) box(Math.min(ea, eb), ov + 2, Math.max(ea, eb), ov + 2, '"');
+          offshoots.push({ u0: Math.min(a, ea), v0: ov - 1, u1: Math.max(b, eb), v1: ov + 2, mouthU: left ? u - 2 : u + 3, mouthV: ov, endU: left ? ea : eb, endV: ov, faceLeft: !left });
+        }
+      }
+      v = rv1 + 1;
+      // Curva: el camino cruza de lado (en S). A veces se abre un claro con hierba y árboles.
+      const nu = u < Wc / 2 ? ri(Math.min(u + 6, Wc - 7), Wc - 7) : ri(4, Math.max(4, u - 6));
+      const lo = Math.min(u, nu) - 1, hi = Math.max(u, nu) + 2;
+      if (rnd() < 0.5) {
+        const len = ri(6, 8);
+        const c0 = Math.max(2, lo - ri(0, 2)), c1 = Math.min(Wc - 3, hi + ri(0, 2));
+        const room: Room = { v0: v, v1: v + len - 1, u0: c0, u1: c1, clearing: true };
+        roomsL.push(room);
+        box(c0, v, c1, v + len - 1, '.');
+        const mid = v + Math.floor(len / 2) - 1;
+        box(u, v, u + 1, mid, ',');
+        box(Math.min(u, nu), mid, Math.max(u, nu) + 1, mid + 1, ',');
+        box(nu, mid, nu + 1, v + len - 1, ',');
+        for (let k = 0; k < 2; k++) {
+          const pw = ri(3, 5), pl = ri(2, 3);
+          const pu = ri(c0, Math.max(c0, c1 - pw)), pv = ri(v, Math.max(v, v + len - pl));
+          box(pu, pv, pu + pw - 1, pv + pl - 1, 'g');
+        }
+        for (let k = 0; k < 3; k++) put(ri(c0, c1), ri(v, v + len - 1), 'f');
+        put(ri(c0 + 1, c1 - 2), ri(v + 1, v + len - 3), 't');
+        v += len;
+      } else {
+        box(lo, v, hi, v + 3, '.');
+        box(u, v, u + 1, v + 2, ',');
+        box(Math.min(u, nu), v + 1, Math.max(u, nu) + 1, v + 2, ',');
+        box(nu, v + 1, nu + 1, v + 3, ',');
+        v += 4;
+      }
+      u = nu;
+    }
+    // Cuello estrecho (2 de ancho) entre secciones: aquí van los obstáculos y los entrenadores que cortan el paso.
+    const nlen = i === r.rooms - 1 ? 3 : ri(3, 4);
+    necks.push({ v0: v, v1: v + nlen - 1, u, w: 2 });
+    box(u, v, u + 1, v + nlen - 1, ',');
     v += nlen;
   }
   const Lc = v;
   const c = grid(Wc, Lc);
-  for (const room of roomsL) {
-    rect(c, room.u0, room.v0, room.u1, room.v1, '.');
-    // Bordes irregulares.
-    for (let vv = room.v0; vv <= room.v1; vv++) {
-      if (rnd() < 0.35) c[vv][room.u0] = 'T';
-      if (rnd() < 0.35) c[vv][room.u1] = 'T';
+  for (const [uu, vv, ch] of cells) {
+    if (c[vv]?.[uu] === undefined || uu < 1 || uu > Wc - 2) continue;
+    const cur = c[vv][uu];
+    // El camino y el agua mandan; los adornos ('g' hierba, 'f' flor, 't' árbol 2x2) solo van sobre suelo libre.
+    if (ch === 'g') { if (cur === '.') c[vv][uu] = '"'; }
+    else if (ch === 'f') { if (cur === '.') c[vv][uu] = 'F'; }
+    else if (ch === 't') {
+      if ([c[vv][uu], c[vv][uu + 1], c[vv + 1]?.[uu], c[vv + 1]?.[uu + 1]].every((x) => x === '.' || x === '"')) rect(c, uu, vv, uu + 1, vv + 1, 'T');
     }
-  }
-  for (const nk of necks) rect(c, nk.u, nk.v0, nk.u + nk.w - 1, nk.v1, ',');
-  // Camino principal: de cada cuello al siguiente (en L) para orientarse.
-  for (let i = 0; i < roomsL.length; i++) {
-    const a = necks[i], b = necks[i + 1], room = roomsL[i];
-    const mid = ri(room.v0 + 2, room.v1 - 2);
-    rect(c, a.u, room.v0, a.u + 1, mid, ',');
-    rect(c, Math.min(a.u, b.u), mid, Math.max(a.u, b.u) + 1, mid + 1, ',');
-    rect(c, b.u, mid, b.u + 1, room.v1, ',');
-    if (room.lake) {
-      // Lago: toda la habitación es agua salvo las orillas de los cuellos (hay que hacer surf).
-      rect(c, room.u0, room.v0 + 1, room.u1, room.v1 - 1, '~');
-      rect(c, a.u - 1, room.v0, a.u + 2, room.v0, '.');
-      rect(c, b.u - 1, room.v1, b.u + 2, room.v1, '.');
-      const iu = ri(room.u0 + 2, room.u1 - 4), iv = ri(room.v0 + 3, room.v1 - 3);
-      rect(c, iu, iv, iu + 2, iv + 1, '.');
-      c[iv][iu + 1] = 'I'; // islita con un objeto
-      continue;
-    }
-    // Hierba alta (manchas) y flores.
-    for (let k = 0; k < 3; k++) {
-      const pw = ri(3, 6), pl = ri(2, 4);
-      const pu = ri(room.u0 + 1, Math.max(room.u0 + 1, room.u1 - pw)), pv = ri(room.v0 + 1, Math.max(room.v0 + 1, room.v1 - pl));
-      for (let vv = pv; vv < pv + pl; vv++) for (let uu = pu; uu < pu + pw; uu++) if (c[vv]?.[uu] === '.') c[vv][uu] = '"';
-    }
-    for (let k = 0; k < 4; k++) { const uu = ri(room.u0, room.u1), vv = ri(room.v0, room.v1); if (c[vv][uu] === '.') c[vv][uu] = 'F'; }
-    // Algún árbol suelto (2x2) dentro, sin cortar el camino.
-    for (let k = 0; k < 2; k++) {
-      const uu = ri(room.u0 + 1, room.u1 - 2), vv = ri(room.v0 + 1, room.v1 - 2);
-      if ([c[vv][uu], c[vv][uu + 1], c[vv + 1][uu], c[vv + 1][uu + 1]].every((x) => x === '.' || x === '"')) rect(c, uu, vv, uu + 1, vv + 1, 'T');
-    }
+    else if (ch === '.' && (cur === ',' || cur === '~' || cur === '"')) continue;
+    else c[vv][uu] = ch;
   }
   // Obstáculos de la ruta (en cuellos del recorrido principal, repartidos).
   const landGates = (r.gates ?? []).filter((x) => x !== 'water');
@@ -396,23 +442,16 @@ function buildRoute(r: RouteDef) {
     else rect(c, nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, ch);
     nk.gate = gate;
   });
-  // Rincones escondidos tras un obstáculo, con un buen objeto.
+  // Rincones escondidos: algunos desvíos quedan tras un obstáculo y guardan un objeto raro.
   const pockets: { u: number; v: number }[] = [];
-  for (const kind of r.pockets ?? []) {
-    const room = pick(roomsL.filter((x) => !x.lake));
-    if (!room) continue;
-    const left = room.u0 > 6, right = room.u1 < Wc - 7;
-    if (!left && !right) continue;
-    const vv = ri(room.v0 + 1, room.v1 - 3);
-    const dirL = left && (!right || rnd() < 0.5);
-    const gateU = dirL ? room.u0 - 1 : room.u1 + 1;
-    const pu0 = dirL ? gateU - 3 : gateU + 1;
-    rect(c, pu0, vv, pu0 + 2, vv + 2, '.');
-    const ch = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
-    c[vv + 1][gateU] = ch;
-    if (dirL) c[vv + 1][gateU + 1] = c[vv + 1][gateU + 1] === 'T' ? '.' : c[vv + 1][gateU + 1];
-    else c[vv + 1][gateU - 1] = c[vv + 1][gateU - 1] === 'T' ? '.' : c[vv + 1][gateU - 1];
-    pockets.push({ u: pu0 + 1, v: vv + 1 });
+  const kinds = [...(r.pockets ?? [])];
+  for (const o of offshoots) {
+    const kind = kinds.shift();
+    if (!kind) break;
+    c[o.mouthV][o.mouthU] = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
+    c[o.mouthV + 1][o.mouthU] = c[o.mouthV][o.mouthU];
+    pockets.push({ u: o.endU, v: o.endV });
+    (o as { pocket?: boolean }).pocket = true;
   }
 
   // De coordenadas de recorrido (u, v) a casillas del mapa.
@@ -490,10 +529,39 @@ function buildRoute(r: RouteDef) {
     m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 2, `o${made + 1}`, true));
     made++;
   }
-  // Entrenadores opcionales: en el borde de una habitación, mirando hacia dentro.
+  // Si faltan, en los tramos rectos: en la fila de árboles, mirando a través de todo el camino (4 de ancho).
+  for (const run of runs) {
+    if (made >= r.mandatory) break;
+    for (let t = 0; t < 4; t++) {
+      const vv = ri(run.v0 + 1, run.v1 - 1);
+      const leftSide = rnd() < 0.5;
+      const su = leftSide ? run.u - 2 : run.u + 3;
+      if (c[vv][su] !== 'T' || c[vv - 1][su] !== 'T' || c[vv + 1][su] !== 'T') continue;
+      const p = toXY(su, vv);
+      if (!free(p.x, p.y)) continue;
+      g[p.y][p.x] = '.';
+      m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 4, `o${made + 1}`, true));
+      made++;
+      break;
+    }
+  }
+  // Entrenadores opcionales: al fondo de un desvío guardando su objeto, en el borde de un claro,
+  // o al borde del camino mirando solo una casilla (se pueden esquivar).
   let opt = 0;
-  for (let tries = 0; opt < r.optional && tries < 60; tries++) {
-    const room = pick(roomsL.filter((x) => !x.lake));
+  const dead = offshoots.filter((o) => !(o as { pocket?: boolean }).pocket);
+  for (const o of dead) {
+    if (opt >= r.optional) break;
+    const uu = o.faceLeft ? o.endU - 1 : o.endU + 1;
+    const p = toXY(o.endU, o.endV + 1);
+    if (!free(p.x, p.y) || c[o.endV + 1][o.endU] === undefined) continue;
+    void uu;
+    g[p.y][p.x] = g[p.y][p.x] === 'T' ? '.' : g[p.y][p.x];
+    m.events.push(mkTrainer(p.x, p.y, sideDir(!o.faceLeft), 2, `${opt + 1}`, false));
+    opt++;
+  }
+  for (let tries = 0; opt < r.optional && tries < 80; tries++) {
+    const pool = roomsL.filter((x) => !x.lake);
+    const room = pick(pool);
     if (!room) break;
     const vv = ri(room.v0 + 1, room.v1 - 1);
     const leftSide = rnd() < 0.5;
@@ -502,17 +570,23 @@ function buildRoute(r: RouteDef) {
     const p = toXY(uu, vv);
     if (!free(p.x, p.y) || m.warps.some((w) => w.x === p.x && w.y === p.y)) continue;
     g[p.y][p.x] = '.';
-    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 3, `${opt + 1}`, false));
+    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), room.clearing ? 3 : 1, `${opt + 1}`, false));
     opt++;
   }
-  // Objetos por las habitaciones y en los rincones escondidos.
+  // Objetos: al fondo de los desvíos, y alguno suelto por los claros y tramos.
   const goodies = lvl < 30 ? ['potion', 'superpotion', 'greatball', 'antidote', 'ether'] : lvl < 60 ? ['superpotion', 'hyperpotion', 'greatball', 'ultraball', 'revive', 'elixir'] : ['hyperpotion', 'fullrestore', 'ultraball', 'maxrevive', 'elixir'];
   const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
   let items = 0;
+  for (const o of dead) {
+    const p = toXY(o.endU, o.endV);
+    if (!free(p.x, p.y)) continue;
+    m.events.push({ type: 'item', id: `item.${r.slug}.${items + 1}`, x: p.x, y: p.y, item: pick(goodies), qty: 1 });
+    items++;
+  }
   for (let tries = 0; items < Math.max(2, r.rooms) && tries < 80; tries++) {
     const room = pick(roomsL.filter((x) => !x.lake));
     if (!room) break;
-    const uu = ri(room.u0 + 1, room.u1 - 1), vv = ri(room.v0 + 1, room.v1 - 1);
+    const uu = ri(room.u0, room.u1), vv = ri(room.v0 + 1, room.v1 - 1);
     if (c[vv][uu] !== '.') continue;
     const p = toXY(uu, vv);
     if (!free(p.x, p.y) || g[p.y][p.x] !== '.') continue;
