@@ -7,7 +7,7 @@ import {
   ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, STARTERS, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
   type ItemDef,
 } from '../../shared/content';
-import { NUZLOCKE_LEVELS, nuzlockeLevel, type NuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
+import { nuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
 import { ZOOM_NAMES, options, saveOptions } from '../options';
@@ -1062,10 +1062,6 @@ export class MenuScene extends Phaser.Scene {
   }
 
   // ------------------------------------------------------------------ Primer Pokémon (Profesora Valeria)
-  /**
-   * Si la partida aún no tiene reglas: ¿Nuzlocke? (y en cooperativo, ¿Soul Link?). En Nuzlocke el inicial
-   * es al azar entre los de todas las generaciones; si no, se elige entre los tres de la mesa.
-   */
   /** Mote: se escribe en un campo encima del juego. */
   private async askNickname(m: PokemonView) {
     const v = await askText(this, `Mote para ${speciesName(m.species)} (vacío: sin mote)`, m.nickname ?? '', 12, speciesName(m.species));
@@ -1085,35 +1081,16 @@ export class MenuScene extends Phaser.Scene {
     ]));
   }
 
+  /**
+   * El primer Pokémon. El modo se eligió en la pantalla de inicio: en Nuzlocke el inicial es al azar entre los de
+   * todas las generaciones; si no, se elige entre los tres de la mesa.
+   */
   private startStarter(at: { x: number; y: number }) {
     this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
-    const send = (choice: string, nuzlocke: boolean, soulLink: boolean, nuzlockeLevel?: NuzlockeLevel) => {
-      session.net.send({ t: 'starter', x: at.x, y: at.y, choice, nuzlocke, soulLink, nuzlockeLevel });
-      this.close();
-    };
-    const pickStarter = (nuzlocke: boolean, soulLink: boolean, level?: NuzlockeLevel) => {
-      if (nuzlocke) {
-        this.push(this.confirmScreen('En el modo Nuzlocke tu primer Pokémon será una sorpresa: cualquier inicial de cualquier región. ¿Lo aceptas?', () => send('', true, soulLink, level)));
-        return;
-      }
-      this.push(this.starterPickScreen((id) => send(id, false, false)));
-    };
-    const rulesSet = !!session.world.flags['story.reglas'];
-    if (rulesSet) { pickStarter(session.world.settings.nuzlocke, session.world.settings.soulLink); return; }
-    const coop = session.mode === 'coop';
-    // Dificultad del Nuzlocke: las reglas son las mismas; solo cambian las Cenizas Sagradas de los líderes.
-    const pickLevel = (soulLink: boolean) => this.push(this.choiceScreen('¿Qué dificultad de Nuzlocke? Solo cambian las Cenizas Sagradas que dan los líderes de gimnasio.',
-      NUZLOCKE_LEVELS.map((l) => [l.name, () => pickStarter(true, soulLink, l.id), l.info] as [string, () => void, string])));
-    this.push(this.choiceScreen('¿Cómo quieres jugar? Ponte sobre cada modo para ver en qué se diferencia.', [
-      ['Normal', () => pickStarter(false, false), 'La aventura de siempre: si un Pokémon se debilita, se cura en el Centro Pokémon.'],
-      ['Nuzlocke', () => {
-        if (!coop) return pickLevel(false);
-        this.push(this.choiceScreen('¿Con Soul Link?', [
-          ['Con Soul Link', () => pickLevel(true), 'Los Pokémon que capturéis en la misma zona quedan unidos: si cae uno, cae también el de tu compañero.'],
-          ['Sin Soul Link', () => pickLevel(false), 'Cada uno juega su propio Nuzlocke, aunque estéis en el mismo mundo.'],
-        ]));
-      }, 'Solo capturas el primer Pokémon de cada zona y el que se debilita cae para siempre. Tu primer Pokémon será al azar.'],
-    ]));
+    const send = (choice: string) => { session.net.send({ t: 'starter', x: at.x, y: at.y, choice }); this.close(); };
+    // Las reglas ya se eligieron en la pantalla de inicio: en Nuzlocke el inicial es una sorpresa.
+    if (session.world.settings.nuzlocke) return send('');
+    this.push(this.starterPickScreen((id) => send(id)));
   }
 
   /** Los tres iniciales sobre la mesa de la Profesora, con su imagen. */

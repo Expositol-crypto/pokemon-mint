@@ -86,30 +86,30 @@ test('El Comodín: la abuela cuenta el robo y entonces se puede salir del pueblo
   p.team = []; p.box = [];
   p.map = 'map.pueblo-barajas'; p.x = 17; p.y = 5; p.dir = 'up';
   assert.equal(interact(save, p, 17, 4)?.open, 'starter');
-  const got = chooseStarter(save, p, 17, 4, 'starter.fuego', false, false);
+  const got = chooseStarter(save, p, 17, 4, 'starter.fuego');
   assert.ok(got.ok, got.lines.join(' '));
   assert.deepEqual(p.team.map((m) => m.species), ['tepig', 'lillipup']);
   assert.equal(canEnter(town, 13, 2, 13, 1, save.flags), true);
   assert.equal(eventAt(town, 13, 1, save.flags), undefined);
 });
 
-test('la Profesora da el primer Pokémon: antes se eligen las reglas, y en Nuzlocke es al azar', () => {
-  const save = newSave('coop', ['a', 'b']);
+test('la Profesora da el primer Pokémon con las reglas elegidas al inicio, y en Nuzlocke es al azar', () => {
+  const save = newSave('coop', ['a', 'b'], cleanSettings({ nuzlocke: true, soulLink: true }));
   const mk = (id: string) => withV4Fields({ id, name: id, starter: '', team: [], x: 17, y: 5, dir: 'up', map: 'map.pueblo-barajas' } as any, false);
   const a = mk('a'), b = mk('b');
   save.players = [a, b];
   save.flags['story.robo'] = true;
   assert.equal(a.team.length, 0);
-  const r = chooseStarter(save, a, 17, 4, '', true, true, () => 0);
+  const r = chooseStarter(save, a, 17, 4, '', () => 0);
   assert.ok(r.ok);
   assert.ok(save.settings.nuzlocke && save.settings.soulLink && save.flags['story.reglas']);
   assert.equal(a.team.length, 1, 'en cooperativo, solo el inicial');
   assert.equal(a.team[0].species, 'bulbasaur');
-  // El compañero ya no cambia las reglas, y también recibe uno al azar.
-  assert.ok(chooseStarter(save, b, 17, 4, 'starter.agua', false, false, () => 0.99).ok);
+  // El compañero también recibe uno al azar, aunque pida otro.
+  assert.ok(chooseStarter(save, b, 17, 4, 'starter.agua', () => 0.99).ok);
   assert.ok(save.settings.nuzlocke);
   assert.equal(b.team[0].species, 'quaxly');
-  assert.equal(chooseStarter(save, b, 17, 4, 'starter.agua', false, false).ok, false, 'solo uno');
+  assert.equal(chooseStarter(save, b, 17, 4, 'starter.agua').ok, false, 'solo uno');
 });
 
 test('cooperativo: el salvaje sale solo y, si se captura, los dos reciben uno', () => {
@@ -195,12 +195,12 @@ test('Nuzlocke: cada líder da Cenizas Sagradas según la dificultad (3, 1 o nin
   }
 });
 
-test('Nuzlocke: la dificultad se elige con la Profesora y sale en las reglas', () => {
-  const save = newSave('solo', ['a']);
+test('Nuzlocke: la dificultad elegida al inicio sale en las reglas que explica la Profesora', () => {
+  const save = newSave('solo', ['a'], cleanSettings({ nuzlocke: true, nuzlockeLevel: 'facil' }));
   const a = withV4Fields({ id: 'a', name: 'a', starter: '', team: [], x: 17, y: 5, dir: 'up', map: 'map.pueblo-barajas' } as any, true);
   save.players = [a];
   save.flags['story.robo'] = true;
-  const r = chooseStarter(save, a, 17, 4, '', true, false, () => 0, 'facil');
+  const r = chooseStarter(save, a, 17, 4, '', () => 0);
   assert.ok(r.ok);
   assert.equal(save.settings.nuzlockeLevel, 'facil');
   assert.ok(r.lines.some((l) => /dificultad Fácil/.test(l)));

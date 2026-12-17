@@ -246,28 +246,28 @@ export function initTitle(deps: TitleDeps) {
 
   function soloScreen(): Screen {
     if (!rooms) void loadRooms().then(() => show());
-    const start = async () => {
-      try {
-        const { room } = await deps.api<{ room: string }>('/solo', 'POST', { name: myName(), settings: settings({ difficulty }) });
-        deps.enter(room);
-      } catch (e) { say((e as Error).message); }
-    };
     const solo = () => rooms?.find((r) => r.mode === 'solo');
     return {
       title: () => 'Individual',
       info: () => el('p', 'note', solo() ? 'Sigue tu aventura donde la dejaste.'
-        : 'Una partida nueva. El modo Nuzlocke y su dificultad se eligen dentro del juego, cuando la Profesora Valeria te da tu primer Pokémon.'),
+        : 'Una partida nueva. Primero eliges cómo quieres jugar: el modo no se puede cambiar después.'),
       opts: () => {
         const s = solo();
-        if (s) return [{ label: 'Continuar', sub: `Guardada ${fmt(s.savedAt)}`, go: start }, { label: 'Volver', go: back }];
-        const d = DIFFS.findIndex(([id]) => id === difficulty);
+        if (s) return [{ label: 'Continuar', sub: `Guardada ${fmt(s.savedAt)}`, go: () => void enterSolo() }, { label: 'Volver', go: back }];
         return [
-          { label: 'Rivales', hint: DIFFS[d][2], cycle: { values: DIFFS.map(([, n]) => n), index: d, set: (i) => { difficulty = DIFFS[i][0]; } } },
-          { label: rooms ? 'Empezar la aventura' : 'Cargando...', go: start, disabled: !rooms },
+          { label: rooms ? 'Nueva partida' : 'Cargando...', go: () => open(() => rulesScreen(false)), disabled: !rooms },
           { label: 'Volver', go: back },
         ];
       },
     };
+  }
+
+  /** Entra en la partida en solitario (la crea con las reglas elegidas si aún no existe). */
+  async function enterSolo(over: Partial<GameSettings> = {}) {
+    try {
+      const { room } = await deps.api<{ room: string }>('/solo', 'POST', { name: myName(), settings: settings(over) });
+      deps.enter(room);
+    } catch (e) { say((e as Error).message); }
   }
 
   function multiScreen(): Screen {
@@ -334,7 +334,7 @@ export function initTitle(deps: TitleDeps) {
       }
       if (v.phase === 'start' && v.room && !entering) { entering = true; clearInterval(pollTimer); deps.enter(v.room); return; }
       // El anfitrión pasa a elegir cómo se juega en cuanto estáis los dos listos.
-      if (v.you === 'host' && v.phase === 'choose' && top().id !== 'rules') return open(rulesScreen);
+      if (v.you === 'host' && v.phase === 'choose' && top().id !== 'rules') return open(() => rulesScreen(true));
       if (v.phase !== 'choose' && top().id === 'rules') { stack = stack.filter((x) => x.id !== 'rules'); return show(); }
       if (JSON.stringify(v) !== before) show();
     } catch { /* se reintenta en el siguiente ciclo */ }
@@ -405,38 +405,42 @@ export function initTitle(deps: TitleDeps) {
     };
   }
 
-  // ---- el anfitrión elige cómo se juega: modo → (Nuzlocke) dificultad del Nuzlocke → rivales ----
+  // ---- cómo se juega: modo → (Nuzlocke) dificultad del Nuzlocke → rivales. Se elige aquí y solo aquí: dentro del
+  // juego nadie lo pregunta. En cooperativo lo elige el anfitrión cuando los dos están listos.
   let mode = 0;
   let level: NuzlockeLevel = 'normal';
-  const rulesPoll = { id: 'rules' as const, poll: refreshLobby };
+  let coop = false;
+  const wizard = () => (coop ? { id: 'rules' as const, poll: refreshLobby } : {});
   const chosen = () => (mode ? `${MODES[mode][0]} · ${NUZLOCKE_LEVELS.find((l) => l.id === level)!.name}` : 'Normal');
 
   async function startGame() {
+    const rules = settings({ difficulty, nuzlocke: mode > 0, soulLink: mode === 2, ...(mode ? { nuzlockeLevel: level } : {}) });
+    if (!coop) return enterSolo(rules);
     if (!lobby?.code) return;
     try {
-      lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', {
-        name: myName(), settings: settings({ difficulty, nuzlocke: mode > 0, soulLink: mode === 2, ...(mode ? { nuzlockeLevel: level } : {}) }),
-      });
+      lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', { name: myName(), settings: rules });
       void refreshLobby();
     } catch (e) { say((e as Error).message); }
   }
 
-  function rulesScreen(): Screen {
+  function rulesScreen(inCoop = true): Screen {
+    coop = inCoop;
+    mode = 0;
     return {
-      ...rulesPoll,
-      title: () => '¿Cómo vais a jugar?',
+      ...wizard(),
+      title: () => (coop ? '¿Cómo vais a jugar?' : '¿Cómo quieres jugar?'),
       info: () => el('p', 'note', 'Ponte sobre cada modo para ver en qué se diferencia.'),
       opts: () => [
-        ...MODES.map(([n, d], i) => ({ label: n, hint: d, go: () => { mode = i; open(i ? levelScreen : rivalsScreen); } })),
-        { label: 'Volver a la sala', go: () => void setReady(false) },
+        ...MODES.filter((_, i) => coop || i < 2).map(([n, d], i) => ({ label: n, hint: d, go: () => { mode = i; open(i ? levelScreen : rivalsScreen); } })),
+        coop ? { label: 'Volver a la sala', go: () => void setReady(false) } : { label: 'Volver', go: back },
       ],
-      back: () => void setReady(false),
+      ...(coop ? { back: () => void setReady(false) } : {}),
     };
   }
 
   function levelScreen(): Screen {
     return {
-      ...rulesPoll,
+      ...wizard(),
       title: () => 'Dificultad del Nuzlocke',
       info: () => el('p', 'note', 'Las reglas son las mismas en las tres: solo cambian las Cenizas Sagradas que da cada líder de gimnasio. Una Ceniza devuelve a la vida a un Pokémon caído.'),
       opts: () => [
@@ -448,9 +452,9 @@ export function initTitle(deps: TitleDeps) {
 
   function rivalsScreen(): Screen {
     return {
-      ...rulesPoll,
+      ...wizard(),
       title: () => 'Dificultad de los rivales',
-      info: () => el('p', 'note', `Modo: ${chosen()}. Ahora elige cómo de fuertes serán los Entrenadores y los líderes. Al elegir, empezáis.`),
+      info: () => el('p', 'note', `Modo: ${chosen()}. Ahora elige cómo de fuertes serán los Entrenadores y los líderes. Al elegir, ${coop ? 'empezáis' : 'empieza la aventura'}.`),
       opts: () => [
         ...DIFFS.map(([id, n, d]) => ({ label: n, hint: d, go: () => { difficulty = id; void startGame(); } })),
         { label: 'Volver', go: back },

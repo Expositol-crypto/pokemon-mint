@@ -11,7 +11,7 @@ import {
   canLearnByTM, createMon, currentHp, evolve, expRatio, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
   type GrowthEvent, type Mon,
 } from './pokemon';
-import { cleanLevel, type RoomSave, type SavedPlayer } from './save';
+import type { RoomSave, SavedPlayer } from './save';
 
 export type Trainer = Extract<MapEvent, { type: 'trainer' }>;
 export type Legend = Extract<MapEvent, { type: 'legend' }>;
@@ -641,24 +641,22 @@ export const RANDOM_STARTERS = [
 ];
 
 /**
- * El primer Pokémon, de manos de la Profesora. Quien lo recibe primero decide las reglas de la partida
- * (Nuzlocke y Soul Link); en Nuzlocke el inicial es al azar. En solitario llega también el compañero.
+ * El primer Pokémon, de manos de la Profesora. Las reglas (Normal, Nuzlocke, Soul Link y su dificultad) ya se
+ * eligieron en la pantalla de inicio, así que aquí nadie las pregunta; en Nuzlocke el inicial es al azar.
+ * En solitario llega también el compañero.
  */
-export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: number, choice: string, nuzlocke: boolean, soulLink: boolean, rand = Math.random, level?: NuzlockeLevel): Result {
+export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: number, choice: string, rand = Math.random): Result {
   const map = MAPS[p.map];
   if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return no('Aquí no hay nadie.');
   const e = eventAt(map, x, y, save.flags);
   if (!e || e.type !== 'starter') return no('Aquí no hay nadie.');
   if (p.team.length || p.box.length) return no('Ya tienes tu Pokémon.');
   const lines: string[] = [];
-  if (!save.flags['story.reglas']) {
-    save.settings.nuzlocke = !!nuzlocke;
-    save.settings.soulLink = !!nuzlocke && !!soulLink && save.mode !== 'solo';
-    if (nuzlocke) save.settings.nuzlockeLevel = cleanLevel(level);
-    else delete save.settings.nuzlockeLevel;
-    save.flags['story.reglas'] = true;
+  save.flags['story.reglas'] = true;
+  if (save.settings.nuzlocke && !p.team.length && !p.box.length) {
+    lines.push(...NUZLOCKE_RULES(save.settings.soulLink, nuzlockeLevel(save.settings).id));
+    lines.push('En el Nuzlocke, tu primer Pokémon es una sorpresa: cualquier inicial de cualquier región. ¡A ver cuál te toca!');
   }
-  if (save.settings.nuzlocke && !p.team.length && !p.box.length) lines.push(...NUZLOCKE_RULES(save.settings.soulLink, nuzlockeLevel(save.settings).id));
   let mon: Mon;
   if (save.settings.nuzlocke) mon = createMon(RANDOM_STARTERS[Math.floor(rand() * RANDOM_STARTERS.length)], STARTERS.level, rand, { shiny: false });
   else {

@@ -128,7 +128,7 @@ export default {
         if (!l || l.host !== me) return json({ error: 'Solo el anfitrión elige cómo se juega.' }, 403);
         if (!l.guest || !l.room || !l.ready.host || !l.ready.guest) return json({ error: 'Los dos tenéis que estar listos.' }, 409);
         const settings = { ...cleanSettings(body.settings), randomEncounters: true };
-        if (!l.saved) await env.ROOM.get(env.ROOM.idFromName(l.room)).init(l.room, 'coop', [l.host, l.guest], settings, true);
+        if (!l.saved) await env.ROOM.get(env.ROOM.idFromName(l.room)).init(l.room, 'coop', [l.host, l.guest], settings);
         await stub.start(settings);
         return json(await stub.view(me, code));
       }
@@ -152,13 +152,15 @@ export class Room extends DurableObject<Env> {
   private live: RoomSave | null = null;
   private grassSteps = new Map<string, number>();
 
-  /** Crea la partida si no existe (la llaman la API de solitario y la de códigos). */
-  /** `rulesChosen`: el modo (Nuzlocke, Soul Link) ya se eligió en la sala, así que la Profesora no lo pregunta. */
-  async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS, rulesChosen = false): Promise<void> {
+  /**
+   * Crea la partida si no existe (la llaman la API de solitario y la sala). Las reglas (modo y dificultades) se
+   * eligen siempre en la pantalla de inicio, antes de crear la partida: dentro del juego nadie las pregunta.
+   */
+  async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): Promise<void> {
     if (!(await this.ctx.storage.get('name'))) await this.ctx.storage.put('name', name);
     if (await this.ctx.storage.get('save')) return;
     const save = newSave(mode, members, settings);
-    if (rulesChosen) save.flags['story.reglas'] = true;
+    save.flags['story.reglas'] = true;
     await this.ctx.storage.put('save', save);
   }
   /** ¿Hay ya una partida guardada aquí? (para la sala: si la pareja ya jugó, se sigue con sus opciones). */
@@ -353,7 +355,7 @@ export class Room extends DurableObject<Env> {
       }
       case 'starter': {
         if (inBattle) return;
-        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice), !!msg.nuzlocke, !!msg.soulLink, Math.random, msg.nuzlockeLevel);
+        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice));
         if (r.ok) { await this.persistLive(); this.sendAllState(); await this.checkpoint('battle'); }
         return this.dialog(ws, r.lines);
       }
