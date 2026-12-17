@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
+import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, stranded, tileAt, warpAt } from '../shared/content';
 import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
@@ -12,7 +12,7 @@ import {
 } from './game';
 import { createMon, isAble } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
-import { AUTOSAVE_MS, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
+import { AUTOSAVE_MS, adoptRedesignedRoutes, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -197,7 +197,7 @@ export class Room extends DurableObject<Env> {
   private async load(): Promise<RoomSave | null> {
     if (this.live) return this.live;
     const raw = (await this.ctx.storage.get<RoomSave>('live')) ?? (await this.ctx.storage.get<RoomSave>('save'));
-    if (raw) this.live = migrate(raw);
+    if (raw) this.live = adoptRedesignedRoutes(migrate(raw));
     return this.live;
   }
   private async persistLive() {
@@ -447,11 +447,11 @@ export class Room extends DurableObject<Env> {
       save.players.sort((a, b) => save.members.indexOf(a.id) - save.members.indexOf(b.id));
     } else {
       me.name = name;
-      // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...),
-      // el jugador vuelve a su punto de inicio para no quedarse atrapado.
+      // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...) o aislada
+      // (una ruta rediseñada), el jugador vuelve a su punto de inicio para no quedarse atrapado.
       if (!MAPS[me.map]) me.map = GAME.startMap;
       const map = MAPS[me.map];
-      if (isBlocked(map, me.x, me.y, save.flags)) {
+      if (isBlocked(map, me.x, me.y, save.flags) || stranded(map, me.x, me.y, save.flags)) {
         const spawn = map.spawn[save.members.indexOf(playerId)] ?? map.spawn[0];
         me.x = spawn.x; me.y = spawn.y;
       }

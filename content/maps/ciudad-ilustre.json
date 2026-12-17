@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -103,28 +104,28 @@
    "y": 12,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 16
+   "ty": 15
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 17
+   "ty": 16
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.calle-victoria",
-   "tx": 11,
-   "ty": 80
+   "tx": 10,
+   "ty": 78
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.calle-victoria",
-   "tx": 12,
-   "ty": 80
+   "tx": 11,
+   "ty": 78
   }
  ],
  "events": [

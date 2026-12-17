@@ -54,6 +54,45 @@ function drawAutotile(g: CanvasRenderingContext2D, src: CanvasImageSource, fx: n
   }
 }
 
+/**
+ * Una casilla de puente: tablones cruzados respecto a la marcha, con brillo y sombra, y barandilla con postes en
+ * los lados que dan al agua. La dirección del puente sale de hacia dónde sigue más largo.
+ */
+function drawBridge(g: CanvasRenderingContext2D, x: number, y: number, same: (dx: number, dy: number) => boolean) {
+  const X = x * T, Y = y * T;
+  const run = (dx: number, dy: number) => { let n = 0; while (n < 16 && same(dx * (n + 1), dy * (n + 1))) n++; return n; };
+  const alongY = run(0, -1) + run(0, 1) >= run(-1, 0) + run(1, 0);
+  g.fillStyle = '#b07a46'; g.fillRect(X, Y, T, T);
+  for (let k = 0; k < 4; k++) {
+    g.fillStyle = '#d9a466';
+    if (alongY) g.fillRect(X, Y + k * 4, T, 1); else g.fillRect(X + k * 4, Y, 1, T);
+    g.fillStyle = '#7c4e2a';
+    if (alongY) g.fillRect(X, Y + k * 4 + 3, T, 1); else g.fillRect(X + k * 4 + 3, Y, 1, T);
+  }
+  // Clavos en los extremos de cada tablón.
+  g.fillStyle = '#5a3418';
+  for (let k = 0; k < 4; k++) {
+    if (alongY) { g.fillRect(X + 4, Y + k * 4 + 1, 1, 1); g.fillRect(X + 11, Y + k * 4 + 1, 1, 1); }
+    else { g.fillRect(X + k * 4 + 1, Y + 4, 1, 1); g.fillRect(X + k * 4 + 1, Y + 11, 1, 1); }
+  }
+  const rail = (rx: number, ry: number, rw: number, rh: number, posts: [number, number, number, number][]) => {
+    g.fillStyle = 'rgba(20,40,60,0.35)';
+    if (rw < rh) g.fillRect(rx + (rx === X ? rw : -1), ry, 1, rh); else g.fillRect(rx, ry + (ry === Y ? rh : -1), rw, 1);
+    g.fillStyle = '#4a2c14'; g.fillRect(rx, ry, rw, rh);
+    g.fillStyle = '#8c5c32';
+    if (rw < rh) g.fillRect(rx + 1, ry, 1, rh); else g.fillRect(rx, ry + 1, rw, 1);
+    g.fillStyle = '#2e1a0a';
+    for (const [px, py, pw, ph] of posts) g.fillRect(px, py, pw, ph);
+  };
+  if (alongY) {
+    if (!same(-1, 0)) rail(X, Y, 3, T, [[X, Y + 3, 3, 3], [X, Y + 11, 3, 3]]);
+    if (!same(1, 0)) rail(X + T - 3, Y, 3, T, [[X + T - 3, Y + 3, 3, 3], [X + T - 3, Y + 11, 3, 3]]);
+  } else {
+    if (!same(0, -1)) rail(X, Y, T, 3, [[X + 3, Y, 3, 3], [X + 11, Y, 3, 3]]);
+    if (!same(0, 1)) rail(X, Y + T - 3, T, 3, [[X + 3, Y + T - 3, 3, 3], [X + 11, Y + T - 3, 3, 3]]);
+  }
+}
+
 function layer(scene: Phaser.Scene, key: string, map: MapData, draw: (g: CanvasRenderingContext2D) => void) {
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const tex = scene.textures.createCanvas(key, map.rows[0].length * T, map.rows.length * T)!;
@@ -131,11 +170,15 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   // Agua (8 fotogramas) y flores (4 fotogramas): una capa por fotograma.
   const water = img(scene, 'bw.water');
   const waterFrames = Math.floor(water.width / 48);
+  // Bajo los puentes también hay agua (el río sigue por debajo).
+  const wet = ['water', 'bridge'];
   const waterLayers = Array.from({ length: waterFrames }, (_, f) => layer(scene, `map.water.${f}`, map, (g) =>
-    cells(['water'], (x, y) => drawAutotile(g, water, f * 48, x * T, y * T, (dx, dy) => isAt(['water'], x + dx, y + dy, true)))).setVisible(f === 0));
+    cells(wet, (x, y) => drawAutotile(g, water, f * 48, x * T, y * T, (dx, dy) => isAt(wet, x + dx, y + dy, true)))).setVisible(f === 0));
   const flowers = img(scene, 'bw.flowers');
   const flowerLayers = [0, 1, 2, 3].map((f) => layer(scene, `map.flowers.${f}`, map, (g) =>
     cells(['flowers'], (x, y) => g.drawImage(flowers, f * T, 0, T, T, x * T, y * T, T, T))).setVisible(f === 0));
+  // Puentes: tablones de madera sobre el agua, con barandilla donde el puente da al agua.
+  if (map.rows.some((row) => [...row].some((ch) => map.legend[ch] === 'bridge'))) layer(scene, 'map.bridge', map, (g) => cells(['bridge'], (x, y) => drawBridge(g, x, y, (dx, dy) => isAt(['bridge'], x + dx, y + dy, false))));
   let tick = 0;
   scene.time.addEvent({
     delay: 180, loop: true, callback: () => {

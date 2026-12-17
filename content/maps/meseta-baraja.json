@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -107,14 +108,14 @@
    "x": 15,
    "y": 25,
    "to": "map.calle-victoria",
-   "tx": 14,
+   "tx": 20,
    "ty": 1
   },
   {
    "x": 16,
    "y": 25,
    "to": "map.calle-victoria",
-   "tx": 15,
+   "tx": 21,
    "ty": 1
   },
   {

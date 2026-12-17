@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -28,104 +29,94 @@
  "spawn": [
   {
    "x": 27,
-   "y": 11
+   "y": 14
   },
   {
    "x": 27,
-   "y": 12
+   "y": 15
   }
  ],
  "warps": [
   {
    "x": 28,
-   "y": 11,
+   "y": 14,
    "to": "map.ciudad-torneo",
    "tx": 1,
    "ty": 12
   },
   {
    "x": 28,
-   "y": 12,
+   "y": 15,
    "to": "map.ciudad-torneo",
    "tx": 1,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 5,
+   "y": 15,
    "to": "map.ruta-17",
-   "tx": 69,
-   "ty": 11
+   "tx": 66,
+   "ty": 15
   },
   {
    "x": 0,
-   "y": 6,
+   "y": 16,
    "to": "map.ruta-17",
-   "tx": 69,
-   "ty": 12
+   "tx": 66,
+   "ty": 16
   }
  ],
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-10.o1",
-   "x": 14,
-   "y": 19,
+   "id": "trainer.ruta-10.sendero1",
+   "x": 10,
+   "y": 10,
    "dir": "up",
-   "sight": 2,
+   "sight": 4,
    "sprite": "npc-montanero",
-   "name": "Montañero Diego",
+   "name": "Montañero Pablo",
    "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
    "defeat": "¡Me has dejado más plano que un valle!",
-   "reward": 3316,
+   "reward": 3048,
    "team": [
     {
-     "species": "sirfetchd",
-     "level": 62,
-     "moves": [
-      "closecombat",
-      "bravebird",
-      "firstimpression",
-      "protect"
-     ]
-    },
-    {
-     "species": "pawmot",
+     "species": "flygon",
      "level": 63,
      "moves": [
-      "closecombat",
-      "doubleshock",
+      "outrage",
+      "earthquake",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "blaziken",
-     "level": 63,
-     "moves": [
-      "closecombat",
-      "flareblitz",
-      "bravebird",
-      "protect"
-     ]
-    },
-    {
-     "species": "lucario",
+     "species": "nidoqueen",
      "level": 64,
      "moves": [
-      "closecombat",
-      "meteormash",
       "earthquake",
+      "sludgewave",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "hitmontop",
+     "species": "hippowdon",
+     "level": 64,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "grapploct",
      "level": 66,
      "moves": [
       "closecombat",
-      "doubleedge",
-      "earthquake",
+      "surf",
+      "bodyslam",
       "protect"
      ]
     }
@@ -133,163 +124,53 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-10.1",
-   "x": 23,
-   "y": 18,
+   "id": "trainer.ruta-10.paso1",
+   "x": 15,
+   "y": 9,
    "dir": "up",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Lucía",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 2780,
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 3068,
    "team": [
     {
-     "species": "quagsire",
-     "level": 63,
+     "species": "flygon",
+     "level": 62,
      "moves": [
+      "outrage",
       "earthquake",
-      "surf",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "whiscash",
+     "species": "excadrill",
      "level": 63,
      "moves": [
       "earthquake",
-      "surf",
+      "ironhead",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "gliscor",
+     "species": "torterra",
      "level": 65,
      "moves": [
-      "earthquake",
-      "dualwingbeat",
+      "headlongrush",
+      "woodhammer",
       "doubleedge",
       "protect"
      ]
     }
    ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-10.2",
-   "x": 22,
-   "y": 13,
-   "dir": "up",
-   "sight": 1,
-   "sprite": "npc-t7",
-   "name": "Karateka Óscar",
-   "intro": "¡Cien flexiones al día! ¡Y ahora, un combate!",
-   "defeat": "Mañana haré doscientas.",
-   "reward": 2780,
-   "team": [
-    {
-     "species": "throh",
-     "level": 62,
-     "moves": [
-      "superpower",
-      "earthquake",
-      "megakick",
-      "protect"
-     ]
-    },
-    {
-     "species": "breloom",
-     "level": 62,
-     "moves": [
-      "closecombat",
-      "leafstorm",
-      "gunkshot",
-      "protect"
-     ]
-    },
-    {
-     "species": "poliwrath",
-     "level": 63,
-     "moves": [
-      "closecombat",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "heracross",
-     "level": 65,
-     "moves": [
-      "closecombat",
-      "megahorn",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-10.oculto1",
-   "x": 12,
-   "y": 16,
-   "item": "pearlstring",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-10.1",
-   "x": 24,
-   "y": 18,
-   "item": "ultraball",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-10.2",
-   "x": 24,
-   "y": 10,
-   "item": "fullrestore",
-   "qty": 1
-  },
-  {
-   "type": "sign",
-   "x": 25,
-   "y": 10,
-   "text": "RUTA 10\nCiudad Torneo · Ruta 17"
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.9"
-   },
-   "x": 26,
-   "y": 11
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo2",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.9"
-   },
-   "x": 26,
-   "y": 12
   },
   {
    "type": "trainer",
    "id": "trainer.historia.ejecutivo",
-   "dir": "right",
+   "dir": "down",
    "sight": 2,
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo Holo",
@@ -316,30 +197,85 @@
     }
    ],
    "x": 27,
-   "y": 10
+   "y": 13
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.9"
+   },
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.9"
+   },
+   "x": 26,
+   "y": 15
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 10\nCiudad Torneo · Ruta 17\nDificultad: ★★☆",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.1",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.2",
+   "item": "ultraball",
+   "qty": 1,
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.oculto1",
+   "item": "cometshard",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 9
   }
  ],
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT....TTTTTTTTTTTTTTTTTTTTTT",
-  ",,,,,,.TTTTTTTTTTTTTTTTTTTTTT",
-  ",,,,,,.TTTTTTTTTTTTT...\"\"TTTT",
-  "TTT.,,.TTTTTTTTTTTTT...\"\"TTTT",
-  "TTT.,,.TTTTTTTTTTTTT....FTTTT",
-  "TTT.,,.TTTTTTTTTTTTT.___TTTTT",
-  "TTT.,,.TTTTTTTTT.....\"\"\"..T.T",
-  "TTT.,,.TTTTTTTTT.,,,,\"\"\",,,,,",
-  "TTT.,,....\".TTTT.,,,,\"\"\",,,,,",
-  "TTT.,,....\".TTTT.,,..\".\"..TTT",
-  "TTT.,,..F...TTTT.,,.TTT..TTTT",
-  "TTT.,,..____TTTT.,,.TTT..TTTT",
-  "TTT.,,..\"\"\"\".TTT.,,.TTT..TTTT",
-  "TTT.,,,,\"\"\"\",,,,,,,.TT....TTT",
-  "TTT.,,,,\"\"\"\",,,,,,,.TT....TTT",
-  "TTT.....\"\"\"\".T.T....TTTTTTTTT",
+  "TTTTTTT...F..TTTTTTTTTTTTTTTT",
+  "TTTTTTT......TTTTTTTTTTTTTTTT",
+  "TTTTTTT......TTTTTTTTTTTTTTTT",
+  "TTTTTTT._____TTTT..\"......TTT",
+  "TTT.....\"\"....TTT..\"......TTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,...TTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,...TTT",
+  "TTT.,,..\"\"....T.T.\".\",,...TTT",
+  "TTT.,,.TTT.TTTT.T...\",,...TTT",
+  "TTT.,,.TTT.TTTTTT...\",,...TTT",
+  "TTT.,,.TTTTTTTTTT...\",,...TTT",
+  "TTT.,,.TTTTTTTTTT....,,...T.T",
+  "TTT.,,.TTTTTTTTTT....,,,,,,,,",
+  ",,,,,,.TTTTTTTTTT....,,,,,,,,",
+  ",,,,,,.TTTTTTTTTT.........T.T",
+  "TTT....TTTTTTTTTT...F.....TTT",
+  "TTTTTTTTTTTTTTTTT.........TTT",
+  "TTTTTTTTTTTTTTTTT.........TTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

@@ -2,6 +2,7 @@
 // Lo usa scripts/world/build.ts. Los ids (mapas, entrenadores, marcas) no deben cambiar nunca:
 // las partidas guardadas los recuerdan. Los textos y nombres visibles sí se pueden cambiar.
 type Side = 'N' | 'S' | 'E' | 'W';
+export type RouteKind = 'sendero' | 'claro' | 'puente' | 'pradera' | 'canal';
 interface Ev { [k: string]: unknown; type: string; x: number; y: number }
 type Cond = { flag?: string | string[]; not?: string | string[] };
 
@@ -16,8 +17,17 @@ export interface CityStory {
   centerNpcs: { sprite: string; name: string; text: string }[];
 }
 export interface RouteStory {
-  slug: string; name: string; from: string; to: string; side: Side; rooms: number; level: number;
-  gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[]; mandatory: number; optional: number;
+  slug: string; name: string; from: string; to: string; side: Side; level: number;
+  /**
+   * Tramos de la ruta, de la entrada a la salida (ver docs/rutas.md): 'sendero' (camino con hierba alta y un
+   * entrenador que lo vigila), 'claro' (zona abierta con objetos), 'puente' (sobre un río, con entrenadores en
+   * fila), 'pradera' (hierba alta partida por setos con un hueco vigilado) y 'canal' (agua que se cruza nadando,
+   * con pescadores en la orilla). Entre tramo y tramo, un paso estrecho con su entrenador.
+   */
+  plan: RouteKind[];
+  /** Dificultad: 1 (equipos cortos), 2 (normal) o 3 (más Pokémon). `boss`: un Entrenador Guay espera al final. */
+  tier: 1 | 2 | 3; boss?: boolean;
+  gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[];
   theme?: 'cave'; trainerTypes?: string[]; flavor?: string;
   /** at: 'block0' | 'block1' (en el camino de entrada) | 'side' (al lado de la entrada, para combates de historia). */
   story?: (Omit<Ev, 'x' | 'y'> & { at: 'block0' | 'block1' | 'side' })[];
@@ -407,70 +417,68 @@ const cities: CityStory[] = [
 ];
 
 const routes: RouteStory[] = [
-  { slug: 'ruta-2', name: 'Ruta 2', from: 'ciudad-sobre', to: 'pueblo-brillo', side: 'W', rooms: 2, level: CAPS[1] - 1, mandatory: 1, optional: 1, trainerTypes: ['Normal', 'Bug', 'Flying'],
+  { slug: 'ruta-2', name: 'Ruta 2', from: 'ciudad-sobre', to: 'pueblo-brillo', side: 'W', plan: ['sendero', 'claro'], tier: 1, level: CAPS[1] - 1, trainerTypes: ['Normal', 'Bug', 'Flying'],
     story: [...blockers(1, 'holo', 'Ciudad Sobre')!, rival('trainer.historia.dani1', 17, '¡Eh! ¿Así que vas detrás del Sindicato? Pues yo trabajo para los Scalpers.\nVeamos si eres tan fuerte como dicen. ¡Combate doble!', 'Vale, vale... eres fuerte. Pero esto es un negocio, no es personal.', ['pidove', 'patrat', 'lillipup'])] },
-  { slug: 'ruta-3', name: 'Ruta 3', from: 'pueblo-brillo', to: 'ciudad-folio', side: 'N', rooms: 3, level: CAPS[2] - 1, mandatory: 2, optional: 2, trainerTypes: ['Bug', 'Grass', 'Normal'],
+  { slug: 'ruta-3', name: 'Ruta 3', from: 'pueblo-brillo', to: 'ciudad-folio', side: 'N', plan: ['sendero', 'pradera', 'sendero'], tier: 1, level: CAPS[2] - 1, trainerTypes: ['Bug', 'Grass', 'Normal'],
     story: blockers(2, 'guardia', 'Pueblo Brillo') },
-  { slug: 'ruta-4', name: 'Ruta 4', from: 'ciudad-folio', to: 'ruta-15', side: 'E', rooms: 4, level: CAPS[3] - 1, gates: ['bush'], pockets: ['bush'], mandatory: 2, optional: 2, trainerTypes: ['Grass', 'Water', 'Flying'],
+  { slug: 'ruta-4', name: 'Ruta 4', from: 'ciudad-folio', to: 'ruta-15', side: 'E', plan: ['sendero', 'claro', 'puente', 'sendero'], tier: 2, boss: true, level: CAPS[3] - 1, gates: ['bush'], pockets: ['bush'], trainerTypes: ['Grass', 'Water', 'Flying'],
     story: [...blockers(3, 'holo', 'Ciudad Folio')!, boss('trainer.historia.esquina', 'Tasador Esquina', 'npc-tasador', 29, 'Soy Esquina, el ladrón del Sindicato Holo. Yo me llevé la carta de tu abuela.\nPero ya no la tengo: la tiene alguien mucho más importante que yo. ¿Quieres saber quién? ¡Gánate la respuesta!', 'Grr... Te lo diré: la carta está en manos de la Grading Company. Y esa gente no pierde nunca.', ['murkrow', 'sneasel', 'purrloin', 'scraggy'])] },
-  { slug: 'ruta-5', name: 'Ruta 5', from: 'puerto-mazo', to: 'ciudad-calcomania', side: 'E', rooms: 3, level: CAPS[4] - 1, gates: ['water'], pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Water', 'Flying'],
+  { slug: 'ruta-5', name: 'Ruta 5', from: 'puerto-mazo', to: 'ciudad-calcomania', side: 'E', plan: ['canal', 'claro', 'canal'], tier: 2, level: CAPS[4] - 1, gates: ['water'], pockets: ['water'], trainerTypes: ['Water', 'Flying'],
     flavor: 'Puerto Mazo · Ciudad Calcomanía (por mar)',
     story: [...blockers(4, 'guardia', 'Puerto Mazo')!, boss('trainer.historia.brillo', 'Tasador Brillo', 'npc-tasador', 36, 'Soy Brillo, el contrabandista. Por este mar pasan todas las cartas robadas de Naipa.\nY tú no vas a cruzarlo.', 'El mar es tuyo... por ahora. El Sindicato tiene amigos muy arriba.', ['pelipper', 'sharpedo', 'golbat', 'crawdaunt'])] },
-  { slug: 'ruta-6', name: 'Ruta 6', from: 'ciudad-calcomania', to: 'altos-de-sello', side: 'N', rooms: 2, level: CAPS[5] - 1, mandatory: 1, optional: 1, trainerTypes: ['Flying', 'Fire', 'Rock'],
+  { slug: 'ruta-6', name: 'Ruta 6', from: 'ciudad-calcomania', to: 'altos-de-sello', side: 'N', plan: ['sendero', 'pradera'], tier: 2, level: CAPS[5] - 1, trainerTypes: ['Flying', 'Fire', 'Rock'],
     story: [...blockers(5, 'holo', 'Ciudad Calcomanía')!, rival('trainer.historia.dani2', 43, 'Has cerrado la imprenta... El Sindicato me ha mandado detenerte.\nNo quiero hacerlo, pero... ¡no tengo elección!', 'Has ganado otra vez. ¿Por qué no paras nunca? ...Quizá tengas razón.', ['unfezant', 'watchog', 'herdier', 'liepard'])] },
-  { slug: 'ruta-7', name: 'Ruta 7', from: 'altos-de-sello', to: 'ruta-16', side: 'E', rooms: 4, level: CAPS[6] - 1, pockets: ['bush', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Electric', 'Flying', 'Steel'],
+  { slug: 'ruta-7', name: 'Ruta 7', from: 'altos-de-sello', to: 'ruta-16', side: 'E', plan: ['sendero', 'puente', 'claro', 'pradera'], tier: 2, boss: true, level: CAPS[6] - 1, pockets: ['bush', 'water'], trainerTypes: ['Electric', 'Flying', 'Steel'],
     story: blockers(6, 'guardia', 'Altos de Sello') },
-  { slug: 'cueva-relieve', name: 'Cueva Relieve', from: 'ruta-8', to: 'cantera-relieve', side: 'S', rooms: 3, level: CAPS[7] - 1, mandatory: 2, optional: 1, theme: 'cave', trainerTypes: ['Rock', 'Ground', 'Steel'],
+  { slug: 'cueva-relieve', name: 'Cueva Relieve', from: 'ruta-8', to: 'cantera-relieve', side: 'S', plan: ['sendero', 'puente', 'claro'], tier: 2, level: CAPS[7] - 1, theme: 'cave', trainerTypes: ['Rock', 'Ground', 'Steel'],
     flavor: 'Ciudad Voltio · Cantera Relieve',
     story: [rival('trainer.historia.dani3', 54, 'Una última vez. Si me ganas... lo dejo. Dejo el Sindicato.\n¡Dame todo lo que tengas!', 'Se acabó. Ya no trabajo para ellos.\nTe espero en Cantera Relieve. Tengo algo para ti.', ['unfezant', 'stoutland', 'liepard', 'watchog', 'braviary'])] },
-  { slug: 'ruta-9', name: 'Ruta 9', from: 'cantera-relieve', to: 'ciudad-torneo', side: 'S', rooms: 3, level: CAPS[8] - 1, gates: ['rock'], pockets: ['rock'], mandatory: 2, optional: 2, trainerTypes: ['Fighting', 'Rock', 'Normal'],
+  { slug: 'ruta-9', name: 'Ruta 9', from: 'cantera-relieve', to: 'ciudad-torneo', side: 'S', plan: ['sendero', 'pradera', 'sendero'], tier: 3, level: CAPS[8] - 1, gates: ['rock'], pockets: ['rock'], trainerTypes: ['Fighting', 'Rock', 'Normal'],
     story: blockers(8, 'guardia', 'Cantera Relieve') },
-  { slug: 'ruta-10', name: 'Ruta 10', from: 'ciudad-torneo', to: 'ruta-17', side: 'W', rooms: 2, level: CAPS[9] - 1, mandatory: 1, optional: 2, trainerTypes: ['Ground', 'Fighting'],
+  { slug: 'ruta-10', name: 'Ruta 10', from: 'ciudad-torneo', to: 'ruta-17', side: 'W', plan: ['claro', 'sendero'], tier: 2, level: CAPS[9] - 1, trainerTypes: ['Ground', 'Fighting'],
     story: [...blockers(9, 'holo', 'Ciudad Torneo')!, boss('trainer.historia.ejecutivo', 'Ejecutivo Holo', 'npc-ejecutivo', 65, 'La Grading Company no tolera a los entrometidos. Soy ejecutivo del Sindicato Holo y tengo órdenes de pararte aquí.', 'Informaré al presidente... Esto no le va a gustar.', ['houndoom', 'tyranitar', 'crobat', 'bisharp'])] },
-  { slug: 'ruta-11', name: 'Ruta 11', from: 'villa-arcilla', to: 'ruta-21', side: 'N', rooms: 3, level: CAPS[10] - 1, gates: ['climb'], pockets: ['rock'], mandatory: 2, optional: 1, trainerTypes: ['Poison', 'Ground', 'Rock'],
+  { slug: 'ruta-11', name: 'Ruta 11', from: 'villa-arcilla', to: 'ruta-21', side: 'N', plan: ['sendero', 'claro', 'sendero'], tier: 2, level: CAPS[10] - 1, gates: ['climb'], pockets: ['rock'], trainerTypes: ['Poison', 'Ground', 'Rock'],
     story: [...blockers(10, 'guardia', 'Villa Arcilla')!,
       { at: 'block0', type: 'npc', dir: 'down', sprite: 'npc-abuelo', name: 'Arqueólogo', if: { flag: m(10), not: 'story.calco' },
         text: 'Al otro lado de esta pared están las ruinas de las Cartas Origen. Y nadie entra sin saber qué busca.\nTengo un grabado que nadie sabe leer... pero dicen que tu abuela Remedios entiende la escritura antigua.\nEl Paso Arcilla, al oeste del pueblo, ya está abierto: lleva directo a Pueblo Barajas. Vuelve cuando ella lo haya leído.' },
       { at: 'block1', type: 'npc', dir: 'down', sprite: 'npc-montanero', name: 'Ayudante', if: { flag: m(10), not: 'story.calco' },
         text: 'El profesor no deja pasar a nadie hasta que alguien traduzca el grabado. ¡Ve a ver a tu abuela!' }] },
-  { slug: 'ruta-12', name: 'Ruta 12', from: 'cienaga-toner', to: 'ruta-18', side: 'W', rooms: 4, level: CAPS[11] - 1, pockets: ['rock', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Ice', 'Water', 'Poison'],
+  { slug: 'ruta-12', name: 'Ruta 12', from: 'cienaga-toner', to: 'ruta-18', side: 'W', plan: ['sendero', 'puente', 'pradera', 'claro'], tier: 3, boss: true, level: CAPS[11] - 1, pockets: ['rock', 'water'], trainerTypes: ['Ice', 'Water', 'Poison'],
     story: [...blockers(11, 'holo', 'Ciénaga Tóner')!,
       { at: 'block0', type: 'npc', dir: 'down', sprite: 'npc-rival', name: 'Dani', if: { flag: m(11), not: 'story.tabla' },
         text: '¡Espera! Gonzalo ha llamado desde Cantera Relieve: ha encontrado algo enterrado en la cantera.\nDice que es importante para parar a Lacre. Ve por la Ruta 23, al este de la ciénaga: ¡ahora que Olga ha cerrado el grifo de tinta, ya se puede pasar!' },
       { at: 'block1', type: 'npc', dir: 'down', sprite: 'npc-joven', name: 'Chica', if: { flag: m(11), not: 'story.tabla' },
         text: 'Dani dice que primero vayas a ver a Gonzalo a Cantera Relieve. ¡Por la Ruta 23, al este!' }] },
-  { slug: 'ruta-13', name: 'Ruta 13', from: 'ciudad-escarcha', to: 'ruta-19', side: 'N', rooms: 3, level: CAPS[12] - 1, pockets: ['bush', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Psychic', 'Ice', 'Steel'],
+  { slug: 'ruta-13', name: 'Ruta 13', from: 'ciudad-escarcha', to: 'ruta-19', side: 'N', plan: ['pradera', 'sendero', 'claro'], tier: 3, level: CAPS[12] - 1, pockets: ['bush', 'rock'], trainerTypes: ['Psychic', 'Ice', 'Steel'],
     story: blockers(12, 'guardia', 'Ciudad Escarcha') },
-  { slug: 'ruta-14', name: 'Ruta 14', from: 'ciudad-gradua', to: 'ruta-20', side: 'W', rooms: 2, level: CAPS[13] - 1, mandatory: 2, optional: 1, trainerTypes: ['Fairy', 'Psychic', 'Dragon'],
+  { slug: 'ruta-14', name: 'Ruta 14', from: 'ciudad-gradua', to: 'ruta-20', side: 'W', plan: ['sendero', 'puente'], tier: 3, level: CAPS[13] - 1, trainerTypes: ['Fairy', 'Psychic', 'Dragon'],
     story: blockers(13, 'holo', 'Ciudad Gradua') },
   // Rutas que siguen a otra ruta (sin ciudad en medio): alargan los viajes de la segunda mitad.
-  { slug: 'ruta-15', name: 'Ruta 15', from: 'ruta-4', to: 'puerto-mazo', side: 'E', rooms: 2, level: CAPS[3], pockets: ['bush'], mandatory: 1, optional: 2, trainerTypes: ['Water', 'Normal', 'Bug'],
+  { slug: 'ruta-15', name: 'Ruta 15', from: 'ruta-4', to: 'puerto-mazo', side: 'E', plan: ['claro', 'puente'], tier: 2, level: CAPS[3], pockets: ['bush'], trainerTypes: ['Water', 'Normal', 'Bug'],
     flavor: 'Ruta 4 · Puerto Mazo (camino de la costa)' },
-  { slug: 'ruta-16', name: 'Ruta 16', from: 'ruta-7', to: 'ciudad-voltio', side: 'E', rooms: 3, level: CAPS[6], pockets: ['bush'], mandatory: 2, optional: 2, trainerTypes: ['Electric', 'Steel', 'Normal'],
+  { slug: 'ruta-16', name: 'Ruta 16', from: 'ruta-7', to: 'ciudad-voltio', side: 'E', plan: ['sendero', 'claro', 'sendero'], tier: 2, level: CAPS[6], pockets: ['bush'], trainerTypes: ['Electric', 'Steel', 'Normal'],
     flavor: 'Ruta 7 · Ciudad Voltio (la línea de alta tensión)' },
-  { slug: 'ruta-8', name: 'Ruta 8', from: 'ciudad-voltio', to: 'cueva-relieve', side: 'S', rooms: 2, level: CAPS[7] - 2, pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Rock', 'Electric', 'Ground'],
+  { slug: 'ruta-8', name: 'Ruta 8', from: 'ciudad-voltio', to: 'cueva-relieve', side: 'S', plan: ['sendero', 'puente'], tier: 2, level: CAPS[7] - 2, pockets: ['water'], trainerTypes: ['Rock', 'Electric', 'Ground'],
     flavor: 'Ciudad Voltio · Cueva Relieve',
     story: blockers(7, 'holo', 'Ciudad Voltio') },
-  { slug: 'ruta-17', name: 'Ruta 17', from: 'ruta-10', to: 'villa-arcilla', side: 'W', rooms: 4, level: CAPS[9], pockets: ['rock', 'bush'], mandatory: 2, optional: 3, trainerTypes: ['Ground', 'Rock', 'Fire'],
+  { slug: 'ruta-17', name: 'Ruta 17', from: 'ruta-10', to: 'villa-arcilla', side: 'W', plan: ['sendero', 'pradera', 'claro', 'sendero'], tier: 3, boss: true, level: CAPS[9], pockets: ['rock', 'bush'], trainerTypes: ['Ground', 'Rock', 'Fire'],
     flavor: 'Ruta 10 · Villa Arcilla (el desierto de barro)' },
-  { slug: 'ruta-21', name: 'Ruta 21', from: 'ruta-11', to: 'cienaga-toner', side: 'N', rooms: 2, level: CAPS[10], pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Poison', 'Bug', 'Grass'],
+  { slug: 'ruta-21', name: 'Ruta 21', from: 'ruta-11', to: 'cienaga-toner', side: 'N', plan: ['pradera', 'puente'], tier: 2, level: CAPS[10], pockets: ['water'], trainerTypes: ['Poison', 'Bug', 'Grass'],
     flavor: 'Ruta 11 · Ciénaga Tóner (el pantano)' },
-  { slug: 'ruta-18', name: 'Ruta 18', from: 'ruta-12', to: 'ciudad-escarcha', side: 'W', rooms: 3, level: CAPS[11], pockets: ['water', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Ice', 'Water', 'Dark'],
+  { slug: 'ruta-18', name: 'Ruta 18', from: 'ruta-12', to: 'ciudad-escarcha', side: 'W', plan: ['sendero', 'canal', 'puente'], tier: 2, level: CAPS[11], gates: ['water'], pockets: ['water', 'rock'], trainerTypes: ['Ice', 'Water', 'Dark'],
     flavor: 'Ruta 12 · Ciudad Escarcha (el puerto helado)' },
-  { slug: 'ruta-19', name: 'Ruta 19', from: 'ruta-13', to: 'ciudad-gradua', side: 'N', rooms: 4, level: CAPS[12], pockets: ['rock', 'bush'], mandatory: 3, optional: 2, trainerTypes: ['Psychic', 'Steel', 'Ghost'],
+  { slug: 'ruta-19', name: 'Ruta 19', from: 'ruta-13', to: 'ciudad-gradua', side: 'N', plan: ['sendero', 'pradera', 'puente', 'sendero'], tier: 3, boss: true, level: CAPS[12], pockets: ['rock', 'bush'], trainerTypes: ['Psychic', 'Steel', 'Ghost'],
     flavor: 'Ruta 13 · Ciudad Gradua (el camino de los examinadores)' },
-  { slug: 'ruta-20', name: 'Ruta 20', from: 'ruta-14', to: 'ciudad-ilustre', side: 'W', rooms: 3, level: CAPS[13], pockets: ['water', 'rock'], mandatory: 2, optional: 3, trainerTypes: ['Dragon', 'Fairy', 'Flying'],
+  { slug: 'ruta-20', name: 'Ruta 20', from: 'ruta-14', to: 'ciudad-ilustre', side: 'W', plan: ['claro', 'pradera', 'sendero'], tier: 3, level: CAPS[13], pockets: ['water', 'rock'], trainerTypes: ['Dragon', 'Fairy', 'Flying'],
     flavor: 'Ruta 14 · Ciudad Ilustre (el paseo de los artistas)' },
-  { slug: 'calle-victoria', name: 'Calle Victoria', from: 'ciudad-ilustre', to: 'meseta-baraja', side: 'N', rooms: 5, level: 98, gates: ['rock', 'water', 'climb'], mandatory: 3, optional: 2, theme: 'cave', trainerTypes: ['Dragon', 'Steel', 'Dark', 'Ghost'],
+  { slug: 'calle-victoria', name: 'Calle Victoria', from: 'ciudad-ilustre', to: 'meseta-baraja', side: 'N', plan: ['sendero', 'puente', 'canal', 'claro', 'sendero'], tier: 3, boss: true, level: 98, gates: ['rock', 'water', 'climb'], theme: 'cave', trainerTypes: ['Dragon', 'Steel', 'Dark', 'Ghost'],
     flavor: 'Solo para quien tenga las 14 medallas.',
     story: blockers(14, 'guardia', 'Ciudad Ilustre') },
   // Atajos: unen sitios lejanos en la historia y se abren justo cuando la historia te manda volver atrás.
-  { slug: 'ruta-22', name: 'Ruta 22', from: 'villa-arcilla', to: 'pueblo-barajas', side: 'W', rooms: 3, level: CAPS[10] - 1, pockets: ['rock'], mandatory: 1, optional: 2,
-    trainerTypes: ['Ground', 'Normal', 'Grass'], flavor: 'Paso Arcilla · Villa Arcilla y Pueblo Barajas',
+  { slug: 'ruta-22', name: 'Ruta 22', from: 'villa-arcilla', to: 'pueblo-barajas', side: 'W', plan: ['sendero', 'claro', 'sendero'], tier: 2, level: CAPS[10] - 1, pockets: ['rock'], trainerTypes: ['Ground', 'Normal', 'Grass'], flavor: 'Paso Arcilla · Villa Arcilla y Pueblo Barajas',
     story: shortcut(m(10), ['npc-montanero', 'Obrero'], 'Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.'),
     storyEnd: shortcut(m(10), ['npc-montanero', 'Obrero'], 'Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.') },
-  { slug: 'ruta-23', name: 'Ruta 23', from: 'cienaga-toner', to: 'cantera-relieve', side: 'E', rooms: 3, level: CAPS[11] - 1, pockets: ['water'], mandatory: 1, optional: 2,
-    trainerTypes: ['Poison', 'Rock', 'Ground'], flavor: 'Senda de la Tinta · Ciénaga Tóner y Cantera Relieve',
+  { slug: 'ruta-23', name: 'Ruta 23', from: 'cienaga-toner', to: 'cantera-relieve', side: 'E', plan: ['puente', 'sendero', 'pradera'], tier: 3, level: CAPS[11] - 1, pockets: ['water'], trainerTypes: ['Poison', 'Rock', 'Ground'], flavor: 'Senda de la Tinta · Ciénaga Tóner y Cantera Relieve',
     story: shortcut(m(11), ['npc-holo', 'Recluta Holo'], 'Esta senda está inundada de tinta: la usamos para las falsificaciones.\nY Olga, la líder de la ciénaga, nunca cerrará el grifo. ¡Ja!'),
     storyEnd: shortcut(m(11), ['npc-guardia', 'Guardia'], 'La senda está inundada de tinta de Ciénaga Tóner. No se puede pasar.\nHasta que Olga, la líder de la ciénaga, no cierre el grifo, nada.') },
 ];

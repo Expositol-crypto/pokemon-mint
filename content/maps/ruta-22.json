@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -27,39 +28,39 @@
  "area": "map.ruta-22",
  "spawn": [
   {
-   "x": 49,
-   "y": 11
+   "x": 38,
+   "y": 9
   },
   {
-   "x": 49,
-   "y": 12
+   "x": 38,
+   "y": 10
   }
  ],
  "warps": [
   {
-   "x": 50,
-   "y": 11,
+   "x": 39,
+   "y": 9,
    "to": "map.villa-arcilla",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 50,
-   "y": 12,
+   "x": 39,
+   "y": 10,
    "to": "map.villa-arcilla",
    "tx": 1,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 19,
+   "y": 6,
    "to": "map.pueblo-barajas",
    "tx": 28,
    "ty": 9
   },
   {
    "x": 0,
-   "y": 20,
+   "y": 7,
    "to": "map.pueblo-barajas",
    "tx": 28,
    "ty": 10
@@ -68,157 +69,20 @@
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-22.o1",
-   "x": 34,
-   "y": 17,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Adrián",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
-   "reward": 3604,
-   "team": [
-    {
-     "species": "linoone",
-     "level": 68,
-     "moves": [
-      "doubleedge",
-      "gunkshot",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "oranguru",
-     "level": 68,
-     "moves": [
-      "hypervoice",
-      "psychic",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "braviary",
-     "level": 69,
-     "moves": [
-      "bravebird",
-      "doubleedge",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "staraptor",
-     "level": 71,
-     "moves": [
-      "bravebird",
-      "doubleedge",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "smeargle",
-     "level": 72,
-     "moves": [
-      "sketch"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-22.1",
-   "x": 12,
-   "y": 21,
+   "id": "trainer.ruta-22.sendero1",
+   "x": 33,
+   "y": 12,
    "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Elena",
-   "intro": "¡Te cambio una carta rara por un combate!",
-   "defeat": "Me quedo con la carta, gracias.",
-   "reward": 3020,
-   "team": [
-    {
-     "species": "farfetchd",
-     "level": 68,
-     "moves": [
-      "bravebird",
-      "uproar",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "miltank",
-     "level": 68,
-     "moves": [
-      "megakick",
-      "earthquake",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "stoutland",
-     "level": 69,
-     "moves": [
-      "hypervoice",
-      "superpower",
-      "surf",
-      "protect"
-     ]
-    },
-    {
-     "species": "gumshoos",
-     "level": 71,
-     "moves": [
-      "doubleedge",
-      "earthquake",
-      "wildcharge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-22.2",
-   "x": 14,
-   "y": 11,
-   "dir": "down",
-   "sight": 1,
-   "sprite": "npc-senora",
-   "name": "Dama Sara",
+   "sight": 4,
+   "sprite": "npc-t4",
+   "name": "Dama Clara",
    "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
    "defeat": "Oh, qué falta de elegancia por mi parte.",
    "reward": 3020,
    "team": [
     {
-     "species": "oinkologne",
+     "species": "ambipom",
      "level": 68,
-     "moves": [
-      "doubleedge",
-      "highhorsepower",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "venusaur",
-     "level": 68,
-     "moves": [
-      "petaldance",
-      "sludgebomb",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "grafaiai",
-     "level": 70,
      "moves": [
       "doubleedge",
       "gunkshot",
@@ -227,199 +91,292 @@
      ]
     },
     {
-     "species": "smeargle",
+     "species": "victreebel",
+     "level": 70,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
      "level": 71,
      "moves": [
-      "sketch"
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
      ]
     }
    ]
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-22.pareja",
-   "x": 4,
-   "y": 11,
+   "id": "trainer.ruta-22.sendero2",
+   "x": 9,
+   "y": 23,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t2",
+   "name": "Joven Lucas",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "zangoose",
+     "level": 68,
+     "moves": [
+      "doubleedge",
+      "closecombat",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "watchog",
+     "level": 69,
+     "moves": [
+      "strength",
+      "flamethrower",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "porygonz",
+     "level": 70,
+     "moves": [
+      "doubleedge",
+      "foulplay",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "slaking",
+     "level": 72,
+     "moves": [
+      "doubleedge",
+      "outrage",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso1",
+   "x": 27,
+   "y": 8,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Gemelas Paula y Sara",
-   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
-   "defeat": "¡Ni juntas hemos podido!",
+   "sprite": "npc-montanero",
+   "name": "Montañero Pablo",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 3332,
    "team": [
     {
-     "species": "ironcrown",
-     "level": 71,
+     "species": "sandslash",
+     "level": 70,
      "moves": [
-      "tachyoncutter",
-      "psychic",
+      "earthquake",
       "doubleedge",
+      "gunkshot",
       "protect"
      ]
     },
     {
-     "species": "solrock",
+     "species": "clodsire",
      "level": 71,
      "moves": [
-      "psychic",
-      "stoneedge",
-      "flareblitz",
-      "protect"
-     ]
-    },
-    {
-     "species": "delphox",
-     "level": 71,
-     "moves": [
-      "flareblitz",
-      "psychic",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "veluza",
-     "level": 71,
-     "moves": [
-      "psychic",
-      "surf",
+      "earthquake",
+      "gunkshot",
       "doubleedge",
       "protect"
      ]
     }
-   ],
-   "doubles": true,
-   "casual": true
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso2",
+   "x": 17,
+   "y": 19,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Lucía",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "simisage",
+     "level": 69,
+     "moves": [
+      "energyball",
+      "focusblast",
+      "facade",
+      "protect"
+     ]
+    },
+    {
+     "species": "parasect",
+     "level": 70,
+     "moves": [
+      "energyball",
+      "leechlife",
+      "sludgebomb",
+      "protect"
+     ]
+    },
+    {
+     "species": "seismitoad",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "surf",
+      "powerwhip",
+      "protect"
+     ]
+    },
+    {
+     "species": "cacturne",
+     "level": 72,
+     "moves": [
+      "leafstorm",
+      "foulplay",
+      "bodyslam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 37,
+   "y": 9
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 37,
+   "y": 10
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 2,
+   "y": 7
   },
   {
    "type": "sign",
-   "x": 14,
-   "y": 14,
-   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino."
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-22.oculto1",
-   "x": 15,
-   "y": 11,
-   "item": "bottlecap",
-   "qty": 1,
-   "hidden": true
+   "text": "RUTA 22\nPaso Arcilla · Villa Arcilla y Pueblo Barajas\nDificultad: ★★☆",
+   "x": 38,
+   "y": 11
   },
   {
    "type": "item",
    "id": "item.ruta-22.1",
-   "x": 13,
-   "y": 21,
-   "item": "ultraball",
-   "qty": 1
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 25,
+   "y": 18
   },
   {
    "type": "item",
    "id": "item.ruta-22.2",
-   "x": 40,
-   "y": 10,
-   "item": "ultraball",
-   "qty": 1
+   "item": "elixir",
+   "qty": 1,
+   "x": 24,
+   "y": 23
   },
   {
    "type": "item",
    "id": "item.ruta-22.3",
-   "x": 29,
-   "y": 17,
-   "item": "fullrestore",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-22.escondido1",
-   "x": 46,
-   "y": 20,
-   "item": "firestone",
-   "qty": 1
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 22,
+   "y": 23
   },
   {
    "type": "sign",
-   "x": 47,
-   "y": 10,
-   "text": "RUTA 22\nPaso Arcilla · Villa Arcilla y Pueblo Barajas"
+   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
+   "x": 25,
+   "y": 8
   },
   {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Obrero",
-   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
-   "if": {
-    "not": "medal.10"
-   },
-   "x": 48,
-   "y": 11
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Obrero",
-   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
-   "if": {
-    "not": "medal.10"
-   },
-   "x": 48,
-   "y": 12
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Obrero",
-   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
-   "if": {
-    "not": "medal.10"
-   },
-   "x": 2,
-   "y": 19
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Obrero",
-   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
-   "if": {
-    "not": "medal.10"
-   },
-   "x": 2,
-   "y": 20
+   "type": "item",
+   "id": "item.ruta-22.oculto1",
+   "item": "starpiece",
+   "qty": 1,
+   "hidden": true,
+   "x": 31,
+   "y": 4
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
-  "TTTTTTTTTT...\"\"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
-  "TTTTTTTTTT..F\"\"TTTTTTTTTTTTTTTTTTTTTTTTTTTT...FTTTT",
-  "TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTT........___TTTT",
-  "TTTTTTTTTT.___TTTTTT......TTTTTTTTTT.........\"\".TTT",
-  "TTT.........\"\"..TTTT\"\"....TTTTTTTTTT...,,,,,,\"\",,,,",
-  "TTT...,,,,,,\"\",,,,,,,,,,..TTTTTTTTTT...,,,,,,\"\",,,,",
-  "TTT...,,,,,,\"\",,,,,,,,,,\"\"......TTTT...,,\"...\"\".TTT",
-  "TTT.F.,,....\"\"..TTTT\"\",,\"\"......TTTT...,,\".TTRRTTTT",
-  "TTT...,,.\"TT..TTTTTT\"\",,\"\"...F..TTTT..\",,\".TT..TTTT",
-  "TTT...,,F\"TT..TTTTTT\"\",,\"\".__T__TTTT..\",,\".TT..TTTT",
-  "TTT..\",,\"\"TT..TTTTTT..,,\"\"....\"\".T.T..\",,\".TT..TTTT",
-  "TTTF.\",,\"\"TT..TTTTTT.F,,,,,,,,\"\",,,,,,,,,\".TT..TTTT",
-  ",,,,,,,,\"\"TT..TTTTTT..,,,,,,,,\"\",,,,,,,,,..T\"...TTT",
-  ",,,,,,,,\"\"T\"...TTTTT..........\"\".TTT.......T\"...TTT",
-  "TTT...\"\"\".T\"...TTTTT......TTTTTTTTTT.......TTTTTTTT",
-  "TTT.......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
+  "TTT....TTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
+  ",,,,,,.TTTTTTTTTTTT.......TTTT..\"F..TTTT",
+  ",,,,,,.TTTTTTTTTTTT.......TTTT._____TTTT",
+  "TTT.,,.TTTTTTTTTTTT.......T.TT....\"..TTT",
+  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
+  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTT....\"..T.T",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.......\"\"TTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.......\"\"TTTT..F,,\".TTTTTTTTTTTTTT",
+  "TTT.,,....F..\"\"TTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.._______TTTT.F.,,\".TTTTTTTTTTTTTT",
+  "TTT.,,..\"\"......T.T...,,..TTTTTTTTTTTTTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
+  "TTTF,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
+  "TTT.....\"\"......TTT.......TTTTTTTTTTTTTT",
+  "TTTTTTTTT.TTTTTTTTT.......TTTTTTTTTTTTTT",
+  "TTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

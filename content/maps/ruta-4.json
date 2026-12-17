@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -28,140 +29,75 @@
  "spawn": [
   {
    "x": 1,
-   "y": 11
+   "y": 10
   },
   {
    "x": 1,
-   "y": 12
+   "y": 11
   }
  ],
  "warps": [
   {
    "x": 0,
-   "y": 11,
+   "y": 10,
    "to": "map.ciudad-folio",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 11,
    "to": "map.ciudad-folio",
    "tx": 30,
    "ty": 13
   },
   {
-   "x": 66,
-   "y": 5,
+   "x": 59,
+   "y": 11,
    "to": "map.ruta-15",
    "tx": 1,
-   "ty": 11
+   "ty": 14
   },
   {
-   "x": 66,
-   "y": 6,
+   "x": 59,
+   "y": 12,
    "to": "map.ruta-15",
    "tx": 1,
-   "ty": 12
+   "ty": 15
   }
  ],
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-4.o1",
-   "x": 15,
-   "y": 19,
+   "id": "trainer.ruta-4.sendero1",
+   "x": 5,
+   "y": 13,
    "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Joven Rubén",
+   "sight": 4,
+   "sprite": "npc-nino",
+   "name": "Joven Lucas",
    "intro": "¡Mis Pokémon son los más chulos del barrio!",
    "defeat": "Vale, los tuyos son más chulos...",
-   "reward": 1588,
+   "reward": 1340,
    "team": [
     {
-     "species": "fearow",
+     "species": "hawlucha",
      "level": 27,
      "moves": [
+      "brickbreak",
       "aerialace",
-      "furyattack",
-      "drillrun",
-      "pluck"
+      "fling",
+      "roost"
      ]
     },
     {
-     "species": "skarmory",
+     "species": "ninjask",
      "level": 29,
      "moves": [
-      "steelwing",
-      "wingattack",
+      "leechlife",
+      "aerialace",
       "slash",
-      "aircutter"
-     ]
-    },
-    {
-     "species": "chatot",
-     "level": 30,
-     "moves": [
-      "hypervoice",
-      "peck",
-      "round",
-      "furyattack"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.o2",
-   "x": 50,
-   "y": 14,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Óscar",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
-   "reward": 1588,
-   "team": [
-    {
-     "species": "fearow",
-     "level": 26,
-     "moves": [
-      "aerialace",
-      "furyattack",
-      "drillrun",
-      "pluck"
-     ]
-    },
-    {
-     "species": "mantyke",
-     "level": 28,
-     "moves": [
-      "bubblebeam",
-      "wingattack",
-      "takedown",
-      "waterpulse"
-     ]
-    },
-    {
-     "species": "minior",
-     "level": 29,
-     "moves": [
-      "ancientpower",
-      "rollout",
-      "takedown",
-      "stealthrock"
-     ]
-    },
-    {
-     "species": "tropius",
-     "level": 30,
-     "moves": [
-      "leafstorm",
-      "gust",
-      "stomp",
-      "magicalleaf"
+      "swordsdance"
      ]
     }
    ]
@@ -169,69 +105,194 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.1",
-   "x": 38,
-   "y": 16,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t6",
-   "name": "Chica Nerea",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
+   "x": 20,
+   "y": 6,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Julia",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
    "reward": 1340,
    "team": [
     {
-     "species": "ferroseed",
+     "species": "alomomola",
      "level": 27,
      "moves": [
-      "flashcannon",
-      "pinmissile",
-      "tackle",
-      "ironhead"
+      "hydropump",
+      "pound",
+      "protect",
+      "waterpulse"
      ]
     },
     {
-     "species": "shiinotic",
+     "species": "frogadier",
+     "level": 28,
+     "moves": [
+      "waterpulse",
+      "watergun",
+      "fling",
+      "round"
+     ]
+    },
+    {
+     "species": "luvdisc",
      "level": 29,
      "moves": [
-      "megadrain",
-      "absorb",
-      "astonish",
-      "sleeppowder"
+      "waterpulse",
+      "watergun",
+      "takedown",
+      "flail"
      ]
     }
    ]
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-4.2",
-   "x": 5,
-   "y": 10,
-   "dir": "down",
-   "sight": 1,
-   "sprite": "npc-t8",
-   "name": "Explorador Óscar",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 1340,
+   "id": "trainer.ruta-4.puente1",
+   "x": 33,
+   "y": 9,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Dragonero Pablo",
+   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
+   "defeat": "Ya veo... Mis dragones te respetan.",
+   "reward": 1464,
    "team": [
     {
-     "species": "tentacool",
-     "level": 27,
+     "species": "farfetchd",
+     "level": 26,
      "moves": [
-      "bubblebeam",
-      "acid",
-      "wrap",
-      "waterpulse"
+      "bravebird",
+      "slash",
+      "poisonjab",
+      "swordsdance"
      ]
     },
     {
-     "species": "sunkern",
+     "species": "mantine",
+     "level": 27,
+     "moves": [
+      "bubblebeam",
+      "wingattack",
+      "takedown",
+      "roost"
+     ]
+    },
+    {
+     "species": "noctowl",
+     "level": 28,
+     "moves": [
+      "uproar",
+      "airslash",
+      "extrasensory",
+      "takedown"
+     ]
+    },
+    {
+     "species": "gligar",
+     "level": 30,
+     "moves": [
+      "acrobatics",
+      "slash",
+      "uturn",
+      "knockoff"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.puente2",
+   "x": 37,
+   "y": 7,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Chica Nora",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 1464,
+   "team": [
+    {
+     "species": "breloom",
+     "level": 27,
+     "moves": [
+      "counter",
+      "megadrain",
+      "headbutt",
+      "toxic"
+     ]
+    },
+    {
+     "species": "applin",
      "level": 29,
      "moves": [
-      "gigadrain",
-      "endeavor",
-      "leechseed",
-      "razorleaf"
+      "astonish"
+     ]
+    },
+    {
+     "species": "cacnea",
+     "level": 30,
+     "moves": [
+      "bulletseed",
+      "absorb",
+      "payback",
+      "leechseed"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.sendero2",
+   "x": 48,
+   "y": 10,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t8",
+   "name": "Explorador Nerea",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 1464,
+   "team": [
+    {
+     "species": "gourgeist",
+     "level": 26,
+     "moves": [
+      "razorleaf",
+      "shadowsneak",
+      "moonblast",
+      "leechseed"
+     ]
+    },
+    {
+     "species": "floragato",
+     "level": 28,
+     "moves": [
+      "seedbomb",
+      "uturn",
+      "bite",
+      "magicalleaf"
+     ]
+    },
+    {
+     "species": "budew",
+     "level": 28,
+     "moves": [
+      "megadrain",
+      "absorb"
+     ]
+    },
+    {
+     "species": "scovillain",
+     "level": 30,
+     "moves": [
+      "flamethrower",
+      "razorleaf",
+      "zenheadbutt",
+      "firefang"
      ]
     }
    ]
@@ -239,54 +300,51 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-4.pareja",
-   "x": 26,
-   "y": 7,
+   "x": 15,
+   "y": 18,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-chica",
-   "name": "Gemelas Elena y Irene",
+   "sprite": "npc-t1",
+   "name": "Gemelas Julia y Clara",
    "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
    "defeat": "¡Ni juntas hemos podido!",
    "reward": 1484,
    "team": [
     {
-     "species": "cacnea",
-     "level": 28,
+     "species": "meowstic",
+     "level": 29,
      "moves": [
-      "bulletseed",
-      "absorb",
-      "payback",
-      "leechseed"
+      "psyshock",
+      "suckerpunch",
+      "covet",
+      "psybeam"
      ]
     },
     {
-     "species": "thwackey",
+     "species": "shiinotic",
      "level": 30,
      "moves": [
-      "razorleaf",
-      "branchpoke",
-      "knockoff",
-      "doublehit"
-     ]
-    },
-    {
-     "species": "cutiefly",
-     "level": 28,
-     "moves": [
-      "bugbuzz",
-      "drainingkiss",
+      "megadrain",
       "absorb",
-      "strugglebug"
+      "astonish",
+      "sleeppowder"
      ]
     },
     {
-     "species": "roselia",
+     "species": "unown",
      "level": 28,
      "moves": [
-      "gigadrain",
-      "poisonsting",
-      "leechseed",
-      "magicalleaf"
+      "hiddenpower"
+     ]
+    },
+    {
+     "species": "lunatone",
+     "level": 29,
+     "moves": [
+      "psychic",
+      "powergem",
+      "moonblast",
+      "psyshock"
      ]
     }
    ],
@@ -294,111 +352,119 @@
    "casual": true
   },
   {
-   "type": "heal",
-   "x": 28,
-   "y": 19,
+   "type": "trainer",
+   "id": "trainer.ruta-4.paso2",
+   "x": 27,
+   "y": 7,
    "dir": "down",
-   "sprite": "npc-senora",
-   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito..."
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Vera",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
+   "reward": 1484,
+   "team": [
+    {
+     "species": "trumbeak",
+     "level": 28,
+     "moves": [
+      "pluck",
+      "echoedvoice",
+      "rockblast",
+      "roost"
+     ]
+    },
+    {
+     "species": "squawkabilly",
+     "level": 29,
+     "moves": [
+      "uproar",
+      "aerialace",
+      "quickattack",
+      "peck"
+     ]
+    }
+   ]
   },
   {
-   "type": "sign",
-   "x": 37,
-   "y": 10,
-   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino."
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.oculto1",
-   "x": 9,
-   "y": 8,
-   "item": "stardust",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.oculto2",
-   "x": 8,
-   "y": 15,
-   "item": "bigmushroom",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.1",
-   "x": 37,
-   "y": 16,
-   "item": "hyperpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.2",
-   "x": 22,
-   "y": 16,
-   "item": "hyperpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.3",
-   "x": 22,
-   "y": 19,
-   "item": "superpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.4",
-   "x": 44,
-   "y": 15,
-   "item": "greatball",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-4.escondido1",
-   "x": 4,
-   "y": 18,
-   "item": "thunderstone",
-   "qty": 1
-  },
-  {
-   "type": "sign",
-   "x": 3,
-   "y": 10,
-   "text": "RUTA 4\nCiudad Folio · Ruta 15"
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.3"
-   },
-   "x": 2,
-   "y": 11
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo2",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.3"
-   },
-   "x": 2,
-   "y": 12
+   "type": "trainer",
+   "id": "trainer.ruta-4.jefe",
+   "x": 43,
+   "y": 9,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Entrenadora Guay Irene",
+   "intro": "Nadie cruza esta ruta sin pasar por mí. ¡Prepárate!",
+   "defeat": "Vaya... Me has ganado limpiamente. Adelante.",
+   "reward": 2780,
+   "team": [
+    {
+     "species": "ninjask",
+     "level": 25,
+     "moves": [
+      "leechlife",
+      "aerialace",
+      "slash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "murkrow",
+     "level": 26,
+     "moves": [
+      "assurance",
+      "wingattack",
+      "nightshade",
+      "gust"
+     ]
+    },
+    {
+     "species": "alomomola",
+     "level": 28,
+     "moves": [
+      "hydropump",
+      "pound",
+      "protect",
+      "waterpulse"
+     ]
+    },
+    {
+     "species": "panpour",
+     "level": 28,
+     "moves": [
+      "scald",
+      "watergun",
+      "bite",
+      "fling"
+     ]
+    },
+    {
+     "species": "dolliv",
+     "level": 29,
+     "moves": [
+      "seedbomb",
+      "flail",
+      "razorleaf",
+      "megadrain"
+     ]
+    },
+    {
+     "species": "omanyte",
+     "level": 31,
+     "moves": [
+      "brine",
+      "ancientpower",
+      "bite",
+      "watergun"
+     ]
+    }
+   ]
   },
   {
    "type": "trainer",
    "id": "trainer.historia.esquina",
-   "dir": "right",
+   "dir": "down",
    "sight": 2,
    "sprite": "npc-tasador",
    "name": "Tasador Esquina",
@@ -425,35 +491,129 @@
     }
    ],
    "x": 1,
+   "y": 9
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.3"
+   },
+   "x": 2,
    "y": 10
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Folio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.3"
+   },
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 4\nCiudad Folio · Ruta 15\nDificultad: ★★☆",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.escondido1",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.1",
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 50,
+   "y": 14
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.2",
+   "item": "elixir",
+   "qty": 1,
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.3",
+   "item": "greatball",
+   "qty": 1,
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "heal",
+   "dir": "down",
+   "sprite": "npc-senora",
+   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.oculto1",
+   "item": "starpiece",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-4.oculto2",
+   "item": "starpiece",
+   "qty": 1,
+   "hidden": true,
+   "x": 18,
+   "y": 13
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\"\".F..TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\"\"....TTTTTTTTTTTTTTTTT....TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTT.,,,,,,",
-  "TTTT.\"..TTTTTTTTTTTTTTTTTTTTTTTTTTTTT_____.....F.TTTTTTTTTTT.,,,,,,",
-  "TTTT.\"..TTTTTTTTTTTTTTTT........TTTT..\"\"\"\".......TTTTTTTTTTT.,,.TTT",
-  "TTTT..F....F.FTTTTTTTTTT...,,,,,,B,,,,\"\"\"\",,,,,\".TTTTTTTTTTT.,,.TTT",
-  "TTTT_T_.......TTTTTTTTTT...,,,,,,B,,,,\"\"\"\",,,,,\".TTTTTTTTTTT.,,.TTT",
-  "T.T.\".\".\"\"\"\"..TTTTTTTTTT...,,\"\".TTTT..\"\"\"\".\"\",,\".TTTT........,,.TTT",
-  ",,,,\"\"\",,,,,..TTTTTTTTTT...,,\"\".TTTTT..TTTT\"\",,\".TTTT........,,.TTT",
-  ",,,,\"\"\",,,,,..TTTTT........,,\"\".TTTTT..TTTT\"\",,\".TTTT...F....,,.TTT",
-  "TTT.\"\"\".\"\",,..TTTTT.......\",,\"\".TTTTT..TTTT\"\",,..TTTT______..,,.TTT",
-  "TTTTBBTT\"\",,..TTTTTF......\",,...TTTTT..TTTT..,,..T.T....\"\"\"..,,.TTT",
-  "TTTT..TT..,,..TTTTT___T...\",,...TTTT...\"TTT..,,,,,,,,,,,\"\"\",,,,.TTT",
-  "TTTT..TT..,,..TTTT.\"\"\"....\",,...TTTT...\"TTT..,,,,,,,,,,,\"\"\",,,,.TTT",
-  "TTT....T..,,,,,,,,,\"\"\",,,,,,,...TTTTTTTTTTT......TTT....\"\"\".....TTT",
-  "TTT....T..,,,,,,,,,\"\"\",,,,,,,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT......T.TT.\"\"\"..........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTF.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTT.......TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTT.F.....TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTT.......TTTTTTT",
+  "TTTT....\".TTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTT______.TTTTTTT",
+  "TTTT...F\".TTTTTTTT.......TTTTTT~~~~~~~~~TTTTT....\"\"......TTT",
+  "TTTT....\".TTTTTTTT.......TT.T,,=========,,,,,,,,,\"\",,,,,.TTT",
+  "TTTT_____.TTTTTTTT..,,,,,,B,,,,=========,,,,,,,,,\"\",,,,,.TTT",
+  "T.T....\"......TTTT..,,,,,,B,,,,=========,,T.T....\"\"...,,.TTT",
+  ",,,,,,,\",,,,,.TTTT.F,,\"\".TTTTTT~~~~~~~~~TTT.TTTT.T..T.,,.TTT",
+  ",,,,,,,\",,,,,.TTTT..,,\"\".TTTTTT~~~~~~~~~TTTTTTTT.T..T.,,,,,,",
+  "T.T....\"...,,.TTTT..,,.\"\"TTTTTT~~~~~~~~~TTTTTTTTTT..T.,,,,,,",
+  "TTTTT.TBBT.,,.TTTT..,,.\"\"TTTTTT~~~~~~~~~TTTTTTTTT...\"....TTT",
+  "TTTTT.T..T.,,.TTTTF.,,.\"\"TTTTTT~~~~~~~~~TTTTTTTTT...\"TTTTTTT",
+  "TTTTTTT..T.,,.TTTT..,,...TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.....,,.TTTT\"\",,...TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.....,,.TTTT\"\",,...TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,.T.TT.\",,...TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,,,,,,,,,,...TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.,,,,,,,,,,,..FTTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT....TTTT....F..TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.......TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.......TTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

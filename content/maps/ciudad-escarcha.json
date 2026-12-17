@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -114,29 +115,29 @@
    "x": 15,
    "y": 0,
    "to": "map.ruta-13",
-   "tx": 11,
-   "ty": 45
+   "tx": 10,
+   "ty": 49
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.ruta-13",
-   "tx": 12,
-   "ty": 45
+   "tx": 11,
+   "ty": 49
   },
   {
    "x": 31,
    "y": 12,
    "to": "map.ruta-18",
    "tx": 1,
-   "ty": 18
+   "ty": 15
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-18",
    "tx": 1,
-   "ty": 19
+   "ty": 16
   }
  ],
  "events": [

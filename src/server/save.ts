@@ -117,6 +117,24 @@ export function migrate(raw: any): RoomSave {
   return s as RoomSave;
 }
 
+/**
+ * Rutas rediseñadas: si una partida tiene vencido a algún entrenador de una ruta que ya no existe (porque la ruta se
+ * volvió a generar con otros entrenadores), es que el jugador ya pasó por ella. Los entrenadores nuevos de esa ruta
+ * cuentan también como vencidos, para no tener que volver a pelear con todos al volver atrás. Las rutas que el
+ * jugador aún no ha pisado no cambian. Se puede aplicar las veces que haga falta: siempre deja lo mismo.
+ */
+export function adoptRedesignedRoutes(s: RoomSave): RoomSave {
+  for (const map of Object.values(MAPS)) {
+    const prefix = `trainer.${map.id.replace(/^map\./, '')}.`;
+    const ids = (map.events ?? []).filter((e) => e.type === 'trainer').map((e) => (e as { id: string }).id).filter((id) => id.startsWith(prefix));
+    if (!ids.length) continue;
+    const now = new Set(ids);
+    const passed = Object.keys(s.flags).some((f) => f.startsWith(prefix) && s.flags[f] && !now.has(f));
+    if (passed) for (const id of ids) s.flags[id] = true;
+  }
+  return s;
+}
+
 export const cleanLevel = (v: unknown): NuzlockeLevel => (v === 'facil' || v === 'dificil' ? v : 'normal');
 
 export function cleanSettings(raw: unknown): GameSettings {

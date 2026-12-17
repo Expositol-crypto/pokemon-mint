@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -114,42 +115,42 @@
    "x": 15,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 16,
-   "ty": 42
+   "tx": 12,
+   "ty": 43
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 17,
-   "ty": 42
+   "tx": 13,
+   "ty": 43
   },
   {
    "x": 15,
    "y": 25,
    "to": "map.ruta-9",
-   "tx": 11,
+   "tx": 8,
    "ty": 1
   },
   {
    "x": 16,
    "y": 25,
    "to": "map.ruta-9",
-   "tx": 12,
+   "tx": 9,
    "ty": 1
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-23",
-   "tx": 49,
+   "tx": 59,
    "ty": 16
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-23",
-   "tx": 49,
+   "tx": 59,
    "ty": 17
   }
  ],

@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -27,39 +28,39 @@
  "area": "map.ruta-2",
  "spawn": [
   {
-   "x": 26,
-   "y": 11
+   "x": 22,
+   "y": 10
   },
   {
-   "x": 26,
-   "y": 12
+   "x": 22,
+   "y": 11
   }
  ],
  "warps": [
   {
-   "x": 27,
-   "y": 11,
+   "x": 23,
+   "y": 10,
    "to": "map.ciudad-sobre",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 27,
-   "y": 12,
+   "x": 23,
+   "y": 11,
    "to": "map.ciudad-sobre",
    "tx": 1,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 11,
+   "y": 18,
    "to": "map.pueblo-brillo",
    "tx": 30,
    "ty": 12
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 19,
    "to": "map.pueblo-brillo",
    "tx": 30,
    "ty": 13
@@ -68,28 +69,20 @@
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-2.o1",
-   "x": 14,
-   "y": 20,
+   "id": "trainer.ruta-2.sendero1",
+   "x": 17,
+   "y": 13,
    "dir": "up",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Luna",
-   "intro": "¡Te cambio una carta rara por un combate!",
-   "defeat": "Me quedo con la carta, gracias.",
-   "reward": 1012,
+   "sight": 4,
+   "sprite": "npc-t4",
+   "name": "Dama Luna",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 860,
    "team": [
     {
-     "species": "spearow",
-     "level": 16
-    },
-    {
-     "species": "sentret",
-     "level": 16
-    },
-    {
-     "species": "swablu",
-     "level": 18
+     "species": "wooloo",
+     "level": 17
     }
    ]
   },
@@ -97,80 +90,44 @@
    "type": "trainer",
    "id": "trainer.ruta-2.1",
    "x": 10,
-   "y": 20,
-   "dir": "up",
-   "sight": 1,
-   "sprite": "npc-t8",
-   "name": "Explorador Gael",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 860,
+   "y": 7,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Ciclista Nora",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
+   "reward": 936,
    "team": [
     {
-     "species": "anorith",
+     "species": "beautifly",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.paso1",
+   "x": 13,
+   "y": 12,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Dragonero Lucas",
+   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
+   "defeat": "Ya veo... Mis dragones te respetan.",
+   "reward": 956,
+   "team": [
+    {
+     "species": "trumbeak",
      "level": 17
     }
    ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-2.oculto1",
-   "x": 11,
-   "y": 20,
-   "item": "tinymushroom",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-2.1",
-   "x": 10,
-   "y": 17,
-   "item": "ether",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-2.2",
-   "x": 23,
-   "y": 10,
-   "item": "potion",
-   "qty": 1
-  },
-  {
-   "type": "sign",
-   "x": 24,
-   "y": 10,
-   "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo"
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.1"
-   },
-   "x": 25,
-   "y": 11
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo2",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.1"
-   },
-   "x": 25,
-   "y": 12
-  },
-  {
    "type": "trainer",
    "id": "trainer.historia.dani1",
-   "dir": "right",
+   "dir": "down",
    "sight": 2,
    "sprite": "npc-rival",
    "name": "Dani",
@@ -192,36 +149,91 @@
      "level": 17
     }
    ],
-   "x": 26,
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.1"
+   },
+   "x": 21,
    "y": 10
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Sobre. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.1"
+   },
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo\nDificultad: ★☆☆",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.1",
+   "item": "greatball",
+   "qty": 1,
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.2",
+   "item": "greatball",
+   "qty": 1,
+   "x": 8,
+   "y": 22
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.oculto1",
+   "item": "tinymushroom",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 12
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTT..\"\"TTTT",
-  "TTTTTTTTTTTTTTTTTTTT..F\"TTTT",
-  "TTTTTTTTTTTTTTTTTTTT....TTTT",
-  "TTTTTTTTTTTTTTTTTTTT.__TTTTT",
-  "TTT....TTTTTTTTT.....\"\"..T.T",
-  ",,,,,,.TTTTTTTTT.,,,,\"\",,,,,",
-  ",,,,,,.TTTTTTTTT.,,,,\"\",,,,,",
-  "TTT.,,...\"\"TTTTT.,,..\"\"..TTT",
-  "TTT.,,...F\"TTTTT.,,.TTTTTTTT",
-  "TTT.,,.....TTTTT.,,.TTTTTTTT",
-  "TTT.,,..__TTTTTT.,,.TTTTTTTT",
-  "TTT.,,..\"\"..TTTT.,,.TTTTTTTT",
-  "TTT.,,,,\"\",,,,,,,,,.TTTTTTTT",
-  "TTT.,,,,\"\",,,,,,,,,.TTTTTTTT",
-  "TTT.....\"\"..TT.T....TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTT",
+  "TTT.....\"\"\".TTT..\"\"\".T.T",
+  "TTT..F.,,,,,,,,,,\"\"\",,,,",
+  "TTT....,,,,,,,,,,\"\"\",,,,",
+  "TTT....,,\"\".T.T..\"\"\".T.T",
+  "TTT.TT.,,\"\".T.TTT.TTTTTT",
+  "TTT.TT.,,...TTTTT.TTTTTT",
+  "TTT.\"..,,...TTTTTTTTTTTT",
+  "TTT.\"..,,...TTTTTTTTTTTT",
+  "TTT.\"..,,.F.TTTTTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTT",
+  "TTT.\".......TTTTTTTTTTTT",
+  "TTTF\".......TTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

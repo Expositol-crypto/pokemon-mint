@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { ZOOMS, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
@@ -551,6 +551,7 @@ export class WorldScene extends Phaser.Scene {
     const tile = tileAt(this.map, me.x + dx, me.y + dy);
     const f = FIELD[tile];
     if (!f || tileAt(this.map, me.x, me.y) === tile) return;
+    if (tileAt(this.map, me.x, me.y) === BRIDGE) { this.dialog.show(['La barandilla del puente no deja saltar al agua.']); return; }
     if (fieldOpen(tile, session.world.flags)) this.dialog.show([`Con la ${f.name} puedes ${f.verb}. ¡Camina hacia delante!`]);
     else this.dialog.show([`Parece que aquí se podría ${f.verb}...`, `Hace falta la ${f.name}, que se consigue con la medalla ${f.medal}.`]);
   }

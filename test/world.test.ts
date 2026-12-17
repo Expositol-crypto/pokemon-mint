@@ -6,7 +6,7 @@ import { alliesFor, startBattle } from '../src/server/battle';
 import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
 import { cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
-import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, vialUses, warpAt, type Flags } from '../src/shared/content';
+import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
 function solo(map = 'map.pueblo-barajas', x = 14, y = 13) {
@@ -37,40 +37,80 @@ test('la región tiene 14 gimnasios, 5 Don Prodigio, la Liga y rutas largas y co
   assert.ok(Math.max(...sizes) > Math.min(...sizes) * 2, 'hay rutas mucho más largas que otras');
 });
 
-test('en cada ruta nueva hay entrenadores que no se pueden esquivar (y otros que sí)', () => {
-  let optional = 0;
+test('rutas: casi todos los combates son obligatorios, ninguna se cruza sin pelear y varían en largo y dificultad', () => {
+  let all = 0, forcedAll = 0, optional = 0;
+  const steps: number[] = [];
+  const sizes: number[] = [];
   for (const map of Object.values(MAPS)) {
     if (map.interior || !/^map\.(ruta-([2-9]|1\d|2\d)|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
     const { save, p } = solo(map.id);
-    // Con todas las medallas y la historia al día (los atajos de la historia, abiertos).
+    // Con todas las medallas y la historia al día (bloqueos y atajos de la historia, abiertos): lo más fácil para esquivar.
     Object.assign(save.flags, allMedals(), { 'story.calco': true, 'story.tabla': true });
-    const forced = (map.events ?? []).filter((e) => e.type === 'trainer' && /\.o\d$/.test(e.id));
-    optional += (map.events ?? []).filter((e) => e.type === 'trainer' && /\.\d$/.test(e.id)).length;
-    assert.ok(forced.length >= 1, `${map.id}: sin combates obligatorios`);
-    const exits = (map.warps ?? []).filter((w) => w.to !== map.warps![0].to);
-    const reach = () => {
+    const trainers = (map.events ?? []).filter((e) => e.type === 'trainer') as Trainer[];
+    const entryTo = map.warps![0].to;
+    const exits = new Set((map.warps ?? []).filter((w) => w.to !== entryTo).map((w) => `${w.x},${w.y}`));
+    /** Pasos hasta la salida desde la entrada sin que nos vea ninguno de los que quedan por vencer (-1: imposible). */
+    const walk = (undefeated: Trainer[]) => {
+      for (const t of trainers) save.flags[t.id] = !undefeated.includes(t);
       const s = map.spawn[0];
-      const seen = new Set([`${s.x},${s.y}`]);
+      Object.assign(p, { x: s.x, y: s.y });
+      if (spottedBy(save, p)) return -1;
+      const dist = new Map([[`${s.x},${s.y}`, 0]]);
       const q = [[s.x, s.y]];
       for (let i = 0; i < q.length; i++) {
         const [x, y] = q[i];
+        const d = dist.get(`${x},${y}`)!;
+        if (exits.has(`${x},${y}`)) return d;
         for (const [dx, dy] of Object.values(DIRS)) {
           const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
-          if (seen.has(k) || !canEnter(map, x, y, nx, ny, save.flags)) continue;
-          p.x = nx; p.y = ny;
+          if (dist.has(k) || !canEnter(map, x, y, nx, ny, save.flags)) continue;
+          Object.assign(p, { x: nx, y: ny });
           if (spottedBy(save, p)) continue;
-          seen.add(k); q.push([nx, ny]);
+          dist.set(k, d + 1);
+          q.push([nx, ny]);
         }
       }
-      return exits.some((w) => seen.has(`${w.x},${w.y}`));
+      return -1;
     };
-    // Los combates de historia de la entrada (rival, Tasadores) también cuentan como vencidos aquí.
-    for (const e of map.events ?? []) if (e.type === 'trainer' && !/\.o\d$/.test(e.id)) save.flags[e.id] = true;
-    assert.equal(reach(), false, `${map.id}: se llega a la salida sin combatir`);
-    for (const e of forced) save.flags[(e as Trainer).id] = true;
-    assert.equal(reach(), true, `${map.id}: con los combates ganados se llega a la salida`);
+    assert.equal(walk(trainers), -1, `${map.id}: se llega a la salida sin combatir`);
+    const forced = trainers.filter((t) => walk([t]) === -1);
+    const free = walk([]);
+    assert.ok(free > 0, `${map.id}: con los combates ganados se llega a la salida`);
+    steps.push(free);
+    assert.ok(forced.length >= 3, `${map.id}: solo ${forced.length} combates obligatorios`);
+    assert.ok(forced.length / trainers.length >= 0.75, `${map.id}: solo ${forced.length} de ${trainers.length} combates obligatorios`);
+    all += trainers.length;
+    forcedAll += forced.length;
+    optional += trainers.length - forced.length;
+    for (const t of trainers) if (!t.id.startsWith('trainer.historia')) sizes.push(t.team.length);
   }
-  assert.ok(optional > 10, 'también hay combates opcionales');
+  assert.ok(forcedAll / all >= 0.85, `solo ${forcedAll} de ${all} combates de ruta son obligatorios`);
+  assert.ok(optional >= 10, 'también hay combates opcionales (guardan objetos en los desvíos y los claros)');
+  assert.ok(Math.max(...steps) >= 3 * Math.min(...steps), `las rutas tienen largos parecidos: ${Math.min(...steps)}-${Math.max(...steps)} pasos`);
+  assert.ok(Math.min(...sizes) <= 2 && Math.max(...sizes) === 6, 'los equipos crecen de 1-2 Pokémon a 6');
+});
+
+test('puentes: se cruzan andando, pero desde el puente no se salta al agua (ni se sube nadando)', () => {
+  const map = Object.values(MAPS).find((m) => m.rows.some((r) => r.includes('=')))!;
+  assert.ok(map, 'hay puentes');
+  const flags = allMedals();
+  const y = map.rows.findIndex((r) => r.includes('=')), x = map.rows[y].indexOf('=');
+  const water = Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy]).find(([nx, ny]) => map.rows[ny]?.[nx] === '~');
+  const deck = Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy]).find(([nx, ny]) => map.rows[ny]?.[nx] === '=');
+  assert.ok(water && deck);
+  assert.equal(canEnter(map, x, y, water[0], water[1], flags), false, 'del puente al agua');
+  assert.equal(canEnter(map, water[0], water[1], x, y, flags), false, 'del agua al puente');
+  assert.equal(canEnter(map, x, y, deck[0], deck[1], flags), true, 'por el puente');
+});
+
+test('nadie se queda aislado: si una ruta cambia y la casilla guardada queda en una isla, se vuelve a la entrada', () => {
+  const map = Object.values(MAPS).find((m) => (m.events ?? []).some((e) => e.type === 'item' && /\.isla$/.test((e as { id: string }).id)))!;
+  assert.ok(map, 'hay alguna isla con objeto');
+  const it = map.events!.find((e) => e.type === 'item' && /\.isla$/.test((e as { id: string }).id))!;
+  const ground = Object.values(DIRS).map(([dx, dy]) => [it.x + dx, it.y + dy]).find(([x, y]) => map.rows[y]?.[x] === '.')!;
+  assert.equal(stranded(map, ground[0], ground[1], {}), true, 'sin surf, la isla es una trampa');
+  assert.equal(stranded(map, ground[0], ground[1], allMedals()), false, 'con surf se sale nadando');
+  assert.equal(stranded(map, map.spawn[0].x, map.spawn[0].y, {}), false);
 });
 
 test('El Comodín: la abuela cuenta el robo y entonces se puede salir del pueblo', () => {

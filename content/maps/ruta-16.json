@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -28,38 +29,38 @@
  "spawn": [
   {
    "x": 1,
-   "y": 11
+   "y": 13
   },
   {
    "x": 1,
-   "y": 12
+   "y": 14
   }
  ],
  "warps": [
   {
    "x": 0,
-   "y": 11,
+   "y": 13,
    "to": "map.ruta-7",
-   "tx": 65,
-   "ty": 6
+   "tx": 60,
+   "ty": 18
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 14,
    "to": "map.ruta-7",
-   "tx": 65,
-   "ty": 7
+   "tx": 60,
+   "ty": 19
   },
   {
-   "x": 43,
-   "y": 18,
+   "x": 44,
+   "y": 4,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 43,
-   "y": 19,
+   "x": 44,
+   "y": 5,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 13
@@ -68,95 +69,65 @@
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-16.o1",
-   "x": 14,
-   "y": 17,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Hugo",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 2500,
+   "id": "trainer.ruta-16.sendero1",
+   "x": 5,
+   "y": 16,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-joven",
+   "name": "Chica Luna",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
+   "reward": 2100,
    "team": [
     {
-     "species": "rotom",
+     "species": "lickilicky",
      "level": 45,
      "moves": [
-      "discharge",
-      "hex",
-      "uproar",
-      "thunderwave"
+      "stomp",
+      "powerwhip",
+      "knockoff",
+      "slam"
      ]
     },
     {
-     "species": "minun",
+     "species": "ambipom",
      "level": 46,
      "moves": [
-      "discharge",
-      "swift",
-      "nastyplot",
-      "thunder"
+      "doublehit",
+      "fling",
+      "astonish",
+      "nastyplot"
      ]
     },
     {
-     "species": "forretress",
-     "level": 47,
+     "species": "pyroar",
+     "level": 48,
      "moves": [
-      "bugbite",
-      "gyroball",
-      "takedown",
-      "protect"
-     ]
-    },
-    {
-     "species": "morpeko",
-     "level": 49,
-     "moves": [
-      "spark",
-      "bite",
-      "bulletseed",
-      "thundershock"
+      "flamethrower",
+      "hypervoice",
+      "crunch",
+      "takedown"
      ]
     }
    ]
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-16.o2",
-   "x": 28,
-   "y": 6,
+   "id": "trainer.ruta-16.1",
+   "x": 26,
+   "y": 2,
    "dir": "down",
-   "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Diego",
-   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
-   "defeat": "¡Me has dejado más plano que un valle!",
-   "reward": 2500,
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Científico Samuel",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2300,
    "team": [
     {
-     "species": "gholdengo",
-     "level": 45,
-     "moves": [
-      "shadowball",
-      "tackle",
-      "recover",
-      "nightshade"
-     ]
-    },
-    {
-     "species": "empoleon",
-     "level": 47,
-     "moves": [
-      "brine",
-      "metalclaw",
-      "tackle",
-      "swordsdance"
-     ]
-    },
-    {
      "species": "magnezone",
-     "level": 48,
+     "level": 47,
      "moves": [
       "discharge",
       "flashcannon",
@@ -165,191 +136,234 @@
      ]
     },
     {
-     "species": "tinkaton",
-     "level": 49,
-     "moves": [
-      "gigatonhammer",
-      "playrough",
-      "skittersmack",
-      "flashcannon"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.1",
-   "x": 33,
-   "y": 9,
-   "dir": "up",
-   "sight": 1,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Nerea",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "wigglytuff",
-     "level": 46,
-     "moves": [
-      "doubleedge",
-      "playrough",
-      "gyroball",
-      "hypervoice"
-     ]
-    },
-    {
-     "species": "diggersby",
+     "species": "galvantula",
      "level": 47,
      "moves": [
-      "takedown",
-      "bulldoze",
-      "hammerarm",
-      "swordsdance"
+      "discharge",
+      "leechlife",
+      "slash",
+      "thunderwave"
      ]
     },
     {
-     "species": "furret",
-     "level": 48,
+     "species": "probopass",
+     "level": 49,
      "moves": [
-      "slam",
-      "suckerpunch",
-      "quickattack",
-      "scratch"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.2",
-   "x": 18,
-   "y": 17,
-   "dir": "down",
-   "sight": 1,
-   "sprite": "npc-t9",
-   "name": "Científica Sara",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "aggron",
-     "level": 45,
-     "moves": [
-      "ironhead",
-      "rockslide",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "scizor",
-     "level": 45,
-     "moves": [
-      "ironhead",
-      "xscissor",
-      "airslash",
-      "swordsdance"
-     ]
-    },
-    {
-     "species": "luxray",
-     "level": 46,
-     "moves": [
-      "voltswitch",
-      "crunch",
-      "tackle",
-      "spark"
-     ]
-    },
-    {
-     "species": "heliolisk",
-     "level": 48,
-     "moves": [
-      "thunderbolt",
-      "pound",
-      "bulldoze",
+      "powergem",
+      "earthpower",
+      "discharge",
       "thunderwave"
      ]
     }
    ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-16.oculto1",
-   "x": 8,
-   "y": 13,
-   "item": "greatball",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-16.1",
+   "type": "trainer",
+   "id": "trainer.ruta-16.sendero2",
    "x": 35,
-   "y": 6,
-   "item": "ultraball",
-   "qty": 1
+   "y": 17,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "npc-chico",
+   "name": "Joven Rubén",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "furfrou",
+     "level": 46,
+     "moves": [
+      "takedown",
+      "suckerpunch",
+      "headbutt",
+      "retaliate"
+     ]
+    },
+    {
+     "species": "pyroar",
+     "level": 47,
+     "moves": [
+      "flamethrower",
+      "takedown",
+      "crunch",
+      "headbutt"
+     ]
+    },
+    {
+     "species": "miltank",
+     "level": 49,
+     "moves": [
+      "bodyslam",
+      "playrough",
+      "zenheadbutt",
+      "headbutt"
+     ]
+    }
+   ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-16.2",
-   "x": 4,
-   "y": 10,
-   "item": "greatball",
-   "qty": 1
+   "type": "trainer",
+   "id": "trainer.ruta-16.paso1",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Coleccionista Nora",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
+   "reward": 2320,
+   "team": [
+    {
+     "species": "noctowl",
+     "level": 45,
+     "moves": [
+      "uproar",
+      "airslash",
+      "moonblast",
+      "roost"
+     ]
+    },
+    {
+     "species": "dodrio",
+     "level": 47,
+     "moves": [
+      "uproar",
+      "drillpeck",
+      "swordsdance",
+      "triattack"
+     ]
+    },
+    {
+     "species": "raticate",
+     "level": 48,
+     "moves": [
+      "doubleedge",
+      "crunch",
+      "swordsdance",
+      "endeavor"
+     ]
+    }
+   ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-16.3",
-   "x": 4,
-   "y": 13,
-   "item": "hyperpotion",
-   "qty": 1
+   "type": "trainer",
+   "id": "trainer.ruta-16.paso2",
+   "x": 30,
+   "y": 18,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-senora",
+   "name": "Dama Lucía",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
+   "reward": 2320,
+   "team": [
+    {
+     "species": "rufflet",
+     "level": 46,
+     "moves": [
+      "airslash",
+      "crushclaw",
+      "tailwind",
+      "slash"
+     ]
+    },
+    {
+     "species": "linoone",
+     "level": 47,
+     "moves": [
+      "doubleedge",
+      "playrough",
+      "fling",
+      "takedown"
+     ]
+    },
+    {
+     "species": "lickilicky",
+     "level": 49,
+     "moves": [
+      "stomp",
+      "powerwhip",
+      "knockoff",
+      "slam"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 16\nRuta 7 · Ciudad Voltio (la línea de alta tensión)\nDificultad: ★★☆",
+   "x": 1,
+   "y": 15
   },
   {
    "type": "item",
    "id": "item.ruta-16.escondido1",
-   "x": 32,
-   "y": 14,
-   "item": "thunderstone",
-   "qty": 1
+   "item": "ultraball",
+   "qty": 1,
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.1",
+   "item": "ultraball",
+   "qty": 1,
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.2",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 20,
+   "y": 22
   },
   {
    "type": "sign",
-   "x": 3,
-   "y": 10,
-   "text": "RUTA 16\nRuta 7 · Ciudad Voltio (la línea de alta tensión)"
+   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.oculto1",
+   "item": "bottlecap",
+   "qty": 1,
+   "hidden": true,
+   "x": 38,
+   "y": 13
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT.\"...TTTTTTTTTTTTTT....T.TT.\"\"\"......TTT",
-  "TTTT.\"...TTTTTTTTTTTTTT.,,,,,,,,\"\"\",,,,,.TTT",
-  "TTTT.F...TTTTTTTTTTTTTT.,,,,,,,,\"\"\",,,,,.TTT",
-  "TTTTT___.TTTTTTTTTTTTTT.,,.TTTT.\".\"...,,.TTT",
-  "TTT..\"\"\".....TTTTTTTTTT.,,.TTTTTBBTTT.,,.TTT",
-  ",,,,,\"\"\",,,,.TTTTTTTTTT.,,.TTTTT..TTT.,,.TTT",
-  ",,,,,\"\"\",,,,.TTTTTTTTTT.,,.TTTTT..TTT.,,.TTT",
-  "TTT..\"\"\"..,,.TTTT....F..,,.TTTT...\"TT.,,.TTT",
-  "TTTTTTTTT.,,.TTTT.......,,.TTTT...\"TT.,,.TTT",
-  "TTTTTTTTT.,,.TTTT.......,,.TTTTTTTTTT.,,.TTT",
-  "TTTTTTTTT.,,.TTTT_T___..,,.TTTTTTTTTT.,,.TTT",
-  "TTTTTTTTT.,,.T.T.\".\"\"...,,.TTTTTTTTTT.,,.TTT",
-  "TTTTTTTTT.,,,,,,,\"\"\"\",,,,,.TTTTTTTTTT.,,,,,,",
-  "TTTTTTTTT.,,,,,,,\"\"\"\",,,,,.TTTTTTTTTT.,,,,,,",
-  "TTTTTTTTT....TTT.\"\"\"\"......TTTTTTTTTT....TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT........TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT........TTTTTTTTTT....TTT",
+  "TTTTTTTTTTTTTTTTTTTT.TT.....TTTTTTTTTT.,,,,,,",
+  "TTTTTTTTTTTT....T.TT.TT.....TTTTTTTTTT.,,,,,,",
+  "TTTTTTTTTTTT.,,,,,,,,,,,,...TTTTTTTTTT.,,.TTT",
+  "TTTTTTTTTTTT.,,,,,,,,,,,,...TTTTTTTTTT.,,.TTT",
+  "TTTT...\"\"....,,.TTTT...,,...TTTTTTTTTT.,,.TTT",
+  "TTTTF..\"\"....,,.TTTT.\"\",,...TTTTTTTTTT.,,.TTT",
+  "TTTT...\"\"....,,.TTTT\"\"\",,...TTTTTTTTTT.,,.TTT",
+  "TTTT_______..,,.TTTT\"..,,...TTTTTTTTTT.,,.TTT",
+  "TTT....\"\"\"...,,.TTTT\"..,,...TTTTTTTTTT.,,.TTT",
+  ",,,,,,,\"\"\",,,,,.TTTT...,,...TTTTTTTTTT.,,.TTT",
+  ",,,,,,,\"\"\",,,,,.TTTT...,,...TTTTTTTTTT.,,.TTT",
+  "T.T....\"\"\"......TTTT...,,...TTTTTTTTTT.,,.TTT",
+  "TTTTT.TTTBBTTTTTTTTT...,,.F.TTTTTTTTTT.,,.TTT",
+  "TTTTT.TTT..TTTTTTTTT...,,...TTTTTTT.TT.,,.TTT",
+  "TTTTTTTTT..TTTTTTTTT...,,...TT.T..\"....,,.TTT",
+  "TTTTTTTTT..TTTTTTTTT...,,,,,,,,,,,\",,,,,,.TTT",
+  "TTTTTTTT...\"TTTTTTTT...,,,,,,,,,,,\",,,,,,.TTT",
+  "TTTTTTTT...\"TTTTTTTT...\"\"...TTTT..\".......TTT",
+  "TTTTTTTTTTTTTTTTTTTT........TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT........TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

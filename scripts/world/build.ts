@@ -2,13 +2,15 @@
 // Los mapas hechos a mano (Pueblo Barajas, Ruta 1 y sus casas) no se tocan. El resultado son archivos
 // JSON normales en content/maps y content/encounters, más el índice src/shared/maps.gen.ts.
 // Es determinista (misma semilla, mismos mapas): se puede volver a ejecutar tras cambiar algo aquí.
-// Uso: npx tsx scripts/world/build.ts
+// Uso: npx tsx scripts/world/build.ts (con --rutas, además, un resumen de cada ruta; ver docs/rutas.md)
 import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Dex } from '@pkmn/sim';
 import names from '../../content/data/names.json';
 import progression from '../../content/progression.json';
 import itemsData from '../../content/items.json';
-import { STORY, type CityStory } from './story';
+import { STORY, type CityStory, type RouteKind } from './story';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Side = 'N' | 'S' | 'E' | 'W';
@@ -22,7 +24,7 @@ interface MapOut {
 }
 
 const CAPS = progression.levelCaps;
-const OUTDOOR_LEGEND = { '.': 'grass', ',': 'path', '"': 'tallgrass', T: 'tree', '~': 'water', F: 'flowers', _: 'ledge', H: 'house', D: 'door', B: 'bush', R: 'rock', C: 'climb' };
+const OUTDOOR_LEGEND = { '.': 'grass', ',': 'path', '"': 'tallgrass', T: 'tree', '~': 'water', F: 'flowers', _: 'ledge', H: 'house', D: 'door', B: 'bush', R: 'rock', C: 'climb', '=': 'bridge' };
 const OUTDOOR_SOLID = ['tree', 'water', 'house'];
 const GENERATED: string[] = [];
 const maps: MapOut[] = [];
@@ -458,7 +460,7 @@ function buildTown(st: CityStory, index: number): Town {
 
 /** Carteles de consejo a mitad de ruta (como los «Consejos del Entrenador» de los juegos). */
 const TIPS = [
-  'Si un Entrenador te ve, vendrá a por ti. ¡Camina por donde no te mire si no quieres luchar!',
+  'Si un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!',
   'Los bordillos se bajan de un salto, pero no se pueden subir. ¡Úsalos de atajo!',
   'En la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.',
   'Algunos objetos están escondidos. Si ves un destello en el suelo, ¡mira hacia allí y pulsa Z!',
@@ -526,13 +528,19 @@ function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y:
 }
 
 // ------------------------------------------------------------------ rutas
+// Diseño (ver docs/rutas.md): cada ruta es una serie de tramos unidos por pasos estrechos de 2 casillas. En cada
+// paso espera un entrenador que lo vigila de lado a lado, y cada tramo tiene sus propios combates que no se pueden
+// esquivar (el que vigila el sendero, los del puente, los de los setos de la pradera, los pescadores del canal).
+// Los combates opcionales guardan objetos al fondo de los desvíos y en los claros. Al terminar, se comprueba con
+// una búsqueda por todo el mapa que cada combate obligatorio de verdad lo es; si no, se repite con otra semilla.
 interface RouteDef {
   slug: string; name: string; from: Town | null; side: Side; to: Town | null; fromName: string; toName: string;
-  rooms: number; level: number; gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[];
-  mandatory: number; optional: number; theme?: 'cave'; trainerTypes?: string[]; events?: Ev[]; flavor?: string;
-  /** Eventos de historia en la entrada (bloqueos con condición, rival...): se colocan en el primer cuello. */
+  plan: RouteKind[]; tier: 1 | 2 | 3; boss?: boolean; level: number;
+  gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[];
+  theme?: 'cave'; trainerTypes?: string[]; events?: Ev[]; flavor?: string;
+  /** Eventos de historia en la entrada (bloqueos con condición, rival...): en el paso de entrada. */
   story?: Ev[];
-  /** Bloqueos en el otro extremo (atajos que se abren más adelante): en el último cuello. */
+  /** Bloqueos en el otro extremo (atajos que se abren más adelante): en el paso de salida. */
   storyEnd?: Ev[];
 }
 // Clases de entrenador como en los juegos: cada una con su aspecto, sus tipos de Pokémon y su manera de hablar.
@@ -569,181 +577,494 @@ const CLASSES: TClass[] = [
 ];
 const BOYS = ['Lucas', 'Mario', 'Álex', 'Óscar', 'Rubén', 'Diego', 'Adrián', 'Gael', 'Samuel', 'Iván', 'Hugo', 'Pablo'];
 const GIRLS = ['Paula', 'Irene', 'Nerea', 'Elena', 'Clara', 'Julia', 'Celia', 'Nora', 'Vera', 'Luna', 'Sara', 'Lucía'];
-function buildRoute(r: RouteDef) {
+/** Entrenadores Guays: esperan al final de las rutas largas, con el equipo más fuerte de la ruta. */
+const BOSSES: TClass[] = [
+  { name: 'Entrenador Guay', sprites: ['npc-t7'], types: [], boys: true,
+    quotes: [['Llevo años entrenando en esta ruta. Si quieres pasar, tendrás que superarme.', 'Increíble... Hacía mucho que nadie me ganaba.'],
+      ['Soy lo último que te separa del final del camino. ¡Demuestra lo que vales!', 'Te has ganado el paso. Y mi respeto.']] },
+  { name: 'Entrenadora Guay', sprites: ['npc-t6'], types: [], girls: true,
+    quotes: [['¿Has llegado hasta aquí? Entonces sabes luchar. ¡Veamos cuánto!', 'Pocas veces he visto a alguien tan fuerte. Nos volveremos a ver.'],
+      ['Nadie cruza esta ruta sin pasar por mí. ¡Prepárate!', 'Vaya... Me has ganado limpiamente. Adelante.']] },
+];
+/** Clases que encajan en cualquier ruta (con los tipos de la ruta) cuando las del tipo no bastan. */
+const GENERIC = ['Joven', 'Chica', 'Dama', 'Ciclista', 'Explorador', 'Coleccionista', 'Montañero'];
+/** Clases que pegan con cada sitio (se eligen antes, si encajan con la ruta). */
+const PREFER: Record<string, string[]> = {
+  sendero: ['Montañero', 'Explorador', 'Ciclista', 'Joven', 'Chica', 'Dama'],
+  puente: ['Joven', 'Chica', 'Ciclista', 'Karateka', 'Coleccionista'],
+  seto: ['Explorador', 'Chica', 'Joven', 'Dama', 'Montañero'],
+};
+type Role = 'paso' | 'sendero' | 'puente' | 'seto' | 'canal' | 'pareja' | 'jefe' | 'extra' | 'historia';
+interface BuiltRoute {
+  id: string; map: MapOut;
+  entry: { x: number; y: number }[]; entryIn: { x: number; y: number }[];
+  exit: { x: number; y: number }[]; exitIn: { x: number; y: number }[];
+}
+/** Lo que se cuenta de cada ruta al generarla (y en el informe de rutas). */
+const ROUTE_STATS: { slug: string; plan: string; tier: number; steps: number; forced: number; optional: number; size: string }[] = [];
+/** Semilla propia de cada ruta (sale de su nombre): cambiar una ruta no cambia las demás. */
+const routeSeed = (slug: string, attempt: number) => {
+  let h = 17;
+  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) % 2147483629;
+  return ((h + attempt * 104729) % 2147483646) + 1;
+};
+
+/**
+ * Construye una ruta. Si la comprobación final falla (un combate que debía ser obligatorio se puede esquivar, o
+ * algo queda fuera de alcance), se vuelve a intentar con otra semilla. La semilla global no cambia.
+ */
+function buildRoute(r: RouteDef): BuiltRoute {
+  const outer = seed;
+  try {
+    const why: string[] = [];
+    for (let attempt = 0; attempt < 80; attempt++) {
+      seed = routeSeed(r.slug, attempt);
+      const out = layoutRoute(r);
+      if (typeof out === 'string') { why.push(out); continue; }
+      out.commit();
+      return out.built;
+    }
+    throw new Error(`${r.slug}: no sale ninguna ruta válida (${[...new Set(why)].slice(0, 5).join('; ')})`);
+  } finally {
+    seed = outer;
+  }
+}
+
+function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => void } {
   const vertical = r.side === 'N' || r.side === 'S';
-  const Wc = 26; // anchura (de lado a lado)
-  // Diseño como en los juegos: un camino serpenteante (curvas en S) de anchura constante, entre filas de árboles,
-  // con tramos rectos, claros, hierba alta que hay que cruzar, desvíos sin salida con objetos y cuellos estrechos.
-  // (u, v) = (de lado a lado, distancia desde la entrada).
-  type Room = { v0: number; v1: number; u0: number; u1: number; lake?: boolean; clearing?: boolean };
-  type Neck = { v0: number; v1: number; u: number; w: number; gate?: string };
-  type Run = { v0: number; v1: number; u: number };
-  const roomsL: Room[] = [];
-  const necks: Neck[] = [];
-  const runs: Run[] = [];
-  const cells: [number, number, string][] = [];
-  const put = (uu: number, vv: number, ch: string) => cells.push([uu, vv, ch]);
-  const box = (u0: number, v0: number, u1: number, v1: number, ch: string) => { for (let vv = v0; vv <= v1; vv++) for (let uu = u0; uu <= u1; uu++) put(uu, vv, ch); };
-  const offshoots: { u0: number; v0: number; u1: number; v1: number; mouthU: number; mouthV: number; endU: number; endV: number; faceLeft: boolean }[] = [];
-  const fishSpots: { u: number; v: number }[] = [];
-  const signSpots: { u: number; v: number }[] = [];
-  let u = 11;
-  necks.push({ v0: 0, v1: 2, u, w: 2 });
-  box(u, 0, u + 1, 2, ',');
-  let v = 3;
-  const lakeAt = r.gates?.includes('water') ? Math.floor(r.rooms / 2) : -1;
-  for (let i = 0; i < r.rooms; i++) {
-    if (i === lakeAt) {
-      // Lago: hay que cruzarlo haciendo surf. Orillas solo junto a la entrada y la salida.
-      const len = ri(8, 11), width = ri(12, 16);
-      const u0 = Math.max(2, Math.min(Wc - 2 - width, u - ri(3, width - 5)));
-      const room: Room = { v0: v, v1: v + len - 1, u0, u1: u0 + width - 1, lake: true };
-      roomsL.push(room);
-      box(room.u0, room.v0, room.u1, room.v1, '~');
-      box(u - 1, room.v0, u + 2, room.v0, '.');
-      // Un hueco en la orilla para un Pescador, mirando al agua (reta a quien pase haciendo surf).
-      if (room.u0 >= 3) { const fv = ri(room.v0 + 2, room.v1 - 2); put(room.u0 - 1, fv, '.'); fishSpots.push({ u: room.u0 - 1, v: fv }); }
-      v += len;
-      const nu = ri(room.u0 + 2, room.u1 - 3);
-      box(nu - 1, room.v1, nu + 2, room.v1, '.');
-      const iu = ri(room.u0 + 2, room.u1 - 4), iv = ri(room.v0 + 3, room.v1 - 3);
-      box(iu, iv, iu + 2, iv + 1, '.');
-      put(iu + 1, iv, 'I');
-      u = nu;
-    } else {
-      // Tramo recto: camino de tierra de 2 con hierba corta a los lados (4 de ancho).
-      const run = ri(5, 9);
-      const rv0 = v, rv1 = v + run - 1;
-      box(u - 1, rv0, u + 2, rv1, '.');
-      box(u, rv0, u + 1, rv1, ',');
-      runs.push({ v0: rv0, v1: rv1, u });
-      roomsL.push({ v0: rv0, v1: rv1, u0: u - 1, u1: u + 2 });
-      // Hierba alta de lado a lado: no se puede esquivar.
-      let band: [number, number] | null = null;
-      if (rnd() < 0.65 && run >= 5) { const g0 = ri(rv0 + 1, rv1 - 3); const g1 = g0 + ri(1, 3); box(u - 1, g0, u + 2, g1, '"'); band = [g0, g1]; }
-      // Atajo con salto, como en la Ruta 1 de los juegos: un carril al lado del camino, separado por una fila
-      // de árboles, que solo se puede recorrer en un sentido (bajando el bordillo). Así a la vuelta (o a la ida)
-      // se esquiva la hierba alta. Solo en rutas verticales, porque los saltos se bajan hacia el sur.
-      let lane: 'L' | 'R' | null = null;
-      if (run >= 5 && rnd() < 0.85) {
-        if (!band) { const g0 = ri(rv0 + 1, rv1 - 2); band = [g0, Math.min(rv1 - 1, g0 + ri(1, 2))]; box(u - 1, band[0], u + 2, band[1], '"'); }
-        if (vertical) {
-          // Rutas verticales: carril paralelo con una fila de bordillo que lo cruza.
-          const leftOk = u - 4 >= 2, rightOk = u + 5 <= Wc - 3;
-          if (leftOk || rightOk) {
-            lane = leftOk && (!rightOk || rnd() < 0.5) ? 'L' : 'R';
-            const l0 = lane === 'L' ? u - 4 : u + 4;
-            box(l0, rv0, l0 + 1, rv1, '.');
-            box(Math.min(l0, u - 1), rv0, Math.max(l0 + 1, u + 2), rv0, '.');
-            box(Math.min(l0, u - 1), rv1, Math.max(l0 + 1, u + 2), rv1, '.');
-            const vL = Math.max(rv0 + 2, Math.min(rv1 - 2, Math.floor((band[0] + band[1]) / 2)));
-            put(l0, vL, '_'); put(l0 + 1, vL, '_');
-            if (rnd() < 0.5) put(l0 + (rnd() < 0.5 ? 0 : 1), ri(rv0 + 1, rv1 - 1), 'f');
-          }
-        } else if (u - 6 >= 2) {
-          // Rutas horizontales: un prado más alto al norte del camino. Se entra por el final del tramo y se
-          // baja de un salto en cualquier punto (el bordillo corre a lo largo del camino).
-          lane = 'L';
-          box(u - 5, rv0 + 1, u - 3, rv1, '.');
-          box(u - 3, rv1, u - 1, rv1, '.');
-          for (let vv = rv0 + 1; vv < rv1; vv++) put(u - 2, vv, '_');
-          put(ri(u - 5, u - 3), ri(rv0 + 1, rv1 - 1), 'f');
-          if (rnd() < 0.6) box(u - 5, ri(rv0 + 1, rv1 - 2), u - 4, rv0 + 2, 'g');
-        }
-      }
-      if (run >= 6) signSpots.push({ u: lane === 'L' ? u + 2 : u - 1, v: rv0 + 1 });
-      // Desvío sin salida con un objeto (a veces tras un obstáculo); nunca por el lado del atajo.
-      if (rnd() < 0.7) {
-        const left = lane === 'L' ? false : lane === 'R' ? u - 1 > 8 : u - 1 > 8 ? (u + 2 < Wc - 9 ? rnd() < 0.5 : true) : false;
-        const right = !left && lane !== 'R' && u + 2 < Wc - 9;
-        if (left || right) {
-          const ov = ri(rv0 + 1, Math.max(rv0 + 1, rv1 - 3));
-          const len = ri(3, 5);
-          const a = left ? u - 1 - len : u + 3, b = left ? u - 2 : u + 2 + len;
-          box(a, ov, b, ov + 1, '.');
-          const ea = left ? a - 2 : b + 1, eb = left ? a - 1 : b + 2;
-          box(Math.min(ea, eb), ov - 1, Math.max(ea, eb), ov + 2, '.');
-          if (rnd() < 0.5) box(Math.min(ea, eb), ov + 2, Math.max(ea, eb), ov + 2, '"');
-          offshoots.push({ u0: Math.min(a, ea), v0: ov - 1, u1: Math.max(b, eb), v1: ov + 2, mouthU: left ? u - 2 : u + 3, mouthV: ov, endU: left ? ea : eb, endV: ov, faceLeft: !left });
-        }
-      }
-      v = rv1 + 1;
-      // Curva: el camino cruza de lado (en S). A veces se abre un claro con hierba y árboles.
-      const nu = u < Wc / 2 ? ri(Math.min(u + 6, Wc - 7), Wc - 7) : ri(4, Math.max(4, u - 6));
-      const lo = Math.min(u, nu) - 1, hi = Math.max(u, nu) + 2;
-      if (rnd() < 0.5) {
-        const len = ri(6, 8);
-        const c0 = Math.max(2, lo - ri(0, 2)), c1 = Math.min(Wc - 3, hi + ri(0, 2));
-        const room: Room = { v0: v, v1: v + len - 1, u0: c0, u1: c1, clearing: true };
-        roomsL.push(room);
-        box(c0, v, c1, v + len - 1, '.');
-        const mid = v + Math.floor(len / 2) - 1;
-        box(u, v, u + 1, mid, ',');
-        box(Math.min(u, nu), mid, Math.max(u, nu) + 1, mid + 1, ',');
-        box(nu, mid, nu + 1, v + len - 1, ',');
-        // Manchas de hierba de forma irregular (unión de rectángulos), no bloques.
-        for (let k = 0; k < 2; k++) {
-          const pw = ri(3, 5), pl = ri(2, 3);
-          const pu = ri(c0, Math.max(c0, c1 - pw)), pv = ri(v, Math.max(v, v + len - pl));
-          box(pu, pv, pu + pw - 1, pv + pl - 1, 'g');
-          const qu = pu + ri(-2, 2), qv = pv + ri(-1, 1);
-          box(qu, qv, qu + ri(1, 3), qv + ri(1, 2), 'g');
-        }
-        for (let k = 0; k < 3; k++) put(ri(c0, c1), ri(v, v + len - 1), 'f');
-        put(ri(c0 + 1, c1 - 2), ri(v + 1, v + len - 3), 't');
-        v += len;
-      } else {
-        box(lo, v, hi, v + 3, '.');
-        box(u, v, u + 1, v + 2, ',');
-        box(Math.min(u, nu), v + 1, Math.max(u, nu) + 1, v + 2, ',');
-        box(nu, v + 1, nu + 1, v + 3, ',');
-        v += 4;
-      }
-      u = nu;
-    }
-    // Cuello estrecho (2 de ancho) entre secciones: aquí van los obstáculos y los entrenadores que cortan el paso.
-    const nlen = i === r.rooms - 1 ? 3 : ri(3, 4);
-    necks.push({ v0: v, v1: v + nlen - 1, u, w: 2 });
-    box(u, v, u + 1, v + nlen - 1, ',');
-    v += nlen;
-  }
-  const Lc = v;
-  const c = grid(Wc, Lc);
-  for (const [uu, vv, ch] of cells) {
-    if (c[vv]?.[uu] === undefined || uu < 1 || uu > Wc - 2) continue;
-    const cur = c[vv][uu];
-    // El camino y el agua mandan; los adornos ('g' hierba, 'f' flor, 't' árbol 2x2) solo van sobre suelo libre.
-    if (ch === 'g') { if (cur === '.') c[vv][uu] = '"'; }
-    else if (ch === '_') { if (cur === '.' || cur === 'T') c[vv][uu] = '_'; }
-    else if (ch === 'f') { if (cur === '.') c[vv][uu] = 'F'; }
-    else if (ch === 't') {
-      if ([c[vv][uu], c[vv][uu + 1], c[vv + 1]?.[uu], c[vv + 1]?.[uu + 1]].every((x) => x === '.' || x === '"')) rect(c, uu, vv, uu + 1, vv + 1, 'T');
-    }
-    else if (ch === '.' && (cur === ',' || cur === '~' || cur === '"')) continue;
-    else c[vv][uu] = ch;
-  }
-  // Obstáculos de la ruta (en cuellos del recorrido principal, repartidos).
-  const landGates = (r.gates ?? []).filter((x) => x !== 'water');
+  const cave = r.theme === 'cave';
+  // (u, v) = (de lado a lado, distancia desde la entrada). Se dibuja en una rejilla larga y luego se recorta.
+  const Wc = 26, MAXL = 400, UMIN = 4, UMAX = Wc - 6;
+  const c = grid(Wc, MAXL);
+  const inside = (uu: number, vv: number) => uu >= 1 && uu <= Wc - 2 && vv >= 0 && vv < MAXL;
+  const set = (uu: number, vv: number, ch: string) => { if (inside(uu, vv)) c[vv][uu] = ch; };
+  const at = (uu: number, vv: number) => (inside(uu, vv) ? c[vv][uu] : 'T');
+  const box = (u0: number, v0: number, u1: number, v1: number, ch: string) => {
+    for (let vv = v0; vv <= v1; vv++) for (let uu = u0; uu <= u1; uu++) set(uu, vv, ch);
+  };
+  /** Abre (hierba corta) solo lo que era árbol: no pisa caminos, agua ni hierba alta. */
+  const clear = (u0: number, v0: number, u1: number, v1: number) => {
+    for (let vv = v0; vv <= v1; vv++) for (let uu = u0; uu <= u1; uu++) if (at(uu, vv) === 'T') set(uu, vv, '.');
+  };
+  /** Adornos sobre suelo libre: hierba alta ('g'), flores ('f') y árboles de 2x2 ('t'). */
+  const deco = (uu: number, vv: number, ch: 'g' | 'f' | 't') => {
+    if (!inside(uu, vv)) return;
+    if (ch === 'g' && c[vv][uu] === '.') c[vv][uu] = '"';
+    else if (ch === 'f' && c[vv][uu] === '.' && !cave) c[vv][uu] = 'F';
+    else if (ch === 't' && inside(uu + 1, vv + 1) && [c[vv][uu], c[vv][uu + 1], c[vv + 1][uu], c[vv + 1][uu + 1]].every((x) => x === '.' || x === '"')) box(uu, vv, uu + 1, vv + 1, 'T');
+  };
+  /** Mancha de hierba alta de forma irregular (unión de dos rectángulos) dentro de una zona. */
+  const patch = (u0: number, v0: number, u1: number, v1: number) => {
+    const pw = ri(3, 5), pl = ri(1, 2);
+    const pu = ri(u0, Math.max(u0, u1 - pw + 1)), pv = ri(v0, Math.max(v0, v1 - pl + 1));
+    for (let vv = pv; vv < pv + pl && vv <= v1; vv++) for (let uu = pu; uu < pu + pw && uu <= u1; uu++) deco(uu, vv, 'g');
+    const qu = pu + ri(-2, 2), qv = pv + ri(-1, 1);
+    for (let vv = Math.max(v0, qv); vv <= Math.min(v1, qv + ri(0, 1)); vv++) for (let uu = Math.max(u0, qu); uu <= Math.min(u1, qu + ri(1, 3)); uu++) deco(uu, vv, 'g');
+  };
+  const clampU = (x: number) => Math.max(UMIN, Math.min(UMAX, x));
+  /** Una columna al otro lado de la ruta, para que el camino serpentee. */
+  const across = (from: number, min: number) => (from < Wc / 2 ? ri(Math.min(from + min, UMAX), UMAX) : ri(UMIN, Math.max(UMIN, from - min)));
+
+  // Lo que se pone encima del mapa, en coordenadas (u, v): personas y cosas.
+  type Person = { u: number; v: number; face: 1 | -1; sight: number; role: Role; tag: string; forced: boolean; ev?: Ev; inTrees?: boolean };
+  const people: Person[] = [];
+  const things: { u: number; v: number; ev: Ev }[] = [];
+  const watched = new Set<string>();
+  const taken = new Set<string>();
+  const K = (uu: number, vv: number) => `${uu},${vv}`;
+  const addPerson = (p: Person) => {
+    people.push(p);
+    taken.add(K(p.u, p.v));
+    if (at(p.u, p.v) === 'T') { set(p.u, p.v, '.'); p.inTrees = true; }
+    for (let i = 1; i <= p.sight; i++) watched.add(K(p.u + p.face * i, p.v));
+  };
+  const addThing = (uu: number, vv: number, ev: Omit<Ev, 'x' | 'y'>) => {
+    things.push({ u: uu, v: vv, ev: { ...ev, x: 0, y: 0 } as Ev });
+    taken.add(K(uu, vv));
+    if (at(uu, vv) === 'T') set(uu, vv, '.');
+  };
+  const free = (uu: number, vv: number) => inside(uu, vv) && !taken.has(K(uu, vv)) && !watched.has(K(uu, vv));
+  const nextTo = (uu: number, vv: number, chs: string[]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([du, dv]) => chs.includes(at(uu + du, vv + dv)));
+
+  const lvl = r.level;
+  const goodies = lvl < 30 ? ['potion', 'superpotion', 'greatball', 'antidote', 'ether'] : lvl < 60 ? ['superpotion', 'hyperpotion', 'greatball', 'ultraball', 'revive', 'elixir'] : ['hyperpotion', 'fullrestore', 'ultraball', 'maxrevive', 'elixir'];
+  // Lo escondido, como en los juegos: además de curas, objetos de valor para vender en las tiendas.
+  const treasure = lvl < 30 ? ['tinymushroom', 'pearl', 'stardust', 'nugget'] : lvl < 60 ? ['bigmushroom', 'bigpearl', 'starpiece', 'nugget', 'rarebone'] : ['balmmushroom', 'pearlstring', 'cometshard', 'bignugget', 'starpiece'];
+  const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
+  let nItem = 0, nExtra = 0, nPocket = 0;
+  const count: Record<string, number> = {};
+  const tag = (role: string) => `${role}${(count[role] = (count[role] ?? 0) + 1)}`;
+  const item = (uu: number, vv: number, what = pick(goodies)) => addThing(uu, vv, { type: 'item', id: `item.${r.slug}.${++nItem}`, item: what, qty: 1 });
+
+  // ---- qué pasa en cada paso entre tramos (se decide antes de construir: los pasos con obstáculo son más largos)
+  const plan = r.plan;
+  const inner = plan.length - 1;
+  const gates = r.gates ?? [];
+  const landGates = gates.filter((x) => x !== 'water');
+  if (gates.includes('water') !== plan.includes('canal')) throw new Error(`${r.slug}: una ruta con agua que cruzar necesita un canal (y al revés)`);
+  if (landGates.includes('climb') && !vertical) throw new Error(`${r.slug}: las paredes de escalada solo van en rutas de norte a sur`);
+  const gateAt: (string | undefined)[] = Array(inner).fill(undefined);
   landGates.forEach((gate, k) => {
-    const nk = necks[1 + Math.floor(((k + 0.5) * (necks.length - 2)) / landGates.length)];
-    const ch = gate === 'bush' ? 'B' : gate === 'rock' ? 'R' : 'C';
-    if (gate === 'climb') rect(c, nk.u, nk.v0, nk.u + 1, nk.v1, 'C');
-    else rect(c, nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, ch);
-    nk.gate = gate;
+    const i = Math.floor(((k + 0.5) * inner) / landGates.length);
+    if (gateAt[i]) throw new Error(`${r.slug}: no caben todos los obstáculos (${landGates.join(', ')})`);
+    gateAt[i] = gate;
   });
-  // Rincones escondidos: algunos desvíos quedan tras un obstáculo y guardan un objeto raro.
-  const pockets: { u: number; v: number }[] = [];
-  const kinds = [...(r.pockets ?? [])];
-  for (const o of offshoots) {
-    const kind = kinds.shift();
-    if (!kind) break;
-    c[o.mouthV][o.mouthU] = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
-    c[o.mouthV + 1][o.mouthU] = c[o.mouthV][o.mouthU];
-    pockets.push({ u: o.endU, v: o.endV });
-    (o as { pocket?: boolean }).pocket = true;
+  const roleAt: Role[] = Array(inner).fill('paso');
+  if (r.boss) for (let i = inner - 1; i >= 0; i--) if (!gateAt[i]) { roleAt[i] = 'jefe'; break; }
+  const plain = roleAt.map((x, i) => (x === 'paso' && !gateAt[i] ? i : -1)).filter((i) => i >= 0);
+  if (r.tier >= 2 && inner >= 2 && plain.length && rnd() < 0.5) roleAt[pick(plain)] = 'pareja';
+
+  // ---- el recorrido
+  type Neck = { v0: number; v1: number; u: number };
+  type Area = { kind: RouteKind; u0: number; u1: number; v0: number; v1: number };
+  type Off = { side: -1 | 1; ov: number; mouthU: number; endU: number };
+  const necks: Neck[] = [];
+  const areas: Area[] = [];
+  const offs: Off[] = [];
+  const rivers: { bu: number; r0: number; r1: number }[] = [];
+  let u = ri(7, 15), v = 0;
+  const neck = (len: number) => { necks.push({ v0: v, v1: v + len - 1, u }); box(u, v, u + 1, v + len - 1, ','); v += len; };
+
+  /** Desvío sin salida desde la columna `edge` (borde de una zona) hacia `side`, entre las filas lo y hi. */
+  const offshoot = (edge: number, side: -1 | 1, lo: number, hi: number, avoid: number[]): boolean => {
+    const len = ri(3, 5);
+    const near = edge + side, far = edge + side * len, e1 = far + side, e2 = far + side * 2;
+    if (Math.min(near, e2) < 2 || Math.max(near, e2) > Wc - 3) return false;
+    const rowsOk: number[] = [];
+    for (let ov = lo + 1; ov + 2 <= hi; ov++) if (!avoid.some((a) => a >= ov - 1 && a <= ov + 2)) rowsOk.push(ov);
+    if (!rowsOk.length) return false;
+    const ov = pick(rowsOk);
+    for (let vv = ov - 1; vv <= ov + 2; vv++) for (let uu = Math.min(near, e2); uu <= Math.max(near, e2); uu++) if (at(uu, vv) !== 'T') return false;
+    box(Math.min(near, far), ov, Math.max(near, far), ov + 1, '.');
+    box(Math.min(e1, e2), ov - 1, Math.max(e1, e2), ov + 2, '.');
+    if (rnd() < 0.5) box(Math.min(e1, e2), ov + 2, Math.max(e1, e2), ov + 2, '"');
+    offs.push({ side, ov, mouthU: near, endU: e2 });
+    return true;
+  };
+
+  /**
+   * Sendero: camino de 4 de ancho con hierba alta de lado a lado y un entrenador en la fila de árboles que lo mira
+   * entero (vista 4). A veces, un carril paralelo con un bordillo que solo se baja: atajo para la vuelta.
+   */
+  const sendero = () => {
+    const run = ri(6, 9) + (r.tier === 3 ? 1 : 0);
+    const rv0 = v, rv1 = v + run - 1;
+    box(u - 1, rv0, u + 2, rv1, '.');
+    box(u, rv0, u + 1, rv1, ',');
+    areas.push({ kind: 'sendero', u0: u - 1, u1: u + 2, v0: rv0, v1: rv1 });
+    // El carril solo vale de atajo de vuelta si el bordillo se baja hacia la entrada: en las rutas que van al sur
+    // se podría usar para esquivar el combate a la ida, así que ahí no hay carril (ni en las cuevas).
+    let lane: -1 | 0 | 1 = 0;
+    if (!cave && r.side !== 'S' && run >= 7 && rnd() < 0.8) {
+      if (vertical) {
+        const L = u - 4 >= 2, R = u + 5 <= Wc - 3;
+        if (L || R) lane = L && (!R || rnd() < 0.5) ? -1 : 1;
+      } else if (u - 5 >= 2) lane = -1;
+    }
+    const tside: -1 | 1 = lane ? (lane > 0 ? -1 : 1) : rnd() < 0.5 ? -1 : 1;
+    const tv = ri(rv0 + 2, rv1 - 2);
+    const g0 = ri(rv0 + 1, rv1 - 2);
+    box(u - 1, g0, u + 2, Math.min(rv1 - 1, g0 + ri(0, 2)), '"');
+    if (lane && vertical) {
+      const l0 = lane < 0 ? u - 4 : u + 4;
+      box(l0, rv0, l0 + 1, rv1, '.');
+      clear(Math.min(l0, u - 1), rv0, Math.max(l0 + 1, u + 2), rv0);
+      clear(Math.min(l0, u - 1), rv1, Math.max(l0 + 1, u + 2), rv1);
+      const vL = ri(rv0 + 2, rv1 - 2);
+      set(l0, vL, '_'); set(l0 + 1, vL, '_');
+      if (rnd() < 0.6) deco(l0 + ri(0, 1), ri(rv0 + 1, rv1 - 1), 'f');
+      areas.push({ kind: 'sendero', u0: l0, u1: l0 + 1, v0: rv0, v1: rv1 });
+    } else if (lane) {
+      // Rutas de este a oeste: un prado más alto al norte. Se entra por el final del tramo y se baja de un salto.
+      box(u - 5, rv0 + 1, u - 3, rv1, '.');
+      set(u - 2, rv1, '.');
+      for (let vv = rv0 + 1; vv < rv1; vv++) set(u - 2, vv, '_');
+      deco(ri(u - 5, u - 3), ri(rv0 + 1, rv1 - 1), 'f');
+      if (rnd() < 0.6) patch(u - 5, rv0 + 1, u - 3, rv1 - 1);
+      areas.push({ kind: 'sendero', u0: u - 5, u1: u - 3, v0: rv0 + 1, v1: rv1 });
+    }
+    addPerson({ u: tside < 0 ? u - 2 : u + 3, v: tv, face: tside < 0 ? 1 : -1, sight: 4, role: 'sendero', tag: tag('sendero'), forced: true });
+    // Desvío con un objeto, nunca por el lado del carril.
+    if (rnd() < 0.8) {
+      const sides: (-1 | 1)[] = lane ? [tside] : rnd() < 0.5 ? [-1, 1] : [1, -1];
+      for (const s of sides) if (offshoot(s < 0 ? u - 1 : u + 2, s, rv0, rv1, [tv])) break;
+    }
+    v = rv1 + 1;
+    // Curva: el camino cruza al otro lado (en S).
+    if (rnd() < 0.75) {
+      const nu = across(u, 4);
+      const lo = Math.min(u, nu) - 1, hi = Math.max(u, nu) + 2;
+      box(lo, v, hi, v + 3, '.');
+      box(u, v, u + 1, v + 2, ',');
+      box(Math.min(u, nu), v + 1, Math.max(u, nu) + 1, v + 2, ',');
+      box(nu, v + 1, nu + 1, v + 3, ',');
+      if (rnd() < 0.6) deco(ri(lo, hi), v + (rnd() < 0.5 ? 0 : 3), 'f');
+      areas.push({ kind: 'sendero', u0: lo, u1: hi, v0: v, v1: v + 3 });
+      v += 4;
+      u = nu;
+    }
+  };
+
+  /** Claro: zona abierta para respirar, con flores, hierba, un desvío y quizá un entrenador que se puede esquivar. */
+  const claro = () => {
+    const len = ri(6, 9);
+    const nu = across(u, 3);
+    const lo = Math.min(u, nu), hi = Math.max(u, nu) + 1;
+    const c0 = Math.max(2, lo - ri(2, 4)), c1 = Math.min(Wc - 3, hi + ri(2, 4));
+    const v0 = v, v1 = v + len - 1;
+    box(c0, v0, c1, v1, '.');
+    const mid = v0 + Math.floor(len / 2) - 1;
+    box(u, v0, u + 1, mid, ',');
+    box(lo, mid, hi, mid + 1, ',');
+    box(nu, mid, nu + 1, v1, ',');
+    for (let k = ri(2, 3); k > 0; k--) patch(c0, v0, c1, v1);
+    for (let k = ri(2, 4); k > 0; k--) deco(ri(c0, c1), ri(v0, v1), 'f');
+    if (len >= 7 && rnd() < 0.7) deco(ri(c0 + 1, c1 - 2), ri(v0 + 1, v1 - 2), 't');
+    areas.push({ kind: 'claro', u0: c0, u1: c1, v0, v1 });
+    const sides: (-1 | 1)[] = rnd() < 0.5 ? [-1, 1] : [1, -1];
+    for (const s of sides) if (offshoot(s < 0 ? c0 : c1, s, v0, v1, [])) break;
+    // Un entrenador en el borde del claro, mirando hacia dentro (se puede rodear).
+    if (rnd() < 0.75) {
+      for (let tries = 0; tries < 20; tries++) {
+        const left = rnd() < 0.5;
+        const tu = left ? c0 : c1, tv = ri(v0 + 1, v1 - 1);
+        if (!['.', '"', 'F'].includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [',']) || at(tu - (left ? 1 : -1), tv) !== 'T') continue;
+        addPerson({ u: tu, v: tv, face: left ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
+        break;
+      }
+    }
+    v += len;
+    u = nu;
+  };
+
+  /** Puente sobre un río de lado a lado (con árboles en las orillas): 2 o 3 entrenadores lo cruzan con la vista. */
+  const puente = () => {
+    const bu = u - ri(0, 1);
+    box(bu, v, bu + 2, v + 1, ',');
+    const r0 = v + 2, blen = ri(7, 10) + (r.tier === 3 ? 1 : 0), r1 = r0 + blen - 1;
+    box(1, r0, Wc - 2, r1, '~');
+    box(bu, r0, bu + 2, r1, '=');
+    const k = blen >= 10 ? 3 : 2;
+    const first = rnd() < 0.5;
+    for (let i = 0; i < k; i++) {
+      const tr = r0 + 1 + Math.floor(((i + 0.5) * (blen - 2)) / k);
+      const left = (i % 2 === 0) === first;
+      addPerson({ u: left ? bu : bu + 2, v: tr, face: left ? 1 : -1, sight: 2, role: 'puente', tag: tag('puente'), forced: true });
+    }
+    rivers.push({ bu, r0, r1 });
+    box(bu, r1 + 1, bu + 2, r1 + 2, ',');
+    v = r1 + 3;
+    u = clampU(bu + ri(0, 1));
+  };
+
+  /**
+   * Pradera: franjas de hierba con una fila de hierba alta de lado a lado, separadas por setos de árboles. Cada seto
+   * tiene un hueco de 2 en un extremo (alternando, en zigzag) y un entrenador al lado que lo vigila.
+   */
+  const pradera = () => {
+    // Más setos cuanto más difícil (pero sin alargar de más las rutas que ya tienen muchos tramos).
+    const hedges = r.tier === 1 ? 2 : r.tier === 2 ? ri(2, 3) : plan.length >= 4 ? 2 : 3;
+    // Anchura variable: unas praderas son más anchas (más zigzag) que otras.
+    const f0 = Math.min(u, ri(2, 6)), f1 = Math.max(u + 1, Wc - 3 - ri(0, 4));
+    let gapLeft = u >= Wc / 2;
+    const bands: Area[] = [];
+    for (let k = 0; k <= hedges; k++) {
+      const bl = ri(3, 4), vb = v, ve = v + bl - 1;
+      box(f0, vb, f1, ve, '.');
+      const gr = ri(vb + 1, ve - 1);
+      box(f0, gr, f1, gr, '"');
+      patch(f0, vb, f1, ve);
+      if (rnd() < 0.5) patch(f0, vb, f1, ve);
+      for (let n = ri(1, 3); n > 0; n--) deco(ri(f0, f1), ri(vb, ve), 'f');
+      const band: Area = { kind: 'pradera', u0: f0, u1: f1, v0: vb, v1: ve };
+      areas.push(band);
+      bands.push(band);
+      v = ve + 1;
+      if (k < hedges) {
+        const gu = gapLeft ? f0 + ri(0, 2) : f1 - 1 - ri(0, 2);
+        box(gu, v, gu + 1, v + 1, '.');
+        addPerson({ u: gapLeft ? gu + 2 : gu - 1, v, face: gapLeft ? -1 : 1, sight: 2, role: 'seto', tag: tag('seto'), forced: true });
+        v += 2;
+        gapLeft = !gapLeft;
+      }
+    }
+    // A veces, alguien más en la pradera (se puede rodear).
+    if (rnd() < 0.4) {
+      const b = pick(bands);
+      for (let tries = 0; tries < 20; tries++) {
+        const left = rnd() < 0.5;
+        const tu = left ? f0 : f1, tv = ri(b.v0 + 1, b.v1 - 1);
+        if (!['.', '"', 'F'].includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [','])) continue;
+        addPerson({ u: tu, v: tv, face: left ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
+        break;
+      }
+    }
+    // Se sale por el lado contrario al último hueco: hay que cruzar la última franja.
+    const lo = Math.max(UMIN, f0), hi = Math.min(UMAX, f1 - 1);
+    u = gapLeft ? ri(lo, lo + 3) : ri(hi - 3, hi);
+  };
+
+  /** Canal: agua entre árboles que se cruza nadando, con pescadores en la orilla que la miran de lado a lado. */
+  const canal = () => {
+    const cu = u - ri(0, 1);
+    box(cu, v, cu + 2, v, '.');
+    const len = ri(9, 12) + (r.tier === 3 ? 1 : 0);
+    const w0 = v + 1, w1 = w0 + len - 1;
+    const parts: { v0: number; v1: number; cu: number }[] = [];
+    let cu2 = cu;
+    if (len >= 11 && rnd() < 0.6) {
+      const b = ri(w0 + 4, w1 - 6);
+      cu2 = Math.max(UMIN - 1, Math.min(UMAX, cu + (cu < Wc / 2 ? 1 : -1) * ri(3, 6)));
+      box(cu, w0, cu + 2, b - 1, '~');
+      box(Math.min(cu, cu2), b, Math.max(cu, cu2) + 2, b + 2, '~');
+      box(cu2, b + 3, cu2 + 2, w1, '~');
+      parts.push({ v0: w0, v1: b - 1, cu }, { v0: b + 3, v1: w1, cu: cu2 });
+    } else {
+      box(cu, w0, cu + 2, w1, '~');
+      parts.push({ v0: w0, v1: w1, cu });
+    }
+    for (const p of parts) {
+      const fv = ri(p.v0 + 1, p.v1 - 1);
+      const left = rnd() < 0.5;
+      addPerson({ u: left ? p.cu - 1 : p.cu + 3, v: fv, face: left ? 1 : -1, sight: 3, role: 'canal', tag: tag('pescador'), forced: true });
+      // Un objeto en un entrante de la orilla de enfrente (se coge desde el agua).
+      if (rnd() < 0.6) {
+        const rowsOk = [];
+        for (let vv = p.v0; vv <= p.v1; vv++) if (Math.abs(vv - fv) >= 2) rowsOk.push(vv);
+        if (rowsOk.length) item(left ? p.cu + 3 : p.cu - 1, pick(rowsOk));
+      }
+    }
+    box(cu2, w1 + 1, cu2 + 2, w1 + 1, '.');
+    v = w1 + 2;
+    u = clampU(cu2 + ri(0, 1));
+  };
+
+  const SECTIONS: Record<RouteKind, () => void> = { sendero, claro, puente, pradera, canal };
+  neck(3);
+  plan.forEach((kind, i) => {
+    SECTIONS[kind]();
+    if (i < inner) neck(gateAt[i] && gateAt[i] !== 'climb' ? 4 : ri(3, 4));
+  });
+  neck(3);
+  const Lc = v;
+  const n0 = necks[0], nl = necks[necks.length - 1];
+
+  // ---- los pasos entre tramos: obstáculos y quien los vigila
+  necks.slice(1, -1).forEach((nk, i) => {
+    const gate = gateAt[i];
+    if (gate === 'climb') { box(nk.u, nk.v0, nk.u + 1, nk.v1, 'C'); return; }
+    if (gate) box(nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, gate === 'bush' ? 'B' : 'R');
+    const vv = gate ? nk.v0 + 2 : nk.v0 + ri(1, nk.v1 - nk.v0 - 1);
+    const left = rnd() < 0.5;
+    const role = gate ? 'paso' : roleAt[i];
+    addPerson({ u: left ? nk.u - 1 : nk.u + 2, v: vv, face: left ? 1 : -1, sight: 2, role, tag: role === 'paso' ? `paso${i + 1}` : role, forced: true });
+  });
+
+  // ---- historia: en el paso de entrada (bloqueos y combates) y en el de salida (atajos que se abren más tarde)
+  for (const e of r.story ?? []) {
+    const { at: where, ...rest } = e as Ev & { at?: string };
+    if (where === 'side') {
+      // Al lado del camino de entrada, mirándolo de lado a lado: el combate de historia no se puede esquivar.
+      addPerson({ u: n0.u - 1, v: 1, face: 1, sight: (rest.sight as number) ?? 2, role: 'historia', tag: '', forced: true, ev: rest as Ev });
+    } else addThing(where === 'block1' ? n0.u + 1 : n0.u, 2, rest);
+  }
+  for (const e of r.storyEnd ?? []) {
+    const { at: where, ...rest } = e as Ev & { at?: string };
+    addThing(where === 'block1' ? nl.u + 1 : nl.u, Lc - 3, rest);
+  }
+  // Cartel en la entrada.
+  addThing(n0.u + 2, 1, { type: 'sign', text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}\nDificultad: ${'★'.repeat(r.tier)}${'☆'.repeat(3 - r.tier)}` });
+
+  // ---- desvíos: los primeros guardan un objeto raro tras un obstáculo; los demás, un objeto (a veces vigilado)
+  const pocketKinds = [...(r.pockets ?? [])];
+  for (const o of offs) {
+    const kind = pocketKinds.shift();
+    if (kind) {
+      const ch = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
+      set(o.mouthU, o.ov, ch);
+      set(o.mouthU, o.ov + 1, ch);
+      addThing(o.endU, o.ov, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
+    } else if (rnd() < 0.55) {
+      addPerson({ u: o.endU, v: o.ov, face: o.side < 0 ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
+      item(o.endU, o.ov - 1);
+    } else item(o.endU, o.ov);
+  }
+  // Rincones que no han cabido en un desvío. Agua: una islita en el río, a la que se llega nadando desde un
+  // embarcadero en la orilla de después del puente. Arbusto o roca: un hueco en el borde de la pradera.
+  for (const kind of pocketKinds) {
+    const rv = rivers[0];
+    if (kind === 'water' && rv && !rivers.some((x) => (x as { used?: boolean }).used)) {
+      (rv as { used?: boolean }).used = true;
+      const right = rv.bu + 9 <= Wc - 3;
+      set(right ? rv.bu + 3 : rv.bu - 1, rv.r1 + 1, '.');
+      const iu = right ? ri(rv.bu + 6, Wc - 4) : ri(2, rv.bu - 5);
+      const iv = ri(rv.r0 + 1, rv.r1 - 2);
+      box(iu, iv, iu + 1, iv + 1, '.');
+      addThing(iu, iv, { type: 'item', id: `item.${r.slug}.isla`, item: pick(rare), qty: 1 });
+      continue;
+    }
+    const bands = areas.filter((a) => a.kind === 'pradera' && a.v1 - a.v0 >= 2);
+    for (let tries = 0; tries < 30 && bands.length; tries++) {
+      const b = pick(bands);
+      const left = rnd() < 0.5;
+      const nu = left ? b.u0 - 1 : b.u1 + 1, ou = left ? b.u0 : b.u1, nv = ri(b.v0 + 1, b.v1 - 1);
+      if (!free(ou, nv) || !free(nu, nv) || at(nu, nv) !== 'T' || !['.', '"', 'F'].includes(at(ou, nv)) || nextTo(ou, nv, [','])) continue;
+      set(ou, nv, kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~');
+      taken.add(K(ou, nv));
+      addThing(nu, nv, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
+      break;
+    }
   }
 
-  // De coordenadas de recorrido (u, v) a casillas del mapa.
+  // ---- objetos sueltos en claros y praderas, junto a los árboles (nunca donde mira un entrenador)
+  const roomy = areas.filter((a) => a.kind === 'claro' || a.kind === 'pradera');
+  const spot = (a: Area, chs: string[], tries = 40): { u: number; v: number } | null => {
+    for (let t = 0; t < tries; t++) {
+      const uu = ri(a.u0, a.u1), vv = ri(a.v0, a.v1);
+      if (!chs.includes(at(uu, vv)) || !free(uu, vv) || !nextTo(uu, vv, ['T']) || nextTo(uu, vv, [',', '=', '_'])) continue;
+      return { u: uu, v: vv };
+    }
+    return null;
+  };
+  let visible = things.filter((t) => t.ev.type === 'item').length;
+  for (let tries = 0; visible < Math.max(2, plan.length) && tries < 60 && roomy.length; tries++) {
+    const s = spot(pick(roomy), ['.']);
+    if (!s) continue;
+    item(s.u, s.v);
+    visible++;
+  }
+  // En las rutas largas, una excursionista amable cura al equipo (como las casas de descanso de los juegos).
+  if (plan.length >= 4 && !cave && roomy.length) {
+    const mid = [...roomy].sort((a, b) => Math.abs((a.v0 + a.v1) / 2 - Lc / 2) - Math.abs((b.v0 + b.v1) / 2 - Lc / 2));
+    for (const a of mid) {
+      const s = spot(a, ['.', 'F']);
+      if (!s) continue;
+      addThing(s.u, s.v, { type: 'heal', dir: 'down', sprite: 'npc-senora', text: '¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...' });
+      break;
+    }
+  }
+  // Cartel con un consejo, a la entrada de un claro.
+  const tipArea = areas.find((a) => a.kind === 'claro');
+  if (tipArea && plan.length >= 3) {
+    const pathU = [...Array(Wc).keys()].find((uu) => at(uu, tipArea.v0) === ',');
+    for (const uu of pathU !== undefined ? [pathU - 1, pathU + 2] : []) {
+      if (!['.', '"', 'F'].includes(at(uu, tipArea.v0)) || !free(uu, tipArea.v0)) continue;
+      set(uu, tipArea.v0, '.');
+      addThing(uu, tipArea.v0, { type: 'sign', text: `CONSEJO DEL ENTRENADOR\n${TIPS[[...r.slug].reduce((h, ch) => h * 31 + ch.charCodeAt(0), r.level) % TIPS.length]}` });
+      break;
+    }
+  }
+  // Objetos escondidos: no se ven ni tapan el paso, pero un destello los delata de vez en cuando.
+  const hiddenWant = plan.length >= 4 ? 2 : 1;
+  const nooks = areas.filter((a) => a.kind !== 'puente' && a.kind !== 'canal');
+  for (let tries = 0, hid = 0; hid < hiddenWant && tries < 200 && nooks.length; tries++) {
+    const a = pick(nooks);
+    const uu = ri(a.u0, a.u1), vv = ri(a.v0, a.v1);
+    if (!['.', 'F'].includes(at(uu, vv)) || !free(uu, vv) || !nextTo(uu, vv, ['T'])) continue;
+    addThing(uu, vv, { type: 'item', id: `item.${r.slug}.oculto${++hid}`, item: pick(rnd() < 0.3 ? rare : [...goodies, ...treasure]), qty: 1, hidden: true });
+  }
+
+  // ---- de (u, v) al mapa
   const W = vertical ? Wc : Lc, H = vertical ? Lc : Wc;
   const toXY = (uu: number, vv: number) => {
     if (r.side === 'N') return { x: uu, y: Lc - 1 - vv };
@@ -751,269 +1072,192 @@ function buildRoute(r: RouteDef) {
     if (r.side === 'E') return { x: vv, y: uu };
     return { x: Lc - 1 - vv, y: uu };
   };
-  const fwdDir: Dir = r.side === 'N' ? 'up' : r.side === 'S' ? 'down' : r.side === 'E' ? 'right' : 'left';
-  const sideDir = (positive: boolean): Dir => (vertical ? (positive ? 'right' : 'left') : (positive ? 'down' : 'up'));
+  const sideDir = (face: 1 | -1): Dir => (vertical ? (face > 0 ? 'right' : 'left') : (face > 0 ? 'down' : 'up'));
   const g = grid(W, H);
   for (let vv = 0; vv < Lc; vv++) for (let uu = 0; uu < Wc; uu++) { const p = toXY(uu, vv); g[p.y][p.x] = c[vv][uu]; }
 
   const id = `map.${r.slug}`;
   const encId = `enc.${r.slug}`;
-  const lo = Math.max(2, r.level - 5), hi = Math.max(lo + 1, r.level - 1);
-  encounters.push({ id: encId, name: `Encuentros de ${r.name}`, count: 2, levels: [lo, hi], slots: [{ species: 'rattata', weight: 1 }] });
   const m: MapOut = {
     id, name: r.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: encId,
-    encounterRate: r.theme === 'cave' ? 0.07 : 0.09, area: id, spawn: [], warps: [], events: [], rows: [], ...(r.theme ? { theme: r.theme } : {}),
+    encounterRate: cave ? 0.07 : 0.09, area: id, spawn: [], warps: [], events: [], rows: [], ...(r.theme ? { theme: r.theme } : {}),
   };
-  if (r.theme === 'cave') {
-    // En las cuevas, grava oscura en vez de hierba alta y nada de flores.
-    for (const row of g) for (let x = 0; x < row.length; x++) if (row[x] === 'F') row[x] = '.';
-  }
-  // Islita con objeto (lago).
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'I') { g[y][x] = '.'; m.events.push({ type: 'item', id: `item.${r.slug}.isla`, x, y, item: pick(['ultraball', 'revive', 'hyperpotion', 'elixir']), qty: 1 }); }
 
-  // Entrada (v = 0) y salida (v = Lc - 1).
-  const n0 = necks[0], nl = necks[necks.length - 1];
-  const entry = [toXY(n0.u, 0), toXY(n0.u + 1, 0)];
-  const exit = [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
-  // Con una ciudad a cada lado se enlaza aquí; si al otro lado hay otra ruta, se enlaza después (linkRoutes).
-  if (r.from) {
-    const from = r.from.exits[r.side]!;
-    entry.forEach((p, i) => m.warps.push({ ...p, to: r.from!.id, tx: inward(r.side, from[i]).x, ty: inward(r.side, from[i]).y }));
-    from.forEach((p, i) => { const q = toXY([n0.u, n0.u + 1][i], 1); r.from!.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
-  }
-  if (r.to) {
-    const target = { id: r.to.id, arrive: r.to.exits[OPP[r.side]]!.map((p) => inward(OPP[r.side], p)), exit: r.to.exits[OPP[r.side]]!, map: r.to.map };
-    exit.forEach((p, i) => m.warps.push({ ...p, to: target.id, tx: target.arrive[i].x, ty: target.arrive[i].y }));
-    target.exit.forEach((p, i) => { const q = toXY([nl.u, nl.u + 1][i], Lc - 2); target.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
-  }
-  m.spawn = [toXY(n0.u, 1), toXY(n0.u + 1, 1)];
-
-  // Entrenadores obligatorios: junto a un cuello, mirando a través de él (no se pueden esquivar).
-  const free = (x: number, y: number) => g[y]?.[x] !== undefined && !m.events.some((e) => e.x === x && e.y === y);
-  const usable = necks.slice(1, -1).filter((nk) => !nk.gate && nk.v1 - nk.v0 >= 2);
+  // ---- entrenadores: una clase que encaje con la ruta, y un equipo de su estilo
   const trainerTypes = r.trainerTypes ?? [];
-  let made = 0;
-  const lvl = r.level;
-  // Una clase de entrenador que encaje con la ruta (sus tipos), y un equipo de su estilo: de 1-2 Pokémon
-  // al principio hasta 3-4 al final, con niveles escalonados y el más fuerte el último.
-  const fitting = CLASSES.filter((k) => k.types.some((t) => trainerTypes.includes(t)));
-  const usedClasses: string[] = [];
-  const mkTrainer = (x: number, y: number, dir: Dir, sight: number, tag: string, strong: boolean, force?: string): Ev => {
-    const pool = (fitting.length ? fitting : CLASSES).filter((k) => !usedClasses.includes(k.name));
-    const k = CLASSES.find((x) => x.name === force) ?? pick(pool.length ? pool : fitting.length ? fitting : CLASSES);
-    usedClasses.push(k.name);
-    const [intro, defeat] = pick(k.quotes);
-    const first = k.girls ? pick(GIRLS) : k.boys ? pick(BOYS) : pick(rnd() < 0.5 ? BOYS : GIRLS);
-    const stage = lvl < 25 ? 0 : lvl < 50 ? 1 : lvl < 75 ? 2 : 3;
-    const size = Math.min(6, (strong ? 2 : 1) + stage + (rnd() < 0.4 ? 1 : 0));
-    const top = lvl - (strong ? 1 : 2);
-    const levels = Array.from({ length: size }, (_, i) => Math.max(2, top - (size - 1 - i) - (i < size - 1 ? ri(0, 1) : 0)));
-    const own = k.types.filter((t) => trainerTypes.includes(t));
-    const types = own.length ? own : k.types;
-    return {
-      type: 'trainer', id: `trainer.${r.slug}.${tag}`, x, y, dir, sight, sprite: pick(k.sprites),
-      name: `${k.name} ${first}`, intro, defeat, reward: (strong ? 48 : 40) * lvl + 100, team: team(types, levels, { smart: lvl >= 30, tms: lvl >= 55 }),
-    };
+  const stage = lvl < 25 ? 0 : lvl < 50 ? 1 : lvl < 75 ? 2 : 3;
+  const usedClasses: string[] = [], usedNames: string[] = [];
+  const chooseClass = (role: Role): TClass => {
+    if (role === 'canal') return CLASSES.find((k) => k.name === 'Pescador')!;
+    if (role === 'jefe') return pick(BOSSES);
+    const all = CLASSES.filter((k) => k.name !== 'Pescador');
+    const fit = all.filter((k) => k.types.some((t) => trainerTypes.includes(t)));
+    const base = fit.length >= 4 ? fit : [...fit, ...all.filter((k) => GENERIC.includes(k.name) && !fit.includes(k))];
+    const fresh = base.filter((k) => !usedClasses.includes(k.name));
+    const pool = fresh.length ? fresh : base.filter((k) => k.name !== usedClasses[usedClasses.length - 1]);
+    const pref = pool.filter((k) => PREFER[role]?.includes(k.name));
+    return pick(pref.length && rnd() < 0.6 ? pref : pool);
   };
-  for (const nk of usable) {
-    if (made >= r.mandatory) break;
-    const vv = Math.floor((nk.v0 + nk.v1) / 2);
-    const leftSide = rnd() < 0.5;
-    const su = leftSide ? nk.u - 1 : nk.u + 2;
-    if (c[vv][su] !== 'T') continue;
-    const p = toXY(su, vv);
-    if (!free(p.x, p.y)) continue;
-    g[p.y][p.x] = '.';
-    // Mira hacia el cuello: si está a la izquierda (u menor), mira hacia u creciente.
-    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 2, `o${made + 1}`, true));
-    made++;
-  }
-  // Si faltan, en los tramos rectos: en la fila de árboles, mirando a través de todo el camino (4 de ancho).
-  for (const run of runs) {
-    if (made >= r.mandatory) break;
-    for (let t = 0; t < 4; t++) {
-      const vv = ri(run.v0 + 1, run.v1 - 1);
-      const leftSide = rnd() < 0.5;
-      const su = leftSide ? run.u - 2 : run.u + 3;
-      if (c[vv][su] !== 'T' || c[vv - 1][su] !== 'T' || c[vv + 1][su] !== 'T') continue;
-      const p = toXY(su, vv);
-      if (!free(p.x, p.y)) continue;
-      g[p.y][p.x] = '.';
-      m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), 4, `o${made + 1}`, true));
-      made++;
-      break;
-    }
-  }
-  // Entrenadores opcionales: al fondo de un desvío guardando su objeto, en el borde de un claro,
-  // o al borde del camino mirando solo una casilla (se pueden esquivar).
-  let opt = 0;
-  const dead = offshoots.filter((o) => !(o as { pocket?: boolean }).pocket);
-  for (const o of dead) {
-    if (opt >= r.optional) break;
-    const uu = o.faceLeft ? o.endU - 1 : o.endU + 1;
-    const p = toXY(o.endU, o.endV + 1);
-    if (!free(p.x, p.y) || c[o.endV + 1][o.endU] === undefined) continue;
-    void uu;
-    g[p.y][p.x] = g[p.y][p.x] === 'T' ? '.' : g[p.y][p.x];
-    m.events.push(mkTrainer(p.x, p.y, sideDir(!o.faceLeft), 2, `${opt + 1}`, false));
-    opt++;
-  }
-  for (let tries = 0; opt < r.optional && tries < 80; tries++) {
-    const pool = roomsL.filter((x) => !x.lake);
-    const room = pick(pool);
-    if (!room) break;
-    const vv = ri(room.v0 + 1, room.v1 - 1);
-    const leftSide = rnd() < 0.5;
-    const uu = leftSide ? room.u0 : room.u1;
-    if (c[vv][uu] !== '.' && c[vv][uu] !== '"') continue;
-    const p = toXY(uu, vv);
-    if (!free(p.x, p.y) || m.warps.some((w) => w.x === p.x && w.y === p.y)) continue;
-    g[p.y][p.x] = '.';
-    m.events.push(mkTrainer(p.x, p.y, sideDir(leftSide), room.clearing ? 3 : 1, `${opt + 1}`, false));
-    opt++;
-  }
-  const goodies = lvl < 30 ? ['potion', 'superpotion', 'greatball', 'antidote', 'ether'] : lvl < 60 ? ['superpotion', 'hyperpotion', 'greatball', 'ultraball', 'revive', 'elixir'] : ['hyperpotion', 'fullrestore', 'ultraball', 'maxrevive', 'elixir'];
-  // Lo escondido, como en los juegos: además de curas, objetos de valor para vender en las tiendas.
-  const treasure = lvl < 30 ? ['tinymushroom', 'pearl', 'stardust', 'nugget'] : lvl < 60 ? ['bigmushroom', 'bigpearl', 'starpiece', 'nugget', 'rarebone'] : ['balmmushroom', 'pearlstring', 'cometshard', 'bignugget', 'starpiece'];
-  const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
-  // Pescador a la orilla del lago, mirando al agua: reta a quien pase haciendo surf.
-  for (const f of fishSpots.slice(0, 1)) {
-    const p = toXY(f.u, f.v);
-    if (!free(p.x, p.y) || g[p.y][p.x] !== '.') continue;
-    m.events.push(mkTrainer(p.x, p.y, sideDir(true), 4, 'pescador', false, 'Pescador'));
-  }
-  // Pareja de entrenadoras en un claro: combate doble, como las gemelas de los juegos.
-  const clearings = roomsL.filter((x) => x.clearing);
-  if (r.rooms >= 3 && clearings.length) {
-    for (let tries = 0; tries < 30; tries++) {
-      const room = pick(clearings);
-      const vv = ri(room.v0 + 1, room.v1 - 1);
-      const leftSide = rnd() < 0.5;
-      const uu = leftSide ? room.u0 : room.u1;
-      const p = toXY(uu, vv);
-      if (c[vv][uu] !== '.' || !free(p.x, p.y)) continue;
+  const nameFor = (k: TClass) => {
+    const list = k.girls ? GIRLS : k.boys ? BOYS : rnd() < 0.5 ? BOYS : GIRLS;
+    const left = list.filter((n) => !usedNames.includes(n));
+    const n = pick(left.length ? left : list);
+    usedNames.push(n);
+    return n;
+  };
+  const levelsFor = (size: number, top: number) => Array.from({ length: size }, (_, i) => Math.max(2, top - (size - 1 - i) - (i < size - 1 ? ri(0, 1) : 0)));
+  const mkTrainer = (p: Person, x: number, y: number): Ev => {
+    const dir = sideDir(p.face);
+    if (p.ev) return { ...p.ev, x, y, dir } as Ev;
+    const late = p.v > Lc / 2;
+    const tid = `trainer.${r.slug}.${p.tag}`;
+    if (p.role === 'pareja') {
       const a = pick(GIRLS), b = pick(GIRLS.filter((n) => n !== a));
-      const stage = lvl < 25 ? 0 : lvl < 50 ? 1 : 2;
-      const lv = Array.from({ length: 2 + 2 * Math.min(1, stage) }, () => Math.max(2, lvl - ri(1, 3)));
+      const n = Math.min(6, 2 + 2 * Math.min(1, stage) + (r.tier === 3 ? 2 : 0));
       const tw = pick([['Normal', 'Fairy'], ['Bug', 'Grass'], ['Water', 'Ice'], ['Fire', 'Electric'], ['Psychic', 'Fairy']]);
-      m.events.push({
-        type: 'trainer', id: `trainer.${r.slug}.pareja`, x: p.x, y: p.y, dir: sideDir(leftSide), sight: 2, sprite: pick(['npc-chica', 'npc-t1', 'npc-t3']),
+      return {
+        type: 'trainer', id: tid, x, y, dir, sight: p.sight, sprite: pick(['npc-chica', 'npc-t1', 'npc-t8']),
         name: `Gemelas ${a} y ${b}`, intro: pick(['¡Somos dos y luchamos juntas! ¡Combate doble!', '¡Una, dos... y a por ti! ¡Combate doble!']),
         defeat: pick(['¡Ni juntas hemos podido!', '¡Nos has ganado a las dos a la vez!']), reward: 44 * lvl + 120,
-        team: team(tw, lv, { smart: lvl >= 30, tms: lvl >= 55 }), doubles: true, casual: true,
-      } as Ev);
-      break;
+        team: team(tw, Array.from({ length: n }, () => Math.max(2, lvl - ri(1, 3))), { smart: lvl >= 30, tms: lvl >= 55 }), doubles: true, casual: true,
+      };
     }
+    const k = chooseClass(p.role);
+    usedClasses.push(k.name);
+    const [intro, defeat] = pick(k.quotes);
+    const boss = p.role === 'jefe';
+    // Equipos: de 1-3 Pokémon al principio del juego a 3-6 al final; más en las rutas difíciles y en la segunda mitad.
+    const size = Math.max(boss ? 3 : 1, Math.min(6, [1, 2, 2, 3][stage] + (r.tier - 2) + (late ? 1 : 0) + (rnd() < 0.4 ? 1 : 0) + (boss ? 2 : 0)));
+    const top = boss ? lvl : lvl - 2 + (late ? 1 : 0);
+    const own = k.types.filter((t) => trainerTypes.includes(t));
+    const types = boss ? trainerTypes.slice(0, 3) : own.length ? own : trainerTypes.length && GENERIC.includes(k.name) ? trainerTypes : k.types;
+    const reward = boss ? 80 * lvl + 300 : p.role === 'paso' ? 44 * lvl + 120 : (late ? 44 : 40) * lvl + 100;
+    return {
+      type: 'trainer', id: tid, x, y, dir, sight: p.sight, sprite: pick(k.sprites), name: `${k.name} ${nameFor(k)}`, intro, defeat, reward,
+      team: team(types.length ? types : k.types, levelsFor(size, top), { smart: boss || lvl >= 30, tms: lvl >= (boss ? 40 : 55) }),
+    };
+  };
+  // Quien espera entre los árboles tiene un hueco delante (en pantalla, debajo): si no, el árbol de abajo lo tapa.
+  for (const p of people) {
+    const q = toXY(p.u, p.v);
+    if (p.inTrees && q.y + 1 <= H - 2 && g[q.y + 1][q.x] === 'T') g[q.y + 1][q.x] = '.';
   }
-  // En las rutas largas, una excursionista amable cura al equipo (como las casas de descanso de los juegos).
-  if (r.rooms >= 4 && clearings.length && r.theme !== 'cave') {
-    for (let tries = 0; tries < 30; tries++) {
-      const room = clearings[Math.floor(clearings.length / 2)];
-      const uu = rnd() < 0.5 ? room.u0 : room.u1, vv = ri(room.v0 + 1, room.v1 - 1);
-      const p = toXY(uu, vv);
-      if (c[vv][uu] !== '.' || !free(p.x, p.y)) continue;
-      m.events.push({ type: 'heal', x: p.x, y: p.y, dir: 'down', sprite: 'npc-senora',
-        text: '¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...' } as Ev);
-      break;
-    }
+  const forced: Ev[] = [];
+  for (const p of people) {
+    const q = toXY(p.u, p.v);
+    const e = mkTrainer(p, q.x, q.y);
+    m.events.push(e);
+    if (p.forced) forced.push(e);
   }
-  // Cartel con un consejo a mitad de ruta.
-  const tipAt = signSpots[Math.floor(signSpots.length / 2)];
-  if (tipAt && signSpots.length >= 2) {
-    const p = toXY(tipAt.u, tipAt.v);
-    if (free(p.x, p.y) && g[p.y]?.[p.x] === '.') m.events.push({ type: 'sign', x: p.x, y: p.y, text: `CONSEJO DEL ENTRENADOR\n${TIPS[[...r.slug].reduce((h, ch) => h * 31 + ch.charCodeAt(0), r.level) % TIPS.length]}` });
-  }
-  // Objetos escondidos: no se ven, pero un destello los delata de vez en cuando.
-  const hiddenWant = r.rooms >= 4 ? 2 : 1;
-  for (let tries = 0, hid = 0; hid < hiddenWant && tries < 120; tries++) {
-    const room = pick(roomsL.filter((x) => !x.lake));
-    if (!room) break;
-    const uu = ri(room.u0, room.u1), vv = ri(room.v0, room.v1);
-    if (!['.', 'F'].includes(c[vv]?.[uu] ?? '')) continue;
-    // Junto a un árbol: en un rincón, no en mitad del camino.
-    if (![c[vv][uu - 1], c[vv][uu + 1], c[vv - 1]?.[uu], c[vv + 1]?.[uu]].includes('T')) continue;
-    const p = toXY(uu, vv);
-    const signAt = toXY(necks[0].u - 1, 3); // ahí va el cartel de la entrada
-    if (!free(p.x, p.y) || m.warps.some((w) => w.x === p.x && w.y === p.y) || (p.x === signAt.x && p.y === signAt.y)) continue;
-    m.events.push({ type: 'item', id: `item.${r.slug}.oculto${hid + 1}`, x: p.x, y: p.y, item: pick(rnd() < 0.3 ? rare : [...goodies, ...treasure]), qty: 1, hidden: true } as Ev);
-    hid++;
-  }
-  // Objetos: al fondo de los desvíos, y alguno suelto por los claros y tramos.
-  let items = 0;
-  for (const o of dead) {
-    const p = toXY(o.endU, o.endV);
-    if (!free(p.x, p.y)) continue;
-    m.events.push({ type: 'item', id: `item.${r.slug}.${items + 1}`, x: p.x, y: p.y, item: pick(goodies), qty: 1 });
-    items++;
-  }
-  for (let tries = 0; items < Math.max(2, r.rooms) && tries < 80; tries++) {
-    const room = pick(roomsL.filter((x) => !x.lake));
-    if (!room) break;
-    const uu = ri(room.u0, room.u1), vv = ri(room.v0 + 1, room.v1 - 1);
-    if (c[vv][uu] !== '.') continue;
-    const p = toXY(uu, vv);
-    if (!free(p.x, p.y) || g[p.y][p.x] !== '.') continue;
-    m.events.push({ type: 'item', id: `item.${r.slug}.${items + 1}`, x: p.x, y: p.y, item: pick(goodies), qty: 1 });
-    items++;
-  }
-  pockets.forEach((pk, i) => { const p = toXY(pk.u, pk.v); m.events.push({ type: 'item', id: `item.${r.slug}.escondido${i + 1}`, x: p.x, y: p.y, item: pick(rare), qty: 1 }); });
-  // Cartel en la entrada.
-  const sp = toXY(n0.u - 1, 3);
-  if (g[sp.y]?.[sp.x] !== undefined) { g[sp.y][sp.x] = '.'; m.events.push({ type: 'sign', x: sp.x, y: sp.y, text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}` }); }
-  // Historia en la entrada: en el segundo cuello o al principio del primero.
-  for (const e of r.story ?? []) {
-    const where = e.at as string | undefined;
-    const nk = necks[0];
-    let p: { x: number; y: number };
-    if (where === 'block0') p = toXY(nk.u, 2);
-    else if (where === 'block1') p = toXY(nk.u + 1, 2);
-    else if (where === 'side') { const pu = nk.u - 1; const q = toXY(pu, 1); g[q.y][q.x] = '.'; p = q; }
-    else p = toXY(nk.u, 2);
-    const { at: _a, ...rest } = e;
-    void _a;
-    m.events.push({ ...rest, x: p.x, y: p.y } as Ev);
-  }
-  // Y en el otro extremo (atajos): en el último cuello, justo antes de la salida.
-  for (const e of r.storyEnd ?? []) {
-    const { at, ...rest } = e as Ev & { at?: string };
-    const p = toXY(at === 'block1' ? nl.u + 1 : nl.u, Lc - 3);
-    m.events = m.events.filter((x) => x.x !== p.x || x.y !== p.y);
-    m.events.push({ ...rest, x: p.x, y: p.y } as Ev);
-  }
+  for (const t of things) { const q = toXY(t.u, t.v); m.events.push({ ...t.ev, x: q.x, y: q.y }); }
   for (const e of r.events ?? []) m.events.push(e);
-  // Saltos (solo bajando): franjas dentro de las habitaciones de las rutas verticales, con huecos a los lados.
-  if (vertical && r.theme !== 'cave') {
-    for (const room of roomsL) {
-      if (room.lake || rnd() < 0.4) continue;
-      const a = toXY(room.u0, room.v0), b = toXY(room.u1, room.v1);
-      const y0 = Math.min(a.y, b.y) + 3, y1 = Math.max(a.y, b.y) - 3;
-      if (y1 <= y0) continue;
-      const y = ri(y0, y1);
-      const xa = Math.min(a.x, b.x) + 3, xb = Math.max(a.x, b.x) - 3;
-      const soft = (ch: string) => ch === '.' || ch === '"' || ch === 'F' || ch === ',';
-      for (let x = xa; x <= xb; x++) if ((g[y][x] === '.' || g[y][x] === '"' || g[y][x] === 'F') && soft(g[y - 1][x]) && soft(g[y + 1][x])) { if (!m.events.some((e) => e.x === x && (e.y === y || e.y === y - 1 || e.y === y + 1))) g[y][x] = '_'; }
-    }
-  }
+
+  // Entrada (v = 0) y salida (v = Lc - 1).
+  const entry = [toXY(n0.u, 0), toXY(n0.u + 1, 0)];
+  const exit = [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
+  const entryIn = [toXY(n0.u, 1), toXY(n0.u + 1, 1)];
+  const exitIn = [toXY(nl.u, Lc - 2), toXY(nl.u + 1, Lc - 2)];
+  m.spawn = entryIn;
+
   // Un salto que cae encima de alguien o de algo no sirve: ese trozo de bordillo pasa a ser un árbol.
-  for (let y = 0; y < g.length; y++) for (let x = 0; x < g[y].length; x++) {
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (g[y][x] !== '_') continue;
     const land = g[y + 1]?.[x];
     if (land === undefined || land === 'T' || land === '_' || m.events.some((e) => e.x === x && e.y === y + 1 && !(e.type === 'item' && e.hidden))) g[y][x] = 'T';
   }
-  // Si algún salto deja a alguien sin vuelta atrás, se quitan los saltos de esta ruta.
-  if (ledgeTrap(g, m.events, m.spawn[0])) for (const row of g) for (let x = 0; x < row.length; x++) if (row[x] === '_') row[x] = '.';
-  // Lo que haya quedado encerrado (un objeto entre árboles...) se quita.
-  const there = walkFrom(g, m.events, m.spawn[0], false);
-  m.events = m.events.filter((e) => e.if || (e.type === 'trainer' && (e.sight as number) > 0) || [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => there.has(`${e.x + dx},${e.y + dy}`)));
+
+  // ---- comprobación: con todas las medallas y sin los bloqueos de historia (lo más fácil para esquivar)
+  const blocking = new Set(m.events.filter((e) => !e.if && !(e.type === 'item' && e.hidden)).map((e) => `${e.x},${e.y}`));
+  const solidAt = (x: number, y: number) => x < 0 || y < 0 || x >= W || y >= H || g[y][x] === 'T' || blocking.has(`${x},${y}`);
+  const step = (fx: number, fy: number, x: number, y: number) => {
+    if (solidAt(x, y) || solidAt(fx, fy)) return false;
+    const a = g[fy][fx], b = g[y][x];
+    const down = x === fx && y === fy + 1;
+    if ((a === '_' || b === '_') && !down) return false;
+    if ((a === 'C' || b === 'C') && x !== fx) return false;
+    if ((a === '=' && b === '~') || (a === '~' && b === '=')) return false;
+    return true;
+  };
+  const DXY = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+  const reach = (starts: { x: number; y: number }[], banned: Set<string>, rev = false) => {
+    const seen = new Set<string>();
+    const q: [number, number][] = [];
+    for (const s of starts) { const k = `${s.x},${s.y}`; if (!banned.has(k) && !seen.has(k)) { seen.add(k); q.push([s.x, s.y]); } }
+    for (let i = 0; i < q.length; i++) {
+      const [x, y] = q[i];
+      for (const [dx, dy] of DXY) {
+        const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+        if (seen.has(k) || banned.has(k) || !(rev ? step(nx, ny, x, y) : step(x, y, nx, ny))) continue;
+        seen.add(k);
+        q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  const sightOf = (e: Ev) => {
+    const out = new Set<string>();
+    const [dx, dy] = e.dir === 'up' ? [0, -1] : e.dir === 'down' ? [0, 1] : e.dir === 'left' ? [-1, 0] : [1, 0];
+    for (let i = 1; i <= (e.sight as number); i++) {
+      const x = e.x + dx * i, y = e.y + dy * i;
+      if (solidAt(x, y)) break;
+      out.add(`${x},${y}`);
+    }
+    return out;
+  };
+  const goal = new Set(exit.map((p) => `${p.x},${p.y}`));
+  const everywhere = reach(entryIn, new Set());
+  if (![...goal].some((k) => everywhere.has(k))) return 'no se llega a la salida';
+  // Ningún sitio sin vuelta atrás (los bordillos solo se bajan).
+  const back = reach(entryIn, new Set(), true);
+  if ([...everywhere].some((k) => !back.has(k))) return 'hay un bordillo sin vuelta atrás';
+  for (const e of forced) {
+    const seen = sightOf(e);
+    if (seen.size < (e.sight as number)) return `${e.id} tiene la vista tapada`;
+    const way = reach(entryIn, seen);
+    if ([...goal].some((k) => way.has(k))) return `${e.id} se puede esquivar`;
+  }
+  for (const e of m.events) {
+    if (e.if) continue;
+    if (!DXY.some(([dx, dy]) => everywhere.has(`${e.x + dx},${e.y + dy}`))) return `${(e.id as string) ?? e.type} queda fuera de alcance`;
+  }
+  // Pasos mínimos de la entrada a la salida (para el informe).
+  const dist = new Map<string, number>([[`${entryIn[0].x},${entryIn[0].y}`, 0]]);
+  const q: [number, number][] = [[entryIn[0].x, entryIn[0].y]];
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i];
+    for (const [dx, dy] of DXY) {
+      const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+      if (dist.has(k) || !step(x, y, nx, ny)) continue;
+      dist.set(k, dist.get(`${x},${y}`)! + 1);
+      q.push([nx, ny]);
+    }
+  }
+  const steps = Math.min(...[...goal].map((k) => dist.get(k) ?? Infinity));
+
   m.rows = rows(g);
-  maps.push(m);
+  const built: BuiltRoute = { id, map: m, entry, entryIn, exit, exitIn };
+  const lo = Math.max(2, r.level - 5), hi = Math.max(lo + 1, r.level - 1);
   return {
-    id, map: m,
-    entry, entryIn: [toXY(n0.u, 1), toXY(n0.u + 1, 1)],
-    exit, exitIn: [toXY(nl.u, Lc - 2), toXY(nl.u + 1, Lc - 2)],
+    built,
+    commit: () => {
+      // Con una ciudad a cada lado se enlaza aquí; si al otro lado hay otra ruta, se enlaza después (linkRoutes).
+      if (r.from) {
+        const from = r.from.exits[r.side]!;
+        entry.forEach((p, i) => m.warps.push({ ...p, to: r.from!.id, tx: inward(r.side, from[i]).x, ty: inward(r.side, from[i]).y }));
+        from.forEach((p, i) => r.from!.map.warps.push({ ...p, to: id, tx: entryIn[i].x, ty: entryIn[i].y }));
+      }
+      if (r.to) {
+        const arrive = r.to.exits[OPP[r.side]]!.map((p) => inward(OPP[r.side], p));
+        exit.forEach((p, i) => m.warps.push({ ...p, to: r.to!.id, tx: arrive[i].x, ty: arrive[i].y }));
+        r.to.exits[OPP[r.side]]!.forEach((p, i) => r.to!.map.warps.push({ ...p, to: id, tx: exitIn[i].x, ty: exitIn[i].y }));
+      }
+      encounters.push({ id: encId, name: `Encuentros de ${r.name}`, count: 2, levels: [lo, hi], slots: [{ species: 'rattata', weight: 1 }] });
+      maps.push(m);
+      const trainers = m.events.filter((e) => e.type === 'trainer');
+      ROUTE_STATS.push({ slug: r.slug, plan: plan.join(' > '), tier: r.tier, steps, forced: forced.length, optional: trainers.length - forced.length, size: `${W}x${H}` });
+    },
   };
 }
-type BuiltRoute = ReturnType<typeof buildRoute>;
 /** Enlaza el final de una ruta con el principio de la siguiente (rutas seguidas sin ciudad en medio). */
 function linkRoutes(a: BuiltRoute, b: BuiltRoute) {
   a.exit.forEach((p, i) => a.map.warps.push({ ...p, to: b.id, tx: b.entryIn[i].x, ty: b.entryIn[i].y }));
@@ -1079,40 +1323,6 @@ function reskinBarajas() {
   swap({ x: 6, y: 9 }, 'bld-house-teal', { x: 6, y: 10 }, 'map.casa-barajas-1');
   town.rows = g.map((r) => r.join(''));
   writeFileSync(file, JSON.stringify(town, null, 1) + '\n');
-}
-
-/** ¿Hay alguna casilla a la que se llega pero desde la que no se puede volver? (con todo desbloqueado) */
-function ledgeTrap(g: string[][], events: Ev[], start: { x: number; y: number }): boolean {
-  const there = walkFrom(g, events, start, false), back = walkFrom(g, events, start, true);
-  return [...there].some((k) => !back.has(k));
-}
-
-/** Casillas a las que se llega desde `start` (o desde las que se llega a `start`, con `rev`), con todo desbloqueado. */
-function walkFrom(g: string[][], events: Ev[], start: { x: number; y: number }, rev: boolean): Set<string> {
-  const H = g.length, W = g[0].length;
-  // Las personas y los objetos sin recoger tapan el paso (los objetos escondidos, no).
-  const open = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && g[y][x] !== 'T' && !events.some((e) => e.x === x && e.y === y && !(e.type === 'item' && e.hidden) && !e.if);
-  const can = (fx: number, fy: number, x: number, y: number) => {
-    if (!open(x, y) || !open(fx, fy)) return false;
-    const down = x === fx && y === fy + 1;
-    if ((g[y][x] === '_' || g[fy][fx] === '_') && !down) return false;
-    if ((g[y][x] === 'C' || g[fy][fx] === 'C') && x !== fx) return false;
-    return true;
-  };
-  const walk = (rev: boolean) => {
-    const seen = new Set([`${start.x},${start.y}`]);
-    const q = [[start.x, start.y]];
-    for (let i = 0; i < q.length; i++) {
-      const [x, y] = q[i];
-      for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
-        const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
-        if (seen.has(k) || !(rev ? can(nx, ny, x, y) : can(x, y, nx, ny))) continue;
-        seen.add(k); q.push([nx, ny]);
-      }
-    }
-    return seen;
-  };
-  return walk(rev);
 }
 
 // ------------------------------------------------------------------ la Liga (sede de la Grading Company)
@@ -1217,5 +1427,12 @@ function main() {
   writeFileSync('src/shared/maps.gen.ts', ts);
   writeFileSync('content/region.json', JSON.stringify(STORY.region, null, 1) + '\n');
   console.log(`✓ ${maps.length} mapas generados, ${encounters.length} tablas de encuentros, ${allMaps.length} mapas en total.`);
+  // Resumen de las rutas: tramos, dificultad, pasos de la entrada a la salida y combates (obligatorios / opcionales).
+  if (process.argv.includes('--rutas')) {
+    for (const s of ROUTE_STATS) console.log(`  ${s.slug.padEnd(15)} ${String(s.tier)} ${String(s.steps).padStart(4)} pasos  ${String(s.forced).padStart(2)} obligatorios ${String(s.optional).padStart(2)} opcionales  ${s.size.padEnd(6)} ${s.plan}`);
+    const out = join(tmpdir(), 'route-stats.json');
+    writeFileSync(out, JSON.stringify(ROUTE_STATS, null, 1));
+    console.log(`  (tabla completa en ${out})`);
+  }
 }
 main();

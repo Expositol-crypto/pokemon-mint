@@ -14,7 +14,8 @@
   "D": "door",
   "B": "bush",
   "R": "rock",
-  "C": "climb"
+  "C": "climb",
+  "=": "bridge"
  },
  "solid": [
   "tree",
@@ -27,230 +28,289 @@
  "area": "map.ruta-8",
  "spawn": [
   {
-   "x": 11,
+   "x": 10,
    "y": 1
   },
   {
-   "x": 12,
+   "x": 11,
    "y": 1
   }
  ],
  "warps": [
   {
-   "x": 11,
+   "x": 10,
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 15,
    "ty": 24
   },
   {
-   "x": 12,
+   "x": 11,
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 16,
    "ty": 24
   },
   {
-   "x": 4,
-   "y": 30,
+   "x": 17,
+   "y": 35,
    "to": "map.cueva-relieve",
-   "tx": 11,
+   "tx": 7,
    "ty": 1
   },
   {
-   "x": 5,
-   "y": 30,
+   "x": 18,
+   "y": 35,
    "to": "map.cueva-relieve",
-   "tx": 12,
+   "tx": 8,
    "ty": 1
   }
  ],
  "events": [
   {
    "type": "trainer",
-   "id": "trainer.ruta-8.o1",
-   "x": 18,
-   "y": 16,
+   "id": "trainer.ruta-8.sendero1",
+   "x": 8,
+   "y": 6,
    "dir": "right",
-   "sight": 2,
+   "sight": 4,
    "sprite": "npc-t3",
-   "name": "Ciclista Nora",
+   "name": "Ciclista Mario",
    "intro": "¿Una carrera? ¡No, mejor un combate!",
    "defeat": "Tendré que pedalear más.",
-   "reward": 2692,
+   "reward": 2260,
    "team": [
     {
-     "species": "pincurchin",
+     "species": "ampharos",
      "level": 50,
      "moves": [
-      "zingzap",
-      "poisonjab",
-      "bubblebeam",
-      "recover"
+      "discharge",
+      "dragonpulse",
+      "powergem",
+      "thunderwave"
      ]
     },
     {
-     "species": "boltund",
+     "species": "pachirisu",
      "level": 51,
-     "moves": [
-      "wildcharge",
-      "crunch",
-      "tackle",
-      "spark"
-     ]
-    },
-    {
-     "species": "togedemaru",
-     "level": 52,
-     "moves": [
-      "wildcharge",
-      "fellstinger",
-      "tackle",
-      "discharge"
-     ]
-    },
-    {
-     "species": "rotom",
-     "level": 53,
-     "moves": [
-      "discharge",
-      "hex",
-      "uproar",
-      "thunderwave"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-8.1",
-   "x": 18,
-   "y": 19,
-   "dir": "right",
-   "sight": 1,
-   "sprite": "npc-t10",
-   "name": "Científico Hugo",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 2260,
-   "team": [
-    {
-     "species": "rotom",
-     "level": 50,
-     "moves": [
-      "discharge",
-      "hex",
-      "uproar",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "toxtricity",
-     "level": 50,
-     "moves": [
-      "discharge",
-      "poisonjab",
-      "boomburst",
-      "toxic"
-     ]
-    },
-    {
-     "species": "vikavolt",
-     "level": 52,
-     "moves": [
-      "bugbuzz",
-      "thunderbolt",
-      "crunch",
-      "discharge"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-8.2",
-   "x": 18,
-   "y": 20,
-   "dir": "right",
-   "sight": 1,
-   "sprite": "npc-t9",
-   "name": "Científica Elena",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
-   "reward": 2260,
-   "team": [
-    {
-     "species": "dracozolt",
-     "level": 48,
-     "moves": [
-      "dragontail",
-      "thundershock",
-      "stomp",
-      "aerialace"
-     ]
-    },
-    {
-     "species": "minun",
-     "level": 49,
      "moves": [
       "discharge",
       "swift",
-      "nastyplot",
+      "thunderwave",
       "thunder"
      ]
     },
     {
-     "species": "dedenne",
+     "species": "morpeko",
+     "level": 52,
+     "moves": [
+      "crunch",
+      "spark",
+      "bulletseed",
+      "bite"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente1",
+   "x": 17,
+   "y": 23,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Óscar",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "gliscor",
      "level": 50,
      "moves": [
-      "playrough",
-      "discharge",
-      "superfang",
-      "thunderwave"
+      "acrobatics",
+      "crabhammer",
+      "poisonjab",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "hippowdon",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "sandtomb",
+      "doubleedge",
+      "crunch"
+     ]
+    },
+    {
+     "species": "torterra",
+     "level": 53,
+     "moves": [
+      "woodhammer",
+      "earthquake",
+      "crunch",
+      "leechseed"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente2",
+   "x": 19,
+   "y": 26,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Lucas",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "aerodactyl",
+     "level": 50,
+     "moves": [
+      "stoneedge",
+      "wingattack",
+      "crunch",
+      "rockslide"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 50,
+     "moves": [
+      "thunderbolt",
+      "mudshot",
+      "muddywater",
+      "discharge"
+     ]
+    },
+    {
+     "species": "palossand",
+     "level": 51,
+     "moves": [
+      "earthpower",
+      "shadowball",
+      "gigadrain",
+      "bulldoze"
+     ]
+    },
+    {
+     "species": "relicanth",
+     "level": 53,
+     "moves": [
+      "headsmash",
+      "hydropump",
+      "doubleedge",
+      "aquatail"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente3",
+   "x": 17,
+   "y": 28,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Luna",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "eelektross",
+     "level": 49,
+     "moves": [
+      "wildcharge",
+      "thrash",
+      "crunch",
+      "discharge"
      ]
     },
     {
      "species": "emolga",
-     "level": 52,
+     "level": 50,
      "moves": [
       "discharge",
       "acrobatics",
       "quickattack",
       "voltswitch"
      ]
+    },
+    {
+     "species": "ampharos",
+     "level": 52,
+     "moves": [
+      "discharge",
+      "dragonpulse",
+      "dazzlinggleam",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "manectric",
+     "level": 53,
+     "moves": [
+      "wildcharge",
+      "firefang",
+      "bite",
+      "thunderwave"
+     ]
     }
    ]
   },
   {
-   "type": "item",
-   "id": "item.ruta-8.oculto1",
-   "x": 10,
-   "y": 6,
-   "item": "bigpearl",
-   "qty": 1,
-   "hidden": true
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-8.1",
-   "x": 20,
-   "y": 9,
-   "item": "hyperpotion",
-   "qty": 1
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-8.2",
-   "x": 21,
-   "y": 19,
-   "item": "superpotion",
-   "qty": 1
-  },
-  {
-   "type": "sign",
-   "x": 10,
-   "y": 3,
-   "text": "RUTA 8\nCiudad Voltio · Cueva Relieve"
+   "type": "trainer",
+   "id": "trainer.ruta-8.paso1",
+   "x": 16,
+   "y": 17,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Diego",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2496,
+   "team": [
+    {
+     "species": "raichu",
+     "level": 49,
+     "moves": [
+      "thunderbolt",
+      "irontail",
+      "slam",
+      "nastyplot"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 50,
+     "moves": [
+      "thunderbolt",
+      "mudshot",
+      "muddywater",
+      "discharge"
+     ]
+    },
+    {
+     "species": "pawmot",
+     "level": 52,
+     "moves": [
+      "closecombat",
+      "wildcharge",
+      "bite",
+      "thunderwave"
+     ]
+    }
+   ]
   },
   {
    "type": "npc",
@@ -261,7 +321,7 @@
    "if": {
     "not": "medal.7"
    },
-   "x": 11,
+   "x": 10,
    "y": 2
   },
   {
@@ -273,41 +333,69 @@
    "if": {
     "not": "medal.7"
    },
-   "x": 12,
+   "x": 11,
    "y": 2
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 8\nCiudad Voltio · Cueva Relieve\nDificultad: ★★☆",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.escondido1",
+   "item": "ultraball",
+   "qty": 1,
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.oculto1",
+   "item": "rarebone",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 15
   }
  ],
  "rows": [
-  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTT.,,....TTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
-  "TTTTTTTTTT\"\"\"\"T__TTTTTTTTT",
-  "TTTTTTTTTT.,,.TF.TTTTTTTTT",
-  "TTTTTTTTTT.,,....TTTTTTTTT",
-  "TTTTTTTT...,,F........TTTT",
-  "TTTTTTTT...,,.........TTTT",
-  "TTTTTTTT...,,,,,,,,,,.TTTT",
-  "TTTTTTTT...,,,,,,,,,,.TTTT",
-  "TTTTTTTT..\"\"\".\"\"\"\".,,.TTTT",
-  "TTTTTTTT.\"\"\"\".\"\"\"\".,,FTTTT",
-  "TTTTTTTT.\"\"\"\"......,,.TTTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTTTTT.,,TTTTT",
-  "TTTTTTTTTTTTTTTTTTT,,TTTTT",
-  "TTTTTTTTTTTTTTT....,,.TTTT",
-  "TTTTTTTTTTTTTTTF.T.,,.TTTT",
-  "TTTTTTTTTTTTTTT..T.,,.TTTT",
-  "TTTTTTTTTTTTTTT__T\"\"\"\"TTTT",
-  "TTTTTTTTTTTTTTT..T\"\"\"\"TTTT",
-  "TTTTTTTTTTTTTTT....,,.TTTT",
-  "TTT................,,.TTTT",
-  "TTT.,,,,,,,,,,,,,,,,,.TTTT",
-  "TTT.,,,,,,,,,,,,,,,,,.TTTT",
-  "TTT.,,................TTTT",
-  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
-  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
-  "TTTT,,TTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT\"\"\"\"TTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTT..TTTTTTTT",
+  "TTTTTTTTT.,,.~....TTTTTTTT",
+  "TTTTTTTTT.,,.~....TTTTTTTT",
+  "TTTTTTTTT.,,.TTT\"\"TTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTF,,........TTTTTT",
+  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
+  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
+  "TTTTTTTTT........,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT"
  ]
 }

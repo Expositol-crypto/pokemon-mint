@@ -283,8 +283,14 @@ export function canEnter(map: MapData, fx: number, fy: number, x: number, y: num
   if (tileAt(map, fx, fy) === LEDGE && !down) return false;
   // Las paredes de escalada se suben y se bajan en vertical.
   if ((tileAt(map, x, y) === 'climb' || tileAt(map, fx, fy) === 'climb') && x !== fx) return false;
+  // Los puentes tienen barandilla: del puente no se salta al agua, ni se sube al puente nadando.
+  if (isBridgeEdge(tileAt(map, fx, fy), tileAt(map, x, y))) return false;
   return true;
 }
+
+/** Puente: se cruza andando por encima del agua. */
+export const BRIDGE = 'bridge';
+const isBridgeEdge = (a: string, b: string) => (a === BRIDGE && b === 'water') || (a === 'water' && b === BRIDGE);
 
 /**
  * Con quién se habla mirando en una dirección: la casilla de delante o, si es un mostrador,
@@ -316,6 +322,28 @@ export const DIRS: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], 
 
 export function warpAt(map: MapData, x: number, y: number) {
   return map.warps?.find((w) => w.x === x && w.y === y);
+}
+
+/**
+ * ¿Se ha quedado alguien aislado en (x, y)? (sin poder llegar a ninguna salida del mapa andando). Pasa si una
+ * actualización cambia el mapa y la casilla guardada queda, por ejemplo, en una isla o tras un obstáculo.
+ */
+export function stranded(map: MapData, x: number, y: number, flags: Flags = {}): boolean {
+  if (!map.warps?.length) return false;
+  const exits = new Set(map.warps.map((w) => `${w.x},${w.y}`));
+  const seen = new Set([`${x},${y}`]);
+  const q: [number, number][] = [[x, y]];
+  for (let i = 0; i < q.length; i++) {
+    const [cx, cy] = q[i];
+    if (exits.has(`${cx},${cy}`)) return false;
+    for (const [dx, dy] of Object.values(DIRS)) {
+      const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`;
+      if (seen.has(k) || !canEnter(map, cx, cy, nx, ny, flags)) continue;
+      seen.add(k);
+      q.push([nx, ny]);
+    }
+  }
+  return true;
 }
 
 /** Dónde se encuentra cada especie: los encuentros son siempre aleatorios (sin legendarios ni pseudolegendarios). */
