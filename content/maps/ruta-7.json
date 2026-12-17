@@ -53,16 +53,16 @@
   {
    "x": 56,
    "y": 14,
-   "to": "map.ciudad-voltio",
+   "to": "map.ruta-16",
    "tx": 1,
-   "ty": 12
+   "ty": 11
   },
   {
    "x": 56,
    "y": 15,
-   "to": "map.ciudad-voltio",
+   "to": "map.ruta-16",
    "tx": 1,
-   "ty": 13
+   "ty": 12
   }
  ],
  "events": [
@@ -305,7 +305,7 @@
    "type": "sign",
    "x": 3,
    "y": 10,
-   "text": "RUTA 7\nAltos de Sello · Ciudad Voltio"
+   "text": "RUTA 7\nAltos de Sello · Ruta 16"
   },
   {
    "type": "npc",

@@ -53,16 +53,16 @@
   {
    "x": 0,
    "y": 15,
-   "to": "map.ciudad-escarcha",
-   "tx": 30,
-   "ty": 12
+   "to": "map.ruta-18",
+   "tx": 38,
+   "ty": 11
   },
   {
    "x": 0,
    "y": 16,
-   "to": "map.ciudad-escarcha",
-   "tx": 30,
-   "ty": 13
+   "to": "map.ruta-18",
+   "tx": 38,
+   "ty": 12
   }
  ],
  "events": [
@@ -297,7 +297,7 @@
    "type": "sign",
    "x": 55,
    "y": 10,
-   "text": "RUTA 12\nCiénaga Tóner · Ciudad Escarcha"
+   "text": "RUTA 12\nCiénaga Tóner · Ruta 18"
   },
   {
    "type": "npc",

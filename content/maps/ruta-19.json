@@ -1,0 +1,397 @@
+{
+ "id": "map.ruta-19",
+ "name": "Ruta 19",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-19",
+ "encounterRate": 0.09,
+ "area": "map.ruta-19",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 54
+  },
+  {
+   "x": 12,
+   "y": 54
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 55,
+   "to": "map.ruta-13",
+   "tx": 12,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 55,
+   "to": "map.ruta-13",
+   "tx": 13,
+   "ty": 1
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "to": "map.ciudad-gradua",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "to": "map.ciudad-gradua",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-19.o1",
+   "x": 8,
+   "y": 41,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Nerea",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 3540,
+   "team": [
+    {
+     "species": "drifblim",
+     "level": 83,
+     "moves": [
+      "shadowball",
+      "airslash",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "trevenant",
+     "level": 84,
+     "moves": [
+      "woodhammer",
+      "poltergeist",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-19.o2",
+   "x": 14,
+   "y": 26,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Karateka Celia",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 3540,
+   "team": [
+    {
+     "species": "malamar",
+     "level": 82,
+     "moves": [
+      "foulplay",
+      "psychic",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
+     "level": 83,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "veluza",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-19.o3",
+   "x": 14,
+   "y": 13,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t4",
+   "name": "Ases Nora",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 3540,
+   "team": [
+    {
+     "species": "ironcrown",
+     "level": 82,
+     "moves": [
+      "tachyoncutter",
+      "psychic",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "excadrill",
+     "level": 83,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "aegislash",
+     "level": 84,
+     "moves": [
+      "flashcannon",
+      "shadowball",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-19.1",
+   "x": 16,
+   "y": 46,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t9",
+   "name": "Ases Iván",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3540,
+   "team": [
+    {
+     "species": "ferrothorn",
+     "level": 82,
+     "moves": [
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "mawile",
+     "level": 83,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 84,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-19.2",
+   "x": 2,
+   "y": 49,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t6",
+   "name": "Ornitólogo Adrián",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 3540,
+   "team": [
+    {
+     "species": "forretress",
+     "level": 82,
+     "moves": [
+      "bugbuzz",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "tinkaton",
+     "level": 83,
+     "moves": [
+      "gigatonhammer",
+      "playrough",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 84,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.1",
+   "x": 17,
+   "y": 9,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.2",
+   "x": 6,
+   "y": 50,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.3",
+   "x": 15,
+   "y": 23,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.4",
+   "x": 11,
+   "y": 35,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.escondido1",
+   "x": 7,
+   "y": 7,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-19.escondido2",
+   "x": 5,
+   "y": 21,
+   "item": "waterstone",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 52,
+   "text": "RUTA 19\nRuta 13 · Ciudad Gradua (el camino de los examinadores)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTT........,,..TT",
+  "TTTTTTTTTT........,,.TTT",
+  "TTTTTTTTTT.TT\"....,,..TT",
+  "TTTTTT...TTTT__,,,,,..TT",
+  "TTTTTT...R.\"\"\"\",,,,,.TTT",
+  "TTTTTT...T.\"TT\",,....TTT",
+  "TTTTTTTTTT..TT\",,....TTT",
+  "TTTTTTTTTTTF...,,.....TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTT......,,....TTT",
+  "TTTTTTTTT.\"\"\".F,,....TTT",
+  "TTTTTTTTT.\"\",,,,,TT\".TTT",
+  "TTTTTTTT..TT,,,,,TT\"TTTT",
+  "TTTTTTTT..TT,,..\"\"\"\".TTT",
+  "TTTT...T....,,.......TTT",
+  "TTTT...B....,,......FTTT",
+  "TTTT...T....,,...\"\"\".TTT",
+  "TTTTTTTT....,,...\"\"\".TTT",
+  "TTTTTTTT....,,.......TTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTTT,,.TTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTT",
+  "TT..........,,.TTTTTTTTT",
+  "TTT.......\"\",,\"TTTTTTTTT",
+  "TTT.......\"\",,\".TTTTTTTT",
+  "TT........\"\",,\"TTTTTTTTT",
+  "TT..TT....\"\",,\".TTTTTTTT",
+  "TT..TT,,,,,,,,..TTTTTTTT",
+  "TTT..\",,,,,,,,..TTTTTTTT",
+  "TT...\",,\"\"\".....TTTTTTTT",
+  "TT...\",,\"\"\".....TTTTTTTT",
+  "TTT.F\",,\"\"\".....TTTTTTTT",
+  "TT....,,....F...TTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,.TTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTT...,,........TTTTTTTT",
+  "TTTF.F,,\"\"\"\".....TTTTTTT",
+  "TTTTT.,,\"\"\"\".....TTTTTTT",
+  "TTTTTF,,\"\"\"\".....TTTTTTT",
+  "TT....,,,,,,,\"...TTTTTTT",
+  "TT..._,,,,,,,TT..TTTTTTT",
+  "TT.....\"\"\"\",,TT..TTTTTTT",
+  "TT.....\"\"\"\",,\"...TTTTTTT",
+  "TTT........,,....TTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

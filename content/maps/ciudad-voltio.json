@@ -77,28 +77,28 @@
   {
    "x": 0,
    "y": 12,
-   "to": "map.ruta-7",
-   "tx": 55,
+   "to": "map.ruta-16",
+   "tx": 39,
    "ty": 14
   },
   {
    "x": 0,
    "y": 13,
-   "to": "map.ruta-7",
-   "tx": 55,
+   "to": "map.ruta-16",
+   "tx": 39,
    "ty": 15
   },
   {
    "x": 15,
    "y": 25,
-   "to": "map.cueva-relieve",
+   "to": "map.ruta-8",
    "tx": 11,
    "ty": 1
   },
   {
    "x": 16,
    "y": 25,
-   "to": "map.cueva-relieve",
+   "to": "map.ruta-8",
    "tx": 12,
    "ty": 1
   }

@@ -1,0 +1,294 @@
+{
+ "id": "map.ruta-18",
+ "name": "Ruta 18",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-18",
+ "encounterRate": 0.09,
+ "area": "map.ruta-18",
+ "spawn": [
+  {
+   "x": 38,
+   "y": 11
+  },
+  {
+   "x": 38,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 39,
+   "y": 11,
+   "to": "map.ruta-12",
+   "tx": 1,
+   "ty": 15
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "to": "map.ruta-12",
+   "tx": 1,
+   "ty": 16
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "to": "map.ciudad-escarcha",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "to": "map.ciudad-escarcha",
+   "tx": 30,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.o1",
+   "x": 25,
+   "y": 8,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Rubén",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3300,
+   "team": [
+    {
+     "species": "arctovish",
+     "level": 76,
+     "moves": [
+      "icebeam",
+      "surf",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "frosmoth",
+     "level": 78,
+     "moves": [
+      "bugbuzz",
+      "icebeam",
+      "playrough",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.o2",
+   "x": 14,
+   "y": 9,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Ornitólogo Irene",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3300,
+   "team": [
+    {
+     "species": "arctozolt",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "thunderbolt",
+      "hypervoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "glalie",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "earthquake",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.1",
+   "x": 34,
+   "y": 4,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t9",
+   "name": "Esquiadora Clara",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 3300,
+   "team": [
+    {
+     "species": "crawdaunt",
+     "level": 76,
+     "moves": [
+      "crabhammer",
+      "crunch",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "mabosstiff",
+     "level": 77,
+     "moves": [
+      "crunch",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "honchkrow",
+     "level": 78,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.2",
+   "x": 22,
+   "y": 3,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Campista Celia",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 3300,
+   "team": [
+    {
+     "species": "abomasnow",
+     "level": 77,
+     "moves": [
+      "woodhammer",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "froslass",
+     "level": 78,
+     "moves": [
+      "poltergeist",
+      "icebeam",
+      "psychic",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.1",
+   "x": 32,
+   "y": 14,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.2",
+   "x": 35,
+   "y": 7,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.3",
+   "x": 34,
+   "y": 13,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.escondido1",
+   "x": 19,
+   "y": 18,
+   "item": "thunderstone",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 36,
+   "y": 10,
+   "text": "RUTA 18\nRuta 12 · Ciudad Escarcha (el puerto helado)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT....T....TTTTTT.TTT..TTTTTTTTTTTTTTTT",
+  "TTT.........TTTT.......FTTT...TT.T...TTT",
+  "TTT...\"\"\"\"..TTTT........TTT..\"\"\".....TTT",
+  "TTT.F.\"\"\"\"..TTTT.,,,,,,,,,,,,,,,,....TTT",
+  "TTT...,,,,,,,,,,,,,,,,,,,,,,,,,,,....TTT",
+  "TTT...,,,,,,,,,,,,,....FT.T.TT\",,....TTT",
+  "TTT...,,\"\"\".TT.T..\"\"\"...TTT.TT\",,TT..TTT",
+  "TTT...,,\"\"\".TTTT..\"\"\"\"..TTT....,,TT..TTT",
+  "TTT...,,....TTTT..\"\"\"\"..TTT....,,,,,,,,,",
+  "TTT...,,....TTTT..\"\"\"\"..TTT....,,,,,,,,,",
+  "TTT..\",,\"..FTTTT.TT\"\"...TTT.........FTTT",
+  ",,,,,,,,\"...TTTT.TT\"\".F.TTT..........TTT",
+  ",,,,,,,,\"...TTTT.......TTTT.\"\"\"\".\"\"\".TTT",
+  "TTT.........TTTTTTT~TTTTTTT.\"\"\"\".\"\"\".TTT",
+  "TTT.........TTTTTT...TTTTTT.\"\"\"\".\"\"\".TTT",
+  "TTT..TT..TFTTTTTTT...TTTTTT..........TTT",
+  "TTTTTTTTTTTTTTTTTT...TTTTTT..TF....T.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

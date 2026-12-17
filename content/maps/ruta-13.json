@@ -53,16 +53,16 @@
   {
    "x": 12,
    "y": 0,
-   "to": "map.ciudad-gradua",
-   "tx": 15,
-   "ty": 24
+   "to": "map.ruta-19",
+   "tx": 11,
+   "ty": 54
   },
   {
    "x": 13,
    "y": 0,
-   "to": "map.ciudad-gradua",
-   "tx": 16,
-   "ty": 24
+   "to": "map.ruta-19",
+   "tx": 12,
+   "ty": 54
   }
  ],
  "events": [
@@ -252,7 +252,7 @@
    "type": "sign",
    "x": 10,
    "y": 37,
-   "text": "RUTA 13\nCiudad Escarcha · Ciudad Gradua"
+   "text": "RUTA 13\nCiudad Escarcha · Ruta 19"
   },
   {
    "type": "npc",

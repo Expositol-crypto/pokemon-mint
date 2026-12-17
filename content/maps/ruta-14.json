@@ -53,16 +53,16 @@
   {
    "x": 0,
    "y": 13,
-   "to": "map.ciudad-ilustre",
-   "tx": 30,
-   "ty": 12
+   "to": "map.ruta-20",
+   "tx": 37,
+   "ty": 11
   },
   {
    "x": 0,
    "y": 14,
-   "to": "map.ciudad-ilustre",
-   "tx": 30,
-   "ty": 13
+   "to": "map.ruta-20",
+   "tx": 37,
+   "ty": 12
   }
  ],
  "events": [
@@ -166,7 +166,7 @@
    "type": "sign",
    "x": 23,
    "y": 10,
-   "text": "RUTA 14\nCiudad Gradua · Ciudad Ilustre"
+   "text": "RUTA 14\nCiudad Gradua · Ruta 20"
   },
   {
    "type": "npc",

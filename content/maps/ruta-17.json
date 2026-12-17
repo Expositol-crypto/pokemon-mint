@@ -1,0 +1,319 @@
+{
+ "id": "map.ruta-17",
+ "name": "Ruta 17",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-17",
+ "encounterRate": 0.09,
+ "area": "map.ruta-17",
+ "spawn": [
+  {
+   "x": 60,
+   "y": 11
+  },
+  {
+   "x": 60,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 61,
+   "y": 11,
+   "to": "map.ruta-10",
+   "tx": 1,
+   "ty": 15
+  },
+  {
+   "x": 61,
+   "y": 12,
+   "to": "map.ruta-10",
+   "tx": 1,
+   "ty": 16
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "to": "map.villa-arcilla",
+   "tx": 30,
+   "ty": 12
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 30,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-17.o1",
+   "x": 45,
+   "y": 17,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Esquiadora Rubén",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 2820,
+   "team": [
+    {
+     "species": "klawf",
+     "level": 65,
+     "moves": [
+      "powergem",
+      "highhorsepower",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "probopass",
+     "level": 66,
+     "moves": [
+      "flashcannon",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-17.o2",
+   "x": 28,
+   "y": 6,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Bella Irene",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2820,
+   "team": [
+    {
+     "species": "delphox",
+     "level": 65,
+     "moves": [
+      "flareblitz",
+      "psychic",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "torkoal",
+     "level": 66,
+     "moves": [
+      "eruption",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-17.1",
+   "x": 54,
+   "y": 18,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t4",
+   "name": "Guitarrista Samuel",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 2820,
+   "team": [
+    {
+     "species": "magcargo",
+     "level": 64,
+     "moves": [
+      "flareblitz",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "charizard",
+     "level": 65,
+     "moves": [
+      "flareblitz",
+      "hurricane",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "chandelure",
+     "level": 66,
+     "moves": [
+      "flareblitz",
+      "poltergeist",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-17.2",
+   "x": 32,
+   "y": 20,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t4",
+   "name": "Campista Luna",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2820,
+   "team": [
+    {
+     "species": "torkoal",
+     "level": 65,
+     "moves": [
+      "eruption",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "ceruledge",
+     "level": 66,
+     "moves": [
+      "flareblitz",
+      "poltergeist",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-17.3",
+   "x": 33,
+   "y": 20,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Coleccionista Elena",
+   "intro": "Dicen que los Scalpers pagan por cada entrenador que derrotamos... ¡Era broma! ¿O no?",
+   "defeat": "No volveré a bromear con eso.",
+   "reward": 2820,
+   "team": [
+    {
+     "species": "carracosta",
+     "level": 65,
+     "moves": [
+      "surf",
+      "stoneedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "drednaw",
+     "level": 66,
+     "moves": [
+      "headsmash",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-17.1",
+   "x": 40,
+   "y": 13,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-17.2",
+   "x": 7,
+   "y": 16,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-17.3",
+   "x": 7,
+   "y": 11,
+   "item": "fullrestore",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-17.4",
+   "x": 17,
+   "y": 11,
+   "item": "maxrevive",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 58,
+   "y": 10,
+   "text": "RUTA 17\nRuta 10 · Villa Arcilla (el desierto de barro)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.TT..TT.TTTTTTTTTTTTTTTTTTTT..TT..TT....TTTTTTTTTTTTTTTTTTT",
+  "TTT...\"\"\"\".TTTTT.T.F.TT..TTTTTT.\"\"\"\".......TTTTTTTTTTTTTTTTTTT",
+  "TTT..\"\"\"\"\".TTTTT...TT\"\"...TTTTT.\"\"\"\".......TTTTTTTTTTTTTTTTTTT",
+  "TTT.F\"\"\"\"\".TTTTT.F\"TT\"\"...TTTTT.\"\"\"\"F......TTTTTTTTTTTTTTTTTTT",
+  "TTT..\"\"\"...TTTTT..\"\"\"\"\"F..TT.TT............TTTTT....F..T.T.TTT",
+  "TTTF\"\"\"\"...TTTTT..\"\",,,,,,,,,,,,,,.........TTTTT..\"\"TT.....TTT",
+  "TTT.\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,.........TTTTT..\"\"TT.....TTT",
+  ",,,,,,,,,,,,,,,,,,,,,,\"\"..TTTTT.,,\"\".......TTTTT..\"\"\"\".....TTT",
+  ",,,,,,,,...TTTTT.....TT...TTTTT.,,\"\".......TTTTT...\"\"......TTT",
+  "TTT.\"\".....TTTTT.....TT...TTTTT.,,\"\".......TTTTT..FTT.,,,,,,,,",
+  "TTT.\"\".....TTTTT..........TTTTT.,,.........TTTTT...TT.,,,,,,,,",
+  "TTT........TTTTT..........TTTTT.,,.........TTTTT.\"\"\"..,,...TTT",
+  "TTT.......FTTTTTT...T.....TTTTT.,,.........TTTTT.\"\"\"..,,...TTT",
+  "TTT.....TT.TTTTTTTTTTTTTTTTTTTT.,,,,,,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT.....TT.TTTTTTTTTTTTTTTTTTTT.,,,,,,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT........TTTTTTTTTTTTTTTTTTTT.....F\"\"\"...TT.TT..F........TTT",
+  "TTT.T.T..T.TTTTTTTTTTTTTTTTTTTT......\"\"\"...TTTTTTTT......TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...........FTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....T....TT.TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

@@ -302,7 +302,7 @@ function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y:
 
 // ------------------------------------------------------------------ rutas
 interface RouteDef {
-  slug: string; name: string; from: Town; side: Side; to: Town;
+  slug: string; name: string; from: Town | null; side: Side; to: Town | null; fromName: string; toName: string;
   rooms: number; level: number; gates?: ('bush' | 'water' | 'rock' | 'climb')[]; pockets?: ('bush' | 'water' | 'rock')[];
   mandatory: number; optional: number; theme?: 'cave'; trainerTypes?: string[]; events?: Ev[]; flavor?: string;
   /** Eventos de historia en la entrada (bloqueos con condición, rival...): se colocan en el primer cuello. */
@@ -448,13 +448,17 @@ function buildRoute(r: RouteDef) {
   const n0 = necks[0], nl = necks[necks.length - 1];
   const entry = [toXY(n0.u, 0), toXY(n0.u + 1, 0)];
   const exit = [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
-  const from = r.from.exits[r.side]!;
-  entry.forEach((p, i) => m.warps.push({ ...p, to: r.from.id, tx: inward(r.side, from[i]).x, ty: inward(r.side, from[i]).y }));
-  const fromMap = r.from.map;
-  from.forEach((p, i) => { const q = toXY([n0.u, n0.u + 1][i], 1); fromMap.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
-  const target = { id: r.to.id, arrive: r.to.exits[OPP[r.side]]!.map((p) => inward(OPP[r.side], p)), exit: r.to.exits[OPP[r.side]]!, map: r.to.map };
-  exit.forEach((p, i) => m.warps.push({ ...p, to: target.id, tx: target.arrive[i].x, ty: target.arrive[i].y }));
-  target.exit.forEach((p, i) => { const q = toXY([nl.u, nl.u + 1][i], Lc - 2); target.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
+  // Con una ciudad a cada lado se enlaza aquí; si al otro lado hay otra ruta, se enlaza después (linkRoutes).
+  if (r.from) {
+    const from = r.from.exits[r.side]!;
+    entry.forEach((p, i) => m.warps.push({ ...p, to: r.from!.id, tx: inward(r.side, from[i]).x, ty: inward(r.side, from[i]).y }));
+    from.forEach((p, i) => { const q = toXY([n0.u, n0.u + 1][i], 1); r.from!.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
+  }
+  if (r.to) {
+    const target = { id: r.to.id, arrive: r.to.exits[OPP[r.side]]!.map((p) => inward(OPP[r.side], p)), exit: r.to.exits[OPP[r.side]]!, map: r.to.map };
+    exit.forEach((p, i) => m.warps.push({ ...p, to: target.id, tx: target.arrive[i].x, ty: target.arrive[i].y }));
+    target.exit.forEach((p, i) => { const q = toXY([nl.u, nl.u + 1][i], Lc - 2); target.map.warps.push({ ...p, to: id, tx: q.x, ty: q.y }); });
+  }
   m.spawn = [toXY(n0.u, 1), toXY(n0.u + 1, 1)];
 
   // Entrenadores obligatorios: junto a un cuello, mirando a través de él (no se pueden esquivar).
@@ -518,7 +522,7 @@ function buildRoute(r: RouteDef) {
   pockets.forEach((pk, i) => { const p = toXY(pk.u, pk.v); m.events.push({ type: 'item', id: `item.${r.slug}.escondido${i + 1}`, x: p.x, y: p.y, item: pick(rare), qty: 1 }); });
   // Cartel en la entrada.
   const sp = toXY(n0.u - 1, 3);
-  if (g[sp.y]?.[sp.x] !== undefined) { g[sp.y][sp.x] = '.'; m.events.push({ type: 'sign', x: sp.x, y: sp.y, text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.from.name} · ${r.to.name}`}` }); }
+  if (g[sp.y]?.[sp.x] !== undefined) { g[sp.y][sp.x] = '.'; m.events.push({ type: 'sign', x: sp.x, y: sp.y, text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}` }); }
   // Historia en la entrada: en el segundo cuello o al principio del primero.
   for (const e of r.story ?? []) {
     const where = e.at as string | undefined;
@@ -553,7 +557,18 @@ function buildRoute(r: RouteDef) {
   m.events = m.events.filter((e) => e.if || (e.type === 'trainer' && (e.sight as number) > 0) || [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => there.has(`${e.x + dx},${e.y + dy}`)));
   m.rows = rows(g);
   maps.push(m);
-  return m;
+  return {
+    id, map: m,
+    entry, entryIn: [toXY(n0.u, 1), toXY(n0.u + 1, 1)],
+    exit, exitIn: [toXY(nl.u, Lc - 2), toXY(nl.u + 1, Lc - 2)],
+  };
+}
+type BuiltRoute = ReturnType<typeof buildRoute>;
+/** Enlaza el final de una ruta con el principio de la siguiente (rutas seguidas sin ciudad en medio). */
+function linkRoutes(a: BuiltRoute, b: BuiltRoute) {
+  a.exit.forEach((p, i) => a.map.warps.push({ ...p, to: b.id, tx: b.entryIn[i].x, ty: b.entryIn[i].y }));
+  // La entrada va primero, como en las rutas que salen de una ciudad.
+  b.map.warps.unshift(...b.entry.map((p, i) => ({ ...p, to: a.id, tx: a.exitIn[i].x, ty: a.exitIn[i].y })));
 }
 
 /** ¿Hay alguna casilla a la que se llega pero desde la que no se puede volver? (con todo desbloqueado) */
@@ -626,10 +641,19 @@ function main() {
     { x: 16, y: TH - 1, to: 'map.ruta-1', tx: 15, ty: 1 },
   );
   void ruta1;
+  const R: Record<string, BuiltRoute> = {};
+  const nameOf = (slug: string) => T[slug]?.name ?? STORY.routes.find((x) => x.slug === slug)!.name;
   for (const r of STORY.routes) {
-    const from = T[r.from];
-    buildRoute({ ...r, from, to: T[r.to] } as RouteDef);
+    R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: nameOf(r.to) } as RouteDef);
   }
+  // Rutas seguidas: cada una que empieza en otra ruta se enlaza con ella.
+  for (const r of STORY.routes) {
+    if (T[r.from]) continue;
+    const prev = STORY.routes.find((x) => x.slug === r.from);
+    if (!prev || prev.to !== r.slug) throw new Error(`${r.slug} empieza en ${r.from}, pero esa ruta no lleva a ${r.slug}`);
+    linkRoutes(R[r.from], R[r.slug]);
+  }
+  for (const r of STORY.routes) if (!T[r.to] && !R[r.to]) throw new Error(`${r.slug} lleva a ${r.to}, que no existe`);
   const meseta = T['meseta-baraja'];
   const leagueDoor = meseta.map.objects!.find((o) => o.sprite === 'obj-gym')!;
   const door = { x: leagueDoor.x + 3, y: leagueDoor.y + 8 };

@@ -1,0 +1,237 @@
+{
+ "id": "map.ruta-21",
+ "name": "Ruta 21",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-21",
+ "encounterRate": 0.09,
+ "area": "map.ruta-21",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 26
+  },
+  {
+   "x": 12,
+   "y": 26
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 27,
+   "to": "map.ruta-11",
+   "tx": 7,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 27,
+   "to": "map.ruta-11",
+   "tx": 8,
+   "ty": 1
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.o1",
+   "x": 9,
+   "y": 13,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Luna",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "volbeat",
+     "level": 70,
+     "moves": [
+      "bugbuzz",
+      "doubleedge",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 71,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "venomoth",
+     "level": 72,
+     "moves": [
+      "sludgewave",
+      "bugbuzz",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.1",
+   "x": 5,
+   "y": 18,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Ornitólogo Nerea",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "rabsca",
+     "level": 71,
+     "moves": [
+      "bugbuzz",
+      "psychic",
+      "poltergeist",
+      "protect"
+     ]
+    },
+    {
+     "species": "spidops",
+     "level": 72,
+     "moves": [
+      "bugbuzz",
+      "bodyslam",
+      "poisonjab",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.2",
+   "x": 20,
+   "y": 8,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t9",
+   "name": "Dominguera Diego",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "ribombee",
+     "level": 71,
+     "moves": [
+      "bugbuzz",
+      "playrough",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "illumise",
+     "level": 72,
+     "moves": [
+      "bugbuzz",
+      "doubleedge",
+      "thunderbolt",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.1",
+   "x": 15,
+   "y": 4,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.2",
+   "x": 13,
+   "y": 17,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 24,
+   "text": "RUTA 21\nRuta 11 · Ciénaga Tóner (el pantano)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTT",
+  "TT......,,...........TTT",
+  "TTT.....,,\"\"\".......TTTT",
+  "TTT.F.TT,,,,\"\"\"\"\"....TTT",
+  "TT....TT,,,,\"\"\"\"\"...TTTT",
+  "TTT......\",,\"\"\"\"\"..FFTTT",
+  "TT........,,\"\"\"\"\"....TTT",
+  "TT........,,........TTTT",
+  "TT........,,.F......TTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTT.,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTT....,,......TTTTTT",
+  "TTTTT..\"\"\",,.......TTTTT",
+  "TTTTT..\"\"\",,.\"\"TT\".TTTTT",
+  "TTTTT..\"\"\",,.\"\"TT\".TTTTT",
+  "TTTTT..\"\"\",,\"....F.TTTTT",
+  "TTTTT...\"\",,,......TTTTT",
+  "TTTTTT..\"\",,,......TTTTT",
+  "TTTTT...F..,,......TTTTT",
+  "TTTTT......,,F.....TTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

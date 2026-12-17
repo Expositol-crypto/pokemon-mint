@@ -1,0 +1,15 @@
+{
+ "id": "enc.ruta-20",
+ "name": "Encuentros de Ruta 20",
+ "count": 2,
+ "levels": [
+  87,
+  91
+ ],
+ "slots": [
+  {
+   "species": "rattata",
+   "weight": 1
+  }
+ ]
+}

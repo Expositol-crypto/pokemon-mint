@@ -391,30 +391,48 @@ const routes: RouteStory[] = [
     story: [...blockers(1, 'holo', 'Ciudad Sobre')!, rival('trainer.historia.dani1', 17, '¡Eh! ¿Así que vas detrás del Sindicato? Pues yo trabajo para los Scalpers.\nVeamos si eres tan fuerte como dicen. ¡Combate doble!', 'Vale, vale... eres fuerte. Pero esto es un negocio, no es personal.', ['pidove', 'patrat', 'lillipup'])] },
   { slug: 'ruta-3', name: 'Ruta 3', from: 'pueblo-brillo', to: 'ciudad-folio', side: 'N', rooms: 3, level: CAPS[2] - 1, mandatory: 2, optional: 2, trainerTypes: ['Bug', 'Grass', 'Normal'],
     story: blockers(2, 'guardia', 'Pueblo Brillo') },
-  { slug: 'ruta-4', name: 'Ruta 4', from: 'ciudad-folio', to: 'puerto-mazo', side: 'E', rooms: 4, level: CAPS[3] - 1, gates: ['bush'], pockets: ['bush'], mandatory: 2, optional: 2, trainerTypes: ['Grass', 'Water', 'Flying'],
+  { slug: 'ruta-4', name: 'Ruta 4', from: 'ciudad-folio', to: 'ruta-15', side: 'E', rooms: 4, level: CAPS[3] - 1, gates: ['bush'], pockets: ['bush'], mandatory: 2, optional: 2, trainerTypes: ['Grass', 'Water', 'Flying'],
     story: [...blockers(3, 'holo', 'Ciudad Folio')!, boss('trainer.historia.esquina', 'Tasador Esquina', 'npc-tasador', 29, 'Soy Esquina, el ladrón del Sindicato Holo. Yo me llevé la carta de tu abuela.\nPero ya no la tengo: la tiene alguien mucho más importante que yo. ¿Quieres saber quién? ¡Gánate la respuesta!', 'Grr... Te lo diré: la carta está en manos de la Grading Company. Y esa gente no pierde nunca.', ['murkrow', 'sneasel', 'purrloin', 'scraggy'])] },
   { slug: 'ruta-5', name: 'Ruta 5', from: 'puerto-mazo', to: 'ciudad-calcomania', side: 'E', rooms: 3, level: CAPS[4] - 1, gates: ['water'], pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Water', 'Flying'],
     flavor: 'Puerto Mazo · Ciudad Calcomanía (por mar)',
     story: [...blockers(4, 'guardia', 'Puerto Mazo')!, boss('trainer.historia.brillo', 'Tasador Brillo', 'npc-tasador', 36, 'Soy Brillo, el contrabandista. Por este mar pasan todas las cartas robadas de Naipa.\nY tú no vas a cruzarlo.', 'El mar es tuyo... por ahora. El Sindicato tiene amigos muy arriba.', ['pelipper', 'sharpedo', 'golbat', 'crawdaunt'])] },
   { slug: 'ruta-6', name: 'Ruta 6', from: 'ciudad-calcomania', to: 'altos-de-sello', side: 'N', rooms: 2, level: CAPS[5] - 1, mandatory: 1, optional: 1, trainerTypes: ['Flying', 'Fire', 'Rock'],
     story: [...blockers(5, 'holo', 'Ciudad Calcomanía')!, rival('trainer.historia.dani2', 43, 'Has cerrado la imprenta... El Sindicato me ha mandado detenerte.\nNo quiero hacerlo, pero... ¡no tengo elección!', 'Has ganado otra vez. ¿Por qué no paras nunca? ...Quizá tengas razón.', ['unfezant', 'watchog', 'herdier', 'liepard'])] },
-  { slug: 'ruta-7', name: 'Ruta 7', from: 'altos-de-sello', to: 'ciudad-voltio', side: 'E', rooms: 4, level: CAPS[6] - 1, pockets: ['bush', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Electric', 'Flying', 'Steel'],
+  { slug: 'ruta-7', name: 'Ruta 7', from: 'altos-de-sello', to: 'ruta-16', side: 'E', rooms: 4, level: CAPS[6] - 1, pockets: ['bush', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Electric', 'Flying', 'Steel'],
     story: blockers(6, 'guardia', 'Altos de Sello') },
-  { slug: 'cueva-relieve', name: 'Cueva Relieve', from: 'ciudad-voltio', to: 'cantera-relieve', side: 'S', rooms: 3, level: CAPS[7] - 1, mandatory: 2, optional: 1, theme: 'cave', trainerTypes: ['Rock', 'Ground', 'Steel'],
+  { slug: 'cueva-relieve', name: 'Cueva Relieve', from: 'ruta-8', to: 'cantera-relieve', side: 'S', rooms: 3, level: CAPS[7] - 1, mandatory: 2, optional: 1, theme: 'cave', trainerTypes: ['Rock', 'Ground', 'Steel'],
     flavor: 'Ciudad Voltio · Cantera Relieve',
-    story: [...blockers(7, 'holo', 'Ciudad Voltio')!, rival('trainer.historia.dani3', 54, 'Una última vez. Si me ganas... lo dejo. Dejo el Sindicato.\n¡Dame todo lo que tengas!', 'Se acabó. Ya no trabajo para ellos.\nTe espero en Cantera Relieve. Tengo algo para ti.', ['unfezant', 'stoutland', 'liepard', 'watchog', 'braviary'])] },
+    story: [rival('trainer.historia.dani3', 54, 'Una última vez. Si me ganas... lo dejo. Dejo el Sindicato.\n¡Dame todo lo que tengas!', 'Se acabó. Ya no trabajo para ellos.\nTe espero en Cantera Relieve. Tengo algo para ti.', ['unfezant', 'stoutland', 'liepard', 'watchog', 'braviary'])] },
   { slug: 'ruta-9', name: 'Ruta 9', from: 'cantera-relieve', to: 'ciudad-torneo', side: 'S', rooms: 3, level: CAPS[8] - 1, gates: ['rock'], pockets: ['rock'], mandatory: 2, optional: 2, trainerTypes: ['Fighting', 'Rock', 'Normal'],
     story: blockers(8, 'guardia', 'Cantera Relieve') },
-  { slug: 'ruta-10', name: 'Ruta 10', from: 'ciudad-torneo', to: 'villa-arcilla', side: 'W', rooms: 2, level: CAPS[9] - 1, mandatory: 1, optional: 2, trainerTypes: ['Ground', 'Fighting'],
+  { slug: 'ruta-10', name: 'Ruta 10', from: 'ciudad-torneo', to: 'ruta-17', side: 'W', rooms: 2, level: CAPS[9] - 1, mandatory: 1, optional: 2, trainerTypes: ['Ground', 'Fighting'],
     story: [...blockers(9, 'holo', 'Ciudad Torneo')!, boss('trainer.historia.ejecutivo', 'Ejecutivo Holo', 'npc-ejecutivo', 65, 'La Grading Company no tolera a los entrometidos. Soy ejecutivo del Sindicato Holo y tengo órdenes de pararte aquí.', 'Informaré al presidente... Esto no le va a gustar.', ['houndoom', 'tyranitar', 'crobat', 'bisharp'])] },
-  { slug: 'ruta-11', name: 'Ruta 11', from: 'villa-arcilla', to: 'cienaga-toner', side: 'N', rooms: 3, level: CAPS[10] - 1, gates: ['climb'], pockets: ['rock'], mandatory: 2, optional: 1, trainerTypes: ['Poison', 'Ground', 'Rock'],
+  { slug: 'ruta-11', name: 'Ruta 11', from: 'villa-arcilla', to: 'ruta-21', side: 'N', rooms: 3, level: CAPS[10] - 1, gates: ['climb'], pockets: ['rock'], mandatory: 2, optional: 1, trainerTypes: ['Poison', 'Ground', 'Rock'],
     story: blockers(10, 'guardia', 'Villa Arcilla') },
-  { slug: 'ruta-12', name: 'Ruta 12', from: 'cienaga-toner', to: 'ciudad-escarcha', side: 'W', rooms: 4, level: CAPS[11] - 1, pockets: ['rock', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Ice', 'Water', 'Poison'],
+  { slug: 'ruta-12', name: 'Ruta 12', from: 'cienaga-toner', to: 'ruta-18', side: 'W', rooms: 4, level: CAPS[11] - 1, pockets: ['rock', 'water'], mandatory: 3, optional: 2, trainerTypes: ['Ice', 'Water', 'Poison'],
     story: blockers(11, 'holo', 'Ciénaga Tóner') },
-  { slug: 'ruta-13', name: 'Ruta 13', from: 'ciudad-escarcha', to: 'ciudad-gradua', side: 'N', rooms: 3, level: CAPS[12] - 1, pockets: ['bush', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Psychic', 'Ice', 'Steel'],
+  { slug: 'ruta-13', name: 'Ruta 13', from: 'ciudad-escarcha', to: 'ruta-19', side: 'N', rooms: 3, level: CAPS[12] - 1, pockets: ['bush', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Psychic', 'Ice', 'Steel'],
     story: blockers(12, 'guardia', 'Ciudad Escarcha') },
-  { slug: 'ruta-14', name: 'Ruta 14', from: 'ciudad-gradua', to: 'ciudad-ilustre', side: 'W', rooms: 2, level: CAPS[13] - 1, mandatory: 2, optional: 1, trainerTypes: ['Fairy', 'Psychic', 'Dragon'],
+  { slug: 'ruta-14', name: 'Ruta 14', from: 'ciudad-gradua', to: 'ruta-20', side: 'W', rooms: 2, level: CAPS[13] - 1, mandatory: 2, optional: 1, trainerTypes: ['Fairy', 'Psychic', 'Dragon'],
     story: blockers(13, 'holo', 'Ciudad Gradua') },
+  // Rutas que siguen a otra ruta (sin ciudad en medio): alargan los viajes de la segunda mitad.
+  { slug: 'ruta-15', name: 'Ruta 15', from: 'ruta-4', to: 'puerto-mazo', side: 'E', rooms: 2, level: CAPS[3], pockets: ['bush'], mandatory: 1, optional: 2, trainerTypes: ['Water', 'Normal', 'Bug'],
+    flavor: 'Ruta 4 · Puerto Mazo (camino de la costa)' },
+  { slug: 'ruta-16', name: 'Ruta 16', from: 'ruta-7', to: 'ciudad-voltio', side: 'E', rooms: 3, level: CAPS[6], pockets: ['bush'], mandatory: 2, optional: 2, trainerTypes: ['Electric', 'Steel', 'Normal'],
+    flavor: 'Ruta 7 · Ciudad Voltio (la línea de alta tensión)' },
+  { slug: 'ruta-8', name: 'Ruta 8', from: 'ciudad-voltio', to: 'cueva-relieve', side: 'S', rooms: 2, level: CAPS[7] - 2, pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Rock', 'Electric', 'Ground'],
+    flavor: 'Ciudad Voltio · Cueva Relieve',
+    story: blockers(7, 'holo', 'Ciudad Voltio') },
+  { slug: 'ruta-17', name: 'Ruta 17', from: 'ruta-10', to: 'villa-arcilla', side: 'W', rooms: 4, level: CAPS[9], pockets: ['rock', 'bush'], mandatory: 2, optional: 3, trainerTypes: ['Ground', 'Rock', 'Fire'],
+    flavor: 'Ruta 10 · Villa Arcilla (el desierto de barro)' },
+  { slug: 'ruta-21', name: 'Ruta 21', from: 'ruta-11', to: 'cienaga-toner', side: 'N', rooms: 2, level: CAPS[10], pockets: ['water'], mandatory: 1, optional: 2, trainerTypes: ['Poison', 'Bug', 'Grass'],
+    flavor: 'Ruta 11 · Ciénaga Tóner (el pantano)' },
+  { slug: 'ruta-18', name: 'Ruta 18', from: 'ruta-12', to: 'ciudad-escarcha', side: 'W', rooms: 3, level: CAPS[11], pockets: ['water', 'rock'], mandatory: 2, optional: 2, trainerTypes: ['Ice', 'Water', 'Dark'],
+    flavor: 'Ruta 12 · Ciudad Escarcha (el puerto helado)' },
+  { slug: 'ruta-19', name: 'Ruta 19', from: 'ruta-13', to: 'ciudad-gradua', side: 'N', rooms: 4, level: CAPS[12], pockets: ['rock', 'bush'], mandatory: 3, optional: 2, trainerTypes: ['Psychic', 'Steel', 'Ghost'],
+    flavor: 'Ruta 13 · Ciudad Gradua (el camino de los examinadores)' },
+  { slug: 'ruta-20', name: 'Ruta 20', from: 'ruta-14', to: 'ciudad-ilustre', side: 'W', rooms: 3, level: CAPS[13], pockets: ['water', 'rock'], mandatory: 2, optional: 3, trainerTypes: ['Dragon', 'Fairy', 'Flying'],
+    flavor: 'Ruta 14 · Ciudad Ilustre (el paseo de los artistas)' },
   { slug: 'calle-victoria', name: 'Calle Victoria', from: 'ciudad-ilustre', to: 'meseta-baraja', side: 'N', rooms: 5, level: 98, gates: ['rock', 'water', 'climb'], mandatory: 3, optional: 2, theme: 'cave', trainerTypes: ['Dragon', 'Steel', 'Dark', 'Ghost'],
     flavor: 'Solo para quien tenga las 14 medallas.',
     story: blockers(14, 'guardia', 'Ciudad Ilustre') },
@@ -454,49 +472,36 @@ const league: Boss[] = [
 
 // Mapa de la región: posición de cada sitio en la pantalla del mapa (512 x 330) y caminos.
 const node = (x: number, y: number, name: string, map: string, town = true) => ({ x, y, name, map, town, fly: town });
-const region = {
-  name: 'Región de Naipa',
-  nodes: [
-    node(250, 300, 'Pueblo Barajas', 'map.pueblo-barajas'),
-    node(250, 262, 'Ruta 1', 'map.ruta-1', false),
-    node(250, 224, 'Ciudad Sobre', 'map.ciudad-sobre'),
-    node(192, 224, 'Ruta 2', 'map.ruta-2', false),
-    node(134, 224, 'Pueblo Brillo', 'map.pueblo-brillo'),
-    node(134, 180, 'Ruta 3', 'map.ruta-3', false),
-    node(134, 136, 'Ciudad Folio', 'map.ciudad-folio'),
-    node(180, 120, 'Ruta 4', 'map.ruta-4', false),
-    node(226, 104, 'Puerto Mazo', 'map.puerto-mazo'),
-    node(272, 90, 'Ruta 5', 'map.ruta-5', false),
-    node(318, 76, 'Ciudad Calcomanía', 'map.ciudad-calcomania'),
-    node(318, 50, 'Ruta 6', 'map.ruta-6', false),
-    node(360, 34, 'Altos de Sello', 'map.altos-de-sello'),
-    node(404, 52, 'Ruta 7', 'map.ruta-7', false),
-    node(444, 74, 'Ciudad Voltio', 'map.ciudad-voltio'),
-    node(452, 116, 'Cueva Relieve', 'map.cueva-relieve', false),
-    node(456, 158, 'Cantera Relieve', 'map.cantera-relieve'),
-    node(456, 200, 'Ruta 9', 'map.ruta-9', false),
-    node(452, 242, 'Ciudad Torneo', 'map.ciudad-torneo'),
-    node(410, 266, 'Ruta 10', 'map.ruta-10', false),
-    node(364, 282, 'Villa Arcilla', 'map.villa-arcilla'),
-    node(364, 240, 'Ruta 11', 'map.ruta-11', false),
-    node(364, 198, 'Ciénaga Tóner', 'map.cienaga-toner'),
-    node(318, 190, 'Ruta 12', 'map.ruta-12', false),
-    node(276, 178, 'Ciudad Escarcha', 'map.ciudad-escarcha'),
-    node(266, 150, 'Ruta 13', 'map.ruta-13', false),
-    node(260, 128, 'Ciudad Gradua', 'map.ciudad-gradua'),
-    node(70, 70, 'Ruta 14', 'map.ruta-14', false),
-    node(60, 110, 'Ciudad Ilustre', 'map.ciudad-ilustre'),
-    node(60, 60, 'Calle Victoria', 'map.calle-victoria', false),
-    node(100, 34, 'Meseta Baraja', 'map.meseta-baraja'),
-  ],
-  roads: [] as [number, number][],
-};
-for (let i = 0; i < region.nodes.length - 1; i++) region.roads.push([i, i + 1]);
-// Ruta 14 va de Ciudad Gradua a Ciudad Ilustre: se dibuja así y no en línea recta desde Gradua.
-region.nodes[27] = node(160, 128, 'Ruta 14', 'map.ruta-14', false);
-region.nodes[28] = node(70, 128, 'Ciudad Ilustre', 'map.ciudad-ilustre');
-region.nodes[29] = node(70, 82, 'Calle Victoria', 'map.calle-victoria', false);
-region.nodes[30] = node(96, 40, 'Meseta Baraja', 'map.meseta-baraja');
+// Ciudades en el mapa; las rutas de cada tramo se reparten en línea recta entre las dos ciudades.
+const TOWN_AT: [string, string, number, number][] = [
+  ['pueblo-barajas', 'Pueblo Barajas', 250, 300], ['ciudad-sobre', 'Ciudad Sobre', 250, 224], ['pueblo-brillo', 'Pueblo Brillo', 134, 224],
+  ['ciudad-folio', 'Ciudad Folio', 134, 136], ['puerto-mazo', 'Puerto Mazo', 226, 104], ['ciudad-calcomania', 'Ciudad Calcomanía', 318, 76],
+  ['altos-de-sello', 'Altos de Sello', 360, 34], ['ciudad-voltio', 'Ciudad Voltio', 444, 74], ['cantera-relieve', 'Cantera Relieve', 456, 158],
+  ['ciudad-torneo', 'Ciudad Torneo', 452, 242], ['villa-arcilla', 'Villa Arcilla', 364, 282], ['cienaga-toner', 'Ciénaga Tóner', 364, 198],
+  ['ciudad-escarcha', 'Ciudad Escarcha', 276, 178], ['ciudad-gradua', 'Ciudad Gradua', 260, 128], ['ciudad-ilustre', 'Ciudad Ilustre', 70, 128],
+  ['meseta-baraja', 'Meseta Baraja', 96, 40],
+];
+const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[], roads: [] as [number, number][] };
+{
+  const towns = new Set(TOWN_AT.map((t) => t[0]));
+  const chainFrom = (start: string) => {
+    const out: { slug: string; name: string }[] = [];
+    let r = routes.find((x) => x.from === start);
+    while (r) { out.push(r); r = towns.has(r.to) ? undefined : routes.find((x) => x.slug === r!.to); }
+    return out;
+  };
+  TOWN_AT.forEach(([slug, name, x, y], i) => {
+    region.nodes.push(node(x, y, name, `map.${slug}`));
+    const next = TOWN_AT[i + 1];
+    if (!next) return;
+    const chain = slug === 'pueblo-barajas' ? [{ slug: 'ruta-1', name: 'Ruta 1' }] : chainFrom(slug);
+    chain.forEach((r, k) => {
+      const f = (k + 1) / (chain.length + 1);
+      region.nodes.push(node(Math.round(x + (next[2] - x) * f), Math.round(y + (next[3] - y) * f), r.name, `map.${r.slug}`, false));
+    });
+  });
+  for (let i = 0; i < region.nodes.length - 1; i++) region.roads.push([i, i + 1]);
+}
 
 export const STORY = {
   cities,

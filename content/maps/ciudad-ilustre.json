@@ -89,30 +89,30 @@
   {
    "x": 31,
    "y": 12,
-   "to": "map.ruta-14",
+   "to": "map.ruta-20",
    "tx": 1,
-   "ty": 13
+   "ty": 14
   },
   {
    "x": 31,
    "y": 13,
-   "to": "map.ruta-14",
+   "to": "map.ruta-20",
    "tx": 1,
-   "ty": 14
+   "ty": 15
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 11,
-   "ty": 69
+   "ty": 71
   },
   {
    "x": 16,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 12,
-   "ty": 69
+   "ty": 71
   }
  ],
  "events": [

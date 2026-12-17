@@ -1,0 +1,286 @@
+{
+ "id": "map.ruta-16",
+ "name": "Ruta 16",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-16",
+ "encounterRate": 0.09,
+ "area": "map.ruta-16",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 11
+  },
+  {
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 11,
+   "to": "map.ruta-7",
+   "tx": 55,
+   "ty": 14
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-7",
+   "tx": 55,
+   "ty": 15
+  },
+  {
+   "x": 40,
+   "y": 14,
+   "to": "map.ciudad-voltio",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 40,
+   "y": 15,
+   "to": "map.ciudad-voltio",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.o1",
+   "x": 13,
+   "y": 11,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Ases Óscar",
+   "intro": "¡Mis Pokémon y yo llevamos toda la mañana esperando a alguien como tú!",
+   "defeat": "¡Vaya paliza! Tenía que haber entrenado más.",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "slaking",
+     "level": 46,
+     "moves": [
+      "covet",
+      "hammerarm",
+      "throatchop",
+      "flail"
+     ]
+    },
+    {
+     "species": "persian",
+     "level": 47,
+     "moves": [
+      "slash",
+      "playrough",
+      "powergem",
+      "nastyplot"
+     ]
+    },
+    {
+     "species": "grafaiai",
+     "level": 48,
+     "moves": [
+      "poisonjab",
+      "slash",
+      "uturn",
+      "poisonfang"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.o2",
+   "x": 25,
+   "y": 9,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Chica Elena",
+   "intro": "¿Coleccionas cartas? Yo sí... ¡y Pokémon también!",
+   "defeat": "Me has ganado. Al menos mis cartas siguen intactas.",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "electivire",
+     "level": 46,
+     "moves": [
+      "thunderbolt",
+      "firepunch",
+      "lowkick",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "dracozolt",
+     "level": 47,
+     "moves": [
+      "dragontail",
+      "thundershock",
+      "stomp",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "emolga",
+     "level": 48,
+     "moves": [
+      "voltswitch",
+      "acrobatics",
+      "quickattack",
+      "spark"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.1",
+   "x": 8,
+   "y": 14,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t4",
+   "name": "Dominguera Julia",
+   "intro": "¡Un combate rápido antes de seguir!",
+   "defeat": "Demasiado rápido para mí...",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "pyroar",
+     "level": 47,
+     "moves": [
+      "flamethrower",
+      "takedown",
+      "crunch",
+      "headbutt"
+     ]
+    },
+    {
+     "species": "bibarel",
+     "level": 48,
+     "moves": [
+      "takedown",
+      "aquajet",
+      "superpower",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.2",
+   "x": 21,
+   "y": 17,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t6",
+   "name": "Karateka Álex",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "blissey",
+     "level": 47,
+     "moves": [
+      "doubleedge",
+      "fling",
+      "disarmingvoice",
+      "takedown"
+     ]
+    },
+    {
+     "species": "oranguru",
+     "level": 48,
+     "moves": [
+      "psychic",
+      "foulplay",
+      "nastyplot",
+      "zenheadbutt"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.1",
+   "x": 10,
+   "y": 11,
+   "item": "revive",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.2",
+   "x": 28,
+   "y": 14,
+   "item": "superpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-16.3",
+   "x": 28,
+   "y": 6,
+   "item": "greatball",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 10,
+   "text": "RUTA 16\nRuta 7 · Ciudad Voltio (la línea de alta tensión)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT..T..F.TTT........FTTT...T..T.TT.TTT",
+  "TTT........FTTT.....\"\"..TTT...........TTT",
+  "TTT..\"\"TT...TTT.....\"\"..TTT...........TTT",
+  "TTT..\"\"TT...TTT.....\"\"F.TTT.........F.TTT",
+  "TTT..\"\".....TTT.....\"\"..TTT....F......TTT",
+  "TTT..\"\"\"\"\".FTTT..\"\"\"\"...TTT......TT...TTT",
+  "TTT..\"\"\"\"\"..TTT.\"\"\"\"\"...TTT..TT..TT\"\".TTT",
+  "TTT..\"\",,,,,,,,,,,,\"\"...T.T..TT..\"\"\"\".TTT",
+  "TTT..\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,\"\".TTT",
+  ",,,,,,,,,\"..T.T..,,,,,,,,,,,,,,,,,,\"\".TTT",
+  ",,,,,,,,,\"..TTT...TT....TTT......,,\"\".TTT",
+  "TTT..\"\".....TTT...TT....TTT...\"\"\",,...TTT",
+  "TTT..T...TT.TTT.........TTT...\"\"\",,,,,,,,",
+  "TTTTTTTTTTTTTTT.........TTT...\"\"\",,,,,,,,",
+  "TTTTTTTTTTTTTTTF........TTT...\"\"\"F....TTT",
+  "TTTTTTTTTTTTTTT...T...TTTTT...\"\"\".....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTT..TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

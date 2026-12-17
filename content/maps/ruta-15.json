@@ -1,0 +1,191 @@
+{
+ "id": "map.ruta-15",
+ "name": "Ruta 15",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-15",
+ "encounterRate": 0.09,
+ "area": "map.ruta-15",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 11
+  },
+  {
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 11,
+   "to": "map.ruta-4",
+   "tx": 55,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-4",
+   "tx": 55,
+   "ty": 14
+  },
+  {
+   "x": 27,
+   "y": 15,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 27,
+   "y": 16,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.o1",
+   "x": 14,
+   "y": 19,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Ornitólogo Samuel",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 1380,
+   "team": [
+    {
+     "species": "araquanid",
+     "level": 28
+    },
+    {
+     "species": "illumise",
+     "level": 29
+    },
+    {
+     "species": "kleavor",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.1",
+   "x": 6,
+   "y": 21,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Chica Paula",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 1380,
+   "team": [
+    {
+     "species": "pinsir",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.2",
+   "x": 5,
+   "y": 8,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-montanero",
+   "name": "Dominguera Paula",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 1380,
+   "team": [
+    {
+     "species": "anorith",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.1",
+   "x": 8,
+   "y": 16,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.2",
+   "x": 8,
+   "y": 9,
+   "item": "ultraball",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.escondido1",
+   "x": 8,
+   "y": 5,
+   "item": "linkingcord",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 10,
+   "text": "RUTA 15\nRuta 4 · Puerto Mazo (camino de la costa)"
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT....T..TTTTT",
+  "TTTTTTT...TTTTTT.........TTT",
+  "TTTTTTT...TTTTTT.........TTT",
+  "TTTTTTT...TTTTTT.........TTT",
+  "TTTTTTTTBTTTTTTT.....F...TTT",
+  "TTT......TTT.TTT.........TTT",
+  "TTT..........TTT.........TTT",
+  "TTT....F.\"\"..TTT.........TTT",
+  ",,,,,,,.TT\"..TTT.........TTT",
+  ",,,,,,,.TT\"..TTT....\"\"\"\".TTT",
+  "TTT..,,..\"\"..TTT....\"\"\"\".TTT",
+  "TTT..,,\".\"\"..TTTF...\"\"\"\".TTT",
+  "TTT..,,\".\"\"..TTT....\",,,,,,,",
+  "TTT..,,\".....TTT.....,,,,,,,",
+  "TTT..,,,,,,,,,,,,,,,,,,\".TTT",
+  "TTT..,,,,,,,,,,,,,,,,,,\".TTT",
+  "TTT..\"\"\".....T.T.....\"\"\".TTT",
+  "TTT..........TTT......\"\".TTT",
+  "TTT.TT.T.T...TTT.TTTTT..TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

@@ -59,14 +59,14 @@
    "x": 15,
    "y": 25,
    "to": "map.calle-victoria",
-   "tx": 8,
+   "tx": 4,
    "ty": 1
   },
   {
    "x": 16,
    "y": 25,
    "to": "map.calle-victoria",
-   "tx": 9,
+   "tx": 5,
    "ty": 1
   },
   {

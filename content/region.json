@@ -58,10 +58,18 @@
    "fly": true
   },
   {
-   "x": 180,
-   "y": 120,
+   "x": 165,
+   "y": 125,
    "name": "Ruta 4",
    "map": "map.ruta-4",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 195,
+   "y": 115,
+   "name": "Ruta 15",
+   "map": "map.ruta-15",
    "town": false,
    "fly": false
   },
@@ -90,8 +98,8 @@
    "fly": true
   },
   {
-   "x": 318,
-   "y": 50,
+   "x": 339,
+   "y": 55,
    "name": "Ruta 6",
    "map": "map.ruta-6",
    "town": false,
@@ -106,10 +114,18 @@
    "fly": true
   },
   {
-   "x": 404,
-   "y": 52,
+   "x": 388,
+   "y": 47,
    "name": "Ruta 7",
    "map": "map.ruta-7",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 416,
+   "y": 61,
+   "name": "Ruta 16",
+   "map": "map.ruta-16",
    "town": false,
    "fly": false
   },
@@ -122,8 +138,16 @@
    "fly": true
   },
   {
+   "x": 448,
+   "y": 102,
+   "name": "Ruta 8",
+   "map": "map.ruta-8",
+   "town": false,
+   "fly": false
+  },
+  {
    "x": 452,
-   "y": 116,
+   "y": 130,
    "name": "Cueva Relieve",
    "map": "map.cueva-relieve",
    "town": false,
@@ -138,7 +162,7 @@
    "fly": true
   },
   {
-   "x": 456,
+   "x": 454,
    "y": 200,
    "name": "Ruta 9",
    "map": "map.ruta-9",
@@ -154,10 +178,18 @@
    "fly": true
   },
   {
-   "x": 410,
-   "y": 266,
+   "x": 423,
+   "y": 255,
    "name": "Ruta 10",
    "map": "map.ruta-10",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 393,
+   "y": 269,
+   "name": "Ruta 17",
+   "map": "map.ruta-17",
    "town": false,
    "fly": false
   },
@@ -171,9 +203,17 @@
   },
   {
    "x": 364,
-   "y": 240,
+   "y": 254,
    "name": "Ruta 11",
    "map": "map.ruta-11",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 364,
+   "y": 226,
+   "name": "Ruta 21",
+   "map": "map.ruta-21",
    "town": false,
    "fly": false
   },
@@ -186,10 +226,18 @@
    "fly": true
   },
   {
-   "x": 318,
-   "y": 190,
+   "x": 335,
+   "y": 191,
    "name": "Ruta 12",
    "map": "map.ruta-12",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 305,
+   "y": 185,
+   "name": "Ruta 18",
+   "map": "map.ruta-18",
    "town": false,
    "fly": false
   },
@@ -202,10 +250,18 @@
    "fly": true
   },
   {
-   "x": 266,
-   "y": 150,
+   "x": 271,
+   "y": 161,
    "name": "Ruta 13",
    "map": "map.ruta-13",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 265,
+   "y": 145,
+   "name": "Ruta 19",
+   "map": "map.ruta-19",
    "town": false,
    "fly": false
   },
@@ -218,10 +274,18 @@
    "fly": true
   },
   {
-   "x": 160,
+   "x": 197,
    "y": 128,
    "name": "Ruta 14",
    "map": "map.ruta-14",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 133,
+   "y": 128,
+   "name": "Ruta 20",
+   "map": "map.ruta-20",
    "town": false,
    "fly": false
   },
@@ -234,8 +298,8 @@
    "fly": true
   },
   {
-   "x": 70,
-   "y": 82,
+   "x": 83,
+   "y": 84,
    "name": "Calle Victoria",
    "map": "map.calle-victoria",
    "town": false,
@@ -370,6 +434,38 @@
   [
    29,
    30
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   33,
+   34
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   35,
+   36
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   37,
+   38
   ]
  ]
 }

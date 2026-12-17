@@ -1,0 +1,294 @@
+{
+ "id": "map.ruta-8",
+ "name": "Ruta 8",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-8",
+ "encounterRate": 0.09,
+ "area": "map.ruta-8",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 1
+  },
+  {
+   "x": 12,
+   "y": 1
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 16,
+   "ty": 24
+  },
+  {
+   "x": 11,
+   "y": 32,
+   "to": "map.cueva-relieve",
+   "tx": 11,
+   "ty": 1
+  },
+  {
+   "x": 12,
+   "y": 32,
+   "to": "map.cueva-relieve",
+   "tx": 12,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.o1",
+   "x": 13,
+   "y": 17,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Ases Nerea",
+   "intro": "¡Alto ahí! Nadie cruza este camino sin combatir.",
+   "defeat": "Está bien, puedes pasar.",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "marowak",
+     "level": 50,
+     "moves": [
+      "stompingtantrum",
+      "thrash",
+      "fling",
+      "headbutt"
+     ]
+    },
+    {
+     "species": "claydol",
+     "level": 51,
+     "moves": [
+      "earthpower",
+      "extrasensory",
+      "ancientpower",
+      "psybeam"
+     ]
+    },
+    {
+     "species": "gliscor",
+     "level": 52,
+     "moves": [
+      "acrobatics",
+      "crabhammer",
+      "poisonjab",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.1",
+   "x": 17,
+   "y": 24,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t7",
+   "name": "Chica Lucas",
+   "intro": "Mi abuelo me regaló su primera carta. ¡Por ella lucharé!",
+   "defeat": "¡Qué fuerte eres!",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "raichu",
+     "level": 50,
+     "moves": [
+      "thunderbolt",
+      "irontail",
+      "slam",
+      "nastyplot"
+     ]
+    },
+    {
+     "species": "pawmot",
+     "level": 51,
+     "moves": [
+      "closecombat",
+      "wildcharge",
+      "bite",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "bellibolt",
+     "level": 52,
+     "moves": [
+      "discharge",
+      "suckerpunch",
+      "flail",
+      "spark"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.2",
+   "x": 2,
+   "y": 13,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Guitarrista Elena",
+   "intro": "¡Este es mi sitio favorito para entrenar!",
+   "defeat": "Hoy no era mi día.",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "relicanth",
+     "level": 50,
+     "moves": [
+      "headsmash",
+      "hydropump",
+      "doubleedge",
+      "aquatail"
+     ]
+    },
+    {
+     "species": "golem",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "stealthrock"
+     ]
+    },
+    {
+     "species": "kabutops",
+     "level": 52,
+     "moves": [
+      "brine",
+      "ancientpower",
+      "leechlife",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.1",
+   "x": 9,
+   "y": 22,
+   "item": "hyperpotion",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.2",
+   "x": 8,
+   "y": 22,
+   "item": "elixir",
+   "qty": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.escondido1",
+   "x": 18,
+   "y": 8,
+   "item": "linkingcord",
+   "qty": 1
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 3,
+   "text": "RUTA 8\nCiudad Voltio · Cueva Relieve"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 12,
+   "y": 2
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTT........,,...TTTTTTTT",
+  "TTT........,,...TTTTTTTT",
+  "TT.........,,F..TTTTTTTT",
+  "TT.........,,...TTTTTTTT",
+  "TT.\"TT\"\".\"\",,\"..T...TTTT",
+  "TT.\"TT\"\".\"\",,\"..~...TTTT",
+  "TTT\"\"\"\"\".\"\",,\".TT...TTTT",
+  "TT...______,,...TTTTTTTT",
+  "TT.........,,...TTTTTTTT",
+  "TTT....F...,,..TTTTTTTTT",
+  "TT.........,,F..TTTTTTTT",
+  "TT.........,,...TTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,.TTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTT......,,.....TTTTTT",
+  "TTTTT......,,.....TTTTTT",
+  "TTTTTT.....,,....TTTTTTT",
+  "TTTTT......,,.TT..TTTTTT",
+  "TTTTTF..___,,_TT\".TTTTTT",
+  "TTTTTT.....,,\"\"\"\"TTTTTTT",
+  "TTTTTT\"\"\"\".,,\"\"\"\".TTTTTT",
+  "TTTTT.\"\"\"\".,,\"\"\"\".TTTTTT",
+  "TTTTTT.....,,.....TTTTTT",
+  "TTTTT......,,...F.TTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTT,,TTTTTTTTTTT"
+ ]
+}

@@ -6,7 +6,7 @@ import { alliesFor, startBattle } from '../src/server/battle';
 import { finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
 import { migrate, newSave, withV4Fields } from '../src/server/save';
-import { DIRS, MAPS, canEnter, eventAt, medalFlag, vialUses, warpAt, type Flags } from '../src/shared/content';
+import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
 function solo(map = 'map.pueblo-barajas', x = 14, y = 13) {
@@ -40,7 +40,7 @@ test('la región tiene 14 gimnasios, 5 Don Prodigio, la Liga y rutas largas y co
 test('en cada ruta nueva hay entrenadores que no se pueden esquivar (y otros que sí)', () => {
   let optional = 0;
   for (const map of Object.values(MAPS)) {
-    if (map.interior || !/^map\.(ruta-([2-9]|1[0-4])|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
+    if (map.interior || !/^map\.(ruta-([2-9]|1\d|2\d)|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
     const { save, p } = solo(map.id);
     Object.assign(save.flags, allMedals());
     const forced = (map.events ?? []).filter((e) => e.type === 'trainer' && /\.o\d$/.test(e.id));
@@ -183,4 +183,10 @@ test('partidas antiguas: las medallas pasan a ser marcas y nadie se queda dentro
     assert.ok(MAPS[w.to], `${m.id} -> ${w.to}`);
     assert.equal(warpAt(MAPS[w.to], w.tx, w.ty), undefined);
   }
+});
+
+test('Naipa tiene al menos 20 rutas, todas en el mapa de la región', () => {
+  const rutas = Object.values(MAPS).filter((m) => /^map\.ruta-\d+$/.test(m.id));
+  assert.ok(rutas.length >= 20, `solo hay ${rutas.length} rutas`);
+  for (const m of rutas) assert.ok(REGION.nodes.some((n) => n.map === m.id), `${m.id} no sale en el mapa`);
 });

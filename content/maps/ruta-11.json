@@ -53,16 +53,16 @@
   {
    "x": 7,
    "y": 0,
-   "to": "map.cienaga-toner",
-   "tx": 15,
-   "ty": 24
+   "to": "map.ruta-21",
+   "tx": 11,
+   "ty": 26
   },
   {
    "x": 8,
    "y": 0,
-   "to": "map.cienaga-toner",
-   "tx": 16,
-   "ty": 24
+   "to": "map.ruta-21",
+   "tx": 12,
+   "ty": 26
   }
  ],
  "events": [
@@ -174,7 +174,7 @@
    "type": "sign",
    "x": 10,
    "y": 44,
-   "text": "RUTA 11\nVilla Arcilla · Ciénaga Tóner"
+   "text": "RUTA 11\nVilla Arcilla · Ruta 21"
   },
   {
    "type": "npc",

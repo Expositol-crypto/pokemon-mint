@@ -53,16 +53,16 @@
   {
    "x": 56,
    "y": 13,
-   "to": "map.puerto-mazo",
+   "to": "map.ruta-15",
    "tx": 1,
-   "ty": 12
+   "ty": 11
   },
   {
    "x": 56,
    "y": 14,
-   "to": "map.puerto-mazo",
+   "to": "map.ruta-15",
    "tx": 1,
-   "ty": 13
+   "ty": 12
   }
  ],
  "events": [
@@ -198,7 +198,7 @@
    "type": "sign",
    "x": 3,
    "y": 10,
-   "text": "RUTA 4\nCiudad Folio · Puerto Mazo"
+   "text": "RUTA 4\nCiudad Folio · Ruta 15"
   },
   {
    "type": "npc",

@@ -39,16 +39,16 @@
   {
    "x": 11,
    "y": 0,
-   "to": "map.ciudad-voltio",
-   "tx": 15,
-   "ty": 24
+   "to": "map.ruta-8",
+   "tx": 11,
+   "ty": 31
   },
   {
    "x": 12,
    "y": 0,
-   "to": "map.ciudad-voltio",
-   "tx": 16,
-   "ty": 24
+   "to": "map.ruta-8",
+   "tx": 12,
+   "ty": 31
   },
   {
    "x": 11,
@@ -210,30 +210,6 @@
    "x": 10,
    "y": 3,
    "text": "CUEVA RELIEVE\nCiudad Voltio · Cantera Relieve"
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.7"
-   },
-   "x": 11,
-   "y": 2
-  },
-  {
-   "type": "npc",
-   "dir": "down",
-   "sprite": "npc-holo2",
-   "name": "Recluta Holo",
-   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
-   "if": {
-    "not": "medal.7"
-   },
-   "x": 12,
-   "y": 2
   },
   {
    "type": "trainer",

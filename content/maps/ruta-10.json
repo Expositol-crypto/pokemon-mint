@@ -53,16 +53,16 @@
   {
    "x": 0,
    "y": 15,
-   "to": "map.villa-arcilla",
-   "tx": 30,
-   "ty": 12
+   "to": "map.ruta-17",
+   "tx": 60,
+   "ty": 11
   },
   {
    "x": 0,
    "y": 16,
-   "to": "map.villa-arcilla",
-   "tx": 30,
-   "ty": 13
+   "to": "map.ruta-17",
+   "tx": 60,
+   "ty": 12
   }
  ],
  "events": [
@@ -201,7 +201,7 @@
    "type": "sign",
    "x": 25,
    "y": 10,
-   "text": "RUTA 10\nCiudad Torneo · Villa Arcilla"
+   "text": "RUTA 10\nCiudad Torneo · Ruta 17"
   },
   {
    "type": "npc",
