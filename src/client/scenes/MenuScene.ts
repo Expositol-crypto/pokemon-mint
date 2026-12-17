@@ -7,7 +7,7 @@ import {
   ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOP, STARTERS, abilityName, areaOf, canTradeFor, itemName, levelCap, moveName, natureName, speciesName, typeName, whereFound,
   type ItemDef,
 } from '../../shared/content';
-import type { PokemonView, ServerMsg } from '../../shared/protocol';
+import { NUZLOCKE_LEVELS, nuzlockeLevel, type NuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
 import { ZOOM_NAMES, options, saveOptions } from '../options';
@@ -152,9 +152,10 @@ export class MenuScene extends Phaser.Scene {
     const drawInfo = () => {
       info.removeAll(true);
       const me = session.me, w = session.world;
-      const tags = [w.settings.nuzlocke ? 'Nuzlocke' : '', w.settings.soulLink ? 'Soul Link' : '', 
-        w.settings.difficulty !== 'normal' ? (w.settings.difficulty === 'dificil' ? 'Difícil' : 'Experta') : ''].filter(Boolean).join(' · ');
-      info.add(windowBox(this, 4, 4, 236, tags ? 176 : 150));
+      const tags = [w.settings.nuzlocke ? `Nuzlocke ${nuzlockeLevel(w.settings).name}` : '', w.settings.soulLink ? 'Soul Link' : '',
+        w.settings.difficulty !== 'normal' ? `Rivales: ${w.settings.difficulty === 'dificil' ? 'Difícil' : 'Experta'}` : ''].filter(Boolean).join(' · ');
+      const tagText = label(this, 20, 146, tags, 16, C.accent, { wordWrap: { width: 204 }, lineSpacing: 2 });
+      info.add(windowBox(this, 4, 4, 236, tags ? 156 + tagText.height : 150));
       info.add(label(this, 20, 16, mePlayer()?.name ?? '', 24));
       info.add(label(this, 20, 46, 'Dinero', 20, C.text));
       info.add(label(this, 224, 46, money(me.money), 20, C.text).setOrigin(1, 0));
@@ -164,7 +165,7 @@ export class MenuScene extends Phaser.Scene {
       info.add(label(this, 224, 94, `${me.caught.length}`, 20).setOrigin(1, 0));
       info.add(label(this, 20, 118, 'Pokévial', 20));
       info.add(label(this, 224, 118, `${me.vial.uses}/${me.vial.max}`, 20).setOrigin(1, 0));
-      if (tags) info.add(label(this, 20, 146, tags, 16, C.accent));
+      if (tags) info.add(tagText); else tagText.destroy();
     };
     drawInfo();
     return { root, update: (t) => list.update(this.controls, t), refresh: drawInfo };
@@ -189,17 +190,30 @@ export class MenuScene extends Phaser.Scene {
     return { root, update: (t) => list.update(this.controls, t) };
   }
 
-  /** Lista de opciones en una ventana abajo a la derecha, con la pregunta en la caja de texto. */
-  private choiceScreen(title: string, choices: [string, () => void][]): Screen {
+  /**
+   * Lista de opciones en una ventana abajo a la derecha, con la pregunta en la caja de texto. Si las opciones
+   * traen explicación, sale a la izquierda la de la opción en la que está el cursor (para compararlas).
+   */
+  private choiceScreen(title: string, choices: [string, () => void, string?][]): Screen {
     const root = this.add.container(0, 0);
     root.add(windowBox(this, 4, H - 100, W - 8, 96));
     root.add(fitText(label(this, 24, H - 88, title, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
     const rows = choices.length + 1;
     const bw = 240, bh = rows * 30 + 26;
     root.add(windowBox(this, W - bw - 4, H - 104 - bh, bw, bh));
+    const hints = choices.some((c) => c[2]);
+    const hy = H - 104 - Math.max(bh, 150), hw = W - bw - 12, hh = Math.max(bh, 150);
+    const hintHead = label(this, 18, hy + 12, '', 18, C.accent);
+    const hint = label(this, 18, hy + 36, '', 18, C.text, { wordWrap: { width: hw - 28 }, lineSpacing: 2 });
+    const showHint = (i: number) => {
+      hintHead.setText(choices[i]?.[2] ? choices[i][0] : '');
+      hint.setText(choices[i]?.[2] ?? 'Vuelve sin elegir nada.');
+      fitText(hint, hh - 44, 18);
+    };
+    if (hints) { root.add([windowBox(this, 4, hy, hw, hh), hintHead, hint]); showHint(0); }
     const list = new ListMenu(this, { x: W - bw + 10, y: H - 104 - bh + 13, w: bw - 28, rows, rowH: 30, size: 22 },
       [...choices.map(([l]) => ({ label: l })), { label: 'Cancelar' }], {
-        pick: (i) => { this.pop(); choices[i]?.[1](); }, back: () => this.pop(),
+        pick: (i) => { this.pop(); choices[i]?.[1](); }, back: () => this.pop(), move: hints ? showHint : undefined,
       });
     root.add(list.container);
     return { root, update: (t) => list.update(this.controls, t) };
@@ -1073,10 +1087,13 @@ export class MenuScene extends Phaser.Scene {
 
   private startStarter(at: { x: number; y: number }) {
     this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
-    const send = (choice: string, nuzlocke: boolean, soulLink: boolean) => { session.net.send({ t: 'starter', x: at.x, y: at.y, choice, nuzlocke, soulLink }); this.close(); };
-    const pickStarter = (nuzlocke: boolean, soulLink: boolean) => {
+    const send = (choice: string, nuzlocke: boolean, soulLink: boolean, nuzlockeLevel?: NuzlockeLevel) => {
+      session.net.send({ t: 'starter', x: at.x, y: at.y, choice, nuzlocke, soulLink, nuzlockeLevel });
+      this.close();
+    };
+    const pickStarter = (nuzlocke: boolean, soulLink: boolean, level?: NuzlockeLevel) => {
       if (nuzlocke) {
-        this.push(this.confirmScreen('En el modo Nuzlocke tu primer Pokémon será una sorpresa: cualquier inicial de cualquier región. ¿Lo aceptas?', () => send('', true, soulLink)));
+        this.push(this.confirmScreen('En el modo Nuzlocke tu primer Pokémon será una sorpresa: cualquier inicial de cualquier región. ¿Lo aceptas?', () => send('', true, soulLink, level)));
         return;
       }
       this.push(this.starterPickScreen((id) => send(id, false, false)));
@@ -1084,15 +1101,18 @@ export class MenuScene extends Phaser.Scene {
     const rulesSet = !!session.world.flags['story.reglas'];
     if (rulesSet) { pickStarter(session.world.settings.nuzlocke, session.world.settings.soulLink); return; }
     const coop = session.mode === 'coop';
-    this.push(this.choiceScreen('¿Quieres jugar en modo Nuzlocke? Si un Pokémon se debilita, cae para siempre, y solo puedes capturar el primero de cada zona.', [
-      ['Normal', () => pickStarter(false, false)],
+    // Dificultad del Nuzlocke: las reglas son las mismas; solo cambian las Cenizas Sagradas de los líderes.
+    const pickLevel = (soulLink: boolean) => this.push(this.choiceScreen('¿Qué dificultad de Nuzlocke? Solo cambian las Cenizas Sagradas que dan los líderes de gimnasio.',
+      NUZLOCKE_LEVELS.map((l) => [l.name, () => pickStarter(true, soulLink, l.id), l.info] as [string, () => void, string])));
+    this.push(this.choiceScreen('¿Cómo quieres jugar? Ponte sobre cada modo para ver en qué se diferencia.', [
+      ['Normal', () => pickStarter(false, false), 'La aventura de siempre: si un Pokémon se debilita, se cura en el Centro Pokémon.'],
       ['Nuzlocke', () => {
-        if (!coop) return pickStarter(true, false);
-        this.push(this.choiceScreen('¿Con Soul Link? Los Pokémon de la misma zona quedan unidos: si cae uno, cae el del compañero.', [
-          ['Con Soul Link', () => pickStarter(true, true)],
-          ['Sin Soul Link', () => pickStarter(true, false)],
+        if (!coop) return pickLevel(false);
+        this.push(this.choiceScreen('¿Con Soul Link?', [
+          ['Con Soul Link', () => pickLevel(true), 'Los Pokémon que capturéis en la misma zona quedan unidos: si cae uno, cae también el de tu compañero.'],
+          ['Sin Soul Link', () => pickLevel(false), 'Cada uno juega su propio Nuzlocke, aunque estéis en el mismo mundo.'],
         ]));
-      }],
+      }, 'Solo capturas el primer Pokémon de cada zona y el que se debilita cae para siempre. Tu primer Pokémon será al azar.'],
     ]));
   }
 
@@ -1289,7 +1309,7 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Tecla Cancelar / correr', right: waitingKey === 'back' ? 'Pulsa...' : options.keys.back },
       { label: 'Tecla Menú', right: waitingKey === 'menu' ? 'Pulsa...' : options.keys.menu },
       { label: 'Tecla Avance rápido', right: waitingKey === 'fast' ? 'Pulsa...' : options.keys.fast },
-      { label: 'Partida', right: `${s.nuzlocke ? 'Nuzlocke' : 'Normal'} · ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
+      { label: 'Partida', right: `${s.nuzlocke ? `Nuzlocke ${nuzlockeLevel(s).name.toLowerCase()}` : 'Normal'} · rivales ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
     ];
     const change = (i: number, dir: number) => {
       if (i === 0) options.textSpeed = ((options.textSpeed + dir + 4) % 4) as 0 | 1 | 2 | 3;

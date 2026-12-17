@@ -1,10 +1,19 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 8;
+export const PROTOCOL_VERSION = 9;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
 export type Difficulty = 'normal' | 'dificil' | 'experta';
+/** Dificultad del Nuzlocke: solo cambia cuántas Cenizas Sagradas da cada líder de gimnasio (3, 1 o ninguna). */
+export type NuzlockeLevel = 'facil' | 'normal' | 'dificil';
+export const NUZLOCKE_LEVELS: { id: NuzlockeLevel; name: string; ashes: number; info: string }[] = [
+  { id: 'facil', name: 'Fácil', ashes: 3, info: 'Cada líder de gimnasio que venzas te da 3 Cenizas Sagradas. Cada Ceniza devuelve a la vida a un Pokémon caído.' },
+  { id: 'normal', name: 'Normal', ashes: 1, info: 'Cada líder de gimnasio que venzas te da 1 Ceniza Sagrada. Piensa bien a quién devuelves a la vida.' },
+  { id: 'dificil', name: 'Difícil', ashes: 0, info: 'No hay Cenizas Sagradas: el Pokémon que cae no vuelve nunca. El Nuzlocke de verdad.' },
+];
+/** Partidas de antes de elegir dificultad: sus reglas decían que nada revive, así que son «Difícil». */
+export const nuzlockeLevel = (s: { nuzlockeLevel?: NuzlockeLevel }) => NUZLOCKE_LEVELS.find((l) => l.id === s.nuzlockeLevel) ?? NUZLOCKE_LEVELS[2];
 
 /** Opciones de la partida: se eligen al crearla y valen para los dos jugadores. */
 export interface GameSettings {
@@ -14,6 +23,8 @@ export interface GameSettings {
   difficulty: Difficulty;
   /** Nuzlocke cooperativo: los Pokémon capturados en la misma zona quedan unidos; si cae uno, cae el otro. */
   soulLink: boolean;
+  /** Solo con Nuzlocke. */
+  nuzlockeLevel?: NuzlockeLevel;
 }
 export const DEFAULT_SETTINGS: GameSettings = { nuzlocke: false, randomEncounters: false, difficulty: 'normal', soulLink: false };
 
@@ -163,7 +174,7 @@ export type ClientMsg =
   /** Don Prodigio en (x, y): entrega `uid` y pide `species`. */
   | { t: 'trade'; x: number; y: number; uid: string; species: string }
   /** Recibir el primer Pokémon de la Profesora. Las reglas solo cuentan si la partida aún no las tiene. */
-  | { t: 'starter'; x: number; y: number; choice: string; nuzlocke: boolean; soulLink: boolean }
+  | { t: 'starter'; x: number; y: number; choice: string; nuzlocke: boolean; soulLink: boolean; nuzlockeLevel?: NuzlockeLevel }
   | { t: 'setting'; expShare: boolean }
   | { t: 'save' }
   | { t: 'ping' };

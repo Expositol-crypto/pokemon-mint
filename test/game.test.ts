@@ -250,6 +250,24 @@ test('Soul Link: la pareja va a la Caja y sale de ella junto a su compañero', (
   assert.ok(p.team.includes(a1) && q.team.includes(b1));
 });
 
+test('Soul Link: la Ceniza Sagrada devuelve a la vida a los dos de la pareja', () => {
+  const { save, p } = solo();
+  save.mode = 'coop'; save.settings.nuzlocke = true; save.settings.soulLink = true;
+  const q = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 1, y: 1, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
+  save.players.push(q);
+  const a1 = createMon('patrat', 5), b1 = createMon('patrat', 5);
+  a1.linked = b1.uid; b1.linked = a1.uid;
+  a1.dead = b1.dead = true; a1.hp = b1.hp = 0;
+  p.graveyard.push(a1); q.graveyard.push(b1);
+  p.bag.sacredash = 1;
+  const r = useItem(save, p, 'sacredash', a1.uid);
+  assert.ok(r.ok);
+  assert.ok(p.team.includes(a1) && q.team.includes(b1));
+  assert.ok(!a1.dead && !b1.dead && currentHp(b1) > 0);
+  assert.equal(p.bag.sacredash ?? 0, 0);
+  assert.ok(r.lines.some((l) => /Soul Link/.test(l)));
+});
+
 test('motes: se ponen, se ven en el equipo y se quitan', () => {
   const { p } = solo();
   const m = p.team[0];

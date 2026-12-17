@@ -50,6 +50,10 @@ html, body { margin: 0; height: 100%; background: #161616; color: #f0f0f0; font-
 
 #t-info { margin-bottom: 1.6vh; padding: 1.2vh 1.2em; background: rgba(16, 16, 16, .88); border: 3px solid #3c3c3c; font-size: clamp(15px, 3vh, 24px); }
 #t-info .note { margin: .2em 0; line-height: 1.35; color: #e4e4e4; }
+#t-hint { position: sticky; bottom: 0; z-index: 2; margin-top: 1.6vh; padding: 1vh 1.2em 1.2vh; background: rgba(14, 34, 32, .92); border: 3px solid #2fdcb4; font-size: clamp(15px, 2.8vh, 22px); }
+#t-hint[hidden] { display: none; }
+#t-hint b { display: block; font-weight: normal; color: #9ff3dc; margin-bottom: .2em; }
+#t-hint p { margin: 0; line-height: 1.35; color: #eef4f2; }
 #t-error { min-height: 1.2em; margin: 1.2vh 0 0; font-size: clamp(15px, 3vh, 24px); color: #ff9a9a; text-shadow: 2px 2px 0 #4a1a1a; }
 #title footer { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 1em; padding: .6em 1.2em;
   font-size: clamp(12px, 2.4vh, 20px); color: #b8b8b8; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }

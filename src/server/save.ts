@@ -1,7 +1,7 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
 import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, vialUses } from '../shared/content';
-import { DEFAULT_SETTINGS, type Dir, type GameSettings, type RoomMode } from '../shared/protocol';
+import { DEFAULT_SETTINGS, type Dir, type GameSettings, type NuzlockeLevel, type RoomMode } from '../shared/protocol';
 import { createMon, type Mon } from './pokemon';
 
 export interface SavedPlayer {
@@ -115,6 +115,8 @@ export function migrate(raw: any): RoomSave {
   return s as RoomSave;
 }
 
+export const cleanLevel = (v: unknown): NuzlockeLevel => (v === 'facil' || v === 'dificil' ? v : 'normal');
+
 export function cleanSettings(raw: unknown): GameSettings {
   const r = (raw ?? {}) as Partial<GameSettings>;
   const nuzlocke = !!r.nuzlocke;
@@ -123,6 +125,7 @@ export function cleanSettings(raw: unknown): GameSettings {
     randomEncounters: !!r.randomEncounters,
     difficulty: r.difficulty === 'dificil' || r.difficulty === 'experta' ? r.difficulty : 'normal',
     soulLink: nuzlocke && !!r.soulLink,
+    ...(nuzlocke ? { nuzlockeLevel: cleanLevel(r.nuzlockeLevel) } : {}),
   };
 }
 

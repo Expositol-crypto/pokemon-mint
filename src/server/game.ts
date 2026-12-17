@@ -5,13 +5,13 @@ import {
   ITEMS, MAPS, MEDALS, PROGRESSION, SHOP, STARTERS, canReach, canTradeFor, condOk, eventAt, isBlocked, itemName, levelCap, medalFlag, moveName, natureName,
   speciesName, vialUses, type MapData, type MapEvent,
 } from '../shared/content';
-import type { Dir, PlayerState, WorldView } from '../shared/protocol';
+import { nuzlockeLevel, type Dir, type NuzlockeLevel, type PlayerState, type WorldView } from '../shared/protocol';
 import type { BattleMeta } from './battle';
 import {
   canLearnByTM, createMon, currentHp, evolve, expRatio, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
   type GrowthEvent, type Mon,
 } from './pokemon';
-import type { RoomSave, SavedPlayer } from './save';
+import { cleanLevel, type RoomSave, type SavedPlayer } from './save';
 
 export type Trainer = Extract<MapEvent, { type: 'trainer' }>;
 export type Legend = Extract<MapEvent, { type: 'legend' }>;
@@ -77,6 +77,14 @@ export function findMonAnywhere(save: RoomSave, uid: string): { player: SavedPla
 export interface Result { ok: boolean; lines: string[] }
 const no = (line: string): Result => ({ ok: false, lines: [line] });
 
+/** Saca a un Pokémon del cementerio, curado, al equipo (o a la Caja si está lleno). */
+function revive(p: SavedPlayer, m: Mon) {
+  m.dead = false;
+  healFully(m);
+  p.graveyard = p.graveyard.filter((x) => x !== m);
+  (p.team.length < MAX_TEAM ? p.team : p.box).push(m);
+}
+
 /** Usa un objeto fuera de combate. `count`: varios a la vez (Caramelos Raros: sube varios niveles de golpe). */
 export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: string, arg?: number, count = 1): Result {
   const def = ITEMS[item];
@@ -89,11 +97,16 @@ export function useItem(save: RoomSave, p: SavedPlayer, item: string, uid: strin
   if (def.kind === 'expshare') return no('Actívalo o desactívalo desde la Mochila.');
   if (def.kind === 'sacredash') {
     if (!m.dead) return no('Solo sirve con un Pokémon caído en el Nuzlocke.');
-    m.dead = false;
-    healFully(m);
-    p.graveyard = p.graveyard.filter((x) => x !== m);
-    (p.team.length < MAX_TEAM ? p.team : p.box).push(m);
-    return consume(p, item, [`¡${name} ha vuelto a la vida gracias a la Ceniza Sagrada!`]);
+    const lines = [`¡${name} ha vuelto a la vida gracias a la Ceniza Sagrada!`];
+    revive(p, m);
+    // Soul Link: la pareja cayó con él y vuelve con él (si no, quedarían unidos a un Pokémon caído).
+    if (save.settings.soulLink && m.linked) {
+      for (const o of save.players) {
+        const mate = o.graveyard.find((x) => x.uid === m.linked);
+        if (mate) { revive(o, mate); lines.push(`Soul Link: ${nameOf(mate)} de ${o.name} vuelve también.`); }
+      }
+    }
+    return consume(p, item, lines);
   }
   if (m.dead) return no(`${name} ya no puede luchar (Nuzlocke).`);
   const hp = currentHp(m), max = maxHp(m);
@@ -499,7 +512,8 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     for (const p of involved) { p.money += meta.trainer.reward; }
     lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${meta.trainer.reward} ₽ por ganar.`);
     if (meta.trainer.sets) save.flags[meta.trainer.sets] = true;
-    if (meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal) {
+    const medalWon = meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal;
+    if (meta.trainer.medal !== undefined && medalWon) {
       const before = vialUses(save.medals);
       setMedals(save, meta.trainer.medal + 1);
       const who = involved.length > 1 ? 'Habéis conseguido' : 'Has conseguido';
@@ -508,6 +522,12 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
         lines.push(`¡Un Pokévial más! Ahora tienes ${vialUses(save.medals)}.`);
         for (const p of involved) p.vial += vialUses(save.medals) - before;
       }
+    }
+    // Nuzlocke: cada líder da Cenizas Sagradas según la dificultad (3 en Fácil, 1 en Normal, ninguna en Difícil).
+    const ashes = save.settings.nuzlocke && medalWon ? nuzlockeLevel(save.settings).ashes : 0;
+    if (ashes > 0) {
+      for (const p of involved) p.bag.sacredash = (p.bag.sacredash ?? 0) + ashes;
+      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${ashes > 1 ? `${ashes} × ` : ''}${itemName('sacredash')}]] por el Nuzlocke.`);
     }
     for (const prize of meta.trainer.prizes ?? []) {
       if (prize.nuzlocke && !save.settings.nuzlocke) continue;
@@ -600,11 +620,13 @@ export function trade(save: RoomSave, p: SavedPlayer, x: number, y: number, uid:
 }
 
 /** Las reglas del Nuzlocke tal como se juegan en Pokémon Mint (las explica la Profesora al empezar). */
-export const NUZLOCKE_RULES = (soulLink: boolean) => [
-  `Modo Nuzlocke${soulLink ? ' con Soul Link' : ''}. Estas son las reglas:`,
+export const NUZLOCKE_RULES = (soulLink: boolean, level: NuzlockeLevel = 'normal') => [
+  `Modo Nuzlocke${soulLink ? ' con Soul Link' : ''}, dificultad ${nuzlockeLevel({ nuzlockeLevel: level }).name}. Estas son las reglas:`,
   '1. Solo puedes capturar el primer Pokémon que te encuentres en cada ruta, cueva o pueblo. Si se debilita o huyes, pierdes esa oportunidad.',
   '2. Cláusula de duplicados: si te sale una especie que ya tienes, no cuenta y puedes seguir buscando. Y si sale un Pokémon variocolor, siempre lo puedes capturar.',
-  '3. Un Pokémon que se debilita ha caído para siempre: va al cementerio y nada lo puede revivir.',
+  level === 'dificil'
+    ? '3. Un Pokémon que se debilita ha caído para siempre: va al cementerio y nada lo puede revivir.'
+    : `3. Un Pokémon que se debilita cae y va al cementerio. Solo una Ceniza Sagrada lo devuelve a la vida, y cada líder de gimnasio que venzas te da ${level === 'facil' ? '3' : '1'}.`,
   '4. Ponle un mote a cada Pokémon: así es más tuyo.',
   '5. Si todo tu equipo cae en un combate, el reto se acaba (la aventura sigue en modo normal).',
   ...(soulLink ? ['6. Soul Link: los Pokémon que capturáis en la misma zona quedan unidos. Si cae uno, cae el otro, y si uno va a la Caja, el otro también.'] : []),
@@ -622,7 +644,7 @@ export const RANDOM_STARTERS = [
  * El primer Pokémon, de manos de la Profesora. Quien lo recibe primero decide las reglas de la partida
  * (Nuzlocke y Soul Link); en Nuzlocke el inicial es al azar. En solitario llega también el compañero.
  */
-export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: number, choice: string, nuzlocke: boolean, soulLink: boolean, rand = Math.random): Result {
+export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: number, choice: string, nuzlocke: boolean, soulLink: boolean, rand = Math.random, level?: NuzlockeLevel): Result {
   const map = MAPS[p.map];
   if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return no('Aquí no hay nadie.');
   const e = eventAt(map, x, y, save.flags);
@@ -632,9 +654,11 @@ export function chooseStarter(save: RoomSave, p: SavedPlayer, x: number, y: numb
   if (!save.flags['story.reglas']) {
     save.settings.nuzlocke = !!nuzlocke;
     save.settings.soulLink = !!nuzlocke && !!soulLink && save.mode !== 'solo';
+    if (nuzlocke) save.settings.nuzlockeLevel = cleanLevel(level);
+    else delete save.settings.nuzlockeLevel;
     save.flags['story.reglas'] = true;
   }
-  if (save.settings.nuzlocke && !p.team.length && !p.box.length) lines.push(...NUZLOCKE_RULES(save.settings.soulLink));
+  if (save.settings.nuzlocke && !p.team.length && !p.box.length) lines.push(...NUZLOCKE_RULES(save.settings.soulLink, nuzlockeLevel(save.settings).id));
   let mon: Mon;
   if (save.settings.nuzlocke) mon = createMon(RANDOM_STARTERS[Math.floor(rand() * RANDOM_STARTERS.length)], STARTERS.level, rand, { shiny: false });
   else {

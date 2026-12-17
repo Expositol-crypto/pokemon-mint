@@ -4,7 +4,7 @@
  * con el dedo. En Multijugador, los dos jugadores esperan en una sala; cuando los dos están listos, el anfitrión
  * elige cómo se va a jugar y entráis a la vez.
  */
-import type { Difficulty, GameSettings, LobbyView, RoomSummary } from '../shared/protocol';
+import { NUZLOCKE_LEVELS, type Difficulty, type GameSettings, type LobbyView, type NuzlockeLevel, type RoomSummary } from '../shared/protocol';
 
 export interface TitleDeps {
   api: <T>(path: string, method?: 'GET' | 'POST', body?: Record<string, unknown>) => Promise<T>;
@@ -23,6 +23,8 @@ interface Opt {
   /** Campo de texto dentro del botón. */
   input?: { value: string; placeholder: string; max: number; numeric?: boolean; secret?: boolean; set: (v: string) => void; submit?: () => void };
   disabled?: boolean;
+  /** Se explica debajo de los botones al ponerse encima (para ver en qué se diferencia cada opción). */
+  hint?: string;
 }
 /**
  * Una pantalla se crea una vez al abrirla (así guarda lo que se escribe) y se vuelve a dibujar cuando cambia
@@ -57,10 +59,11 @@ const DIFFS: [Difficulty, string, string][] = [
   ['experta', 'Experta', 'Aún más fuertes y con más Pokémon.'],
 ];
 const MODES: [string, string][] = [
-  ['Normal', 'La aventura de siempre: si un Pokémon se debilita, se cura en el Centro Pokémon.'],
-  ['Nuzlocke', 'Solo se captura el primer Pokémon de cada zona y el que se debilita ya no vuelve. El primer Pokémon que da la Profesora es al azar.'],
-  ['Soul Link', 'Nuzlocke en pareja: los Pokémon capturados en la misma zona quedan unidos. Si cae uno, cae también el de tu compañero.'],
+  ['Normal', 'La aventura de siempre: si un Pokémon se debilita, se cura en el Centro Pokémon y puedes capturar todos los que quieras.'],
+  ['Nuzlocke', 'Solo se captura el primer Pokémon de cada zona y el que se debilita cae para siempre. El primer Pokémon que da la Profesora es al azar. Después eliges la dificultad del Nuzlocke.'],
+  ['Soul Link', 'Nuzlocke en pareja: los Pokémon capturados en la misma zona quedan unidos. Si cae uno, cae también el de tu compañero. Después eliges la dificultad del Nuzlocke.'],
 ];
+const ashesText = (n: number) => (n ? `${n} Ceniza${n > 1 ? 's' : ''} Sagrada${n > 1 ? 's' : ''} por líder` : 'Sin Cenizas Sagradas');
 
 export function initTitle(deps: TitleDeps) {
   const root = $('title');
@@ -68,6 +71,7 @@ export function initTitle(deps: TitleDeps) {
   const infoBox = $('t-info');
   const head = $('t-head');
   const err = $('t-error');
+  const hintBox = $('t-hint');
   let stack: Screen[] = [];
   let screen: Screen = { title: () => '', opts: () => [] };
   let opts: Opt[] = [];
@@ -165,6 +169,10 @@ export function initTitle(deps: TitleDeps) {
       else (document.activeElement as HTMLElement | null)?.blur?.();
     }
     cur?.scrollIntoView({ block: 'nearest' });
+    const o = opts[sel];
+    hintBox.replaceChildren();
+    if (o?.hint) hintBox.append(el('b', '', o.cycle ? `${o.label}: ${o.cycle.values[o.cycle.index]}` : o.label), el('p', '', o.hint));
+    hintBox.hidden = !o?.hint;
   }
   function move(d: number) {
     const n = opts.length;
@@ -207,9 +215,9 @@ export function initTitle(deps: TitleDeps) {
     return {
       title: () => 'Pokémon Mint',
       opts: () => [
-        { label: 'Individual', go: () => open(soloScreen) },
-        { label: 'Multijugador', go: () => open(multiScreen) },
-        { label: 'Opciones', go: () => open(optionsScreen) },
+        { label: 'Individual', go: () => open(soloScreen), hint: 'Tu aventura tú solo, con dos Pokémon desde el principio para los combates dobles.' },
+        { label: 'Multijugador', go: () => open(multiScreen), hint: 'Juega en cooperativo con un amigo, cada uno desde su ordenador o su móvil, en el mismo mundo.' },
+        { label: 'Opciones', go: () => open(optionsScreen), hint: 'Tu nombre, tu código de jugador para seguir en otro dispositivo y los controles.' },
       ],
     };
   }
@@ -248,13 +256,13 @@ export function initTitle(deps: TitleDeps) {
     return {
       title: () => 'Individual',
       info: () => el('p', 'note', solo() ? 'Sigue tu aventura donde la dejaste.'
-        : 'Una partida nueva. El modo Nuzlocke se elige dentro del juego, cuando la Profesora Valeria te da tu primer Pokémon.'),
+        : 'Una partida nueva. El modo Nuzlocke y su dificultad se eligen dentro del juego, cuando la Profesora Valeria te da tu primer Pokémon.'),
       opts: () => {
         const s = solo();
         if (s) return [{ label: 'Continuar', sub: `Guardada ${fmt(s.savedAt)}`, go: start }, { label: 'Volver', go: back }];
         const d = DIFFS.findIndex(([id]) => id === difficulty);
         return [
-          { label: 'Dificultad', sub: DIFFS[d][2], cycle: { values: DIFFS.map(([, n]) => n), index: d, set: (i) => { difficulty = DIFFS[i][0]; } } },
+          { label: 'Rivales', hint: DIFFS[d][2], cycle: { values: DIFFS.map(([, n]) => n), index: d, set: (i) => { difficulty = DIFFS[i][0]; } } },
           { label: rooms ? 'Empezar la aventura' : 'Cargando...', go: start, disabled: !rooms },
           { label: 'Volver', go: back },
         ];
@@ -327,7 +335,7 @@ export function initTitle(deps: TitleDeps) {
       if (v.phase === 'start' && v.room && !entering) { entering = true; clearInterval(pollTimer); deps.enter(v.room); return; }
       // El anfitrión pasa a elegir cómo se juega en cuanto estáis los dos listos.
       if (v.you === 'host' && v.phase === 'choose' && top().id !== 'rules') return open(rulesScreen);
-      if (v.phase !== 'choose' && top().id === 'rules') { stack.pop(); return show(); }
+      if (v.phase !== 'choose' && top().id === 'rules') { stack = stack.filter((x) => x.id !== 'rules'); return show(); }
       if (JSON.stringify(v) !== before) show();
     } catch { /* se reintenta en el siguiente ciclo */ }
   }
@@ -344,7 +352,7 @@ export function initTitle(deps: TitleDeps) {
     if (!lobby?.code) return;
     try {
       lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/ready`, 'POST', { ready });
-      if (!ready && top().id === 'rules') stack.pop();
+      if (!ready) stack = stack.filter((x) => x.id !== 'rules');
       show();
       void refreshLobby();
     } catch (e) { say((e as Error).message); }
@@ -397,37 +405,56 @@ export function initTitle(deps: TitleDeps) {
     };
   }
 
+  // ---- el anfitrión elige cómo se juega: modo → (Nuzlocke) dificultad del Nuzlocke → rivales ----
   let mode = 0;
+  let level: NuzlockeLevel = 'normal';
+  const rulesPoll = { id: 'rules' as const, poll: refreshLobby };
+  const chosen = () => (mode ? `${MODES[mode][0]} · ${NUZLOCKE_LEVELS.find((l) => l.id === level)!.name}` : 'Normal');
+
+  async function startGame() {
+    if (!lobby?.code) return;
+    try {
+      lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', {
+        name: myName(), settings: settings({ difficulty, nuzlocke: mode > 0, soulLink: mode === 2, ...(mode ? { nuzlockeLevel: level } : {}) }),
+      });
+      void refreshLobby();
+    } catch (e) { say((e as Error).message); }
+  }
+
   function rulesScreen(): Screen {
-    const start = async () => {
-      if (!lobby?.code) return;
-      try {
-        lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', {
-          name: myName(), settings: settings({ difficulty, nuzlocke: mode > 0, soulLink: mode === 2 }),
-        });
-        void refreshLobby();
-      } catch (e) { say((e as Error).message); }
-    };
     return {
-      id: 'rules',
+      ...rulesPoll,
       title: () => '¿Cómo vais a jugar?',
-      info: () => {
-        const d = DIFFS.find(([id]) => id === difficulty)!;
-        const box = el('div', 'rules');
-        box.append(el('p', 'note', `${MODES[mode][0]}: ${MODES[mode][1]}`), el('p', 'note', `Dificultad ${d[1]}: ${d[2]}`));
-        return box;
-      },
-      opts: () => {
-        const d = DIFFS.findIndex(([id]) => id === difficulty);
-        return [
-          { label: 'Modo', cycle: { values: MODES.map(([n]) => n), index: mode, set: (i) => { mode = i; } } },
-          { label: 'Dificultad', cycle: { values: DIFFS.map(([, n]) => n), index: d, set: (i) => { difficulty = DIFFS[i][0]; } } },
-          { label: '¡Empezar!', go: () => void start() },
-          { label: 'Volver a la sala', go: () => void setReady(false) },
-        ];
-      },
+      info: () => el('p', 'note', 'Ponte sobre cada modo para ver en qué se diferencia.'),
+      opts: () => [
+        ...MODES.map(([n, d], i) => ({ label: n, hint: d, go: () => { mode = i; open(i ? levelScreen : rivalsScreen); } })),
+        { label: 'Volver a la sala', go: () => void setReady(false) },
+      ],
       back: () => void setReady(false),
-      poll: refreshLobby,
+    };
+  }
+
+  function levelScreen(): Screen {
+    return {
+      ...rulesPoll,
+      title: () => 'Dificultad del Nuzlocke',
+      info: () => el('p', 'note', 'Las reglas son las mismas en las tres: solo cambian las Cenizas Sagradas que da cada líder de gimnasio. Una Ceniza devuelve a la vida a un Pokémon caído.'),
+      opts: () => [
+        ...NUZLOCKE_LEVELS.map((l) => ({ label: l.name, sub: ashesText(l.ashes), hint: l.info, go: () => { level = l.id; open(rivalsScreen); } })),
+        { label: 'Volver', go: back },
+      ],
+    };
+  }
+
+  function rivalsScreen(): Screen {
+    return {
+      ...rulesPoll,
+      title: () => 'Dificultad de los rivales',
+      info: () => el('p', 'note', `Modo: ${chosen()}. Ahora elige cómo de fuertes serán los Entrenadores y los líderes. Al elegir, empezáis.`),
+      opts: () => [
+        ...DIFFS.map(([id, n, d]) => ({ label: n, hint: d, go: () => { difficulty = id; void startGame(); } })),
+        { label: 'Volver', go: back },
+      ],
     };
   }
 

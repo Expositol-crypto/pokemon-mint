@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { alliesFor, startBattle } from '../src/server/battle';
 import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
-import { migrate, newSave, withV4Fields } from '../src/server/save';
+import { cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
 import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
@@ -174,6 +174,39 @@ test('gimnasio: combate doble también en solitario, medalla, marcas, MT y Poké
   assert.equal(p.bag['tm.flamethrower'], 1);
   assert.ok(!p.bag.sacredash, 'la Ceniza Sagrada solo en Nuzlocke');
   assert.match(lines.join(' '), /Medalla Tinta/);
+});
+
+test('Nuzlocke: cada líder da Cenizas Sagradas según la dificultad (3, 1 o ninguna)', () => {
+  const gym = MAPS['map.gimnasio-ciudad-calcomania'];
+  const leader = gym.events!.find((e) => e.type === 'trainer' && e.medal === 4) as Trainer;
+  for (const [level, ashes] of [['facil', 3], ['normal', 1], ['dificil', 0], [undefined, 0]] as const) {
+    const { save, p } = solo();
+    save.settings.nuzlocke = true;
+    if (level) save.settings.nuzlockeLevel = level;
+    p.team.push(createMon('pikachu', 20));
+    setMedals(save, 4);
+    const { meta } = startBattle({
+      id: 't', kind: 'trainer', allies: alliesFor([p]), foes: leader.team.map((t) => createMon(t.species, t.level)), zone: gym.id,
+      trainer: { id: leader.id, name: leader.name, reward: leader.reward, defeat: leader.defeat, medal: leader.medal, prizes: leader.prizes }, doubles: true,
+    });
+    const lines = finishBattle(save, meta, { winner: 'players', results: [], foeSpecies: [] });
+    assert.equal(p.bag.sacredash ?? 0, ashes, `Nuzlocke ${level ?? 'de antes'}`);
+    assert.equal(lines.some((l) => l.includes('Ceniza Sagrada')), ashes > 0);
+  }
+});
+
+test('Nuzlocke: la dificultad se elige con la Profesora y sale en las reglas', () => {
+  const save = newSave('solo', ['a']);
+  const a = withV4Fields({ id: 'a', name: 'a', starter: '', team: [], x: 17, y: 5, dir: 'up', map: 'map.pueblo-barajas' } as any, true);
+  save.players = [a];
+  save.flags['story.robo'] = true;
+  const r = chooseStarter(save, a, 17, 4, '', true, false, () => 0, 'facil');
+  assert.ok(r.ok);
+  assert.equal(save.settings.nuzlockeLevel, 'facil');
+  assert.ok(r.lines.some((l) => /dificultad Fácil/.test(l)));
+  assert.ok(r.lines.some((l) => /te da 3/.test(l)));
+  assert.equal(cleanSettings({ nuzlocke: true, nuzlockeLevel: 'trampa' }).nuzlockeLevel, 'normal');
+  assert.equal(cleanSettings({ nuzlocke: false, nuzlockeLevel: 'facil' }).nuzlockeLevel, undefined);
 });
 
 test('Don Prodigio: cambia un Pokémon por el que elijas, al mismo nivel, una vez y sin legendarios', () => {

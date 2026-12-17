@@ -353,7 +353,7 @@ export class Room extends DurableObject<Env> {
       }
       case 'starter': {
         if (inBattle) return;
-        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice), !!msg.nuzlocke, !!msg.soulLink);
+        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice), !!msg.nuzlocke, !!msg.soulLink, Math.random, msg.nuzlockeLevel);
         if (r.ok) { await this.persistLive(); this.sendAllState(); await this.checkpoint('battle'); }
         return this.dialog(ws, r.lines);
       }
@@ -366,7 +366,10 @@ export class Room extends DurableObject<Env> {
       case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': case 'nickname': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
         let lines: string[] = [];
-        if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
+        if (msg.t === 'useItem') {
+          lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
+          for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la Ceniza también revive a la pareja
+        }
         if (msg.t === 'learn') lines = learnMove(me, msg.uid, msg.move, msg.replace).lines;
         if (msg.t === 'order') reorder(me, msg.from, msg.to);
         if (msg.t === 'box') {
