@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import names from '../../content/data/names.json';
 import progression from '../../content/progression.json';
+import itemsData from '../../content/items.json';
 import { STORY, type CityStory } from './story';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
@@ -214,7 +215,7 @@ function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: num
 
 /** Lo que dice cada dependiente al hablarle (la tienda se abre después). */
 const SHOP_TEXT: Record<string, string> = {
-  balls: 'Soy Tomás. Vendo Poké Balls de todas clases... cuando hay género.\nCon cada medalla que consigas me llegan Balls nuevas. ¡Vuelve a menudo!',
+  balls: '¡Ah, eres tú! Desde que me ganaste ya no acaparo nada: ahora vendo las Poké Balls que tenía guardadas.\nCon cada medalla que consigas sacaré Balls nuevas del almacén. ¡Vuelve a menudo!',
   herbolario: 'En mi herbolario hay bayas y hierbas medicinales.\nCuantas más medallas tengas, más variedades te podré traer del campo.',
   mt: 'Aquí se graban las Máquinas Técnicas en papel especial.\nCada medalla que consigas me autoriza a vender MT más potentes.',
   puerto: 'Lo que llega en barco, lo vendo yo: piedras evolutivas y objetos raros de otras regiones.\nCon más medallas, me dejan descargar más cajas en la aduana.',
@@ -225,11 +226,21 @@ const SHOP_TEXT: Record<string, string> = {
 
 /** El mostrador de una tienda dentro de una casa: el dependiente vende, y un cartel dice qué hay. */
 function shopEvents(shop: string, name: string, clerk = 'npc-dependiente'): Ev[] {
+  // Antes de la primera tanda de género, la tienda está cerrada (el dependiente lo dice); después, vende.
+  const opens = (itemsData.shops as unknown as Record<string, { tiers: [number, string[]][] }>)[shop]?.tiers[0]?.[0] ?? 0;
+  const when = opens ? { if: { flag: `medal.${opens}` } } : {};
   return [
-    { type: 'shop', shop, x: 9, y: 4, dir: 'down', sprite: clerk, name, text: SHOP_TEXT[shop] ?? '¡Hola! ¿En qué puedo ayudarte?' },
+    ...(opens ? [{ type: 'npc', x: 9, y: 4, dir: 'down', sprite: clerk, name, if: { not: `medal.${opens}` },
+      text: SHOP_CLOSED[shop] ?? `Aún no tenemos género. Vuelve cuando tengas ${opens} ${opens === 1 ? 'medalla' : 'medallas'}.` }] : []),
+    { type: 'shop', shop, x: 9, y: 4, dir: 'down', sprite: clerk, name, text: SHOP_TEXT[shop] ?? '¡Hola! ¿En qué puedo ayudarte?', ...when },
     { type: 'sign', x: 6, y: 2, text: `${name.toUpperCase()}\nLo que se vende aquí cambia con las medallas que tienes.` },
   ];
 }
+
+/** Lo que dice el dependiente mientras la tienda está cerrada. */
+const SHOP_CLOSED: Record<string, string> = {
+  balls: 'Este bazar es de Tomás, el Líder del Gimnasio. Dice que lo abrirá el día que alguien le gane...\nY que entonces venderá las Poké Balls que tiene guardadas.',
+};
 
 /** Casas de vecinos para que ningún pueblo se quede con una o dos casas iguales: [sprite, nombre, frase]. */
 const NEIGHBOURS: [string, string, string][] = [

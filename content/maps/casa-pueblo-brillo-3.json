@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Herbolario Brillo",
+   "if": {
+    "not": "medal.2"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 2 medallas."
+  },
+  {
    "type": "shop",
    "shop": "herbolario",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-senora",
    "name": "Herbolario Brillo",
-   "text": "En mi herbolario hay bayas y hierbas medicinales.\nCuantas más medallas tengas, más variedades te podré traer del campo."
+   "text": "En mi herbolario hay bayas y hierbas medicinales.\nCuantas más medallas tengas, más variedades te podré traer del campo.",
+   "if": {
+    "flag": "medal.2"
+   }
   },
   {
    "type": "sign",

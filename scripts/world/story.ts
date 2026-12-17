@@ -83,7 +83,7 @@ const cities: CityStory[] = [
         npc(3, 5, 'npc-senora', 'Señora', 'Mi hijo ahorró todo el verano para un sobre y no encontró ni uno.\nLos Scalpers compran todo lo que sale y lo revenden a precios imposibles.', undefined, 'right'),
         gift('gift.sobre.pociones', 11, 4, 'npc-abuelo', 'Abuelo', 'superpotion', 2, 'Vas a por el gimnasio, ¿verdad? Llévate estas Superpociones.', 'Tomás usa Pokémon de tipo Normal. Los de tipo Lucha le hacen mucho daño.'),
       ] },
-      { name: 'Bazar de Tomás', shop: 'balls', sprite: 'bld-shop-cafe', clerk: 'npc-dependiente', events: [] },
+      { name: 'Bazar de Tomás', shop: 'balls', sprite: 'bld-shop-cafe', clerk: 'npc-l1', events: [] },
     ],
     npcs: [
       npc(12, 6, 'npc-nino', 'Niño', 'He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?'),

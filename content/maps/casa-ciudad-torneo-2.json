@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Tienda del Torneo",
+   "if": {
+    "not": "medal.9"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 9 medallas."
+  },
+  {
    "type": "shop",
    "shop": "torneo",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-guardia",
    "name": "Tienda del Torneo",
-   "text": "Material de entrenamiento para los torneos: vitaminas, objetos de combate y más.\nLo mejor solo se vende a quien ya tiene muchas medallas."
+   "text": "Material de entrenamiento para los torneos: vitaminas, objetos de combate y más.\nLo mejor solo se vende a quien ya tiene muchas medallas.",
+   "if": {
+    "flag": "medal.9"
+   }
   },
   {
    "type": "sign",

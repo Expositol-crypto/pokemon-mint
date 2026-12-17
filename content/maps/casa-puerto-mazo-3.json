@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Mercado del Puerto",
+   "if": {
+    "not": "medal.4"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 4 medallas."
+  },
+  {
    "type": "shop",
    "shop": "puerto",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-montanero",
    "name": "Mercado del Puerto",
-   "text": "Lo que llega en barco, lo vendo yo: piedras evolutivas y objetos raros de otras regiones.\nCon más medallas, me dejan descargar más cajas en la aduana."
+   "text": "Lo que llega en barco, lo vendo yo: piedras evolutivas y objetos raros de otras regiones.\nCon más medallas, me dejan descargar más cajas en la aduana.",
+   "if": {
+    "flag": "medal.4"
+   }
   },
   {
    "type": "sign",

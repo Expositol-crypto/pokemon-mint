@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Papelería Folio",
+   "if": {
+    "not": "medal.3"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 3 medallas."
+  },
+  {
    "type": "shop",
    "shop": "mt",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-ejecutivo",
    "name": "Papelería Folio",
-   "text": "Aquí se graban las Máquinas Técnicas en papel especial.\nCada medalla que consigas me autoriza a vender MT más potentes."
+   "text": "Aquí se graban las Máquinas Técnicas en papel especial.\nCada medalla que consigas me autoriza a vender MT más potentes.",
+   "if": {
+    "flag": "medal.3"
+   }
   },
   {
    "type": "sign",

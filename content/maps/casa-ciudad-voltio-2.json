@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Electrónica Voltio",
+   "if": {
+    "not": "medal.7"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 7 medallas."
+  },
+  {
    "type": "shop",
    "shop": "voltio",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-chico",
    "name": "Electrónica Voltio",
-   "text": "Objetos para que los lleven tus Pokémon: Restos, Cintas, Bandas...\nCon cada medalla nueva, más catálogo. ¡Lo dijo Nerea en su directo!"
+   "text": "Objetos para que los lleven tus Pokémon: Restos, Cintas, Bandas...\nCon cada medalla nueva, más catálogo. ¡Lo dijo Nerea en su directo!",
+   "if": {
+    "flag": "medal.7"
+   }
   },
   {
    "type": "sign",

@@ -44,6 +44,18 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Boutique Calcomanía",
+   "if": {
+    "not": "medal.5"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 5 medallas."
+  },
+  {
    "type": "shop",
    "shop": "boutique",
    "x": 9,
@@ -51,7 +63,10 @@
    "dir": "down",
    "sprite": "npc-chica",
    "name": "Boutique Calcomanía",
-   "text": "Mentas para cambiar el carácter de tus Pokémon y chapas para entrenarlos.\nLos mejores productos los reservo para Entrenadores con muchas medallas."
+   "text": "Mentas para cambiar el carácter de tus Pokémon y chapas para entrenarlos.\nLos mejores productos los reservo para Entrenadores con muchas medallas.",
+   "if": {
+    "flag": "medal.5"
+   }
   },
   {
    "type": "sign",

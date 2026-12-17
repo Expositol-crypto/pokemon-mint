@@ -44,14 +44,29 @@
  ],
  "events": [
   {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-l1",
+   "name": "Bazar de Tomás",
+   "if": {
+    "not": "medal.1"
+   },
+   "text": "Este bazar es de Tomás, el Líder del Gimnasio. Dice que lo abrirá el día que alguien le gane...\nY que entonces venderá las Poké Balls que tiene guardadas."
+  },
+  {
    "type": "shop",
    "shop": "balls",
    "x": 9,
    "y": 4,
    "dir": "down",
-   "sprite": "npc-dependiente",
+   "sprite": "npc-l1",
    "name": "Bazar de Tomás",
-   "text": "Soy Tomás. Vendo Poké Balls de todas clases... cuando hay género.\nCon cada medalla que consigas me llegan Balls nuevas. ¡Vuelve a menudo!"
+   "text": "¡Ah, eres tú! Desde que me ganaste ya no acaparo nada: ahora vendo las Poké Balls que tenía guardadas.\nCon cada medalla que consigas sacaré Balls nuevas del almacén. ¡Vuelve a menudo!",
+   "if": {
+    "flag": "medal.1"
+   }
   },
   {
    "type": "sign",
