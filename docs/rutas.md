@@ -1,15 +1,20 @@
 # Cómo se hacen las rutas
 
-Las 24 rutas del juego (contando la Cueva Relieve y la Calle Victoria) no se dibujan a mano. Las genera
+Las rutas del juego (contando la Cueva Relieve y la Calle Victoria) no se dibujan a mano. Las genera
 `scripts/world/build.ts` a partir de lo que dice cada ruta en `scripts/world/story.ts`. Aquí se explica cómo
 están hechas, por qué y cómo cambiarlas sin romper nada.
+
+La única excepción es la **Ruta 1**, que está hecha a mano en `content/maps/ruta-1.json` (el generador no la
+toca). Cumple las mismas reglas: sus 4 entrenadores cierran el paso, uno detrás de otro (la entrada, el bordillo
+del sur, el bordillo del centro y el pasillo norte), y a la vuelta los bordillos dejan bajar sin pelear. Si la
+cambias, el test de rutas de `test/world.test.ts` también la comprueba.
 
 ## Lo que cumple toda ruta
 
 - **No se cruza sin pelear.** De la entrada a la salida siempre hay combates que no se pueden esquivar, ni
   siquiera con todas las medallas (surf, arbustos, rocas...) y con los atajos de la historia ya abiertos.
 - **Casi todos los combates son obligatorios.** Como mínimo 3 por ruta y el 75 % de los de cada ruta; en total,
-  al menos el 85 %. Ahora mismo son 142 de 158 (90 %).
+  al menos el 85 %. Ahora mismo son 146 de 162 (90 %), contando la Ruta 1.
 - **Hay pocos opcionales, y guardan algo:** un objeto al fondo de un desvío o en un claro.
 - **Cambian de largo y de dificultad:** de 30 a 126 pasos de punta a punta, y dificultad de ★ a ★★★ (sale en el
   cartel de la entrada).
