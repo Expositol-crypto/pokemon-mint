@@ -24,7 +24,7 @@ export const FIELD_SPRITES: Record<string, string> = { bush: 'bw.obj-bush', rock
 /** Carga los gráficos del mundo. Llamar desde preload(). */
 export function loadWorldAssets(scene: Phaser.Scene) {
   for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave', 'fence', 'hedge', ...Object.values(GROUNDS).map((g) => g.key)]) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
-  for (const s of ['winter', 'autumn', 'spring']) for (const k of ['grass', 'tree']) scene.load.image(`bw.${k}-${s}`, `${BASE}${k}-${s}.png`);
+  for (const s of ['winter', 'autumn', 'spring']) for (const k of ['grass', 'tree', 'tallgrass']) scene.load.image(`bw.${k}-${s}`, `${BASE}${k}-${s}.png`);
   for (const k of Object.keys(OBJECT_SPRITES)) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const k of ['obj-bush', 'obj-rock']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
   for (const k of ['hero-surf', 'heroine-surf']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
@@ -443,7 +443,7 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     const fence = img(scene, 'bw.fence'), hedge = img(scene, 'bw.hedge');
     cells(['fence'], (x, y) => drawFenceCell(g, fence, 'fence', x, y, (dx, dy) => isAt(['fence'], x + dx, y + dy, false)));
     cells(['hedge'], (x, y) => drawFenceCell(g, hedge, 'hedge', x, y, (dx, dy) => isAt(['hedge'], x + dx, y + dy, false)));
-    const tall = img(scene, 'bw.tallgrass');
+    const tall = img(scene, `bw.tallgrass${season}`);
     if (!cave) cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
     // Bordillos (saltos hacia abajo): un escalón de hierba con su sombra.
     cells(['ledge'], (x, y) => {

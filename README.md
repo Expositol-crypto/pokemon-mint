@@ -46,7 +46,7 @@ Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 | `src/server/` | Worker de Cloudflare y sus Durable Objects: `Room` (una partida: combates, puntos de guardado, migraciones), `Lobby` (códigos de 6 dígitos) y `PlayerIndex` (lista de partidas de cada jugador). |
 | `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
 | `src-tauri/` | App de escritorio (Tauri). Usa el servidor indicado en `.env.app`. |
-| `scripts/world/` | Generador del mundo: `story.ts` (ciudades, rutas, gimnasios, la historia) y `build.ts` (dibuja los mapas). Cómo se hacen las rutas y cómo cambiarlas: [`docs/rutas.md`](docs/rutas.md). |
+| `scripts/world/` | Generador del mundo: `story.ts` (ciudades, rutas, gimnasios, la historia), `towns.ts` (planos de las ciudades), `gyms.ts` (planos de los gimnasios) y `build.ts` (dibuja los mapas). Cómo se hacen las rutas y cómo cambiarlas: [`docs/rutas.md`](docs/rutas.md); las ciudades y los gimnasios: [`docs/ciudades-y-gimnasios.md`](docs/ciudades-y-gimnasios.md). |
 | `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
 | `test/` | Pruebas del combate (capturas, objetos, IA, experiencia), de las reglas (tope, evoluciones, Nuzlocke...) y de los guardados. |
 

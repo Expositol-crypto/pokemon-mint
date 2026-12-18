@@ -3,7 +3,7 @@
 Uso: python3 -I scripts/assets/extract_decor.py <carpeta del kit Essentials-BW> public/assets/bw
 
 Cada recorte se da en píxeles del kit (casillas de 32 px) y se deja a 16 px por casilla, como el resto.
-Lo que ocupa cada objeto en el mapa (casillas y cuáles no se pueden pisar) está en DECOR de
+Lo que ocupa cada objeto en el mapa (casillas y cuántas filas de abajo no se pueden pisar, `base`) está en OBJECT_SPRITES de
 src/shared/content.ts.
 """
 import sys

@@ -1321,6 +1321,15 @@ function main() {
   for (const r of STORY.routes) {
     R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: nameOf(r.to) } as RouteDef);
   }
+  // Estaciones por zona, como en los juegos: las rutas que llevan a una ciudad con estación la comparten
+  // (primavera junto a Brillo e Ilustre, otoño en los altos de Sello y alrededor de Arcilla, nieve cerca de
+  // Escarcha). Solo cambia el dibujo del suelo, los árboles y la hierba alta: el plano y los entrenadores, igual.
+  const ROUTE_SEASON: Record<string, 'winter' | 'autumn' | 'spring'> = {
+    'ruta-2': 'spring', 'ruta-3': 'spring', 'ruta-20': 'spring',
+    'ruta-6': 'autumn', 'ruta-7': 'autumn', 'ruta-11': 'autumn', 'ruta-17': 'autumn', 'ruta-22': 'autumn',
+    'ruta-13': 'winter', 'ruta-18': 'winter', 'ruta-19': 'winter',
+  };
+  for (const [slug, season] of Object.entries(ROUTE_SEASON)) R[slug].map.season = season;
   // Rutas seguidas: cada una que empieza en otra ruta se enlaza con ella.
   for (const r of STORY.routes) {
     if (T[r.from]) continue;
