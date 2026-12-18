@@ -56,14 +56,14 @@
    "y": 4,
    "to": "map.puerto-mazo",
    "tx": 1,
-   "ty": 12
+   "ty": 9
   },
   {
    "x": 27,
    "y": 5,
    "to": "map.puerto-mazo",
    "tx": 1,
-   "ty": 13
+   "ty": 10
   }
  ],
  "events": [

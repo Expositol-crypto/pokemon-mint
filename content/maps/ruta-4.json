@@ -41,15 +41,15 @@
    "x": 0,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 30,
-   "ty": 12
+   "tx": 32,
+   "ty": 14
   },
   {
    "x": 0,
    "y": 11,
    "to": "map.ciudad-folio",
-   "tx": 30,
-   "ty": 13
+   "tx": 32,
+   "ty": 15
   },
   {
    "x": 59,

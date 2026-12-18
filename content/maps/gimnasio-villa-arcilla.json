@@ -2,59 +2,751 @@
  "id": "map.gimnasio-villa-arcilla",
  "name": "Gimnasio de Villa Arcilla",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "arcilla",
  "area": "map.villa-arcilla",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "o": "pit",
+  "H": "house",
+  "s": "sand"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.villa-arcilla",
-   "tx": 7,
-   "ty": 12
+   "tx": 6,
+   "ty": 10
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.villa-arcilla",
+   "tx": 6,
+   "ty": 10
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "to": "map.villa-arcilla",
+   "tx": 6,
+   "ty": 10
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 9,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 10,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
   },
   {
    "x": 10,
    "y": 12,
-   "to": "map.villa-arcilla",
-   "tx": 7,
-   "ty": 12
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
   },
   {
    "x": 11,
    "y": 12,
-   "to": "map.villa-arcilla",
-   "tx": 7,
-   "ty": 12
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 12,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 2,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 5,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 6,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 14,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "to": "map.gimnasio-villa-arcilla",
+   "tx": 9,
+   "ty": 16
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym10.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l10",
@@ -77,28 +769,38 @@
    ],
    "team": [
     {
-     "species": "camerupt",
+     "species": "runerigus",
      "level": 65,
      "moves": [
-      "eruption",
       "earthquake",
+      "shadowball",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "golem",
+     "level": 66,
+     "moves": [
+      "earthquake",
+      "stoneedge",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "ursaluna",
-     "level": 66,
+     "species": "seismitoad",
+     "level": 67,
      "moves": [
-      "doubleedge",
-      "headlongrush",
-      "closecombat",
+      "earthquake",
+      "surf",
+      "powerwhip",
       "protect"
      ]
     },
     {
      "species": "mamoswine",
-     "level": 67,
+     "level": 65,
      "moves": [
       "earthquake",
       "icebeam",
@@ -107,32 +809,22 @@
      ]
     },
     {
-     "species": "steelix",
-     "level": 65,
-     "moves": [
-      "earthquake",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "excadrill",
+     "species": "golurk",
      "level": 66,
      "moves": [
       "earthquake",
-      "ironhead",
-      "doubleedge",
+      "poltergeist",
+      "closecombat",
       "protect"
      ]
     },
     {
-     "species": "swampert",
+     "species": "donphan",
      "level": 67,
      "moves": [
       "earthquake",
-      "surf",
       "doubleedge",
+      "gunkshot",
       "protect"
      ]
     }
@@ -140,7 +832,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -152,7 +844,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -165,22 +857,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym10.a",
-   "x": 5,
-   "y": 9,
+   "x": 4,
+   "y": 11,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t1",
-   "name": "Aprendiz Alba",
-   "intro": "¡Para llegar a Ramiro tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 1,
+   "sprite": "npc-t8",
+   "name": "Arqueólogo Adrián",
+   "intro": "¡He encontrado un fósil! Bueno, era una piedra. ¡Combate!",
+   "defeat": "Otra piedra más...",
    "reward": 1400,
    "team": [
     {
-     "species": "ursaluna",
+     "species": "krookodile",
      "level": 63
     },
     {
-     "species": "donphan",
+     "species": "whiscash",
      "level": 64
     }
    ]
@@ -188,48 +880,134 @@
   {
    "type": "trainer",
    "id": "trainer.gym10.b",
-   "x": 15,
-   "y": 6,
+   "x": 13,
+   "y": 8,
    "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t6",
-   "name": "Aprendiz Pol",
-   "intro": "Ramiro nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1420,
+   "sight": 1,
+   "sprite": "npc-montanero",
+   "name": "Excavador Pablo",
+   "intro": "¿Has visto dónde pisas? Yo sí. ¡Y tú pisas mal!",
+   "defeat": "Al final he pisado mal yo.",
+   "reward": 1430,
    "team": [
     {
-     "species": "gliscor",
+     "species": "stunfisk",
      "level": 64
     },
     {
-     "species": "gastrodon",
+     "species": "nidoqueen",
      "level": 65
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym10.c",
+   "x": 8,
+   "y": 6,
+   "dir": "right",
+   "sight": 1,
+   "sprite": "npc-t8",
+   "name": "Arqueólogo Rubén",
+   "intro": "Llevo tres días cavando aquí. ¡Necesito descansar con un combate!",
+   "defeat": "Necesito descansar más...",
+   "reward": 1460,
+   "team": [
+    {
+     "species": "golem",
+     "level": 65
+    },
+    {
+     "species": "hippowdon",
+     "level": 65
+    },
+    {
+     "species": "gastrodon",
+     "level": 66
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Cuidado: donde la tierra está agrietada, el suelo cede y te caes a la entrada.\nBusca la tierra lisa... y a los excavadores, que vigilan el camino firme.",
+   "if": {
+    "not": "trainer.gym10.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym10.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Ramiro.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra.",
+   "if": {
+    "not": "trainer.gym10.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym10.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra.",
+   "if": {
+    "not": "trainer.gym10.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym10.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##s.s..SSSSS..s.s##",
+  "##.....SSSSS.....##",
+  "##.......=.......##",
+  "##oooooo..ooooooo##",
+  "##ooooooo....oooo##",
+  "##oooooooooo..ooo##",
+  "##ooo........oooo##",
+  "##ooo.ooooooooooo##",
+  "##oo..ooooooooooo##",
+  "##ooo.....ooooooo##",
+  "##ooooooo.ooooooo##",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

@@ -88,7 +88,8 @@ export interface MapData {
 }
 
 /** Objetos de mapa que existen en public/assets/bw: casillas que ocupan y ajuste del dibujo en píxeles. */
-export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number }> = {
+/** `base`: en los adornos, cuántas filas de abajo no se pueden pisar (por las de arriba se pasa por detrás). */
+export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number; base?: number }> = {
   'house-small': { w: 5, h: 6, offsetX: -3 },
   'obj-center': { w: 7, h: 9, offsetX: 0 },
   'obj-gym': { w: 7, h: 9, offsetX: 0 },
@@ -107,23 +108,23 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   // Desde la versión 7 (scripts/assets/extract_decor.py): edificios y decoración de calles, plazas y puertos.
   'bld-hall': { w: 7, h: 7, offsetX: 0 },
   'bld-house-small2': { w: 5, h: 5, offsetX: 0 },
-  'deco-lamp': { w: 1, h: 3, offsetX: 0 },
-  'deco-bench': { w: 2, h: 1, offsetX: 0 },
-  'deco-crates': { w: 3, h: 2, offsetX: 0 },
-  'deco-table': { w: 2, h: 3, offsetX: 0 },
-  'deco-stall': { w: 4, h: 6, offsetX: 0 },
-  'deco-tree': { w: 2, h: 4, offsetX: 0 },
-  'deco-statue': { w: 1, h: 2, offsetX: 0 },
-  'deco-fountain': { w: 4, h: 7, offsetX: 0 },
-  'deco-board': { w: 2, h: 2, offsetX: 0 },
-  'deco-bust': { w: 1, h: 2, offsetX: 0 },
-  'deco-plant': { w: 2, h: 2, offsetX: 0 },
-  'deco-pot': { w: 1, h: 2, offsetX: 0 },
-  'deco-hydrant': { w: 1, h: 2, offsetX: 0 },
-  'deco-monument': { w: 4, h: 6, offsetX: 0 },
-  'deco-container': { w: 5, h: 3, offsetX: 0 },
-  'deco-kiosk': { w: 3, h: 5, offsetX: 0 },
-  'deco-lighthouse': { w: 4, h: 8, offsetX: 0 },
+  'deco-lamp': { w: 1, h: 3, offsetX: 0, base: 1 },
+  'deco-bench': { w: 2, h: 1, offsetX: 0, base: 1 },
+  'deco-crates': { w: 3, h: 2, offsetX: 0, base: 2 },
+  'deco-table': { w: 2, h: 3, offsetX: 0, base: 1 },
+  'deco-stall': { w: 4, h: 6, offsetX: 0, base: 4 },
+  'deco-tree': { w: 2, h: 4, offsetX: 0, base: 2 },
+  'deco-statue': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-fountain': { w: 4, h: 7, offsetX: 0, base: 5 },
+  'deco-board': { w: 2, h: 2, offsetX: 0, base: 1 },
+  'deco-bust': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-plant': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-pot': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-hydrant': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-monument': { w: 4, h: 6, offsetX: 0, base: 3 },
+  'deco-container': { w: 5, h: 3, offsetX: 0, base: 3 },
+  'deco-kiosk': { w: 3, h: 5, offsetX: 0, base: 3 },
+  'deco-lighthouse': { w: 4, h: 8, offsetX: 0, base: 5 },
 };
 
 export type Season = 'winter' | 'autumn' | 'spring';

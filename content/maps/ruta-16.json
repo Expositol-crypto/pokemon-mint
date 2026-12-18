@@ -56,14 +56,14 @@
    "y": 4,
    "to": "map.ciudad-voltio",
    "tx": 1,
-   "ty": 12
+   "ty": 13
   },
   {
    "x": 44,
    "y": 5,
    "to": "map.ciudad-voltio",
    "tx": 1,
-   "ty": 13
+   "ty": 14
   }
  ],
  "events": [

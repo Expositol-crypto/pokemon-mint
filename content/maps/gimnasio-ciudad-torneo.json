@@ -2,59 +2,97 @@
  "id": "map.gimnasio-ciudad-torneo",
  "name": "Gimnasio de Ciudad Torneo",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "torneo",
  "area": "map.ciudad-torneo",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "z": "gate:gym9.ronda3",
+  "H": "house",
+  "x": "gate:gym9.ronda1",
+  "y": "gate:gym9.ronda2"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 15
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-pot",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 14
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 16,
    "to": "map.ciudad-torneo",
-   "tx": 24,
-   "ty": 12
+   "tx": 26,
+   "ty": 10
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "to": "map.ciudad-torneo",
+   "tx": 26,
+   "ty": 10
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 16,
    "to": "map.ciudad-torneo",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-torneo",
-   "tx": 24,
-   "ty": 12
+   "tx": 26,
+   "ty": 10
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym9.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l9",
@@ -77,38 +115,18 @@
    ],
    "team": [
     {
-     "species": "sneasler",
+     "species": "scrafty",
      "level": 59,
      "moves": [
       "closecombat",
-      "gunkshot",
-      "shadowball",
-      "protect"
-     ]
-    },
-    {
-     "species": "sawk",
-     "level": 60,
-     "moves": [
-      "closecombat",
-      "earthquake",
-      "megakick",
-      "protect"
-     ]
-    },
-    {
-     "species": "blaziken",
-     "level": 61,
-     "moves": [
-      "closecombat",
-      "flareblitz",
-      "bravebird",
+      "foulplay",
+      "doubleedge",
       "protect"
      ]
     },
     {
      "species": "sirfetchd",
-     "level": 59,
+     "level": 60,
      "moves": [
       "closecombat",
       "bravebird",
@@ -117,11 +135,31 @@
      ]
     },
     {
-     "species": "conkeldurr",
-     "level": 60,
+     "species": "grapploct",
+     "level": 61,
+     "moves": [
+      "closecombat",
+      "surf",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "passimian",
+     "level": 59,
      "moves": [
       "closecombat",
       "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "lucario",
+     "level": 60,
+     "moves": [
+      "closecombat",
+      "meteormash",
       "earthquake",
       "protect"
      ]
@@ -140,7 +178,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -152,7 +190,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -165,22 +203,23 @@
   {
    "type": "trainer",
    "id": "trainer.gym9.a",
-   "x": 5,
-   "y": 9,
-   "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t3",
-   "name": "Aprendiz Noa",
-   "intro": "¡Para llegar a Kira tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "x": 9,
+   "y": 13,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t7",
+   "name": "Karateka Óscar",
+   "intro": "¡Primera ronda! ¡Hu-ah!",
+   "defeat": "¡Uf! Pasas a la segunda ronda.",
    "reward": 1280,
+   "sets": "gym9.ronda1",
    "team": [
     {
-     "species": "toxicroak",
+     "species": "heracross",
      "level": 57
     },
     {
-     "species": "falinks",
+     "species": "sawk",
      "level": 58
     }
    ]
@@ -188,48 +227,135 @@
   {
    "type": "trainer",
    "id": "trainer.gym9.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t6",
-   "name": "Aprendiz Bruno",
-   "intro": "Kira nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1300,
+   "x": 9,
+   "y": 10,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t7",
+   "name": "Cinturón Negro Samuel",
+   "intro": "¡Segunda ronda! ¡Mis puños no perdonan!",
+   "defeat": "Pasas a las semifinales...",
+   "reward": 1310,
+   "sets": "gym9.ronda2",
    "team": [
     {
-     "species": "crabominable",
+     "species": "falinks",
      "level": 58
     },
     {
-     "species": "bewear",
+     "species": "emboar",
      "level": 59
     }
    ]
   },
   {
-   "type": "sign",
+   "type": "trainer",
+   "id": "trainer.gym9.c",
    "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha."
+   "y": 7,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t7",
+   "name": "Karateka Mario",
+   "intro": "¡Semifinal! ¡Nadie llega a la final sin pasar por mí!",
+   "defeat": "La final es tuya. ¡Suerte!",
+   "reward": 1340,
+   "sets": "gym9.ronda3",
+   "team": [
+    {
+     "species": "machamp",
+     "level": 59
+    },
+    {
+     "species": "quaquaval",
+     "level": 59
+    },
+    {
+     "species": "sneasler",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Esto es un torneo: tres rondas antes de la final contra Bruno.\nCada karateka abre la puerta de la siguiente ronda cuando pierde. ¡Sin atajos!",
+   "if": {
+    "not": "trainer.gym9.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym9.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Kira.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha.",
+   "if": {
+    "not": "trainer.gym9.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym9.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha.",
+   "if": {
+    "not": "trainer.gym9.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD TORNEO\nLíder: Scalper Kira · Tipo Lucha.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym9.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##H....SSSSS....H##",
+  "##H....SSSSS....H##",
+  "##.......=.......##",
+  "########zzz########",
+  "##.=====...=====.##",
+  "##.=====...=====.##",
+  "########yyy########",
+  "##.=====...=====.##",
+  "##.=====...=====.##",
+  "########xxx########",
+  "##...............##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

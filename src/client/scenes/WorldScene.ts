@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
-import { BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import { BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, forcedStep, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { ZOOMS, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
-import { DIR_ROW, S, TS, characterKey, drawFieldObstacles, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
+import { DIR_ROW, S, TS, characterKey, drawFieldObstacles, drawGymSwitches, drawMap, loadWorldAssets, makeCharacterAnims } from '../textures';
 import { Controls } from '../ui/controls';
 import { C, Dialog, GH, GW, H, W, label, windowBox } from '../ui/kit';
 
@@ -17,8 +17,11 @@ const TURN_MS = 110;
 const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
 interface Avatar { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; x: number; y: number; color: number; surf: boolean }
-/** `hop`: 0 al subir al bordillo, 1 al bajar de él (el salto ocupa los dos pasos). */
-interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number; hop?: 0 | 1 }
+/**
+ * `hop`: 0 al subir al bordillo, 1 al bajar de él (el salto ocupa los dos pasos).
+ * `slide`: resbalando por el hielo o llevado por una flecha (sin mover las piernas).
+ */
+interface Step { fromX: number; fromY: number; toX: number; toY: number; dir: Dir; t: number; ms: number; hop?: 0 | 1; slide?: boolean }
 
 /** Posición en pantalla de los pies de alguien en la casilla (x, y). */
 const px = (x: number) => x * TS + TS / 2;
@@ -78,6 +81,10 @@ export class WorldScene extends Phaser.Scene {
   private heldDir: Dir | null = null;
   private heldSince = 0;
   private turnedOnPress = false;
+  /** Gimnasios: barreras e interruptores (se redibujan al cambiar las marcas) y la oscuridad de la sala. */
+  private gymLayer: Phaser.GameObjects.Graphics | null = null;
+  private gymKey = '';
+  private dark: Phaser.GameObjects.Container | null = null;
 
   constructor() { super('world'); }
 
@@ -95,6 +102,9 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(this.map.interior ? '#000000' : '#10241e');
     drawMap(this, this.map);
     this.obstacles = drawFieldObstacles(this, this.map);
+    this.gymLayer = null;
+    this.gymKey = '';
+    this.dark = this.map.dark ? this.makeDark() : null;
     this.drawEvents();
     this.controls = new Controls(this);
     this.ui = this.scene.get('hud');
@@ -163,10 +173,16 @@ export class WorldScene extends Phaser.Scene {
       case 'moved': {
         if (m.id === session.you) {
           if (m.map !== this.map.id) { this.changeMap(); return; }
-          // Corrección del servidor: se coloca donde dice.
+          // Corrección del servidor (o una baldosa que teletransporta, o un agujero): se coloca donde dice.
           const a = this.avatars.get(m.id);
           this.step = null;
-          if (a) { a.x = m.x; a.y = m.y; a.sprite.setPosition(px(m.x), py(m.y)); this.idle(a, m.dir); }
+          this.locked = false;
+          if (a) {
+            const far = Math.abs(a.x - m.x) + Math.abs(a.y - m.y) > 1;
+            a.x = m.x; a.y = m.y; a.sprite.setPosition(px(m.x), py(m.y)); this.idle(a, m.dir);
+            this.sortDepth(a, true);
+            if (far) this.cameras.main.flash(260, 255, 255, 255);
+          }
           return;
         }
         const a = this.avatars.get(m.id);
@@ -306,6 +322,43 @@ export class WorldScene extends Phaser.Scene {
       if (e.type === 'sign' && this.map.interior) on = false;
       (o as Phaser.GameObjects.Sprite).setVisible(on);
     }
+    // Barreras e interruptores del gimnasio: solo se redibujan si ha cambiado alguna de sus marcas.
+    const key = JSON.stringify(flags);
+    if (this.map.theme === 'gym' && key !== this.gymKey) {
+      this.gymKey = key;
+      this.gymLayer?.destroy();
+      this.gymLayer = drawGymSwitches(this, this.map, flags);
+    }
+  }
+
+  /**
+   * Sala a oscuras: todo negro salvo un círculo de luz alrededor del jugador (lo sigue al andar).
+   * Un degradado en una textura pequeña y cuatro rectángulos negros alrededor que tapan el resto.
+   */
+  private makeDark(): Phaser.GameObjects.Container {
+    const R = TS * 3.5, size = Math.ceil(R * 2);
+    if (!this.textures.exists('dark-hole')) {
+      const tex = this.textures.createCanvas('dark-hole', size, size)!;
+      const ctx = tex.getContext();
+      const grad = ctx.createRadialGradient(size / 2, size / 2, R * 0.45, size / 2, size / 2, R);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.7, 'rgba(0,0,0,0.55)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.97)');
+      ctx.fillStyle = 'rgba(0,0,0,0.97)';
+      ctx.fillRect(0, 0, size, size);
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      tex.refresh();
+    }
+    const c = this.add.container(0, 0).setDepth(99980);
+    const big = 6000;
+    c.add(this.add.image(0, 0, 'dark-hole'));
+    c.add(this.add.rectangle(0, -size / 2 - big / 2, big * 2, big, 0x000000, 0.97));
+    c.add(this.add.rectangle(0, size / 2 + big / 2, big * 2, big, 0x000000, 0.97));
+    c.add(this.add.rectangle(-size / 2 - big / 2, 0, big, size, 0x000000, 0.97));
+    c.add(this.add.rectangle(size / 2 + big / 2, 0, big, size, 0x000000, 0.97));
+    return c;
   }
 
   private eventAhead(): MapEvent | null {
@@ -473,7 +526,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** Empieza a andar una casilla. `carry`: tiempo sobrante del paso anterior (para no dar tirones). */
-  private tryStep(dir: Dir, time: number, carry = 0): boolean {
+  private tryStep(dir: Dir, time: number, carry = 0, slide = false): boolean {
     const me = this.avatars.get(session.you)!;
     const p = mePlayer()!;
     const [dx, dy] = DIRS[dir];
@@ -490,8 +543,8 @@ export class WorldScene extends Phaser.Scene {
     this.parity = !this.parity;
     const onLedge = tileAt(this.map, me.x, me.y) === LEDGE, toLedge = tileAt(this.map, nx, ny) === LEDGE;
     const hop = toLedge ? 0 : onLedge ? 1 : undefined;
-    const ms = hop !== undefined ? WALK_MS * 0.75 : this.running() ? RUN_MS : WALK_MS;
-    this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms, hop };
+    const ms = hop !== undefined ? WALK_MS * 0.75 : slide ? RUN_MS : this.running() ? RUN_MS : WALK_MS;
+    this.step = { fromX: me.x, fromY: me.y, toX: nx, toY: ny, dir, t: carry / ms, ms, hop, slide };
     me.x = nx; me.y = ny;
     if (tileAt(this.map, nx, ny) === 'water') this.updateSurf(me, dir);
     // Al bajar, se pinta delante de lo que hay en la casilla de destino desde el primer momento.
@@ -508,7 +561,7 @@ export class WorldScene extends Phaser.Scene {
     const lift = s.hop !== undefined ? Math.sin(((s.hop + t) / 2) * Math.PI) * TS * 0.6 : 0;
     // Posiciones enteras: con la cámara siguiendo al personaje, así no tiembla ningún píxel.
     me.sprite.setPosition(Math.round(px(s.fromX + (s.toX - s.fromX) * t)), Math.round(py(s.fromY + (s.toY - s.fromY) * t) - lift));
-    me.sprite.setFrame(DIR_ROW[s.dir] * 4 + (t < 0.55 ? (this.parity ? 1 : 3) : 0));
+    me.sprite.setFrame(DIR_ROW[s.dir] * 4 + (!s.slide && t < 0.55 ? (this.parity ? 1 : 3) : 0));
     if (s.t < 1) return;
     const carry = (s.t - 1) * s.ms;
     this.step = null;
@@ -523,6 +576,9 @@ export class WorldScene extends Phaser.Scene {
     }
     if (tileAt(this.map, x, y) === LEDGE) { if (this.tryStep('down', time, carry)) return; }
     if (tileAt(this.map, x, y) === this.map.encounterTile) session.net.send({ t: 'grass', x, y });
+    // Hielo (se sigue resbalando) y flechas (empujan): el suelo manda, aunque haya un diálogo abierto.
+    const forced = forcedStep(this.map, x, y, s.dir, session.world.flags);
+    if (forced && this.tryStep(forced, time, carry, true)) return;
     const dir = this.dirDown();
     if (dir && !this.dialog.open && this.tryStep(dir, time, carry)) return;
     me.sprite.setFrame(DIR_ROW[mePlayer()!.dir] * 4);
@@ -614,8 +670,13 @@ export class WorldScene extends Phaser.Scene {
     }
     const me = this.avatars.get(session.you);
     if (!me || !mePlayer()) return;
+    if (this.dark) this.dark.setPosition(me.sprite.x, me.sprite.y - TS / 2);
     if (this.step) { this.advanceStep(delta, time); return; }
-    if (this.locked || time < this.busyUntil) return;
+    if (this.locked) return;
+    // Parado sobre una flecha, o en el hielo mirando hacia un sitio libre (al volver de un combate o al girarse): sigue.
+    const forced = forcedStep(this.map, me.x, me.y, mePlayer()!.dir, session.world.flags);
+    if (forced) { this.tryStep(forced, time, 0, true); return; }
+    if (time < this.busyUntil) return;
     const fresh = time > this.quietUntil ? newMon() : null;
     if (fresh) { this.scene.pause(); this.scene.launch('menu', { screen: 'nick', uid: fresh }); return; }
     if (this.controls.pressed('menu')) { this.openMenu(); return; }

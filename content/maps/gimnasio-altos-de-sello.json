@@ -2,59 +2,89 @@
  "id": "map.gimnasio-altos-de-sello",
  "name": "Gimnasio de Altos de Sello",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "sello",
  "area": "map.altos-de-sello",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "^": "arrow-up",
+  "v": "arrow-down",
+  "<": "arrow-left",
+  ">": "arrow-right",
+  "z": "sky",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.altos-de-sello",
-   "tx": 7,
-   "ty": 12
+   "tx": 8,
+   "ty": 11
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.altos-de-sello",
+   "tx": 8,
+   "ty": 11
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.altos-de-sello",
-   "tx": 7,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.altos-de-sello",
-   "tx": 7,
-   "ty": 12
+   "tx": 8,
+   "ty": 11
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym6.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l6",
@@ -77,52 +107,52 @@
    ],
    "team": [
     {
-     "species": "togetic",
+     "species": "chatot",
      "level": 42,
      "moves": [
-      "playrough",
+      "hypervoice",
       "aerialace",
-      "doubleedge",
+      "uturn",
       "protect"
      ]
     },
     {
-     "species": "ledian",
+     "species": "talonflame",
      "level": 43,
      "moves": [
-      "bugbuzz",
-      "airslash",
-      "focusblast",
-      "protect"
-     ]
-    },
-    {
-     "species": "altaria",
-     "level": 41,
-     "moves": [
       "bravebird",
-      "outrage",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "charizard",
-     "level": 42,
-     "moves": [
       "flareblitz",
-      "hurricane",
       "doubleedge",
       "protect"
      ]
     },
     {
      "species": "jumpluff",
-     "level": 43,
+     "level": 41,
      "moves": [
       "leafstorm",
       "aerialace",
       "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "mothim",
+     "level": 42,
+     "moves": [
+      "airslash",
+      "uturn",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "aerodactyl",
+     "level": 43,
+     "moves": [
+      "stoneedge",
+      "hurricane",
+      "earthquake",
       "protect"
      ]
     }
@@ -130,7 +160,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -142,7 +172,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -155,22 +185,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym6.a",
-   "x": 5,
-   "y": 9,
-   "dir": "right",
-   "sight": 10,
+   "x": 16,
+   "y": 11,
+   "dir": "left",
+   "sight": 3,
    "sprite": "npc-t3",
-   "name": "Aprendiz Leo",
-   "intro": "¡Para llegar a Aitor tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "name": "Cartera aérea Celia",
+   "intro": "¡Correo urgente! Contiene... ¡un combate!",
+   "defeat": "Devuelto al remitente.",
    "reward": 920,
    "team": [
     {
-     "species": "vullaby",
+     "species": "minior",
      "level": 39
     },
     {
-     "species": "archen",
+     "species": "pelipper",
      "level": 40
     }
    ]
@@ -178,48 +208,134 @@
   {
    "type": "trainer",
    "id": "trainer.gym6.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t6",
-   "name": "Aprendiz Sara",
-   "intro": "Aitor nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 940,
+   "x": 2,
+   "y": 10,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t2",
+   "name": "Cartero aéreo Pablo",
+   "intro": "¡Aquí arriba el viento sopla a mi favor!",
+   "defeat": "Hoy sopla del otro lado.",
+   "reward": 950,
    "team": [
     {
-     "species": "toucannon",
+     "species": "swellow",
      "level": 40
     },
     {
-     "species": "jumpluff",
+     "species": "vivillon",
      "level": 41
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym6.c",
+   "x": 6,
+   "y": 5,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t3",
+   "name": "Cartera aérea Clara",
+   "intro": "¡Has llegado volando! Pero aterrizas aquí.",
+   "defeat": "Me has dejado por los suelos... y eso que estamos en el cielo.",
+   "reward": 980,
+   "team": [
+    {
+     "species": "cramorant",
+     "level": 41
+    },
+    {
+     "species": "rufflet",
+     "level": 41
+    },
+    {
+     "species": "emolga",
+     "level": 42
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "¡Agárrate! Las corrientes de aire te llevan de una plataforma a otra.\nLa de abajo a la derecha sube; la de en medio da una vuelta y te devuelve aquí.\nY desde arriba, la corriente de la derecha te baja.",
+   "if": {
+    "not": "trainer.gym6.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym6.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Aitor.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador.",
+   "if": {
+    "not": "trainer.gym6.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym6.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador.",
+   "if": {
+    "not": "trainer.gym6.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym6.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##zz...SSSSS...zz##",
+  "##z....SSSSS....z##",
+  "##z......=......z##",
+  "##z^zzzzzzzzzzzvz##",
+  "##z^zzzzzzzzzzzvz##",
+  "##z^zzzzzzzzzzzvz##",
+  "##....zzzzzzzzzvz##",
+  "##....<<<<<<<....##",
+  "##zvzz>>>>>>v....##",
+  "##zvzz^zzzzzvzz^z##",
+  "##zvzz^zzzzzvzz^z##",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

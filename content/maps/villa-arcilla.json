@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-17",
@@ -28,86 +34,116 @@
  "area": "map.villa-arcilla",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 23,
+   "y": 11
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 24,
+   "y": 11
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
-   "sprite": "bld-gym-b",
-   "x": 3,
-   "y": 2
-  },
-  {
-   "sprite": "bld-apartment",
-   "x": 18,
-   "y": 14
-  },
-  {
-   "sprite": "house-small",
+   "sprite": "bld-gym-a",
    "x": 2,
-   "y": 17
+   "y": 1
+  },
+  {
+   "sprite": "bld-center",
+   "x": 20,
+   "y": 6
   },
   {
    "sprite": "bld-house-dark2",
-   "x": 24,
-   "y": 15
+   "x": 17,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "sprite": "deco-board",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 19,
+   "y": 11
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 23,
+   "y": 10,
    "to": "map.centro-villa-arcilla",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
-   "y": 11,
+   "x": 6,
+   "y": 9,
    "to": "map.gimnasio-villa-arcilla",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
    "x": 19,
-   "y": 22,
+   "y": 23,
    "to": "map.casa-villa-arcilla-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 24,
+   "y": 21,
    "to": "map.casa-villa-arcilla-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 26,
-   "y": 22,
+   "x": 13,
+   "y": 8,
    "to": "map.casa-villa-arcilla-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 15,
+   "x": 17,
    "y": 0,
    "to": "map.ruta-11",
    "tx": 7,
    "ty": 34
   },
   {
-   "x": 16,
+   "x": 18,
    "y": 0,
    "to": "map.ruta-11",
    "tx": 8,
@@ -145,25 +181,15 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 16,
+   "y": 14,
    "text": "VILLA ARCILLA\nExcavaciones y ruinas antiguas."
   },
   {
    "type": "npc",
-   "x": 26,
-   "y": 12,
-   "dir": "right",
-   "sprite": "npc-montanero",
-   "name": "Escalador",
-   "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla.",
-   "idle": "still"
-  },
-  {
-   "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 20,
+   "y": 14,
+   "dir": "up",
    "sprite": "npc-rival",
    "name": "Dani",
    "text": "¡Has ganado a Ramiro! Pero el arqueólogo del norte no deja pasar a nadie: tiene un grabado que nadie sabe leer.\nTu abuela Remedios sí sabe. ¡Han abierto el Paso Arcilla, al oeste del pueblo: llega directo a Pueblo Barajas!",
@@ -174,9 +200,9 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 20,
+   "y": 14,
+   "dir": "up",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "El Paso Arcilla, al oeste, lleva directo a Pueblo Barajas. ¡Qué atajo!",
@@ -186,59 +212,72 @@
   },
   {
    "type": "npc",
-   "x": 24,
-   "y": 3,
-   "dir": "left",
-   "sprite": "npc-chica",
-   "name": "Chica",
-   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
-   "walk": "LLL...RRR..."
+   "x": 8,
+   "y": 18,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Escalador",
+   "text": "Al norte hay una pared de roca. Con la medalla de Ramiro tu Pokémon podrá escalarla.",
+   "idle": "still"
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
+   "x": 22,
+   "y": 3,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
+   "walk": "RR..LL.."
+  },
+  {
+   "type": "npc",
+   "x": 5,
+   "y": 22,
    "dir": "right",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.",
-   "idle": "still"
+   "walk": "RR..LL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 23,
+  "y": 11
  },
  "rows": [
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TT..FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..........TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TT.............,,.HHHHH.......TT",
-  "TT.............,,.HHHHH.HHHHH.TT",
-  "TT.............,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.....F..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHDHHH........,,.HDHHH.HHDHH.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TT.........TTTTTT,,TTTTTTTTTTTTT",
+  "TT...............,,...TT..\"\"\"\"TT",
+  "TTHHHHHHHHH......,,.......\"\"\"\"TT",
+  "TTHHHHHHHHH......,,.......\"\"\"\"TT",
+  "TTHHHHHHHHH......,,...........TT",
+  "TTHHHHHHHHHHHHHH.,,...........TT",
+  "TTHHHHHHHHHHHHHH.,,...........TT",
+  "TTHHHHHHHHHHHDHH.,,.HHHHHHH..TTT",
+  "TTHHHHDHHHH..,...,,.HHHHHHH..TTT",
+  "TT....%......,...,,.HHHDHHH...TT",
+  "TT....%......,.HH,,....%......TT",
+  "%%%%%%%%%%%%%%%%%,,%%%%%%%%%%%%%",
+  "%%%%%%%%%%%%%%%%%,,H%%%%%%%%%%%%",
+  "TT......,,....,..............TTT",
+  "TT.|||||..|||.,..............TTT",
+  "TT.|,,,,,,,,|.,..............TTT",
+  "TT.|,H,,,,H,|.,..............TTT",
+  "TT.|,H,,,,H,|.,..HHHHH.HHHHH.TTT",
+  "TT.|,,,,,,,,|.,..HHHHH.HHHHH.TTT",
+  "TT.|,,,H,HHH|.,..HHHHH.HHHHH\"\"TT",
+  "TT.|,,,H,HHH|.,..HHHHH.HDHHH\"\"TT",
+  "TT.|,,,,,,,,|.,..HHHHH..,.\"\"\"\"TT",
+  "TT.||||||||||.,..HHDHH..,.\"\"\"\"TT",
+  "TT............,,,,,,,,,,,.\"\"\"\"TT",
+  "TTTTTTTT..................\"\"\"\"TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
+ "season": "autumn",
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 23,
+  "y": 11
  }
 }

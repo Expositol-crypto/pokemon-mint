@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-20",
@@ -28,100 +34,135 @@
  "area": "map.ciudad-ilustre",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 28,
+   "y": 13
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 29,
+   "y": 13
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
    "sprite": "bld-gym-b",
-   "x": 3,
+   "x": 16,
    "y": 2
   },
   {
+   "sprite": "bld-center",
+   "x": 25,
+   "y": 8
+  },
+  {
    "sprite": "bld-house-orange",
-   "x": 18,
-   "y": 15
-  },
-  {
-   "sprite": "bld-apartment",
    "x": 2,
-   "y": 14
+   "y": 4
   },
   {
-   "sprite": "house-small",
-   "x": 8,
-   "y": 17
+   "sprite": "bld-house-teal",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "sprite": "deco-monument",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "sprite": "deco-board",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "sprite": "deco-board",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "sprite": "deco-table",
+   "x": 11,
+   "y": 22
+  },
+  {
+   "sprite": "deco-table",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 24,
+   "y": 16
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 28,
+   "y": 12,
    "to": "map.centro-ciudad-ilustre",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
+   "x": 20,
    "y": 11,
    "to": "map.gimnasio-ciudad-ilustre",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 22,
-   "y": 22,
+   "x": 6,
+   "y": 11,
    "to": "map.casa-ciudad-ilustre-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 27,
+   "y": 23,
    "to": "map.casa-ciudad-ilustre-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 9,
-   "y": 22,
+   "x": 5,
+   "y": 23,
    "to": "map.casa-ciudad-ilustre-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 31,
-   "y": 12,
+   "x": 33,
+   "y": 15,
    "to": "map.ruta-20",
    "tx": 1,
    "ty": 15
   },
   {
-   "x": 31,
-   "y": 13,
+   "x": 33,
+   "y": 16,
    "to": "map.ruta-20",
    "tx": 1,
    "ty": 16
   },
   {
-   "x": 15,
+   "x": 12,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 10,
    "ty": 78
   },
   {
-   "x": 16,
+   "x": 13,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 11,
@@ -132,14 +173,14 @@
   {
    "type": "sign",
    "x": 14,
-   "y": 15,
+   "y": 14,
    "text": "CIUDAD ILUSTRE\nArte, firmas y ediciones de lujo."
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 11,
+   "y": 14,
+   "dir": "right",
    "sprite": "npc-rival",
    "name": "Dani",
    "text": "Todos los antiguos Scalpers están contigo. Ahora te toca a ti: cruza la Calle Victoria y llega a la Meseta Baraja.\n¡Yo cuidaré de la abuela Remedios!",
@@ -149,59 +190,64 @@
   },
   {
    "type": "npc",
-   "x": 24,
-   "y": 3,
-   "dir": "left",
+   "x": 29,
+   "y": 18,
+   "dir": "down",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
-   "walk": "LLL...RRR..."
+   "walk": "DD..UU.."
   },
   {
    "type": "npc",
-   "x": 26,
-   "y": 12,
+   "x": 17,
+   "y": 17,
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Montañero",
    "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
-   "idle": "still"
+   "walk": "RR..LL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 28,
+  "y": 13
  },
  "rows": [
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TT..FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..........TT",
-  "TT.HHHHHHHHH...,,.......F.....TT",
-  "TT.HHHHHHHHH...,,......F......TT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,...F.......TTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHHHHHHF..,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.......F.....,,.............TT",
-  "TT.............,,..........\"\"\"TT",
-  "TTHHHHH........,,..........\"\"\"TT",
-  "TTHHHHH......F.,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH........,,.HHHHHHHHF\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHDHHH.HDHHH..,,.HHHHDHHH....TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
+  "TTTT....TTTT%%............T\"\"\"\"\"TT",
+  "TT.......FFF%%.............\"\"\"\"\"TT",
+  "TT.......FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TT.......FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TTHHHHHHHHFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TTHHHHHHHHFF%%.hHHHHHHHHHh......TT",
+  "TTHHHHHHHHFF%%.hHHHHHHHHH.......TT",
+  "TTHHHHHHHHFF%%.hHHHHHHHHH.......TT",
+  "TTHHHHHHHHFF%%.hHHHHHHHHHHHHHHHHTT",
+  "TTHHHHDHHHFF%%.hHHHHDHHHHHHHHHHHTT",
+  "TT....%.....%%......%....HHHDHHHTT",
+  "TT....%.....%%......%.......%...TT",
+  "TT....%.....%%......%.......%..TTT",
+  "TT....%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
+  "TTT...%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
+  "TTT.........%%..................TT",
+  "TTT.......H:::::::::::::H.......TT",
+  "TTT.......:::::::::::::::.......TT",
+  "TT........:HH::::::::HH::......TTT",
+  "TT.HHHHH..:::::HHHH::::::HHHHHHTTT",
+  "TTTHHHHH..:::::HHHH::::::HHHHHHTTT",
+  "TTTHHDHH..:::::HHHH::::::HHDHHHTTT",
+  "TT...,,,,,,HH:::::::::HH,,,,....TT",
+  "TT\"\"\"\"\"\"..:::::::::::::::.......TT",
+  "TT\"\"\"\"\"\"..................FFFFFFTT",
+  "TT\"\"\"\"\"\"TTTT..TT..TT..TT..FFFFFFTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
+ "season": "spring",
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 28,
+  "y": 13
  }
 }

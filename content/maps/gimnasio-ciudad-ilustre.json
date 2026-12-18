@@ -2,50 +2,87 @@
  "id": "map.gimnasio-ciudad-ilustre",
  "name": "Gimnasio de Ciudad Ilustre",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "ilustre",
+ "dark": true,
  "area": "map.ciudad-ilustre",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "a": "seat",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-pot",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.ciudad-ilustre",
-   "tx": 7,
+   "tx": 20,
+   "ty": 12
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.ciudad-ilustre",
+   "tx": 20,
    "ty": 12
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.ciudad-ilustre",
-   "tx": 7,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-ilustre",
-   "tx": 7,
+   "tx": 20,
    "ty": 12
   }
  ],
@@ -53,8 +90,8 @@
   {
    "type": "trainer",
    "id": "trainer.gym14.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l14",
@@ -77,27 +114,27 @@
    ],
    "team": [
     {
-     "species": "aromatisse",
+     "species": "togekiss",
      "level": 89,
      "moves": [
-      "moonblast",
-      "energyball",
-      "psychic",
+      "playrough",
+      "airslash",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "wigglytuff",
+     "species": "slurpuff",
      "level": 90,
      "moves": [
-      "doubleedge",
-      "mistyexplosion",
-      "fireblast",
+      "playrough",
+      "energyball",
+      "flamethrower",
       "protect"
      ]
     },
     {
-     "species": "whimsicott",
+     "species": "aromatisse",
      "level": 91,
      "moves": [
       "moonblast",
@@ -107,12 +144,12 @@
      ]
     },
     {
-     "species": "clefable",
+     "species": "ribombee",
      "level": 89,
      "moves": [
-      "mistyexplosion",
-      "doubleedge",
-      "fireblast",
+      "bugbuzz",
+      "playrough",
+      "energyball",
       "protect"
      ]
     },
@@ -127,12 +164,12 @@
      ]
     },
     {
-     "species": "tinkaton",
+     "species": "dachsbun",
      "level": 91,
      "moves": [
-      "gigatonhammer",
       "playrough",
-      "foulplay",
+      "doubleedge",
+      "psychicfangs",
       "protect"
      ]
     }
@@ -140,7 +177,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -152,7 +189,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -165,22 +202,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym14.a",
-   "x": 5,
-   "y": 9,
+   "x": 2,
+   "y": 13,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t9",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Celeste tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 14,
+   "sprite": "npc-t6",
+   "name": "Actriz Celia",
+   "intro": "¡Tachán! ¿Te he asustado? ¡Es mi entrada en escena!",
+   "defeat": "Fin del primer acto...",
    "reward": 1880,
    "team": [
     {
-     "species": "whimsicott",
+     "species": "ribombee",
      "level": 87
     },
     {
-     "species": "mawile",
+     "species": "dedenne",
      "level": 88
     }
    ]
@@ -188,48 +225,157 @@
   {
    "type": "trainer",
    "id": "trainer.gym14.b",
-   "x": 15,
-   "y": 6,
+   "x": 16,
+   "y": 11,
    "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t4",
-   "name": "Aprendiz Sara",
-   "intro": "Celeste nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1900,
+   "sight": 14,
+   "sprite": "npc-t2",
+   "name": "Actor Pablo",
+   "intro": "¡Silencio, que empieza la función!",
+   "defeat": "Telón.",
+   "reward": 1910,
    "team": [
     {
-     "species": "florges",
+     "species": "gardevoir",
      "level": 88
     },
     {
-     "species": "mimikyu",
+     "species": "hatterene",
      "level": 89
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym14.c",
+   "x": 2,
+   "y": 9,
+   "dir": "right",
+   "sight": 14,
+   "sprite": "npc-t6",
+   "name": "Actriz Clara",
+   "intro": "En la oscuridad, mis hadas brillan más.",
+   "defeat": "Pues hoy no han brillado.",
+   "reward": 1940,
+   "team": [
+    {
+     "species": "whimsicott",
+     "level": 89
+    },
+    {
+     "species": "wigglytuff",
+     "level": 90
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym14.d",
+   "x": 16,
+   "y": 7,
+   "dir": "left",
+   "sight": 14,
+   "sprite": "npc-t2",
+   "name": "Actor Iván",
+   "intro": "¡Último acto! Después, la estrella de la obra.",
+   "defeat": "Aplausos para ti.",
+   "reward": 1970,
+   "team": [
+    {
+     "species": "granbull",
+     "level": 89
+    },
+    {
+     "species": "dachsbun",
+     "level": 89
+    },
+    {
+     "species": "hatterene",
+     "level": 90
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "¡Se ha ido la luz del teatro! Bueno, en realidad es parte de la función.\nRecorre los pasillos entre las butacas. Los actores te esperan en la oscuridad...",
+   "if": {
+    "not": "trainer.gym14.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym14.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Celeste.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD ILUSTRE\nLíder: Scalper Celeste · Tipo Hada."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD ILUSTRE\nLíder: Scalper Celeste · Tipo Hada.",
+   "if": {
+    "not": "trainer.gym14.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD ILUSTRE\nLíder: Scalper Celeste · Tipo Hada.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym14.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD ILUSTRE\nLíder: Scalper Celeste · Tipo Hada.",
+   "if": {
+    "not": "trainer.gym14.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD ILUSTRE\nLíder: Scalper Celeste · Tipo Hada.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym14.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##H....SSSSS....H##",
+  "##H....SSSSS....H##",
+  "##.......=.......##",
+  "##aaaaaaa.aaaaaaa##",
+  "##...............##",
+  "##..aaaaaaaaaaaaa##",
+  "##...............##",
+  "##aaaaaaaaaaaaa..##",
+  "##...............##",
+  "##..aaaaaaaaaaaaa##",
+  "##...............##",
+  "##aaaaaaaaaaaaa..##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

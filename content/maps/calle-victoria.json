@@ -41,14 +41,14 @@
    "x": 10,
    "y": 79,
    "to": "map.ciudad-ilustre",
-   "tx": 15,
+   "tx": 12,
    "ty": 1
   },
   {
    "x": 11,
    "y": 79,
    "to": "map.ciudad-ilustre",
-   "tx": 16,
+   "tx": 13,
    "ty": 1
   },
   {
@@ -56,14 +56,14 @@
    "y": 0,
    "to": "map.meseta-baraja",
    "tx": 15,
-   "ty": 24
+   "ty": 28
   },
   {
    "x": 21,
    "y": 0,
    "to": "map.meseta-baraja",
    "tx": 16,
-   "ty": 24
+   "ty": 28
   }
  ],
  "events": [

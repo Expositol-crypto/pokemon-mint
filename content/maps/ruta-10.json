@@ -42,14 +42,14 @@
    "y": 14,
    "to": "map.ciudad-torneo",
    "tx": 1,
-   "ty": 12
+   "ty": 14
   },
   {
    "x": 28,
    "y": 15,
    "to": "map.ciudad-torneo",
    "tx": 1,
-   "ty": 13
+   "ty": 15
   },
   {
    "x": 0,

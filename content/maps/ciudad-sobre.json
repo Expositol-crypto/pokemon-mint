@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-1",
@@ -28,113 +34,188 @@
  "area": "map.ciudad-sobre",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 12,
+   "y": 26
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 13,
+   "y": 26
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
-  },
-  {
    "sprite": "bld-gym-a",
-   "x": 20,
-   "y": 3
+   "x": 14,
+   "y": 1
   },
   {
-   "sprite": "bld-house-teal",
-   "x": 18,
+   "sprite": "deco-fountain",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 12,
    "y": 18
   },
   {
-   "sprite": "bld-house-blue",
-   "x": 2,
-   "y": 16
+   "sprite": "deco-bench",
+   "x": 22,
+   "y": 18
   },
   {
-   "sprite": "bld-house-dark",
-   "x": 8,
-   "y": 15
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "sprite": "bld-center",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 25,
+   "y": 21
   },
   {
    "sprite": "bld-shop-cafe",
-   "x": 25,
-   "y": 14
+   "x": 27,
+   "y": 6
+  },
+  {
+   "sprite": "deco-table",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 8,
+   "y": 18
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 12,
+   "y": 25,
    "to": "map.centro-ciudad-sobre",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 18,
+   "y": 9,
    "to": "map.gimnasio-ciudad-sobre",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 4,
-   "y": 22,
+   "x": 5,
+   "y": 11,
    "to": "map.casa-ciudad-sobre-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 22,
+   "x": 27,
+   "y": 25,
    "to": "map.casa-ciudad-sobre-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 29,
-   "y": 22,
+   "x": 31,
+   "y": 14,
    "to": "map.casa-ciudad-sobre-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 5,
+   "y": 23,
    "to": "map.casa-ciudad-sobre-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 15,
-   "y": 25,
+   "x": 17,
+   "y": 29,
    "to": "map.ruta-1",
    "tx": 14,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
+   "x": 18,
+   "y": 29,
    "to": "map.ruta-1",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 15,
    "to": "map.ruta-2",
    "tx": 22,
    "ty": 10
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 16,
    "to": "map.ruta-2",
    "tx": 22,
    "ty": 11
@@ -143,35 +224,15 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 15,
+   "y": 27,
    "text": "CIUDAD SOBRE\nLa ciudad de los sobres... que nadie puede comprar."
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
+   "x": 28,
+   "y": 17,
    "dir": "left",
-   "sprite": "npc-nino",
-   "name": "Niño",
-   "text": "He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?",
-   "idle": "still"
-  },
-  {
-   "type": "npc",
-   "x": 13,
-   "y": 15,
-   "dir": "right",
-   "sprite": "npc-joven",
-   "name": "Chica",
-   "text": "Dicen que el gimnasio de Tomás solo admite combates dobles. ¡Lleva al menos dos Pokémon en forma!",
-   "idle": "still"
-  },
-  {
-   "type": "npc",
-   "x": 18,
-   "y": 19,
-   "dir": "down",
    "sprite": "npc-holo",
    "name": "Recluta Holo",
    "text": "Je, je... La carta que buscas ya va camino del oeste. ¡Nunca la alcanzarás!",
@@ -181,9 +242,9 @@
   },
   {
    "type": "npc",
-   "x": 18,
-   "y": 19,
-   "dir": "down",
+   "x": 28,
+   "y": 17,
+   "dir": "left",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "El recluta del Sindicato salió corriendo hacia Pueblo Brillo cuando ganaste a Tomás.",
@@ -193,59 +254,83 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 15,
+   "y": 19,
+   "dir": "up",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "He visto a un tipo con uniforme azul y rojo entrar en el bazar de Tomás con un paquete.\n¿Será la carta de tu abuela?",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 19,
+   "dir": "up",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Dicen que el gimnasio de Tomás solo admite combates dobles. ¡Lleva al menos dos Pokémon en forma!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 22,
+   "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
    "text": "Paseo todas las tardes por Ciudad Sobre. ¡Así me entero de todo lo que pasa!",
-   "walk": "RRR...LLL..."
+   "walk": "RRR..LLL.."
   },
   {
    "type": "npc",
    "x": 13,
-   "y": 18,
-   "dir": "left",
+   "y": 20,
+   "dir": "right",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
-   "idle": "look"
+   "walk": "RRRR..LLLL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 12,
+  "y": 26
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFFF.TT.,,.TT.F........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTT.........F.,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,.F...........TT",
-  "TT....F.F......,,.............TT",
-  "TT.............,,........HHHHHTT",
-  "TT......HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHDHH.HHDHH..,,.HHDHHH.HHHHDTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT.........TTTTTTTTTTTTT",
+  "TTTTTT.....|TT...........|TTTT..TTTT",
+  "TT.........|FFHHHHHHHHHFF|...HH...TT",
+  "TTT........|FFHHHHHHHHHFF|...HH...TT",
+  "TTT........|FFHHHHHHHHHFF|........TT",
+  "TT.........|FFHHHHHHHHHFF|.......TTT",
+  "TT.HHHHH...|FFHHHHHHHHHFF|.......TTT",
+  "TT.HHHHH...|FFHHHHHHHHHFF|.HHHHH.TTT",
+  "TT.HHHHH...|FFHHHHDHHHHFF|.HHHHH.TTT",
+  "TT.HHHHH...|||||-----|||||.HHHHH..TT",
+  "TT.HHDHH..H++++++++++++++H.HHHHH..TT",
+  "TT...,....++++++++++++++++.HHHHH.TTT",
+  "TT...,....++++++++++++++++.HHHHHHHTT",
+  "TTT..,....++++++HHHH++++++HHHHHD..TT",
+  "----------++++++HHHH++++++------..TT",
+  "----------++++++HHHH++++++------..TT",
+  "TT........++++++HHHH++++++.....,..TT",
+  "TT........++HH++HHHH++HH++.....,..TT",
+  "TT........++++++++++++++++.....,..TT",
+  "TT......HHH++++++++++++++H.....,.TTT",
+  "TT.HHHHHHH.......--............,.TTT",
+  "TT.HHHHH........H--HFFFF.......,.TTT",
+  "TT.HHDHH.HHHHHHH.--.FFFF.HHHHHH,.TTT",
+  "TT...,...HHHHHHH.--......HHHHHH,..TT",
+  "TT...,...HHHDHHHH--H.....HHDHHH,..TT",
+  "TT...,,,,----------......,,,,,,,..TT",
+  "TT..TT....TT.....--T....TT..TT....TT",
+  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 12,
+  "y": 26
  }
 }

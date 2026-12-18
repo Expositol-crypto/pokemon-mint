@@ -73,20 +73,40 @@ function drawGymCell(g: CanvasRenderingContext2D, map: MapData, x: number, y: nu
     g.fillStyle = pal.line; g.fillRect(X, Y + T - 1, T, 1); g.fillRect(X + T - 1, Y, 1, T);
   };
   if (t === 'wall') {
-    const front = at(0, 1) !== 'wall';
-    g.fillStyle = front ? pal.face : pal.top; g.fillRect(X, Y, T, T);
+    const wall = (dx: number, dy: number) => { const v = at(dx, dy); return v === 'wall' || v === 'tree'; }; // (fuera del mapa: pared)
+    const front = !wall(0, 1);
+    // Paredes gruesas: el frente que se ve ocupa dos casillas (la de arriba, con una franja de adorno).
+    const upper = !front && !wall(0, 2) && wall(0, -1) && y + 2 < map.rows.length;
+    g.fillStyle = front || upper ? pal.face : pal.top; g.fillRect(X, Y, T, T);
     if (front) {
       // Frente de la pared: zócalo oscuro abajo y una línea de luz arriba.
-      g.fillStyle = pal.top; g.fillRect(X, Y, T, 3);
+      if (!wall(0, -1)) { g.fillStyle = pal.top; g.fillRect(X, Y, T, 3); }
       g.fillStyle = pal.edge; g.fillRect(X, Y + T - 3, T, 3);
-      g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(X, Y + 3, T, 1);
+      g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(X, Y + T - 4, T, 1);
+      // Paneles verticales.
+      g.fillStyle = 'rgba(0,0,0,0.10)'; if (x % 2 === 0) g.fillRect(X + T - 1, Y, 1, T - 3);
+    } else if (upper) {
+      g.fillStyle = pal.trim; g.fillRect(X, Y + T - 5, T, 2);
+      g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(X, Y + T - 3, T, 1);
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(X, Y + 2, T, 1);
+      g.fillStyle = 'rgba(0,0,0,0.10)'; if (x % 2 === 0) g.fillRect(X + T - 1, Y + 3, 1, T - 8);
     } else {
       g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(X + 2, Y + 2, T - 4, T - 4);
     }
     g.fillStyle = pal.edge;
-    if (at(-1, 0) !== 'wall') g.fillRect(X, Y, 1, T);
-    if (at(1, 0) !== 'wall') g.fillRect(X + T - 1, Y, 1, T);
-    if (at(0, -1) !== 'wall') g.fillRect(X, Y, T, 1);
+    if (!wall(-1, 0) && x > 0) g.fillRect(X, Y, 1, T);
+    if (!wall(1, 0) && x < map.rows[0].length - 1) g.fillRect(X + T - 1, Y, 1, T);
+    if (!wall(0, -1)) g.fillRect(X, Y, T, 1);
+    return;
+  }
+  if (t === 'sky') {
+    // Cielo: azul claro con nubecillas (las plataformas flotan encima).
+    g.fillStyle = '#9fd4f4'; g.fillRect(X, Y, T, T);
+    g.fillStyle = '#b8e2fa'; g.fillRect(X, Y + ((x * 7 + y * 3) % 12), T, 2);
+    const h = (x * 31 + y * 17) % 7;
+    if (h < 2) { g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(X + 5 + h * 4, Y + 8, 5, 2.5, 0, 0, Math.PI * 2); g.ellipse(X + 9 + h * 3, Y + 6, 4, 2.5, 0, 0, Math.PI * 2); g.fill(); }
+    // Borde de las plataformas: sombra debajo de lo que no es cielo.
+    if (!['sky', 'wall', 'tree'].includes(at(0, -1))) { g.fillStyle = 'rgba(40,80,120,0.35)'; g.fillRect(X, Y, T, 4); }
     return;
   }
   floor();
@@ -121,8 +141,14 @@ function drawGymCell(g: CanvasRenderingContext2D, map: MapData, x: number, y: nu
     g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(X + 2, Y + 2, T - 4, T - 4);
     g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(X + 3, Y + 3, 1, 5);
   } else if (t === 'pit') {
-    g.fillStyle = pal.edge; g.beginPath(); g.ellipse(X + 8, Y + 8, 7, 6, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#000000'; g.beginPath(); g.ellipse(X + 8, Y + 9, 5, 4, 0, 0, Math.PI * 2); g.fill();
+    // Tierra agrietada: el suelo cede al pisarla (se ve en las grietas oscuras).
+    g.fillStyle = 'rgba(80,50,20,0.18)'; g.fillRect(X, Y, T, T);
+    g.strokeStyle = pal.edge; g.lineWidth = 1;
+    const h = (x * 13 + y * 7) % 4;
+    g.beginPath();
+    g.moveTo(X + 2 + h, Y + 3); g.lineTo(X + 7, Y + 7); g.lineTo(X + 5, Y + 12);
+    g.moveTo(X + 7, Y + 7); g.lineTo(X + 13 - h, Y + 6); g.lineTo(X + 14, Y + 11 - h);
+    g.stroke();
   } else if (t === 'pad') {
     g.strokeStyle = pal.trim; g.lineWidth = 2; g.beginPath(); g.ellipse(X + 8, Y + 8, 6, 5, 0, 0, Math.PI * 2); g.stroke();
     g.fillStyle = 'rgba(160,120,255,0.55)'; g.beginPath(); g.ellipse(X + 8, Y + 8, 3, 2.5, 0, 0, Math.PI * 2); g.fill();
@@ -132,9 +158,60 @@ function drawGymCell(g: CanvasRenderingContext2D, map: MapData, x: number, y: nu
     for (const [a, b, r] of [[4, 5, 2], [11, 10, 3], [6, 12, 1.5]]) { g.beginPath(); g.arc(X + a, Y + b, r, 0, Math.PI * 2); g.fill(); }
     g.fillStyle = '#ffd040'; g.fillRect(X + 11, Y + 9, 1, 1);
   } else if (t === 'counter') {
-    g.fillStyle = pal.top; g.fillRect(X, Y, T, T - 3);
-    g.fillStyle = pal.face; g.fillRect(X, Y + T - 3, T, 3);
+    g.fillStyle = pal.top; g.fillRect(X + 1, Y + 1, T - 2, T - 5);
+    g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(X + 1, Y + 1, T - 2, 1);
+    g.fillStyle = pal.face; g.fillRect(X + 1, Y + T - 4, T - 2, 3);
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(X + 1, Y + T - 1, T - 2, 1);
+    // Encima, algo de cada gimnasio: luces de los generadores o probetas.
+    g.fillStyle = pal.trim; g.fillRect(X + 4, Y + 4, 2, 2); g.fillRect(X + 9, Y + 5, 3, 2);
+  } else if (t === 'shelf') {
+    // Estantería de madera llena de cajas de sobres de colores.
+    const top = at(0, -1) !== 'shelf';
+    g.fillStyle = '#5a3a1e'; g.fillRect(X, Y, T, T);
+    g.fillStyle = '#8a5a30'; g.fillRect(X, Y + (top ? 0 : 0), T, top ? 4 : 1);
+    if (top) { g.fillStyle = '#b07a46'; g.fillRect(X, Y, T, 2); }
+    const colors = ['#d84040', '#3a78d8', '#e8c030', '#40a860', '#a050c8', '#f08030', '#e8e8e8'];
+    for (const [sy, sh] of [[5, 4], [11, 3]] as const) {
+      for (let k = 0; k < 4; k++) {
+        g.fillStyle = colors[(x * 5 + y * 3 + k * 2 + sy) % colors.length];
+        g.fillRect(X + 1 + k * 4, Y + sy, 3, sh);
+      }
+      g.fillStyle = '#3a240e'; g.fillRect(X, Y + sy + sh, T, 1);
+    }
+    if (at(-1, 0) !== 'shelf') { g.fillStyle = '#3a240e'; g.fillRect(X, Y, 1, T); }
+    if (at(1, 0) !== 'shelf') { g.fillStyle = '#3a240e'; g.fillRect(X + T - 1, Y, 1, T); }
+  } else if (t === 'seat') {
+    // Butaca de teatro: respaldo de terciopelo, asiento y reposabrazos.
+    g.fillStyle = '#5a1020'; g.fillRect(X + 1, Y + 2, T - 2, 9);
+    g.fillStyle = '#b02840'; g.fillRect(X + 2, Y + 3, T - 4, 7);
+    g.fillStyle = '#d04858'; g.fillRect(X + 3, Y + 3, T - 6, 2);
+    g.fillStyle = '#8a1c30'; g.fillRect(X + 2, Y + 11, T - 4, 3);
+    g.fillStyle = '#2a0810'; g.fillRect(X + 1, Y + 10, 1, 5); g.fillRect(X + T - 2, Y + 10, 1, 5);
+    g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(X + 1, Y + 14, T - 2, 2);
+  } else if (t === 'boulder') {
+    // Roca de la cantera.
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(X + 8, Y + 13, 7, 3, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7a6a5a'; g.beginPath(); g.ellipse(X + 8, Y + 8, 7, 6.5, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#9a8a76'; g.beginPath(); g.ellipse(X + 6.5, Y + 6.5, 4.5, 3.5, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#c0b098'; g.fillRect(X + 5, Y + 4, 3, 1);
+    g.fillStyle = '#4e4034'; g.fillRect(X + 9, Y + 10, 3, 1); g.fillRect(X + 4, Y + 11, 2, 1);
+  } else if (t === 'mat') {
+    // Felpudo de la entrada.
+    g.fillStyle = pal.edge; g.fillRect(X, Y + 3, T, T - 6);
+    g.fillStyle = pal.carpet; g.fillRect(X, Y + 4, T, T - 8);
+    g.fillStyle = 'rgba(255,255,255,0.25)'; for (let k = 1; k < T; k += 3) g.fillRect(X + k, Y + 5, 1, T - 10);
+  } else if (t === 'ledge') {
+    // Escalón de roca: solo se baja.
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(X, Y + 4, T, 2);
+    g.fillStyle = pal.face; g.fillRect(X, Y + 6, T, 7);
+    g.fillStyle = pal.top; g.fillRect(X, Y + 7, T, 1);
+    g.fillStyle = pal.edge; g.fillRect(X, Y + 13, T, 1);
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(X, Y + 14, T, 2);
+  } else if (t === 'flowers') {
+    // (las flores animadas van encima, en su capa)
   }
+  // Sombra de las paredes sobre el suelo de debajo.
+  if (t !== 'wall' && at(0, -1) === 'wall') { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(X, Y, T, 3); g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(X, Y + 3, T, 2); }
 }
 
 /**
@@ -149,9 +226,20 @@ export function drawGymSwitches(scene: Phaser.Scene, map: MapData, flags: Flags)
   }
   if (!cells.length) return null;
   const g = scene.add.graphics().setDepth(-0.5);
+  // Cómo son las barreras de cada gimnasio: setos (invernadero), puertas correderas (dojo) o barras de luz.
+  const style = map.palette === 'brillo' || map.palette === 'folio' ? 'hedge' : map.palette === 'torneo' ? 'door' : 'bars';
   for (const [x, y, t] of cells) {
     const X = x * TS, Y = y * TS, k = S;
     const sw = switchOf(t);
+    if (sw && style === 'hedge') {
+      // Interruptor con forma de flor: se abre al pisarla.
+      const on = !!flags[sw.flag];
+      g.fillStyle(0x3a7a2a, 1); g.fillCircle(X + 8 * k, Y + 9 * k, 6 * k);
+      g.fillStyle(on ? 0xffe060 : 0xf070b0, 1);
+      for (const [px, py] of [[8, 4], [12, 8], [8, 13], [4, 8]]) g.fillCircle(X + px * k, Y + (py + 0.5) * k, (on ? 3 : 2.5) * k);
+      g.fillStyle(on ? 0xffffff : 0xffd040, 1); g.fillCircle(X + 8 * k, Y + 8.5 * k, 2 * k);
+      continue;
+    }
     if (sw) {
       const on = !!flags[sw.flag];
       g.fillStyle(0x30343c, 1); g.fillRoundedRect(X + 2 * k, Y + 3 * k, 12 * k, 10 * k, 3 * k);
@@ -162,6 +250,24 @@ export function drawGymSwitches(scene: Phaser.Scene, map: MapData, flags: Flags)
     const open = gateOpen(t, flags)!;
     const kind = t.slice(0, t.indexOf(':'));
     const color = kind === 'gateoff' ? 0xff5040 : kind === 'gateon' ? 0x3a8cff : 0xf0c030;
+    if (style === 'hedge') {
+      // Seto que se aparta: cerrado, un arbusto con flores; abierto, tierra removida.
+      if (open) { g.fillStyle(0x8a6a3a, 0.45); g.fillRect(X + 1 * k, Y + 1 * k, 14 * k, 14 * k); continue; }
+      g.fillStyle(0x24501c, 1); g.fillRoundedRect(X, Y + 1 * k, 16 * k, 15 * k, 4 * k);
+      g.fillStyle(0x3c7a2c, 1); g.fillRoundedRect(X + 1 * k, Y + 1 * k, 14 * k, 11 * k, 4 * k);
+      g.fillStyle(0x5aa040, 1); g.fillCircle(X + 5 * k, Y + 5 * k, 3 * k); g.fillCircle(X + 11 * k, Y + 6 * k, 3 * k);
+      g.fillStyle(0xf070b0, 1); g.fillCircle(X + 4 * k, Y + 9 * k, 1.5 * k); g.fillCircle(X + 12 * k, Y + 4 * k, 1.5 * k);
+      continue;
+    }
+    if (style === 'door') {
+      // Puerta corredera de papel: cerrada hasta ganar la ronda; abierta, solo el riel.
+      if (open) { g.fillStyle(0x5c3a1a, 0.6); g.fillRect(X, Y + 7 * k, 16 * k, 2 * k); continue; }
+      g.fillStyle(0x5c3a1a, 1); g.fillRect(X, Y, 16 * k, 16 * k);
+      g.fillStyle(0xf4ecd8, 1); g.fillRect(X + 1 * k, Y + 1 * k, 14 * k, 13 * k);
+      g.fillStyle(0x8a6a4a, 1);
+      g.fillRect(X + 7.5 * k, Y + 1 * k, 1 * k, 13 * k); g.fillRect(X + 1 * k, Y + 5 * k, 14 * k, 1 * k); g.fillRect(X + 1 * k, Y + 10 * k, 14 * k, 1 * k);
+      continue;
+    }
     if (open) {
       // Barrera abierta: solo se ven los raíles en el suelo.
       g.fillStyle(color, 0.35); g.fillRect(X + 1 * k, Y + 7 * k, 14 * k, 2 * k);
@@ -285,6 +391,8 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     if (gym) {
       const pal = GYM_PALETTES[map.palette ?? 'sobre'] ?? GYM_PALETTES.sobre;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) drawGymCell(g, map, x, y, pal);
+      const hedge = img(scene, 'bw.hedge');
+      cells(['hedge'], (x, y) => drawFenceCell(g, hedge, 'hedge', x, y, (dx, dy) => isAt(['hedge'], x + dx, y + dy, false)));
       return;
     }
     const grass = img(scene, `bw.grass${season}`);
@@ -355,14 +463,16 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   const water = img(scene, 'bw.water');
   const waterFrames = Math.floor(water.width / 48);
   // Bajo los puentes también hay agua (el río sigue por debajo).
-  const wet = ['water', 'bridge'];
+  const wet = ['water', 'bridge', 'pool', 'walk'];
   const waterLayers = Array.from({ length: waterFrames }, (_, f) => layer(scene, `map.water.${f}`, map, (g) =>
     cells(wet, (x, y) => drawAutotile(g, water, f * 48, x * T, y * T, (dx, dy) => isAt(wet, x + dx, y + dy, true)))).setVisible(f === 0));
   const flowers = img(scene, 'bw.flowers');
   const flowerLayers = [0, 1, 2, 3].map((f) => layer(scene, `map.flowers.${f}`, map, (g) =>
     cells(['flowers'], (x, y) => g.drawImage(flowers, f * T, 0, T, T, x * T, y * T, T, T))).setVisible(f === 0));
   // Puentes: tablones de madera sobre el agua, con barandilla donde el puente da al agua.
-  if (map.rows.some((row) => [...row].some((ch) => map.legend[ch] === 'bridge'))) layer(scene, 'map.bridge', map, (g) => cells(['bridge'], (x, y) => drawBridge(g, x, y, (dx, dy) => isAt(['bridge'], x + dx, y + dy, false))));
+  // (en los gimnasios, las pasarelas sobre la piscina)
+  const decks = ['bridge', 'walk'];
+  if (map.rows.some((row) => [...row].some((ch) => decks.includes(map.legend[ch])))) layer(scene, 'map.bridge', map, (g) => cells(decks, (x, y) => drawBridge(g, x, y, (dx, dy) => isAt(decks, x + dx, y + dy, false))));
   let tick = 0;
   scene.time.addEvent({
     delay: 180, loop: true, callback: () => {

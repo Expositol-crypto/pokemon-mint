@@ -1,30 +1,61 @@
 // Comprueba que la historia se puede terminar: simula una partida que va de Pueblo Barajas a donde
 // pueda llegar, vence a todo entrenador al que llega, habla con todo el mundo y consigue medallas,
 // hasta que ya no cambia nada. Lo usan el validador del contenido y las pruebas.
-import { DIRS, GAME, MAPS, canEnter, condOk, medalFlag, warpAt, type Flags } from './content';
+import { DIRS, GAME, ICE, MAPS, canEnter, condOk, forcedStep, medalFlag, switchOf, tileAt, warpAt, type Flags } from './content';
+import type { Dir } from './protocol';
 
 export interface StoryRun { flags: Flags; order: string[]; errors: string[] }
 
-/** Casillas a las que se puede llegar (mapa:x,y) con estas marcas, cruzando puertas y caminos. */
+/**
+ * Casillas a las que se puede llegar (mapa:x,y) con estas marcas, cruzando puertas y caminos.
+ * Tiene en cuenta los puzles de los gimnasios: en el hielo y en las flechas el suelo decide hacia dónde se va
+ * (por eso importa con qué dirección se llega), y los interruptores que cambian (toggle) abren unas barreras y
+ * cierran otras (se prueban todas las combinaciones a las que se puede llegar). Los interruptores normales
+ * (switch) se pulsan una vez y se quedan: de eso se encarga simulateStory entre vuelta y vuelta.
+ */
 export function reachable(flags: Flags): Set<string> {
   const start = MAPS[GAME.startMap];
   const seen = new Set<string>();
-  const q: [string, number, number][] = [];
-  const add = (map: string, x: number, y: number) => {
-    const k = `${map}:${x},${y}`;
-    if (seen.has(k)) return;
-    seen.add(k);
-    q.push([map, x, y]);
+  const states = new Set<string>();
+  const effective = new Map<string, Flags>();
+  const flagsOf = (ov: string) => {
+    let f = effective.get(ov);
+    if (!f) {
+      f = { ...flags };
+      for (const k of ov ? ov.split(',') : []) f[k] = !f[k];
+      effective.set(ov, f);
+    }
+    return f;
   };
-  add(start.id, start.spawn[0].x, start.spawn[0].y);
+  const q: [string, number, number, Dir, string, boolean][] = [];
+  /** `warped`: se ha llegado por una puerta o baldosa (no se vuelve a usar sin moverse). */
+  const add = (map: string, x: number, y: number, dir: Dir, ov: string, warped = false) => {
+    // Un interruptor que cambia, al pisarlo, invierte su marca.
+    const sw = switchOf(tileAt(MAPS[map], x, y));
+    if (sw?.toggle) {
+      const set = new Set(ov ? ov.split(',') : []);
+      if (set.has(sw.flag)) set.delete(sw.flag); else set.add(sw.flag);
+      ov = [...set].sort().join(',');
+    }
+    // La dirección con la que se llega solo importa en el hielo (se sigue resbalando hacia ella).
+    const k = `${map}:${x},${y}|${tileAt(MAPS[map], x, y) === ICE ? dir : ''}|${ov}|${warped ? 'w' : ''}`;
+    if (states.has(k)) return;
+    states.add(k);
+    seen.add(`${map}:${x},${y}`);
+    q.push([map, x, y, dir, ov, warped]);
+  };
+  add(start.id, start.spawn[0].x, start.spawn[0].y, 'down', '');
   for (let qi = 0; qi < q.length; qi++) {
-    const [id, x, y] = q[qi];
+    const [id, x, y, dir, ov, warped] = q[qi];
     const map = MAPS[id];
+    const f = flagsOf(ov);
     const w = warpAt(map, x, y);
-    if (w && MAPS[w.to]) { add(w.to, w.tx, w.ty); continue; }
-    for (const [dx, dy] of Object.values(DIRS)) {
+    if (w && !warped && MAPS[w.to]) { add(w.to, w.tx, w.ty, dir, ov, true); continue; }
+    const forced = forcedStep(map, x, y, dir, f);
+    if (forced) { const [dx, dy] = DIRS[forced]; add(id, x + dx, y + dy, forced, ov); continue; }
+    for (const [d, [dx, dy]] of Object.entries(DIRS) as [Dir, [number, number]][]) {
       const nx = x + dx, ny = y + dy;
-      if (canEnter(map, x, y, nx, ny, flags)) add(id, nx, ny);
+      if (canEnter(map, x, y, nx, ny, f)) add(id, nx, ny, d, ov);
     }
   }
   return seen;
@@ -59,6 +90,13 @@ export function simulateStory(): StoryRun {
         if (e.type === 'legend') changed = set(e.id) || changed;
         if (e.type === 'starter') changed = set('story.inicial') || changed;
       }
+    }
+    // Interruptores que se quedan pulsados: basta con poder pisarlos.
+    for (const k of seen) {
+      const [id, xy] = k.split(':');
+      const [x, y] = xy.split(',').map(Number);
+      const sw = switchOf(tileAt(MAPS[id], x, y));
+      if (sw && !sw.toggle) changed = set(sw.flag) || changed;
     }
     if (!changed) break;
   }

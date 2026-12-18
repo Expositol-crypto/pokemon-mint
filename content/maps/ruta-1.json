@@ -53,15 +53,15 @@
    "x": 14,
    "y": 0,
    "to": "map.ciudad-sobre",
-   "tx": 15,
-   "ty": 24
+   "tx": 17,
+   "ty": 28
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.ciudad-sobre",
-   "tx": 16,
-   "ty": 24
+   "tx": 18,
+   "ty": 28
   }
  ],
  "events": [

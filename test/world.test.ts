@@ -6,7 +6,7 @@ import { alliesFor, startBattle } from '../src/server/battle';
 import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
 import { cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
-import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, vialUses, warpAt, type Flags } from '../src/shared/content';
+import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, tileAt, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
 function solo(map = 'map.pueblo-barajas', x = 14, y = 13) {
@@ -293,9 +293,11 @@ test('partidas antiguas: las medallas pasan a ser marcas y nadie se queda dentro
   const s = migrate(old);
   assert.equal(s.saveVersion, 6);
   assert.ok(s.flags[medalFlag(1)] && s.flags['story.robo']);
-  // Cada paso de un mapa lleva a uno que existe y vuelve.
+  // Cada paso de un mapa lleva a uno que existe y no deja encima de otro paso (salvo las baldosas de
+  // teletransporte de un gimnasio, que van de una a otra: al llegar no se activa la de destino).
   for (const m of Object.values(MAPS)) for (const w of m.warps ?? []) {
     assert.ok(MAPS[w.to], `${m.id} -> ${w.to}`);
+    if (w.to === m.id && tileAt(m, w.tx, w.ty) === 'pad') continue;
     assert.equal(warpAt(MAPS[w.to], w.tx, w.ty), undefined);
   }
 });

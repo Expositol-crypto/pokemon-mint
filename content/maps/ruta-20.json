@@ -55,15 +55,15 @@
    "x": 0,
    "y": 15,
    "to": "map.ciudad-ilustre",
-   "tx": 30,
-   "ty": 12
+   "tx": 32,
+   "ty": 15
   },
   {
    "x": 0,
    "y": 16,
    "to": "map.ciudad-ilustre",
-   "tx": 30,
-   "ty": 13
+   "tx": 32,
+   "ty": 16
   }
  ],
  "events": [

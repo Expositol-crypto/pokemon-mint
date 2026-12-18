@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-gradua",
-   "tx": 9,
-   "ty": 23
+   "tx": 5,
+   "ty": 24
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-gradua",
-   "tx": 9,
-   "ty": 23
+   "tx": 5,
+   "ty": 24
   }
  ],
  "events": [

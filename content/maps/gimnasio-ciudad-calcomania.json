@@ -2,59 +2,89 @@
  "id": "map.gimnasio-ciudad-calcomania",
  "name": "Gimnasio de Ciudad Calcomanía",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "calcomania",
  "area": "map.ciudad-calcomania",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "^": "arrow-up",
+  "v": "arrow-down",
+  "<": "arrow-left",
+  ">": "arrow-right",
+  "L": "lava",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.ciudad-calcomania",
-   "tx": 24,
-   "ty": 12
+   "tx": 17,
+   "ty": 11
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.ciudad-calcomania",
+   "tx": 17,
+   "ty": 11
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.ciudad-calcomania",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-calcomania",
-   "tx": 24,
-   "ty": 12
+   "tx": 17,
+   "ty": 11
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym5.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l5",
@@ -77,42 +107,42 @@
    ],
    "team": [
     {
-     "species": "slugma",
+     "species": "braixen",
      "level": 37,
      "moves": [
-      "overheat",
-      "earthquake",
-      "bodyslam",
+      "flareblitz",
+      "foulplay",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "salandit",
+     "level": 35,
+     "moves": [
+      "flareblitz",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "houndoom",
+     "level": 36,
+     "moves": [
+      "flareblitz",
+      "foulplay",
+      "doubleedge",
       "protect"
      ]
     },
     {
      "species": "fletchinder",
-     "level": 35,
+     "level": 37,
      "moves": [
       "bravebird",
       "flareblitz",
       "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "cinderace",
-     "level": 36,
-     "moves": [
-      "flareblitz",
-      "doubleedge",
-      "gunkshot",
-      "protect"
-     ]
-    },
-    {
-     "species": "turtonator",
-     "level": 37,
-     "moves": [
-      "outrage",
-      "overheat",
-      "earthquake",
       "protect"
      ]
     }
@@ -120,7 +150,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -132,7 +162,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -145,22 +175,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym5.a",
-   "x": 5,
-   "y": 9,
-   "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t1",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Carmen tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "x": 6,
+   "y": 11,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t5",
+   "name": "Impresor Óscar",
+   "intro": "¡Recién salido de la imprenta! ¡Y caliente!",
+   "defeat": "Me he quemado con mi propia tinta.",
    "reward": 800,
    "team": [
     {
-     "species": "oricorio",
+     "species": "simisear",
      "level": 33
     },
     {
-     "species": "larvesta",
+     "species": "numel",
      "level": 34
     }
    ]
@@ -168,48 +198,130 @@
   {
    "type": "trainer",
    "id": "trainer.gym5.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t4",
-   "name": "Aprendiz Vega",
-   "intro": "Carmen nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 820,
+   "x": 11,
+   "y": 9,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t9",
+   "name": "Impresora Vera",
+   "intro": "¡Cada calcomanía sale perfecta! Como mis combates.",
+   "defeat": "Esta ha salido torcida...",
+   "reward": 830,
    "team": [
     {
-     "species": "salazzle",
+     "species": "fletchinder",
      "level": 34
     },
     {
-     "species": "combusken",
+     "species": "pignite",
      "level": 35
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym5.c",
+   "x": 12,
+   "y": 6,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t5",
+   "name": "Impresor Mario",
+   "intro": "¡Has llegado hasta arriba! Pero de aquí no pasas.",
+   "defeat": "Bueno... sí que pasas.",
+   "reward": 860,
+   "team": [
+    {
+     "species": "darmanitan",
+     "level": 35
+    },
+    {
+     "species": "combusken",
+     "level": 36
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Esto es la gran imprenta: las cintas te llevan solas por encima de la tinta hirviendo.\nAlgunas te devuelven a la entrada. ¡Fíjate bien hacia dónde van las flechas!\nLa cinta de la derecha baja del escenario a la entrada.",
+   "if": {
+    "not": "trainer.gym5.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym5.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Carmen.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego.",
+   "if": {
+    "not": "trainer.gym5.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym5.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego.",
+   "if": {
+    "not": "trainer.gym5.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD CALCOMANÍA\nLíder: Scalper Carmen · Tipo Fuego.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym5.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##LL...SSSSS...LL##",
+  "##L....SSSSS....L##",
+  "##.......=.......##",
+  "##........<<.....##",
+  "##LLLLLLLLL^LLLvL##",
+  "##LLLL>>>>>.>vLvL##",
+  "##LLLL^LLLL.LvLvL##",
+  "##L>>>.>>>vLLvLvL##",
+  "##L^LL.LLLvLLvLvL##",
+  "##L^LLLLLLvLLvLvL##",
+  "##L^LLLLLLvLLvLvL##",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

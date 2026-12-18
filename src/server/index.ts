@@ -305,11 +305,14 @@ export class Room extends DurableObject<Env> {
           if (!sw.toggle) this.dialog(ws, ['¡Clic! Se ha oído cómo se abría algo en la sala.']);
         }
         const warp = warpAt(map, me.x, me.y);
-        if (warp && MAPS[warp.to]) {
+        // (solo al llegar andando: las baldosas de teletransporte dejan sobre otra baldosa, y girarse no la activa)
+        if (warp && stepped && MAPS[warp.to]) {
           me.map = warp.to; me.x = warp.tx; me.y = warp.ty;
           if (!me.visited.includes(me.map)) me.visited.push(me.map);
+          const fell = tileAt(map, msg.x, msg.y) === 'pit';
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
           this.sendMe(me);
+          if (fell) this.dialog(ws, ['¡El suelo agrietado ha cedido!', 'Has caído al principio del gimnasio.']);
         } else {
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir }, ws);
         }

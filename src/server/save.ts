@@ -1,6 +1,6 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
-import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, vialUses } from '../shared/content';
+import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, switchOf, vialUses } from '../shared/content';
 import { DEFAULT_SETTINGS, type Dir, type GameSettings, type NuzlockeLevel, type RoomMode } from '../shared/protocol';
 import { createMon, type Mon } from './pokemon';
 
@@ -131,6 +131,17 @@ export function adoptRedesignedRoutes(s: RoomSave): RoomSave {
     const now = new Set(ids);
     const passed = Object.keys(s.flags).some((f) => f.startsWith(prefix) && s.flags[f] && !now.has(f));
     if (passed) for (const id of ids) s.flags[id] = true;
+  }
+  // Gimnasios rediseñados (v7): si ya venció al líder, el gimnasio queda como lo dejó al ganar: todos sus
+  // entrenadores vencidos y las barreras de un solo uso abiertas (las que se alternan se quedan como estén).
+  for (const map of Object.values(MAPS)) {
+    const leader = (map.events ?? []).find((e) => e.type === 'trainer' && /^trainer\.gym\d+\.lider$/.test((e as { id: string }).id)) as { id: string } | undefined;
+    if (!leader || !s.flags[leader.id]) continue;
+    for (const e of map.events ?? []) {
+      if (e.type === 'trainer') s.flags[(e as { id: string }).id] = true;
+      if (e.sets) s.flags[e.sets] = true;
+    }
+    for (const tile of Object.values(map.legend)) { const sw = switchOf(tile); if (sw && !sw.toggle) s.flags[sw.flag] = true; }
   }
   return s;
 }

@@ -41,29 +41,29 @@
    "x": 0,
    "y": 8,
    "to": "map.puerto-mazo",
-   "tx": 30,
-   "ty": 12
+   "tx": 38,
+   "ty": 9
   },
   {
    "x": 0,
    "y": 9,
    "to": "map.puerto-mazo",
-   "tx": 30,
-   "ty": 13
+   "tx": 38,
+   "ty": 10
   },
   {
    "x": 47,
    "y": 14,
    "to": "map.ciudad-calcomania",
    "tx": 1,
-   "ty": 12
+   "ty": 16
   },
   {
    "x": 47,
    "y": 15,
    "to": "map.ciudad-calcomania",
    "tx": 1,
-   "ty": 13
+   "ty": 17
   }
  ],
  "events": [

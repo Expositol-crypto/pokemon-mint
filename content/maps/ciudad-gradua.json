@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-19",
@@ -28,71 +34,116 @@
  "area": "map.ciudad-gradua",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 6,
+   "y": 9
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 7,
+   "y": 9
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
-  },
-  {
-   "sprite": "bld-gym-a",
-   "x": 20,
+   "sprite": "bld-hall",
+   "x": 15,
    "y": 3
   },
   {
-   "sprite": "bld-house-teal",
-   "x": 18,
-   "y": 18
+   "sprite": "bld-gym-a",
+   "x": 27,
+   "y": 1
   },
   {
-   "sprite": "bld-apartment",
-   "x": 2,
-   "y": 14
-  },
-  {
-   "sprite": "house-small",
-   "x": 8,
-   "y": 17
+   "sprite": "bld-center",
+   "x": 3,
+   "y": 4
   },
   {
    "sprite": "bld-house-dark2",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "sprite": "deco-fountain",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "sprite": "deco-lamp",
    "x": 25,
-   "y": 15
+   "y": 13
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 25,
+   "y": 22
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 6,
+   "y": 8,
    "to": "map.centro-ciudad-gradua",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 31,
+   "y": 9,
    "to": "map.gimnasio-ciudad-gradua",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 18,
+   "y": 9,
    "to": "map.casa-ciudad-gradua-1",
    "tx": 7,
    "ty": 11
   },
   {
-   "x": 9,
-   "y": 22,
+   "x": 5,
+   "y": 23,
    "to": "map.casa-ciudad-gradua-2",
    "tx": 3,
    "ty": 9
@@ -105,7 +156,7 @@
    "ty": 9
   },
   {
-   "x": 20,
+   "x": 33,
    "y": 22,
    "to": "map.casa-ciudad-gradua-4",
    "tx": 3,
@@ -126,15 +177,15 @@
    "ty": 15
   },
   {
-   "x": 15,
-   "y": 25,
+   "x": 18,
+   "y": 29,
    "to": "map.ruta-19",
    "tx": 5,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
+   "x": 19,
+   "y": 29,
    "to": "map.ruta-19",
    "tx": 6,
    "ty": 1
@@ -150,19 +201,19 @@
     "not": "trainer.historia.subasta"
    },
    "text": "El gimnasio está cerrado durante la subasta del presidente Lacre.\nLa casa de subastas está en el centro de la ciudad.",
-   "x": 24,
-   "y": 12
+   "x": 31,
+   "y": 10
   },
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 17,
+   "y": 26,
    "text": "CIUDAD GRADUA\nSede de tasación de la Grading Company."
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
+   "x": 16,
+   "y": 11,
    "dir": "down",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo",
@@ -173,8 +224,8 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
+   "x": 16,
+   "y": 11,
    "dir": "down",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -185,59 +236,63 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 11,
+   "y": 23,
+   "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
    "text": "Los objetos que brillan en el suelo de las rutas son para quien los recoja.",
-   "walk": "RRR...LLL..."
+   "walk": "RRR..LLL.."
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
+   "x": 34,
+   "y": 14,
+   "dir": "down",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
-   "idle": "still"
+   "walk": "DD..UU.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 6,
+  "y": 9
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFFF.TT.,,.TT..........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT....F........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,......FF.....TT",
-  "TT.............,,.............TT",
-  "TTHHHHH........,,.............TT",
-  "TTHHHHH........,,........HHHHHTT",
-  "TTHHHHH........,,........HHHHHTT",
-  "TTHHHHH.HHHHHF.,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHDHHH.HDHHH..,,.HHDHHH.HHDHHTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT.........TT",
+  "TTTT....TT..TT..TT..TT..TT..........TT",
+  "TT.........................HHHHHHHHHTT",
+  "TT........hhhh.........hhhhHHHHHHHHHTT",
+  "TT.........FF..HHHHHHH..FF.HHHHHHHHHTT",
+  "TT.HHHHHHH.FF..HHHHHHH..FF.HHHHHHHHHTT",
+  "TT.HHHHHHH.FF..HHHHHHH..FF.HHHHHHHHHTT",
+  "TT.HHHDHHH.FF..HHHHHHH..FF.HHHHHHHHHTT",
+  "TT....:...hhhh.HHHDHHH.hhhhHHHHDHHHHTT",
+  "TT....:...........:............:....TT",
+  "TT....:...........:............:....TT",
+  "::::::::::::::::::::::::::::::::::::TT",
+  "::::::::::::::::::::::::::::::::::::TT",
+  "TT................::................TT",
+  "TT........H::::::::::::::H..........TT",
+  "TT........::hhh::HHHH:hhh:..........TT",
+  "TT........:::H:::HHHH::H::..........TT",
+  "TT.HHHHH..:::H:::HHHH::H::.....HHHHHTT",
+  "TT.HHHHH..::hhh::HHHH:hhh:HHHHHHHHHHTT",
+  "TTTHHHHH..:::::::HHHH:::::HHHHHHHHHHTT",
+  "TTTHHHHH..::::::H::::H::::HHHHHHHHHHTT",
+  "TTTHHHHH..::::::H::::H::::HDHHHHHDHHTT",
+  "TTTHHDHH..:::::::::::::::,,,,,,,,,..TT",
+  "TT...,,,,,H::::::::::::::H..........TT",
+  "TT................::................TT",
+  "TTT...............::................TT",
+  "TTTTTT......TT....::......TT......TTTT",
+  "TTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 6,
+  "y": 9
  }
 }

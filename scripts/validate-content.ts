@@ -4,15 +4,16 @@ import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import {
   DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, REGION, SHOPS, STARTERS, STARTING_BAG, ES, canEnter, canReach, condOk, isSolid,
-  medalFlag, tileAt, warpAt, type Flags, type MapEvent,
+  ICE, forcedStep, medalFlag, switchOf, tileAt, warpAt, type Flags, type MapEvent,
 } from '../src/shared/content';
+import type { Dir } from '../src/shared/protocol';
 import { simulateStory } from '../src/shared/progress';
 
 // Todas las marcas que aparecen en alguna condición (y las 14 medallas): el final de la partida.
 const ALL: Flags = {};
 for (let i = 1; i <= 14; i++) ALL[medalFlag(i)] = true;
 const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
-for (const m of Object.values(MAPS)) for (const e of m.events ?? []) { list(e.if?.flag).forEach((f) => { ALL[f] = true; }); list(e.if?.not).forEach((f) => { ALL[f] = true; }); }
+for (const m of Object.values(MAPS)) for (const e of m.events ?? []) { list(e.if?.flag).forEach((f) => { ALL[f] = true; }); list(e.if?.not).forEach((f) => { ALL[f] = true; }); if (e.sets) ALL[e.sets] = true; }
 /** Marcas con las que este evento existe (para comprobar que se puede hablar con él). */
 const flagsFor = (e: MapEvent): Flags => {
   const f = { ...ALL };
@@ -46,7 +47,8 @@ for (const map of Object.values(MAPS)) {
     if (!def) { err(`${map.id}: el objeto "${o.sprite}" no existe`); continue; }
     // Lo que se ve tiene que ser sólido (o una puerta): si no, se podría caminar por encima de la casa.
     // Las dos filas de arriba son tejado: por ahí se pasa por detrás (el tejado tapa al personaje).
-    for (let y = o.y + 2; y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
+    // En los adornos solo las filas de su base (una farola, un faro: se pasa por detrás de la parte alta).
+    for (let y = o.y + (def.base ? def.h - def.base : 2); y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
       const ch = map.rows[y]?.[x];
       if (ch === undefined || !['house', 'door'].includes(map.legend[ch])) err(`${map.id}: ${o.sprite} en (${o.x},${o.y}) tapa la casilla (${x},${y}), que no es casa ni puerta`);
     }
@@ -57,30 +59,60 @@ for (const map of Object.values(MAPS)) {
     const to = MAPS[w.to];
     if (!to) { err(`${map.id}: el paso a "${w.to}" lleva a un mapa que no existe`); continue; }
     if (isSolid(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
-    if (warpAt(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega encima de otro paso (${w.tx},${w.ty})`);
+    if (warpAt(to, w.tx, w.ty) && !(w.to === map.id && tileAt(to, w.tx, w.ty) === 'pad')) err(`${map.id}: el paso a ${w.to} llega encima de otro paso (${w.tx},${w.ty})`);
     if (!(to.warps ?? []).some((b) => b.to === map.id)) err(`${map.id}: ${w.to} no tiene un paso de vuelta`);
   }
   // Se puede ir del punto de inicio a todos los pasos y eventos, y volver siempre (los saltos son de un solo sentido).
+  // Se recorre como el servidor: el hielo y las flechas empujan, los interruptores cambian puertas y las
+  // baldosas del mismo mapa teletransportan (al llegar por una no se vuelve a usar sin moverse).
   if (!map.image) {
     const W = map.rows[0].length, Hh = map.rows.length;
     const steps = (x: number, y: number) => Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy] as const).filter(([nx, ny]) => nx >= 0 && ny >= 0 && nx < W && ny < Hh);
-    const walk = (sx: number, sy: number, rev: boolean) => {
-      const seenT = new Set([`${sx},${sy}`]); const q = [[sx, sy] as const];
-      while (q.length) {
-        const [x, y] = q.shift()!;
-        for (const [nx, ny] of steps(x, y)) {
-          const k = `${nx},${ny}`;
-          // Con todo desbloqueado (todas las medallas y la historia terminada).
-          if (seenT.has(k) || !(rev ? canEnter(map, nx, ny, x, y, ALL) : canEnter(map, x, y, nx, ny, ALL))) continue;
-          seenT.add(k); q.push([nx, ny]);
-        }
+    const base: Flags = { ...ALL };
+    const flagsOf = (ov: string) => { const f = { ...base }; for (const k of ov ? ov.split(',') : []) f[k] = !f[k]; return f; };
+    const states = new Map<string, { x: number; y: number; dir: Dir; ov: string; warped: boolean; next: string[]; exit: boolean }>();
+    const keyOf = (x: number, y: number, dir: Dir, ov: string, warped: boolean) => `${x},${y}|${tileAt(map, x, y) === ICE ? dir : ''}|${ov}|${warped ? 'w' : ''}`;
+    const q: string[] = [];
+    const add = (x: number, y: number, dir: Dir, ov: string, warped = false): string => {
+      const sw = switchOf(tileAt(map, x, y));
+      if (sw) {
+        const set = new Set(ov ? ov.split(',') : []);
+        const on = !!base[sw.flag] !== set.has(sw.flag);
+        if (sw.toggle || !on) { if (set.has(sw.flag)) set.delete(sw.flag); else set.add(sw.flag); }
+        ov = [...set].sort().join(',');
       }
-      return seenT;
+      const k = keyOf(x, y, dir, ov, warped);
+      if (!states.has(k)) { states.set(k, { x, y, dir, ov, warped, next: [], exit: false }); q.push(k); }
+      return k;
     };
     const s0 = map.spawn[0];
-    const there = walk(s0.x, s0.y, false), back = walk(s0.x, s0.y, true);
-    for (const k of there) if (!back.has(k)) { err(`${map.id}: desde (${k}) no se puede volver al inicio (¿un salto sin salida?)`); break; }
-    for (const w of map.warps ?? []) if (!there.has(`${w.x},${w.y}`)) err(`${map.id}: no se puede llegar al paso (${w.x},${w.y})`);
+    add(s0.x, s0.y, 'down', '', true);
+    for (let qi = 0; qi < q.length; qi++) {
+      const st = states.get(q[qi])!;
+      const { x, y, dir, ov, warped } = st;
+      const f = flagsOf(ov);
+      const w = warpAt(map, x, y);
+      if (w && !warped) {
+        if (w.to !== map.id) { st.exit = true; continue; }
+        st.next.push(add(w.tx, w.ty, dir, ov, true)); continue;
+      }
+      const forced = forcedStep(map, x, y, dir, f);
+      if (forced) { const [dx, dy] = DIRS[forced]; st.next.push(add(x + dx, y + dy, forced, ov)); continue; }
+      for (const [d, [dx, dy]] of Object.entries(DIRS) as [Dir, [number, number]][]) {
+        if (canEnter(map, x, y, x + dx, y + dy, f)) st.next.push(add(x + dx, y + dy, d, ov));
+      }
+    }
+    // Volver: al inicio o a cualquier salida a otro mapa.
+    const prev = new Map<string, string[]>();
+    for (const [k, st] of states) for (const n of st.next) { if (!prev.has(n)) prev.set(n, []); prev.get(n)!.push(k); }
+    const back = new Set<string>();
+    const bq: string[] = [];
+    for (const [k, st] of states) if (st.exit || (st.x === s0.x && st.y === s0.y)) { back.add(k); bq.push(k); }
+    for (let qi = 0; qi < bq.length; qi++) for (const p of prev.get(bq[qi]) ?? []) if (!back.has(p)) { back.add(p); bq.push(p); }
+    const there = new Set([...states.values()].map((st) => `${st.x},${st.y}`));
+    for (const [k, st] of states) if (!back.has(k)) { err(`${map.id}: desde (${st.x},${st.y}) no se puede volver al inicio (¿un salto sin salida?)`); break; }
+    // (los agujeros son trampas: no hace falta poder caer en todos)
+    for (const w of map.warps ?? []) if (!there.has(`${w.x},${w.y}`) && tileAt(map, w.x, w.y) !== 'pit') err(`${map.id}: no se puede llegar al paso (${w.x},${w.y})`);
     for (const e of map.events ?? []) {
       if (!condOk(e.if, flagsFor(e))) continue;
       const near = steps(e.x, e.y).some(([x, y]) => there.has(`${x},${y}`));

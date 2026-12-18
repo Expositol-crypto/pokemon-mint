@@ -41,15 +41,15 @@
    "x": 0,
    "y": 12,
    "to": "map.altos-de-sello",
-   "tx": 30,
-   "ty": 12
+   "tx": 28,
+   "ty": 8
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.altos-de-sello",
-   "tx": 30,
-   "ty": 13
+   "tx": 28,
+   "ty": 9
   },
   {
    "x": 61,

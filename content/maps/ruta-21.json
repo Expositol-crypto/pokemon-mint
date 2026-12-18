@@ -55,15 +55,15 @@
    "x": 5,
    "y": 0,
    "to": "map.cienaga-toner",
-   "tx": 15,
-   "ty": 24
+   "tx": 20,
+   "ty": 28
   },
   {
    "x": 6,
    "y": 0,
    "to": "map.cienaga-toner",
-   "tx": 16,
-   "ty": 24
+   "tx": 21,
+   "ty": 28
   }
  ],
  "events": [
