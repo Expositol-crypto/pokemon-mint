@@ -1,0 +1,225 @@
+{
+ "id": "map.gimnasio-altos-de-sello",
+ "name": "Gimnasio de Altos de Sello",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.altos-de-sello",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.altos-de-sello",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.altos-de-sello",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.altos-de-sello",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym6.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l6",
+   "name": "Scalper Aitor",
+   "leader": true,
+   "medal": 5,
+   "doubles": true,
+   "intro": "Mis Pokémon voladores llevan las cartas de Naipa de un lado a otro... y algunas se pierden por el camino. ¡Qué casualidad!",
+   "defeat": "Me has dejado sin viento. La Medalla Sello y la Carta Origen de tipo Volador son tuyas.\nLos envíos llegarán completos a partir de hoy.",
+   "reward": 3000,
+   "prizes": [
+    {
+     "item": "tm.airslash",
+     "qty": 1
+    },
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    }
+   ],
+   "team": [
+    {
+     "species": "togetic",
+     "level": 42,
+     "moves": [
+      "playrough",
+      "aerialace",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ledian",
+     "level": 43,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "altaria",
+     "level": 41,
+     "moves": [
+      "bravebird",
+      "outrage",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "charizard",
+     "level": 42,
+     "moves": [
+      "flareblitz",
+      "hurricane",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "jumpluff",
+     "level": 43,
+     "moves": [
+      "leafstorm",
+      "aerialace",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Aitor",
+   "if": {
+    "not": "trainer.gym6.lider"
+   },
+   "text": "Combatimos juntos: Aitor y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Aitor",
+   "if": {
+    "flag": "trainer.gym6.lider"
+   },
+   "text": "Aitor ha devuelto todos los envíos perdidos. ¡Algunos llevaban años desaparecidos!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym6.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t3",
+   "name": "Aprendiz Leo",
+   "intro": "¡Para llegar a Aitor tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 920,
+   "team": [
+    {
+     "species": "vullaby",
+     "level": 39
+    },
+    {
+     "species": "archen",
+     "level": 40
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym6.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t6",
+   "name": "Aprendiz Sara",
+   "intro": "Aitor nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 940,
+   "team": [
+    {
+     "species": "toucannon",
+     "level": 40
+    },
+    {
+     "species": "jumpluff",
+     "level": 41
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE ALTOS DE SELLO\nLíder: Scalper Aitor · Tipo Volador."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "id": "map.cueva-relieve",
+ "name": "Cueva Relieve",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.cueva-relieve",
+ "encounterRate": 0.07,
+ "area": "map.cueva-relieve",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 1
+  },
+  {
+   "x": 8,
+   "y": 1
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 0,
+   "to": "map.ruta-8",
+   "tx": 17,
+   "ty": 34
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "to": "map.ruta-8",
+   "tx": 18,
+   "ty": 34
+  },
+  {
+   "x": 12,
+   "y": 44,
+   "to": "map.cantera-relieve",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 13,
+   "y": 44,
+   "to": "map.cantera-relieve",
+   "tx": 16,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.sendero1",
+   "x": 5,
+   "y": 5,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Ciclista Pablo",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "corviknight",
+     "level": 51,
+     "moves": [
+      "bravebird",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gholdengo",
+     "level": 53,
+     "moves": [
+      "poltergeist",
+      "flashcannon",
+      "psychic",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.puente1",
+   "x": 17,
+   "y": 20,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Samuel",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "bronzong",
+     "level": 52,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "perrserker",
+     "level": 53,
+     "moves": [
+      "flashcannon",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.puente2",
+   "x": 15,
+   "y": 23,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Montañero Diego",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 2520,
+   "team": [
+    {
+     "species": "carracosta",
+     "level": 51,
+     "moves": [
+      "surf",
+      "stoneedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "camerupt",
+     "level": 53,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "relicanth",
+     "level": 54,
+     "moves": [
+      "headsmash",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.puente3",
+   "x": 17,
+   "y": 25,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Nerea",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2520,
+   "team": [
+    {
+     "species": "kingambit",
+     "level": 52,
+     "moves": [
+      "foulplay",
+      "flashcannon",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "aegislash",
+     "level": 52,
+     "moves": [
+      "flashcannon",
+      "shadowball",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "klefki",
+     "level": 54,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.pareja",
+   "x": 17,
+   "y": 14,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Gemelas Luna y Lucía",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Ni juntas hemos podido!",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "mawile",
+     "level": 53,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "oranguru",
+     "level": 52,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "hatterene",
+     "level": 54,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "powerwhip",
+      "protect"
+     ]
+    },
+    {
+     "species": "wobbuffet",
+     "level": 54,
+     "moves": [
+      "mirrorcoat",
+      "counter"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.paso2",
+   "x": 18,
+   "y": 31,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Vera",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 2540,
+   "team": [
+    {
+     "species": "rhyperior",
+     "level": 52,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "camerupt",
+     "level": 53,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "palossand",
+     "level": 54,
+     "moves": [
+      "earthquake",
+      "poltergeist",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.dani3",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "doubles": true,
+   "intro": "Una última vez. Si me ganas... lo dejo. Dejo el Sindicato.\n¡Dame todo lo que tengas!",
+   "defeat": "Se acabó. Ya no trabajo para ellos.\nTe espero en Cantera Relieve. Tengo algo para ti.",
+   "reward": 3240,
+   "team": [
+    {
+     "species": "unfezant",
+     "level": 50
+    },
+    {
+     "species": "stoutland",
+     "level": 51
+    },
+    {
+     "species": "liepard",
+     "level": 52
+    },
+    {
+     "species": "watchog",
+     "level": 53
+    },
+    {
+     "species": "braviary",
+     "level": 54
+    }
+   ],
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.1",
+   "x": 2,
+   "y": 39,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t9",
+   "name": "Científica Elena",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2520,
+   "team": [
+    {
+     "species": "lucario",
+     "level": 51,
+     "moves": [
+      "closecombat",
+      "meteormash",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironcrown",
+     "level": 53,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "corviknight",
+     "level": 54,
+     "moves": [
+      "bravebird",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "text": "CUEVA RELIEVE\nCiudad Voltio · Cantera Relieve\nDificultad: ★★☆",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.1",
+   "item": "revive",
+   "qty": 1,
+   "x": 2,
+   "y": 38
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.2",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 19,
+   "y": 33
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.3",
+   "item": "elixir",
+   "qty": 1,
+   "x": 16,
+   "y": 41
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.oculto1",
+   "item": "maxrevive",
+   "qty": 1,
+   "hidden": true,
+   "x": 9,
+   "y": 8
+  }
+ ],
+ "rows": [
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTT.\"\"\"\"TTTTTTTTTTTTTTTT",
+  "TTTTT..,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
+  "TTTTTT.,,.........TTTTTTTT",
+  "TTTTTT.,,,,,,,,,,.TTTTTTTT",
+  "TTTTTT.,,,,,,,,,,.TTTTTTTT",
+  "TTTTTT.........,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTT,,,TTTTTTTT",
+  "TTTTTTTTTTTTTTT,,,TTTTTTTT",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "T~~~~~~~~~~~~~~===~~~~~~~T",
+  "TTTTTTTTTTTTTTT,,,TTTTTTTT",
+  "TTTTTTTTTTTTTTT,,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,.TTTTTTT",
+  "TTTTTTTTTTTTTTTT,,.TTTTTTT",
+  "TTTTTTTTT.......,,....TTTT",
+  "TTTTTTTTT.......,,....TTTT",
+  "TTTTTTTTT.......,,....TTTT",
+  "TTTTTTTTT...,,,,,,\"...TTTT",
+  "TTTTTTTTT...,,,,,,\"...TTTT",
+  "TT..TTTTT\"\"\",,........TTTT",
+  "TT.......\"\"\",,........TTTT",
+  "TT.......\"\".,,\"\"\".....TTTT",
+  "TT..TTTTT...,,........TTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTT"
+ ],
+ "theme": "cave"
+}

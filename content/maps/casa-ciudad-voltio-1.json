@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-voltio-1",
+ "name": "Ciudad Voltio",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 20,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 20,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Vi el directo de Nerea: abrió cien sobres y se quedó con todas las cartas buenas."
+  },
+  {
+   "type": "gift",
+   "id": "gift.voltio.mt-onda-voltio",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "item": "tm.shockwave",
+   "qty": 1,
+   "text": "Soy fan de Nerea... bueno, era. Toma esta MT.",
+   "after": "Onda Voltio nunca falla."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

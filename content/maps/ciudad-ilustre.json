@@ -1,0 +1,207 @@
+{
+ "id": "map.ciudad-ilustre",
+ "name": "Ciudad Ilustre",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-20",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-ilustre",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-orange",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 8,
+   "y": 17
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-ciudad-ilustre",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-ilustre",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 22,
+   "y": 22,
+   "to": "map.casa-ciudad-ilustre-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 3,
+   "y": 22,
+   "to": "map.casa-ciudad-ilustre-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-ciudad-ilustre-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-20",
+   "tx": 1,
+   "ty": 15
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-20",
+   "tx": 1,
+   "ty": 16
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.calle-victoria",
+   "tx": 10,
+   "ty": 78
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.calle-victoria",
+   "tx": 11,
+   "ty": 78
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD ILUSTRE\nArte, firmas y ediciones de lujo."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Todos los antiguos Scalpers están contigo. Ahora te toca a ti: cruza la Calle Victoria y llega a la Meseta Baraja.\n¡Yo cuidaré de la abuela Remedios!",
+   "if": {
+    "flag": "medal.13"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
+   "walk": "LLL...RRR..."
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
+   "idle": "still"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,.......F.....TT",
+  "TT.HHHHHHHHH...,,......F......TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...F.......TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHHF..,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.......F.....,,.............TT",
+  "TT.............,,..........\"\"\"TT",
+  "TTHHHHH........,,..........\"\"\"TT",
+  "TTHHHHH......F.,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH........,,.HHHHHHHHF\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
+  "TTHDHHH.HDHHH..,,.HHHHDHHH....TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

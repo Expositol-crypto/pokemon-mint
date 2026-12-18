@@ -1,0 +1,235 @@
+{
+ "id": "map.gimnasio-villa-arcilla",
+ "name": "Gimnasio de Villa Arcilla",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.villa-arcilla",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.villa-arcilla",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.villa-arcilla",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.villa-arcilla",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym10.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l10",
+   "name": "Scalper Ramiro",
+   "leader": true,
+   "medal": 9,
+   "doubles": true,
+   "intro": "Desentierro cartas de hace siglos y las vendo a coleccionistas millonarios.\nLa historia tiene un precio, chaval. ¡Y es muy alto!",
+   "defeat": "Me has enterrado... Toma la Medalla Arcilla y la Carta Origen de tipo Tierra.\nCon ella podrás escalar las paredes de roca. Y donaré las cartas antiguas al museo.",
+   "reward": 4600,
+   "prizes": [
+    {
+     "item": "tm.earthquake",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    }
+   ],
+   "team": [
+    {
+     "species": "camerupt",
+     "level": 65,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ursaluna",
+     "level": 66,
+     "moves": [
+      "doubleedge",
+      "headlongrush",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "mamoswine",
+     "level": 67,
+     "moves": [
+      "earthquake",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "steelix",
+     "level": 65,
+     "moves": [
+      "earthquake",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "excadrill",
+     "level": 66,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "swampert",
+     "level": 67,
+     "moves": [
+      "earthquake",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Ramiro",
+   "if": {
+    "not": "trainer.gym10.lider"
+   },
+   "text": "Combatimos juntos: Ramiro y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Ramiro",
+   "if": {
+    "flag": "trainer.gym10.lider"
+   },
+   "text": "Ramiro ha abierto un pequeño museo con las cartas que desenterró."
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym10.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t1",
+   "name": "Aprendiz Alba",
+   "intro": "¡Para llegar a Ramiro tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1400,
+   "team": [
+    {
+     "species": "ursaluna",
+     "level": 63
+    },
+    {
+     "species": "donphan",
+     "level": 64
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym10.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t6",
+   "name": "Aprendiz Pol",
+   "intro": "Ramiro nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1420,
+   "team": [
+    {
+     "species": "gliscor",
+     "level": 64
+    },
+    {
+     "species": "gastrodon",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE VILLA ARCILLA\nLíder: Scalper Ramiro · Tipo Tierra."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

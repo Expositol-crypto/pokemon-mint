@@ -1,0 +1,219 @@
+{
+ "id": "map.ciudad-escarcha",
+ "name": "Ciudad Escarcha",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-18",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-escarcha",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 8,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-ciudad-escarcha",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-escarcha",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-ciudad-escarcha-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "to": "map.casa-ciudad-escarcha-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 25,
+   "y": 22,
+   "to": "map.casa-ciudad-escarcha-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 22,
+   "to": "map.casa-ciudad-escarcha-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ruta-13",
+   "tx": 10,
+   "ty": 49
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.ruta-13",
+   "tx": 11,
+   "ty": 49
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-18",
+   "tx": 1,
+   "ty": 15
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-18",
+   "tx": 1,
+   "ty": 16
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD ESCARCHA\nLa ciudad más fría de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Los antiguos Scalpers nos están ayudando: Kira y Gonzalo vigilan Ciudad Gradua.\nLacre ha comprado ya casi todas las Cartas Origen... salvo las que tú has ganado.",
+   "if": {
+    "flag": "medal.11"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Desde el menú de Pokémon puedes hacer que recuerden movimientos que olvidaron.",
+   "walk": "LLL...RRR..."
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "El Sindicato Holo anda revolviendo cartas por toda la región. Yo no me fío ni un pelo.",
+   "idle": "still"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..........TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT.....F....TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,.F..HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,.............TT",
+  "TT...F.........,,.............TT",
+  "TT.............,,.......HHHHH.TT",
+  "TT......HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHDHH.HHDHH..,,.HHDHH.HDHHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

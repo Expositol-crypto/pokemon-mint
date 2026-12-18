@@ -1,0 +1,355 @@
+{
+ "id": "map.ruta-21",
+ "name": "Ruta 21",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-21",
+ "encounterRate": 0.09,
+ "area": "map.ruta-21",
+ "spawn": [
+  {
+   "x": 14,
+   "y": 34
+  },
+  {
+   "x": 15,
+   "y": 34
+  }
+ ],
+ "warps": [
+  {
+   "x": 14,
+   "y": 35,
+   "to": "map.ruta-11",
+   "tx": 8,
+   "ty": 1
+  },
+  {
+   "x": 15,
+   "y": 35,
+   "to": "map.ruta-11",
+   "tx": 9,
+   "ty": 1
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "to": "map.cienaga-toner",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.seto1",
+   "x": 8,
+   "y": 28,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Joven Óscar",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "spidops",
+     "level": 71,
+     "moves": [
+      "bugbuzz",
+      "bodyslam",
+      "poisonjab",
+      "protect"
+     ]
+    },
+    {
+     "species": "forretress",
+     "level": 72,
+     "moves": [
+      "bugbuzz",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.seto2",
+   "x": 16,
+   "y": 23,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Lucas",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "grafaiai",
+     "level": 70,
+     "moves": [
+      "doubleedge",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "nidoqueen",
+     "level": 71,
+     "moves": [
+      "earthquake",
+      "sludgewave",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "overqwil",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "crunch",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.puente1",
+   "x": 4,
+   "y": 11,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Chica Paula",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "gogoat",
+     "level": 71,
+     "moves": [
+      "leafstorm",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "shiftry",
+     "level": 72,
+     "moves": [
+      "leafstorm",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "roserade",
+     "level": 73,
+     "moves": [
+      "petaldance",
+      "sludgebomb",
+      "uproar",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.puente2",
+   "x": 6,
+   "y": 7,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Álex",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "venomoth",
+     "level": 70,
+     "moves": [
+      "sludgewave",
+      "bugbuzz",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "trevenant",
+     "level": 72,
+     "moves": [
+      "woodhammer",
+      "poltergeist",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "roserade",
+     "level": 73,
+     "moves": [
+      "petaldance",
+      "sludgebomb",
+      "uproar",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.paso1",
+   "x": 6,
+   "y": 17,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Vera",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3376,
+   "team": [
+    {
+     "species": "scolipede",
+     "level": 69,
+     "moves": [
+      "megahorn",
+      "sludgebomb",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "beedrill",
+     "level": 71,
+     "moves": [
+      "sludgebomb",
+      "xscissor",
+      "brickbreak",
+      "protect"
+     ]
+    },
+    {
+     "species": "seviper",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 21\nRuta 11 · Ciénaga Tóner (el pantano)\nDificultad: ★★☆",
+   "x": 16,
+   "y": 34
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.isla",
+   "item": "dawnstone",
+   "qty": 1,
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.1",
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 4,
+   "y": 30
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-21.oculto1",
+   "item": "balmmushroom",
+   "qty": 1,
+   "hidden": true,
+   "x": 4,
+   "y": 24
+  }
+ ],
+ "rows": [
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTTT,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT,,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT,,,.TTTTTTTTTTTTTTTTTT",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~..~~~~~~T",
+  "T~~~===~~~~~~~~~~..~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "T~~~===~~~~~~~~~~~~~~~~~~T",
+  "TTTT,,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT,,,TTTTTTTTTTTTTTTTTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,.TTTTTTTTTTTTTTTTTTT",
+  "TTTT,,.TTTTTTTTTTTTTTTTTTT",
+  "TTTT.........\"\"\"\"....TTTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTT",
+  "TTTT............\"\"\"\"\"TTTTT",
+  "TTTTTTTTTTTTTTTTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTT...TTTTTTT",
+  "TTTT.................TTTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTT",
+  "TTTT..\"\"\"\"\"..........TTTTT",
+  "TTTTTT..TTTTTTTTTTTTTTTTTT",
+  "TTTTTT...TTTTTTTTTTTTTTTTT",
+  "TTTT...............F.TTTTT",
+  "TTTT.........\"\"\"\"\"\"..TTTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTT",
+  "TTTT.................TTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,.TTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTT"
+ ]
+}

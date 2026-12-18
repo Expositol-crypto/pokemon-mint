@@ -1,0 +1,401 @@
+{
+ "id": "map.ruta-8",
+ "name": "Ruta 8",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-8",
+ "encounterRate": 0.09,
+ "area": "map.ruta-8",
+ "spawn": [
+  {
+   "x": 10,
+   "y": 1
+  },
+  {
+   "x": 11,
+   "y": 1
+  }
+ ],
+ "warps": [
+  {
+   "x": 10,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "to": "map.ciudad-voltio",
+   "tx": 16,
+   "ty": 24
+  },
+  {
+   "x": 17,
+   "y": 35,
+   "to": "map.cueva-relieve",
+   "tx": 7,
+   "ty": 1
+  },
+  {
+   "x": 18,
+   "y": 35,
+   "to": "map.cueva-relieve",
+   "tx": 8,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.sendero1",
+   "x": 8,
+   "y": 6,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Ciclista Mario",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "ampharos",
+     "level": 50,
+     "moves": [
+      "discharge",
+      "dragonpulse",
+      "powergem",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "pachirisu",
+     "level": 51,
+     "moves": [
+      "discharge",
+      "swift",
+      "thunderwave",
+      "thunder"
+     ]
+    },
+    {
+     "species": "morpeko",
+     "level": 52,
+     "moves": [
+      "crunch",
+      "spark",
+      "bulletseed",
+      "bite"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente1",
+   "x": 17,
+   "y": 23,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Óscar",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "gliscor",
+     "level": 50,
+     "moves": [
+      "acrobatics",
+      "crabhammer",
+      "poisonjab",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "hippowdon",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "sandtomb",
+      "doubleedge",
+      "crunch"
+     ]
+    },
+    {
+     "species": "torterra",
+     "level": 53,
+     "moves": [
+      "woodhammer",
+      "earthquake",
+      "crunch",
+      "leechseed"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente2",
+   "x": 19,
+   "y": 26,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Lucas",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "aerodactyl",
+     "level": 50,
+     "moves": [
+      "stoneedge",
+      "wingattack",
+      "crunch",
+      "rockslide"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 50,
+     "moves": [
+      "thunderbolt",
+      "mudshot",
+      "muddywater",
+      "discharge"
+     ]
+    },
+    {
+     "species": "palossand",
+     "level": 51,
+     "moves": [
+      "earthpower",
+      "shadowball",
+      "gigadrain",
+      "bulldoze"
+     ]
+    },
+    {
+     "species": "relicanth",
+     "level": 53,
+     "moves": [
+      "headsmash",
+      "hydropump",
+      "doubleedge",
+      "aquatail"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente3",
+   "x": 17,
+   "y": 28,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Luna",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "eelektross",
+     "level": 49,
+     "moves": [
+      "wildcharge",
+      "thrash",
+      "crunch",
+      "discharge"
+     ]
+    },
+    {
+     "species": "emolga",
+     "level": 50,
+     "moves": [
+      "discharge",
+      "acrobatics",
+      "quickattack",
+      "voltswitch"
+     ]
+    },
+    {
+     "species": "ampharos",
+     "level": 52,
+     "moves": [
+      "discharge",
+      "dragonpulse",
+      "dazzlinggleam",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "manectric",
+     "level": 53,
+     "moves": [
+      "wildcharge",
+      "firefang",
+      "bite",
+      "thunderwave"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.paso1",
+   "x": 16,
+   "y": 17,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Diego",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2496,
+   "team": [
+    {
+     "species": "raichu",
+     "level": 49,
+     "moves": [
+      "thunderbolt",
+      "irontail",
+      "slam",
+      "nastyplot"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 50,
+     "moves": [
+      "thunderbolt",
+      "mudshot",
+      "muddywater",
+      "discharge"
+     ]
+    },
+    {
+     "species": "pawmot",
+     "level": 52,
+     "moves": [
+      "closecombat",
+      "wildcharge",
+      "bite",
+      "thunderwave"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Voltio. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.7"
+   },
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 8\nCiudad Voltio · Cueva Relieve\nDificultad: ★★☆",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.escondido1",
+   "item": "ultraball",
+   "qty": 1,
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.oculto1",
+   "item": "rarebone",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 15
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT\"\"\"\"TTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTT..TTTTTTTT",
+  "TTTTTTTTT.,,.~....TTTTTTTT",
+  "TTTTTTTTT.,,.~....TTTTTTTT",
+  "TTTTTTTTT.,,.TTT\"\"TTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTF,,........TTTTTT",
+  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
+  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
+  "TTTTTTTTT........,,.TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "T~~~~~~~~~~~~~~~~===~~~~~T",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTT"
+ ]
+}

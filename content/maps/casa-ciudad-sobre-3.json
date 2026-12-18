@@ -1,0 +1,91 @@
+{
+ "id": "map.casa-ciudad-sobre-3",
+ "name": "Bazar de Tomás",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-sobre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 29,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 29,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-l1",
+   "name": "Bazar de Tomás",
+   "if": {
+    "not": "medal.1"
+   },
+   "text": "Este bazar es de Tomás, el Líder del Gimnasio. Dice que lo abrirá el día que alguien le gane...\nY que entonces venderá las Poké Balls que tiene guardadas."
+  },
+  {
+   "type": "shop",
+   "shop": "balls",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-l1",
+   "name": "Bazar de Tomás",
+   "text": "¡Ah, eres tú! Desde que me ganaste ya no acaparo nada: ahora vendo las Poké Balls que tenía guardadas.\nCon cada medalla que consigas sacaré Balls nuevas del almacén. ¡Vuelve a menudo!",
+   "if": {
+    "flag": "medal.1"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "BAZAR DE TOMÁS\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

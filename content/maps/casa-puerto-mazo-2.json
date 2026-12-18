@@ -1,0 +1,69 @@
+{
+ "id": "map.casa-puerto-mazo-2",
+ "name": "Puerto Mazo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 3,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 3,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 5,
+   "y": 8,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Dicen que la familia de Bruno está amenazada por el Sindicato. Por eso hace lo que le mandan."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

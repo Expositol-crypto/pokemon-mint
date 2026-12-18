@@ -1,0 +1,230 @@
+{
+ "id": "map.puerto-mazo",
+ "name": "Puerto Mazo",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-15",
+ "encounterRate": 0.09,
+ "area": "map.puerto-mazo",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 8,
+   "y": 17
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-puerto-mazo",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-puerto-mazo",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-puerto-mazo-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 3,
+   "y": 22,
+   "to": "map.casa-puerto-mazo-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 28,
+   "y": 22,
+   "to": "map.casa-puerto-mazo-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-puerto-mazo-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 8
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-15",
+   "tx": 26,
+   "ty": 4
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-15",
+   "tx": 26,
+   "ty": 5
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "PUERTO MAZO\nPuerto y aduana de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Pescador",
+   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "Ganaste a Esquina... El Sindicato está furioso.\nYo... sigo trabajando para ellos. Necesito el dinero. No me mires así.",
+   "if": {
+    "flag": "medal.3",
+    "not": "medal.5"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
+   "walk": "LLL...RRR..."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.",
+   "idle": "still"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT..........TT.,,.TTF.FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,........F.F..TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,....F......TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,..F.HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,..F..........TT",
+  "TT.............,,.............TT",
+  "TTHHHHH........,,.......HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHDHHH.HDHHH..,,.HHDHH.HHHHD.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

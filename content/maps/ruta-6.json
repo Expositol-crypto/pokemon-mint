@@ -1,0 +1,480 @@
+{
+ "id": "map.ruta-6",
+ "name": "Ruta 6",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-6",
+ "encounterRate": 0.09,
+ "area": "map.ruta-6",
+ "spawn": [
+  {
+   "x": 10,
+   "y": 35
+  },
+  {
+   "x": 11,
+   "y": 35
+  }
+ ],
+ "warps": [
+  {
+   "x": 10,
+   "y": 36,
+   "to": "map.ciudad-calcomania",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 11,
+   "y": 36,
+   "to": "map.ciudad-calcomania",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "to": "map.altos-de-sello",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "to": "map.altos-de-sello",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.sendero1",
+   "x": 8,
+   "y": 31,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Ciclista Paula",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "pidgeot",
+     "level": 40,
+     "moves": [
+      "hurricane",
+      "quickattack",
+      "twister",
+      "wingattack"
+     ]
+    },
+    {
+     "species": "cramorant",
+     "level": 41,
+     "moves": [
+      "drillpeck",
+      "watergun",
+      "spitup",
+      "pluck"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.seto1",
+   "x": 17,
+   "y": 19,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Joven Pablo",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "delibird",
+     "level": 39,
+     "moves": [
+      "drillpeck",
+      "present"
+     ]
+    },
+    {
+     "species": "squawkabilly",
+     "level": 41,
+     "moves": [
+      "uproar",
+      "aerialace",
+      "facade",
+      "quickattack"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.seto2",
+   "x": 9,
+   "y": 13,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Dragonero Iván",
+   "intro": "¡Siente el rugido de mis dragones!",
+   "defeat": "Rugían un poco bajito, ¿no?",
+   "reward": 1992,
+   "team": [
+    {
+     "species": "archeops",
+     "level": 39,
+     "moves": [
+      "rockslide",
+      "pluck",
+      "crunch",
+      "tailwind"
+     ]
+    },
+    {
+     "species": "swellow",
+     "level": 39,
+     "moves": [
+      "bravebird",
+      "endeavor",
+      "airslash",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "noibat",
+     "level": 41,
+     "moves": [
+      "airslash",
+      "leechlife",
+      "bite",
+      "roost"
+     ]
+    },
+    {
+     "species": "gliscor",
+     "level": 42,
+     "moves": [
+      "acrobatics",
+      "poisonjab",
+      "xscissor",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.seto3",
+   "x": 15,
+   "y": 7,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Mario",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 1992,
+   "team": [
+    {
+     "species": "aggron",
+     "level": 39,
+     "moves": [
+      "ironhead",
+      "rockslide",
+      "takedown",
+      "protect"
+     ]
+    },
+    {
+     "species": "binacle",
+     "level": 41,
+     "moves": [
+      "razorshell",
+      "ancientpower",
+      "nightslash",
+      "shellsmash"
+     ]
+    },
+    {
+     "species": "shuckle",
+     "level": 42,
+     "moves": [
+      "rockslide",
+      "bugbite",
+      "wrap",
+      "shellsmash"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.1",
+   "x": 6,
+   "y": 4,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Dragonero Diego",
+   "intro": "¡Siente el rugido de mis dragones!",
+   "defeat": "Rugían un poco bajito, ¿no?",
+   "reward": 1992,
+   "team": [
+    {
+     "species": "masquerain",
+     "level": 40,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "gigadrain",
+      "quiverdance"
+     ]
+    },
+    {
+     "species": "vespiquen",
+     "level": 40,
+     "moves": [
+      "attackorder",
+      "airslash",
+      "powergem",
+      "toxic"
+     ]
+    },
+    {
+     "species": "charizard",
+     "level": 42,
+     "moves": [
+      "flareblitz",
+      "airslash",
+      "dragonclaw",
+      "flamethrower"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.paso1",
+   "x": 12,
+   "y": 24,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Joven Rubén",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 2012,
+   "team": [
+    {
+     "species": "pidgeotto",
+     "level": 40,
+     "moves": [
+      "wingattack",
+      "quickattack",
+      "twister",
+      "gust"
+     ]
+    },
+    {
+     "species": "gliscor",
+     "level": 41,
+     "moves": [
+      "acrobatics",
+      "poisonjab",
+      "xscissor",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.dani2",
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "doubles": true,
+   "intro": "Has cerrado la imprenta... El Sindicato me ha mandado detenerte.\nNo quiero hacerlo, pero... ¡no tengo elección!",
+   "defeat": "Has ganado otra vez. ¿Por qué no paras nunca? ...Quizá tengas razón.",
+   "reward": 2580,
+   "team": [
+    {
+     "species": "unfezant",
+     "level": 40
+    },
+    {
+     "species": "watchog",
+     "level": 41
+    },
+    {
+     "species": "herdier",
+     "level": 42
+    },
+    {
+     "species": "liepard",
+     "level": 43
+    }
+   ],
+   "x": 9,
+   "y": 35
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-6.2",
+   "x": 18,
+   "y": 29,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-montanero",
+   "name": "Montañero Gael",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "drednaw",
+     "level": 39,
+     "moves": [
+      "razorshell",
+      "rocktomb",
+      "crunch",
+      "protect"
+     ]
+    },
+    {
+     "species": "garganacl",
+     "level": 41,
+     "moves": [
+      "rockslide",
+      "hammerarm",
+      "headbutt",
+      "recover"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Calcomanía. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.5"
+   },
+   "x": 10,
+   "y": 34
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Calcomanía. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.5"
+   },
+   "x": 11,
+   "y": 34
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 6\nCiudad Calcomanía · Altos de Sello\nDificultad: ★★☆",
+   "x": 12,
+   "y": 35
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-6.1",
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 18,
+   "y": 30
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-6.2",
+   "item": "revive",
+   "qty": 1,
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-6.oculto1",
+   "item": "icestone",
+   "qty": 1,
+   "hidden": true,
+   "x": 19,
+   "y": 17
+  }
+ ],
+ "rows": [
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"\"\"..........TTTTTT",
+  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTTTTT.....F........TTTTTT",
+  "TTTTTTTTTTTTTTTT..TTTTTTTT",
+  "TTTTTTTTTTTTTTT...TTTTTTTT",
+  "TTTTTT.........F....TTTTTT",
+  "TTTTTT\"\"\"\"\"\"........TTTTTT",
+  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTTTTT\"\"\"\"..F.......TTTTTT",
+  "TTTTTTT..TTTTTTTTTTTTTTTTT",
+  "TTTTTTT...TTTTTTTTTTTTTTTT",
+  "TTTTTT.........\"\"\"F.TTTTTT",
+  "TTTTTT...........\"\"\"TTTTTT",
+  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTTTTT..............TTTTTT",
+  "TTTTTTTTTTTTTTTTTT..TTTTTT",
+  "TTTTTTTTTTTTTTTTT...TTTTTT",
+  "TTTTTT..............TTTTTT",
+  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTTTTT\"\"\"\".......F..TTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT\"\"\"\"TTTT\"\"TTTTTTT",
+  "TTTTTTTTT\"\"\"\"......TTTTTTT",
+  "TTTTTTTTT\"\"\"\"......TTTTTTT",
+  "TTTTTTTTT.,,.TTTT..TTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT"
+ ]
+}

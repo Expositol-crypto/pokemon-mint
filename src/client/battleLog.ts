@@ -18,10 +18,10 @@ const CURE: Record<string, string> = {
 
 export interface Who { side: 0 | 1; slot: number; uid: string; name: string }
 
-let resolver: (uid: string) => string | undefined = () => undefined;
+let resolver: (uid: string) => { species: string; nickname?: string } | undefined = () => undefined;
 let foeLabel = 'salvaje';
 /** El combate dice cómo se llama cada uid y si el rival es salvaje o de un entrenador. */
-export function setResolver(fn: (uid: string) => string | undefined, trainer: string | null) {
+export function setResolver(fn: (uid: string) => { species: string; nickname?: string } | undefined, trainer: string | null) {
   resolver = fn;
   foeLabel = trainer ? `de ${trainer}` : 'salvaje';
 }
@@ -31,8 +31,8 @@ export function who(ident: string): Who {
   const m = ident.match(/^p([12])([ab])?: (.+)$/);
   if (!m) return { side: 0, slot: 0, uid: '', name: ident };
   const side = (Number(m[1]) - 1) as 0 | 1;
-  const species = resolver(m[3]) ?? toId(m[3]);
-  const n = speciesName(species);
+  const r = resolver(m[3]);
+  const n = r?.nickname || speciesName(r?.species ?? toId(m[3]));
   return { side, slot: m[2] === 'b' ? 1 : m[2] === 'a' ? 0 : -1, uid: m[3], name: side === 1 ? `${n} ${foeLabel}` : n };
 }
 
@@ -55,7 +55,7 @@ export function describe(line: string): string | null {
     case '-unboost': return `¡Ha bajado ${STATS[b] ?? b} de ${who(a).name}!`;
     case '-boost': return `¡Ha subido ${STATS[b] ?? b} de ${who(a).name}!`;
     case 'win': return a === 'Jugadores' ? '¡Habéis ganado el combate!' : 'Vuestro equipo se ha debilitado...';
-    case '-message': return a;
+    case '-message': return a.replace(/\[\[|\]\]/g, '');
     case '-weather': return a === 'none' ? 'El tiempo ha vuelto a la normalidad.' : null;
     default: return null;
   }

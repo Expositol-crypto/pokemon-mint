@@ -1,0 +1,626 @@
+{
+ "id": "map.ruta-13",
+ "name": "Ruta 13",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-13",
+ "encounterRate": 0.09,
+ "area": "map.ruta-13",
+ "spawn": [
+  {
+   "x": 10,
+   "y": 49
+  },
+  {
+   "x": 11,
+   "y": 49
+  }
+ ],
+ "warps": [
+  {
+   "x": 10,
+   "y": 50,
+   "to": "map.ciudad-escarcha",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 11,
+   "y": 50,
+   "to": "map.ciudad-escarcha",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "to": "map.ruta-19",
+   "tx": 8,
+   "ty": 61
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "to": "map.ruta-19",
+   "tx": 9,
+   "ty": 61
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.seto1",
+   "x": 20,
+   "y": 44,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-senora",
+   "name": "Dama Irene",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "armarouge",
+     "level": 79,
+     "moves": [
+      "armorcannon",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "lunatone",
+     "level": 80,
+     "moves": [
+      "psychic",
+      "powergem",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "gothitelle",
+     "level": 81,
+     "moves": [
+      "psychic",
+      "foulplay",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "grumpig",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "earthpower",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.seto2",
+   "x": 8,
+   "y": 39,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Montañero Óscar",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "escavalier",
+     "level": 79,
+     "moves": [
+      "megahorn",
+      "ironhead",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "klinklang",
+     "level": 81,
+     "moves": [
+      "flashcannon",
+      "thunderbolt",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "orthworm",
+     "level": 82,
+     "moves": [
+      "flashcannon",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "bronzong",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.seto3",
+   "x": 20,
+   "y": 34,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Esquiadora Celia",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "delibird",
+     "level": 79,
+     "moves": [
+      "bravebird",
+      "icebeam",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "froslass",
+     "level": 80,
+     "moves": [
+      "poltergeist",
+      "icebeam",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "glaceon",
+     "level": 81,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "alluringvoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "vanilluxe",
+     "level": 83,
+     "moves": [
+      "icebeam",
+      "hypervoice",
+      "flashcannon",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.sendero1",
+   "x": 11,
+   "y": 23,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Ciclista Elena",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 3840,
+   "team": [
+    {
+     "species": "archaludon",
+     "level": 79,
+     "moves": [
+      "outrage",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "steelix",
+     "level": 79,
+     "moves": [
+      "earthquake",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "scizor",
+     "level": 80,
+     "moves": [
+      "bugbuzz",
+      "flashcannon",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "magnezone",
+     "level": 81,
+     "moves": [
+      "supercellslam",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "klinklang",
+     "level": 83,
+     "moves": [
+      "flashcannon",
+      "thunderbolt",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "bronzong",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "flashcannon",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.1",
+   "x": 18,
+   "y": 5,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-senora",
+   "name": "Médium Clara",
+   "intro": "Los espíritus me dijeron que vendrías...",
+   "defeat": "Los espíritus no dijeron que perdería.",
+   "reward": 3840,
+   "team": [
+    {
+     "species": "reuniclus",
+     "level": 79,
+     "moves": [
+      "psychic",
+      "superpower",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "medicham",
+     "level": 81,
+     "moves": [
+      "closecombat",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "jynx",
+     "level": 81,
+     "moves": [
+      "icebeam",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "gothitelle",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "foulplay",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "sigilyph",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "airslash",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.paso1",
+   "x": 10,
+   "y": 28,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Luna",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3860,
+   "team": [
+    {
+     "species": "excadrill",
+     "level": 79,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "togedemaru",
+     "level": 80,
+     "moves": [
+      "thunderbolt",
+      "ironhead",
+      "poisonjab",
+      "protect"
+     ]
+    },
+    {
+     "species": "wobbuffet",
+     "level": 81,
+     "moves": [
+      "mirrorcoat",
+      "counter"
+     ]
+    },
+    {
+     "species": "klefki",
+     "level": 83,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.paso2",
+   "x": 14,
+   "y": 11,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Álex",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 3860,
+   "team": [
+    {
+     "species": "klefki",
+     "level": 78,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "solrock",
+     "level": 79,
+     "moves": [
+      "psychic",
+      "stoneedge",
+      "flareblitz",
+      "protect"
+     ]
+    },
+    {
+     "species": "exeggutor",
+     "level": 80,
+     "moves": [
+      "woodhammer",
+      "psychic",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "rabsca",
+     "level": 82,
+     "moves": [
+      "bugbuzz",
+      "psychic",
+      "poltergeist",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironcrown",
+     "level": 82,
+     "moves": [
+      "tachyoncutter",
+      "psychic",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "swoobat",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "airslash",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Escarcha no pueden pasar.",
+   "if": {
+    "not": "medal.12"
+   },
+   "x": 10,
+   "y": 48
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Ciudad Escarcha no pueden pasar.",
+   "if": {
+    "not": "medal.12"
+   },
+   "x": 11,
+   "y": 48
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 13\nCiudad Escarcha · Ruta 19\nDificultad: ★★★",
+   "x": 12,
+   "y": 49
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.escondido1",
+   "item": "moonstone",
+   "qty": 1,
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.escondido2",
+   "item": "moonstone",
+   "qty": 1,
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.1",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nLas parejas de Entrenadores luchan en combate doble. Lleva al menos dos Pokémon en forma.",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.oculto1",
+   "item": "starpiece",
+   "qty": 1,
+   "hidden": true,
+   "x": 13,
+   "y": 3
+  }
+ ],
+ "rows": [
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTT..,,........TTTTTTT",
+  "TTTTTTT\"\",,........TTTTTTT",
+  "TT\"\"TTT\"\",,........TTTTTTT",
+  "TT....R..,,,,,,,,..TTTTTTT",
+  "TT....R..,,,,,,,,..TTTTTTT",
+  "TT..TTT\"\"\"\"....,,..TTTTTTT",
+  "TTTTTTT\"\"......,,..TTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTT.,,TTTTTTTTT",
+  "TTTTTTTTTTTTTT.,,TTTTTTTTT",
+  "TTTTTTTF.......,,.TTTTTTTT",
+  "TTTTTTT.,,,,,,,,,.TTTTTTTT",
+  "TTTTTTT.,,,,,,,,,.TTTTTTTT",
+  "TTTTTTT.,,........TTTTTTTT",
+  "TTTT....,,.TTTTTTTTTTTTTTT",
+  "TTTT..T.,,.TTT\"\"TTTTTTTTTT",
+  "TTTT..T.,,.B....TTTTTTTTTT",
+  "TTTT..T.,,.B....TTTTTTTTTT",
+  "TTTT__T.,,.TTT..TTTTTTTTTT",
+  "TTTT..T.,,.TTTTTTTTTTTTTTT",
+  "TTTT..T\"\"\"\".TTTTTTTTTTTTTT",
+  "TTTT..T\"\"\"\".TTTTTTTTTTTTTT",
+  "TTTTF.T.,,.TTTTTTTTTTTTTTT",
+  "TTTT....,,.TTTTTTTTTTTTTTT",
+  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTT,,.TTTTTTTTTTTTTTT",
+  "TTTTTTTT,,.TTTTTTTTTTTTTTT",
+  "TTTTT...........F......TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT.............\"\"\"\".TTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTT",
+  "TTTTTTTTTTTTTTTTTTTT...TTT",
+  "TTTTT...F\"\"\"......F....TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT..F..\"\"\"\"\"........TTT",
+  "TTTTTT..TTTTTTTTTTTTTTTTTT",
+  "TTTTTT...TTTTTTTTTTTTTTTTT",
+  "TTTTT...F..............TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT........\"\"\".......TTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTT",
+  "TTTTTTTTTTTTTTTTTTTT...TTT",
+  "TTTTT.\"\"\"\"....F.\"\"\"....TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT..................TTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT"
+ ]
+}

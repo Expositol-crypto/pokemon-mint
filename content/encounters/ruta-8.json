@@ -1,0 +1,15 @@
+{
+ "id": "enc.ruta-8",
+ "name": "Encuentros de Ruta 8",
+ "count": 2,
+ "levels": [
+  49,
+  53
+ ],
+ "slots": [
+  {
+   "species": "rattata",
+   "weight": 1
+  }
+ ]
+}

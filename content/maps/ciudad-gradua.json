@@ -1,0 +1,243 @@
+{
+ "id": "map.ciudad-gradua",
+ "name": "Ciudad Gradua",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-19",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-gradua",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 25,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-gradua",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 3,
+   "y": 22,
+   "to": "map.casa-ciudad-gradua-1",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-ciudad-gradua-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "to": "map.casa-ciudad-gradua-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-ciudad-gradua-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-14",
+   "tx": 32,
+   "ty": 14
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-14",
+   "tx": 32,
+   "ty": 15
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-19",
+   "tx": 5,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-19",
+   "tx": 6,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ejecutivo",
+   "if": {
+    "not": "trainer.historia.subasta"
+   },
+   "text": "El gimnasio está cerrado durante la subasta del presidente Lacre.\nLa casa de subastas está en el centro de la ciudad.",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD GRADUA\nSede de tasación de la Grading Company."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ejecutivo",
+   "text": "La subasta del presidente está a punto de empezar. Solo para invitados importantes.",
+   "if": {
+    "not": "trainer.historia.subasta"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "¡El presidente de la Grading Company era el jefe del Sindicato! Todo Naipa habla de ello.",
+   "if": {
+    "flag": "trainer.historia.subasta"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Los objetos que brillan en el suelo de las rutas son para quien los recoja.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
+   "idle": "still"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT...FFFFFF.TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT....F........,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,......FF.....TT",
+  "TT.............,,.............TT",
+  "TTHHHHH........,,.............TT",
+  "TTHHHHH........,,........HHHHHTT",
+  "TTHHHHH........,,........HHHHHTT",
+  "TTHHHHH.HHHHHF.,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHDHHH.HDHHH..,,.HHDHHH.HHDHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

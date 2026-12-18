@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-torneo-1",
+ "name": "Ciudad Torneo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 3,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 3,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Gané un torneo y Kira me descalificó por llevar los cordones desatados. ¡Se quedó mi premio!"
+  },
+  {
+   "type": "gift",
+   "id": "gift.torneo.mt-demolicion",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Karateka",
+   "item": "tm.brickbreak",
+   "qty": 1,
+   "text": "¡Hu-ha! Toma esta MT y entrena duro.",
+   "after": "Demolición rompe Reflejo y Pantalla Luz."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

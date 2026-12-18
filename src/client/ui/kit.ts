@@ -3,6 +3,7 @@
 import Phaser from 'phaser';
 import { TEXT_MS, options } from '../options';
 import type { Controls } from './controls';
+import { speciesName } from '../../shared/content';
 
 /**
  * Las pantallas de interfaz se diseñan a 512x384 (la resolución de Pokémon Essentials) y se ven
@@ -168,15 +169,37 @@ export class ListMenu {
   destroy() { this.container.destroy(); }
 }
 
+/** Reduce la letra de un texto hasta que quepa en su recuadro (alto máximo). */
+export function fitText(t: Phaser.GameObjects.Text, maxH: number, base: number, min = 14) {
+  let size = base;
+  t.setFontSize(size);
+  while (t.height > maxH && size > min) { size -= 1; t.setFontSize(size); }
+  return t;
+}
+/** Hace que un texto se ajuste solo a su recuadro cada vez que cambia. */
+export function autoFit(t: Phaser.GameObjects.Text, maxH: number, base: number) {
+  const set = t.setText.bind(t);
+  (t as { setText: (v: string | string[]) => Phaser.GameObjects.Text }).setText = (v) => { set(v); return fitText(t, maxH, base); };
+  return t;
+}
+
+/** Nombre de un Pokémon: su mote si tiene, si no el de la especie. */
+export const monName = (m: { species: string; nickname?: string }) => m.nickname || speciesName(m.species);
+
+/** Color de lo que se recibe (objetos, Pokémon): en los textos va entre [[ ]]. */
+export const HIGHLIGHT = { color: '#2858c8', shadow: '#a8c0f0' };
+/** Quita las marcas [[ ]] de un texto (para sitios sin colores). */
+export const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
+
 /**
- * Cuadro de diálogo de los juegos: ventana blanca abajo, texto letra a letra
- * (velocidad en Opciones) y flecha ▼ para seguir.
+ * Caja de diálogo con el texto letra a letra. Lo que va entre [[ ]] sale de otro color: las palabras se
+ * colocan una a una (con salto de línea propio) para poder pintar cada trozo con su color.
  */
 export class Dialog {
   private box?: Phaser.GameObjects.Container;
-  private text?: Phaser.GameObjects.Text;
+  private words: { obj: Phaser.GameObjects.Text; text: string; start: number }[] = [];
   private lines: string[] = [];
-  private full = '';
+  private total = 0;
   private shown = 0;
   private timer?: Phaser.Time.TimerEvent;
   private done?: () => void;
@@ -192,32 +215,97 @@ export class Dialog {
     if (!this.lines.length) { done?.(); return; }
     this.box = this.scene.add.container(0, 0).setDepth(this.depth).setScrollFactor(0);
     this.box.add(windowBox(this.scene, 4, H - 100, W - 8, 96));
-    this.text = label(this.scene, 24, H - 86, '', 24, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 6 });
     const hint = label(this.scene, W - 34, H - 34, '▼', 16, C.text);
     this.scene.tweens.add({ targets: hint, y: H - 30, yoyo: true, repeat: -1, duration: 300 });
     const hit = this.scene.add.rectangle(0, H - 100, W, 100, 0, 0.001).setOrigin(0).setInteractive();
     hit.on('pointerdown', () => this.advance());
-    this.box.add([this.text, hint, hit]);
+    this.box.add([hint, hit]);
     this.next();
+  }
+
+  private static space = 0;
+  private spaceWidth() {
+    if (!Dialog.space) {
+      const a = label(this.scene, 0, 0, 'a a', 24), bb = label(this.scene, 0, 0, 'aa', 24);
+      Dialog.space = Math.max(6, a.width - bb.width + 2);
+      a.destroy(); bb.destroy();
+    }
+    return Dialog.space;
+  }
+
+  /**
+   * Coloca las palabras de una línea (con sus colores) dentro de la caja. Caben dos renglones: lo que
+   * sobra pasa a una página siguiente (como en los juegos), así el texto nunca se sale del recuadro.
+   */
+  private layout(line: string) {
+    for (const w of this.words) w.obj.destroy();
+    this.words = [];
+    const toks: { text: string; hi: boolean }[] = [];
+    line.split(/(\[\[.*?\]\])/).forEach((part) => {
+      if (!part) return;
+      const hi = part.startsWith('[[') && part.endsWith(']]');
+      for (const t of (hi ? part.slice(2, -2) : part).split(/(\s+)/)) if (t) toks.push({ text: t, hi });
+    });
+    const x0 = 24, y0 = H - 86, maxW = W - 64, lineH = 30, maxLines = 2;
+    let x = x0, row = 0, count = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const tok = toks[i];
+      const space = /^\s+$/.test(tok.text);
+      if (space && x === x0) continue;
+      const w = space ? this.spaceWidth() * tok.text.length : this.measure(tok.text);
+      if (!space && x + w > x0 + maxW && x > x0) {
+        row++; x = x0;
+        if (row >= maxLines) {
+          // El resto va a la página siguiente (conservando los colores).
+          let rest = '', open = false;
+          for (const t of toks.slice(i)) {
+            if (t.hi && !open) { rest += '[['; open = true; }
+            if (!t.hi && open) { rest += ']]'; open = false; }
+            rest += t.text;
+          }
+          if (open) rest += ']]';
+          this.lines.unshift(rest.trimStart());
+          break;
+        }
+      }
+      const obj = label(this.scene, x, y0 + row * lineH, space ? '' : tok.text, 24, tok.hi ? HIGHLIGHT.color : C.text,
+        tok.hi ? { shadow: { offsetX: 2, offsetY: 2, color: HIGHLIGHT.shadow, fill: true, blur: 0 } } : {});
+      this.box!.add(obj);
+      this.words.push({ obj, text: space ? '' : tok.text, start: count });
+      count += space ? 0 : tok.text.length;
+      x += w;
+    }
+    this.total = count;
+  }
+
+  private measure(text: string) {
+    const t = label(this.scene, 0, 0, text, 24);
+    const w = t.width - 2;
+    t.destroy();
+    return w;
+  }
+
+  private render() {
+    for (const w of this.words) w.obj.setText(w.text.slice(0, Math.max(0, this.shown - w.start)));
   }
 
   private next() {
     const line = this.lines.shift();
     if (line === undefined) { const d = this.done; this.close(); d?.(); return; }
-    this.full = line;
+    this.layout(line);
     this.shown = 0;
     this.timer?.remove();
     const ms = TEXT_MS[options.textSpeed];
-    if (!ms) { this.shown = line.length; this.text!.setText(line); return; }
-    this.text!.setText('');
+    if (!ms) { this.shown = this.total; this.render(); return; }
+    this.render();
     this.timer = this.scene.time.addEvent({
-      delay: ms, repeat: line.length - 1, callback: () => { this.shown++; this.text?.setText(this.full.slice(0, this.shown)); },
+      delay: ms, repeat: this.total - 1, callback: () => { this.shown++; this.render(); },
     });
   }
 
   advance() {
     if (!this.box) return;
-    if (this.shown < this.full.length) { this.timer?.remove(); this.shown = this.full.length; this.text!.setText(this.full); return; }
+    if (this.shown < this.total) { this.timer?.remove(); this.shown = this.total; this.render(); return; }
     this.next();
   }
 
@@ -229,7 +317,7 @@ export class Dialog {
     this.timer?.remove();
     this.box?.destroy();
     this.box = undefined;
-    this.text = undefined;
+    this.words = [];
   }
 }
 

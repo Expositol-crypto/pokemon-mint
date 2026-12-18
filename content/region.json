@@ -1,0 +1,687 @@
+{
+ "name": "Región de Naipa",
+ "nodes": [
+  {
+   "x": 256,
+   "y": 308,
+   "name": "Pueblo Barajas",
+   "map": "map.pueblo-barajas",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 256,
+   "y": 285,
+   "name": "Ruta 1",
+   "map": "map.ruta-1",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 256,
+   "y": 262,
+   "name": "Ciudad Sobre",
+   "map": "map.ciudad-sobre",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 183,
+   "y": 262,
+   "name": "Ruta 2",
+   "map": "map.ruta-2",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 110,
+   "y": 262,
+   "name": "Pueblo Brillo",
+   "map": "map.pueblo-brillo",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 110,
+   "y": 211,
+   "name": "Ruta 3",
+   "map": "map.ruta-3",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 110,
+   "y": 160,
+   "name": "Ciudad Folio",
+   "map": "map.ciudad-folio",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 110,
+   "y": 113,
+   "name": "Ruta 4",
+   "map": "map.ruta-4",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 123,
+   "y": 80,
+   "name": "Ruta 15",
+   "map": "map.ruta-15",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 170,
+   "y": 80,
+   "name": "Puerto Mazo",
+   "map": "map.puerto-mazo",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 235,
+   "y": 80,
+   "name": "Ruta 5",
+   "map": "map.ruta-5",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 270,
+   "y": 50,
+   "name": "Ciudad Calcomanía",
+   "map": "map.ciudad-calcomania",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 320,
+   "y": 50,
+   "name": "Ruta 6",
+   "map": "map.ruta-6",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 370,
+   "y": 50,
+   "name": "Altos de Sello",
+   "map": "map.altos-de-sello",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 411,
+   "y": 50,
+   "name": "Ruta 7",
+   "map": "map.ruta-7",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 453,
+   "y": 50,
+   "name": "Ruta 16",
+   "map": "map.ruta-16",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 460,
+   "y": 84,
+   "name": "Ciudad Voltio",
+   "map": "map.ciudad-voltio",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 460,
+   "y": 113,
+   "name": "Ruta 8",
+   "map": "map.ruta-8",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 460,
+   "y": 143,
+   "name": "Cueva Relieve",
+   "map": "map.cueva-relieve",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 460,
+   "y": 172,
+   "name": "Cantera Relieve",
+   "map": "map.cantera-relieve",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 460,
+   "y": 217,
+   "name": "Ruta 9",
+   "map": "map.ruta-9",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 460,
+   "y": 262,
+   "name": "Ciudad Torneo",
+   "map": "map.ciudad-torneo",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 460,
+   "y": 302,
+   "name": "Ruta 10",
+   "map": "map.ruta-10",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 420,
+   "y": 302,
+   "name": "Ruta 17",
+   "map": "map.ruta-17",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 380,
+   "y": 302,
+   "name": "Villa Arcilla",
+   "map": "map.villa-arcilla",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 380,
+   "y": 275,
+   "name": "Ruta 11",
+   "map": "map.ruta-11",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 380,
+   "y": 247,
+   "name": "Ruta 21",
+   "map": "map.ruta-21",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 380,
+   "y": 220,
+   "name": "Ciénaga Tóner",
+   "map": "map.cienaga-toner",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 353,
+   "y": 220,
+   "name": "Ruta 12",
+   "map": "map.ruta-12",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 327,
+   "y": 220,
+   "name": "Ruta 18",
+   "map": "map.ruta-18",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 300,
+   "y": 220,
+   "name": "Ciudad Escarcha",
+   "map": "map.ciudad-escarcha",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 300,
+   "y": 193,
+   "name": "Ruta 13",
+   "map": "map.ruta-13",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 300,
+   "y": 167,
+   "name": "Ruta 19",
+   "map": "map.ruta-19",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 300,
+   "y": 140,
+   "name": "Ciudad Gradua",
+   "map": "map.ciudad-gradua",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 267,
+   "y": 140,
+   "name": "Ruta 14",
+   "map": "map.ruta-14",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 233,
+   "y": 140,
+   "name": "Ruta 20",
+   "map": "map.ruta-20",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 200,
+   "y": 140,
+   "name": "Ciudad Ilustre",
+   "map": "map.ciudad-ilustre",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 200,
+   "y": 173,
+   "name": "Calle Victoria",
+   "map": "map.calle-victoria",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 200,
+   "y": 206,
+   "name": "Meseta Baraja",
+   "map": "map.meseta-baraja",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 321,
+   "y": 314,
+   "name": "Ruta 22",
+   "map": "map.ruta-22",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 396,
+   "y": 172,
+   "name": "Ruta 23",
+   "map": "map.ruta-23",
+   "town": false,
+   "fly": false
+  }
+ ],
+ "roads": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   14,
+   15
+  ],
+  [
+   15,
+   16
+  ],
+  [
+   16,
+   17
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   23,
+   24
+  ],
+  [
+   24,
+   25
+  ],
+  [
+   25,
+   26
+  ],
+  [
+   26,
+   27
+  ],
+  [
+   27,
+   28
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   29,
+   30
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   33,
+   34
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   35,
+   36
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   37,
+   38
+  ]
+ ],
+ "lines": [
+  [
+   [
+    256,
+    308
+   ],
+   [
+    256,
+    262
+   ]
+  ],
+  [
+   [
+    256,
+    262
+   ],
+   [
+    110,
+    262
+   ]
+  ],
+  [
+   [
+    110,
+    262
+   ],
+   [
+    110,
+    160
+   ]
+  ],
+  [
+   [
+    110,
+    160
+   ],
+   [
+    110,
+    80
+   ],
+   [
+    170,
+    80
+   ]
+  ],
+  [
+   [
+    170,
+    80
+   ],
+   [
+    270,
+    80
+   ],
+   [
+    270,
+    50
+   ]
+  ],
+  [
+   [
+    270,
+    50
+   ],
+   [
+    370,
+    50
+   ]
+  ],
+  [
+   [
+    370,
+    50
+   ],
+   [
+    460,
+    50
+   ],
+   [
+    460,
+    84
+   ]
+  ],
+  [
+   [
+    460,
+    84
+   ],
+   [
+    460,
+    172
+   ]
+  ],
+  [
+   [
+    460,
+    172
+   ],
+   [
+    460,
+    262
+   ]
+  ],
+  [
+   [
+    460,
+    262
+   ],
+   [
+    460,
+    302
+   ],
+   [
+    380,
+    302
+   ]
+  ],
+  [
+   [
+    380,
+    302
+   ],
+   [
+    380,
+    220
+   ]
+  ],
+  [
+   [
+    380,
+    220
+   ],
+   [
+    300,
+    220
+   ]
+  ],
+  [
+   [
+    300,
+    220
+   ],
+   [
+    300,
+    140
+   ]
+  ],
+  [
+   [
+    300,
+    140
+   ],
+   [
+    200,
+    140
+   ]
+  ],
+  [
+   [
+    200,
+    140
+   ],
+   [
+    200,
+    206
+   ]
+  ],
+  [
+   [
+    380,
+    302
+   ],
+   [
+    380,
+    314
+   ],
+   [
+    256,
+    314
+   ],
+   [
+    256,
+    308
+   ]
+  ],
+  [
+   [
+    380,
+    220
+   ],
+   [
+    380,
+    172
+   ],
+   [
+    460,
+    172
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "map.casa-puerto-mazo-3",
+ "name": "Mercado del Puerto",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 28,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 28,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Mercado del Puerto",
+   "if": {
+    "not": "medal.4"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 4 medallas."
+  },
+  {
+   "type": "shop",
+   "shop": "puerto",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Mercado del Puerto",
+   "text": "Lo que llega en barco, lo vendo yo: piedras evolutivas y objetos raros de otras regiones.\nCon más medallas, me dejan descargar más cajas en la aduana.",
+   "if": {
+    "flag": "medal.4"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "MERCADO DEL PUERTO\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

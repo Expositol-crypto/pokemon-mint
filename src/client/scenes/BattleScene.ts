@@ -8,7 +8,7 @@ import { options } from '../options';
 import { session } from '../session';
 import type { Controls as ControlsT } from '../ui/controls';
 import { Controls } from '../ui/controls';
-import { C, H, ListMenu, W, label, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { C, H, ListMenu, W, autoFit, label, monName, uiCamera, windowBox, type ListItem } from '../ui/kit';
 import { describeItem } from './MenuScene';
 
 // Combate con la disposición de los juegos: rival arriba a la derecha con su ficha a la izquierda,
@@ -134,11 +134,11 @@ export class BattleScene extends Phaser.Scene {
     this.add.image(this.latest.doubles ? 150 : 140, 322, 'bw.battle-base-ally-field').setScale(1.1);
 
     this.msgBox = this.add.container(0, 0).setDepth(20);
-    this.logText = label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21);
+    this.logText = autoFit(label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21), 70, 22);
     this.setMessageWidth(W - 8);
     this.menu = this.add.container(0, 0).setDepth(25);
 
-    setResolver((uid) => [...this.latest.allies, ...this.latest.foes].find((m) => m.uid === uid)?.species, this.latest.trainer);
+    setResolver((uid) => [...this.latest.allies, ...this.latest.foes].find((m) => m.uid === uid), this.latest.trainer);
     const b = this.latest;
     for (const m of b.foes) if (m.active >= 0) this.ui[1][m.active] = this.makeMon(m, 1, m.active);
     for (const m of b.allies) if (m.active >= 0) this.ui[0][m.active] = this.makeMon(m, 0, m.active);
@@ -187,7 +187,7 @@ export class BattleScene extends Phaser.Scene {
     const txt = (x: number, y: number, t: string, size: number, color: string = C.light) => label(this, x, y, t, size, color, { stroke: '#181818', strokeThickness: 4, shadow: undefined });
     // Nombre, sexo y nivel.
     const nx = mine ? 30 : 8;
-    const name = txt(nx, 0, speciesName(mon.species), 22);
+    const name = txt(nx, 0, monName(mon), 22);
     box.add(name);
     const sex = mon.gender === 'M' ? '♂' : mon.gender === 'F' ? '♀' : '';
     if (sex) box.add(txt(nx + name.width + 4, 0, sex, 22, mon.gender === 'F' ? '#ff8080' : '#70b8ff'));
@@ -306,7 +306,7 @@ export class BattleScene extends Phaser.Scene {
       // Un error al elegir (sin objetos, no se puede huir...): se puede volver a elegir.
       this.chosen.clear();
       this.clearMenu();
-      this.logText.setText(m.lines.join(' '));
+      this.logText.setText(m.lines.join(' ').replace(/\[\[|\]\]/g, ''));
       if (!this.playing && !this.queue.length) this.time.delayedCall(1200, () => this.showMenu());
       return;
     }
@@ -371,15 +371,82 @@ export class BattleScene extends Phaser.Scene {
         this.showStatGains(parts[5].split(',').map(Number), parts[6].split(',').map(Number));
         wait = 200;
       }
+    } else if (parts[0] === '-message' && /ha lanzado una (.+)!$/.test(parts[1] ?? '')) {
+      wait = this.throwBall(/ha lanzado una (.+)!$/.exec(parts[1])![1]);
+    } else if (parts[0] === '-message' && parts[1] === '...' && this.catching) {
+      // Cada sacudida de la Poké Ball.
+      const ball = this.catching.ball;
+      this.tweens.add({ targets: ball, angle: { from: -28, to: 28 }, yoyo: true, duration: 140 / this.speed, onComplete: () => ball.setAngle(0) });
+    } else if (parts[0] === '-message' && this.catching && /se ha escapado|Parecía que lo tenías|Casi lo consigues|Casi lo atrapas|no sirve aquí/.test(parts[1] ?? '')) {
+      // Se escapa: la Poké Ball se abre con un destello y el Pokémon vuelve a salir.
+      const { ball, ui, scale } = this.catching;
+      this.catching = null;
+      this.flash(ball.x, ball.y);
+      ball.destroy();
+      if (ui?.sprite.active) this.tweens.add({ targets: ui.sprite, scale, alpha: 1, duration: 250 / this.speed });
     } else if (parts[0] === '-message' && /¡Ya está! ¡.+ atrapado!/.test(parts[1] ?? '')) {
-      // Captura: el Pokémon salvaje desaparece en la Poké Ball.
-      for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { this.tweens.add({ targets: ui.sprite, scale: 0, alpha: 0, duration: 300 }); ui.box.setVisible(false); }
+      // Captura: la Poké Ball se queda quieta, salen estrellitas y desaparece.
+      if (this.catching) {
+        const { ball } = this.catching;
+        this.catching = null;
+        for (let k = 0; k < 3; k++) {
+          const star = this.add.star(ball.x, ball.y - 6, 5, 3, 7, 0xffe040).setDepth(30);
+          this.tweens.add({ targets: star, x: ball.x + (k - 1) * 30, y: ball.y - 40, alpha: 0, angle: 180, duration: 700 / this.speed, onComplete: () => star.destroy() });
+        }
+        this.tweens.add({ targets: ball, alpha: 0, delay: 900 / this.speed, duration: 300, onComplete: () => ball.destroy() });
+      }
+      for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { ui.sprite.setAlpha(0); ui.box.setVisible(false); }
     }
     const text = describe(line);
     if (text) { this.logText.setText(text); wait = text === '...' ? 450 : /ha subido al nivel/.test(text) ? 2500 : 1100; }
     // Mantener Aceptar acelera los mensajes.
     const fast = this.controls.isDown('ok') ? 3 : 1;
     this.time.delayedCall(wait / this.speed / fast, () => { this.playing = false; this.pump(); });
+  }
+
+  /** Poké Ball en vuelo (captura en curso): el Pokémon salvaje está dentro. */
+  private catching: { ball: Phaser.GameObjects.Container; ui: MonUi | null; scale: number } | null = null;
+
+  /** Dibuja una Poké Ball (la Super y la Ultra con sus colores) como un contenedor. */
+  private ballGraphic(item: string) {
+    const top = /Super/.test(item) ? 0x3878e8 : /Ultra/.test(item) ? 0x303030 : /Master/.test(item) ? 0x8040c0 : 0xe83030;
+    const g = this.add.graphics();
+    g.fillStyle(0x202020, 1); g.fillCircle(0, 0, 12);
+    g.fillStyle(top, 1); g.slice(0, 0, 10.5, Math.PI, 0, false); g.fillPath();
+    if (/Ultra/.test(item)) { g.fillStyle(0xf8d030, 1); g.fillRect(-9, -7, 5, 4); g.fillRect(4, -7, 5, 4); }
+    g.fillStyle(0xf8f8f8, 1); g.slice(0, 0, 10.5, 0, Math.PI, false); g.fillPath();
+    g.fillStyle(0x202020, 1); g.fillRect(-11, -1.5, 22, 3);
+    g.fillStyle(0xf8f8f8, 1); g.fillCircle(0, 0, 3.5);
+    g.lineStyle(1.5, 0x202020, 1); g.strokeCircle(0, 0, 3.5);
+    return this.add.container(0, 0, [g]).setDepth(30);
+  }
+
+  private flash(x: number, y: number) {
+    const f = this.add.circle(x, y, 10, 0xffffff, 0.9).setDepth(31);
+    this.tweens.add({ targets: f, scale: 4, alpha: 0, duration: 300 / this.speed, onComplete: () => f.destroy() });
+  }
+
+  /** Lanzamiento: la Poké Ball vuela en arco, el Pokémon entra en ella con un destello y la bola cae al suelo. */
+  private throwBall(item: string): number {
+    const ui = this.ui[1].find((u) => u && u.sprite.active && u.sprite.alpha > 0) ?? null;
+    if (!ui) return 0;
+    const ball = this.ballGraphic(item);
+    const sx = 60, sy = 300, tx = ui.sprite.x, ty = ui.sprite.y - ui.sprite.displayHeight * 0.55;
+    ball.setPosition(sx, sy);
+    const scale = ui.sprite.scale;
+    this.catching = { ball, ui, scale };
+    const d = 520 / this.speed;
+    this.tweens.addCounter({
+      from: 0, to: 1, duration: d,
+      onUpdate: (tw) => { const t = tw.getValue() ?? 0; ball.setPosition(sx + (tx - sx) * t, sy + (ty - sy) * t - Math.sin(t * Math.PI) * 120); ball.setAngle(t * 720); },
+      onComplete: () => {
+        ball.setAngle(0);
+        this.flash(tx, ty);
+        this.tweens.add({ targets: ui.sprite, scale: 0, alpha: 0, duration: 220 / this.speed });
+        this.tweens.add({ targets: ball, y: ui.sprite.y - 10, delay: 260 / this.speed, duration: 260 / this.speed, ease: 'Bounce.out' });
+      },
+    });
+    return d + 600 / this.speed;
   }
 
   private clearMenu() {
@@ -447,7 +514,7 @@ export class BattleScene extends Phaser.Scene {
     const canRun = b.kind === 'wild';
     this.clearMenu();
     this.setMessageWidth(W - 262);
-    this.logText.setText(`¿Qué hará ${speciesName(mon.species)}?`);
+    this.logText.setText(`¿Qué hará ${monName(mon)}?`);
     const x0 = W - 254, y0 = BOX_Y + 4;
     const colors = [0xe04058, 0xf0a020, 0x40c040, 0x3080e0];
     const cell = (i: number, text: string, disabled = false): Cell => ({ x: x0 + (i % 2) * 126, y: y0 + Math.floor(i / 2) * 45, w: 122, h: 42, label: text, color: colors[i], disabled });
@@ -535,7 +602,7 @@ export class BattleScene extends Phaser.Scene {
     const bag = session.me.bag;
     const ids = Object.keys(bag).filter((id) => {
       const k = ITEMS[id]?.kind;
-      return bag[id] > 0 && (k === 'heal' || k === 'status' || k === 'revive' || k === 'pp' || (k === 'ball' && b.kind === 'wild'));
+      return bag[id] > 0 && (k === 'heal' || k === 'status' || k === 'revive' || k === 'pp' || k === 'battle' || (k === 'ball' && b.kind === 'wild'));
     }).sort((a, c) => (ITEMS[a].kind === 'ball' ? -1 : 0) - (ITEMS[c].kind === 'ball' ? -1 : 0));
     if (!ids.length) { this.logText.setText('No tienes objetos que usar en combate.'); return; }
     this.setList([...ids.map((id) => ({ label: itemName(id), right: `×${bag[id]}` })), { label: 'Atrás' }], (i) => {
@@ -552,9 +619,14 @@ export class BattleScene extends Phaser.Scene {
         }
         return this.send(slot, { kind: 'ball', item: id, target: foes[0]?.active ?? 0 });
       }
+      if (ITEMS[id].kind === 'battle') {
+        // Objetos de combate (Ataque X...): para el Pokémon que está luchando en este hueco.
+        const here = b.allies.find((m) => m.active === slot);
+        return here?.uid ? this.send(slot, { kind: 'item', item: id, uid: here.uid }) : undefined;
+      }
       const mons = b.allies.filter((m) => m.owner === session.you);
       this.logText.setText(`¿En quién usar ${itemName(id)}?`);
-      this.setList([...mons.map((m) => ({ label: speciesName(m.species), right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}` })), { label: 'Atrás' }],
+      this.setList([...mons.map((m) => ({ label: monName(m), right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}` })), { label: 'Atrás' }],
         (j) => (j < mons.length ? this.send(slot, { kind: 'item', item: id, uid: mons[j].uid! }) : this.bagMenu(slot)), () => this.bagMenu(slot), undefined, 5);
     }, () => this.showMenu(), (i) => { const id = ids[i]; this.logText.setText(id ? describeItem(id) : 'Volver.'); });
   }
@@ -563,7 +635,7 @@ export class BattleScene extends Phaser.Scene {
     const b = this.latest;
     const anyMine = b.allies.some((m) => m.owner === session.you && m.active < 0 && !m.fainted);
     const mons = b.allies.filter((m) => (anyMine ? m.owner === session.you : true) && m.active < 0);
-    this.setList([...mons.map((m) => ({ label: `${speciesName(m.species)} Nv.${m.level}`, right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}`, disabled: m.fainted })), ...(forced ? [] : [{ label: 'Atrás' }])],
+    this.setList([...mons.map((m) => ({ label: `${monName(m)} Nv.${m.level}`, right: m.fainted ? 'Deb.' : `${m.hp}/${m.maxhp}`, disabled: m.fainted })), ...(forced ? [] : [{ label: 'Atrás' }])],
       (j) => {
         const m = mons[j];
         if (!m) return this.showMenu();

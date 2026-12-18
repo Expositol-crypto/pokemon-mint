@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-sobre-2",
+ "name": "Ciudad Sobre",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-sobre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 10,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 10,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Mi hijo ahorró todo el verano para un sobre y no encontró ni uno.\nLos Scalpers compran todo lo que sale y lo revenden a precios imposibles."
+  },
+  {
+   "type": "gift",
+   "id": "gift.sobre.pociones",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "item": "superpotion",
+   "qty": 2,
+   "text": "Vas a por el gimnasio, ¿verdad? Llévate estas Superpociones.",
+   "after": "Tomás usa Pokémon de tipo Normal. Los de tipo Lucha le hacen mucho daño."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

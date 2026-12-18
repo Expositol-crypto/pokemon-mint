@@ -1,7 +1,7 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
 import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, vialUses } from '../shared/content';
-import { DEFAULT_SETTINGS, type Dir, type GameSettings, type RoomMode } from '../shared/protocol';
+import { DEFAULT_SETTINGS, type Dir, type GameSettings, type NuzlockeLevel, type RoomMode } from '../shared/protocol';
 import { createMon, type Mon } from './pokemon';
 
 export interface SavedPlayer {
@@ -18,6 +18,8 @@ export interface SavedPlayer {
   expShare: boolean;
   visited: string[];      // mapas visitados (viaje rápido)
   lastHeal: { map: string; x: number; y: number };
+  /** Pasos que le quedan al Repelente. */
+  repel?: number;
 }
 
 export interface RoomSave {
@@ -88,6 +90,21 @@ export const MIGRATIONS: Record<number, Migration> = {
     settings: { ...DEFAULT_SETTINGS },
     nuzlockeZones: {},
   }),
+  // v4 -> v5: las medallas pasan a ser también marcas (medal.1 ... medal.14) para las condiciones de los mapas
+  // (bloqueos, obstáculos del campo, historia). La antigua Líder Hoja de la Ruta 1 se retira: su medalla cuenta como la primera.
+  4: (s) => {
+    const flags = { ...(s.flags ?? {}) };
+    for (let i = 1; i <= (s.medals ?? 0); i++) flags[`medal.${i}`] = true;
+    if ((s.medals ?? 0) > 0) flags['story.robo'] = true;
+    return { ...s, saveVersion: 5, flags };
+  },
+  // v5 -> v6: ahora la Profesora da el primer Pokémon y en ese momento se eligen las reglas. Las partidas
+  // que ya tienen Pokémon cuentan como si ya hubiera pasado (y conservan las reglas con las que se crearon).
+  5: (s) => {
+    const flags = { ...(s.flags ?? {}) };
+    if (s.players.some((p: SavedPlayer) => p.team?.length || p.box?.length)) { flags['story.inicial'] = true; flags['story.reglas'] = true; }
+    return { ...s, saveVersion: 6, flags };
+  },
 };
 
 export function migrate(raw: any): RoomSave {
@@ -100,6 +117,26 @@ export function migrate(raw: any): RoomSave {
   return s as RoomSave;
 }
 
+/**
+ * Rutas rediseñadas: si una partida tiene vencido a algún entrenador de una ruta que ya no existe (porque la ruta se
+ * volvió a generar con otros entrenadores), es que el jugador ya pasó por ella. Los entrenadores nuevos de esa ruta
+ * cuentan también como vencidos, para no tener que volver a pelear con todos al volver atrás. Las rutas que el
+ * jugador aún no ha pisado no cambian. Se puede aplicar las veces que haga falta: siempre deja lo mismo.
+ */
+export function adoptRedesignedRoutes(s: RoomSave): RoomSave {
+  for (const map of Object.values(MAPS)) {
+    const prefix = `trainer.${map.id.replace(/^map\./, '')}.`;
+    const ids = (map.events ?? []).filter((e) => e.type === 'trainer').map((e) => (e as { id: string }).id).filter((id) => id.startsWith(prefix));
+    if (!ids.length) continue;
+    const now = new Set(ids);
+    const passed = Object.keys(s.flags).some((f) => f.startsWith(prefix) && s.flags[f] && !now.has(f));
+    if (passed) for (const id of ids) s.flags[id] = true;
+  }
+  return s;
+}
+
+export const cleanLevel = (v: unknown): NuzlockeLevel => (v === 'facil' || v === 'dificil' ? v : 'normal');
+
 export function cleanSettings(raw: unknown): GameSettings {
   const r = (raw ?? {}) as Partial<GameSettings>;
   const nuzlocke = !!r.nuzlocke;
@@ -108,6 +145,7 @@ export function cleanSettings(raw: unknown): GameSettings {
     randomEncounters: !!r.randomEncounters,
     difficulty: r.difficulty === 'dificil' || r.difficulty === 'experta' ? r.difficulty : 'normal',
     soulLink: nuzlocke && !!r.soulLink,
+    ...(nuzlocke ? { nuzlockeLevel: cleanLevel(r.nuzlockeLevel) } : {}),
   };
 }
 

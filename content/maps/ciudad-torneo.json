@@ -1,0 +1,229 @@
+{
+ "id": "map.ciudad-torneo",
+ "name": "Ciudad Torneo",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-9",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-torneo",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "house-small",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 25,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-torneo",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-torneo",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 3,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-ciudad-torneo-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.ruta-9",
+   "tx": 17,
+   "ty": 53
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.ruta-9",
+   "tx": 18,
+   "ty": 53
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-10",
+   "tx": 27,
+   "ty": 14
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-10",
+   "tx": 27,
+   "ty": 15
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD TORNEO\nSede de los torneos de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "text": "¡Te estaba esperando! Los Scalpers que has vencido están de nuestro lado. Tomás, Lía, Bruno...\nDicen que la Grading Company quiere las 18 Cartas Origen. ¡Y la de tu abuela es la clave para leerlas!",
+   "if": {
+    "flag": "medal.8"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-ejecutivo",
+   "name": "Ejecutivo de la Grading Company",
+   "text": "La subasta de Ciudad Gradua será histórica. El presidente Lacre pujará por algo muy especial.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
+   "idle": "still"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT...FFFFF..TT.,,.TTF.........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT......F......,,...HHHHHHHHH.TT",
+  "TTTT...F.......,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,.F.HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.........F...,,.............TT",
+  "TT.............,,.............TT",
+  "TT......HHHHH..,,.............TT",
+  "TT......HHHHH..,,........HHHHHTT",
+  "TT....F.HHHHH..,,.F......HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHDHHH.HHHHD..,,.HHDHHH.HHDHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

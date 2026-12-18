@@ -4,22 +4,25 @@
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
 import {
-  ENCOUNTERS, ITEMS, MAPS, MEDALS, SHOP, abilityName, itemName, moveName, natureName, speciesName, typeName, whereFound,
-  type ItemDef,
+  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOPS, STARTERS, abilityName, areaOf, canTradeFor, holdable, itemName, levelCap, moveName, natureName, sellPrice,
+  shopStock, speciesName, typeName, whereFound, type ItemDef,
 } from '../../shared/content';
-import type { PokemonView, ServerMsg } from '../../shared/protocol';
+import { nuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
-import { options, saveOptions } from '../options';
+import { ZOOM_NAMES, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
-import { C, Dialog, H, ListMenu, W, bar, bluePanel, label, monIcon, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
+import { drawRegionArt } from '../regionArt';
+import { askText } from '../ui/askText';
+import { C, Dialog, H, ListMenu, W, autoFit, bar, bluePanel, fitText, label, monIcon, monName, screenBg, uiCamera, windowBox, type ListItem } from '../ui/kit';
 
 interface Screen { root: Phaser.GameObjects.Container; update(time: number): void; refresh?(): void; destroy?(): void }
 
 const POCKETS: { id: ItemDef['pocket']; name: string }[] = [
   { id: 'items', name: 'Objetos' }, { id: 'medicine', name: 'Medicinas' }, { id: 'balls', name: 'Poké Balls' },
+  { id: 'berries', name: 'Bayas' }, { id: 'held', name: 'Equipables' }, { id: 'battle', name: 'De combate' },
   { id: 'tms', name: 'MT y MO' }, { id: 'key', name: 'Objetos clave' },
 ];
 const STATUS_ES: Record<string, string> = { psn: 'ENV', tox: 'ENV', par: 'PAR', slp: 'DOR', brn: 'QUE', frz: 'CON' };
@@ -31,6 +34,7 @@ const money = (n: number) => `${n.toLocaleString('es-ES')} ₽`;
 export function describeItem(id: string): string {
   const d = ITEMS[id];
   if (!d) return '';
+  if (d.desc && d.kind !== 'tm' && d.kind !== 'expshare') return d.desc;
   switch (d.kind) {
     case 'ball': return d.mult === 1 ? 'Sirve para atrapar Pokémon salvajes.' : `Poké Ball con más índice de éxito (×${d.mult}).`;
     case 'heal': return d.hp ? `Restaura ${d.hp} PS a un Pokémon.` : 'Restaura todos los PS y cura los problemas de estado.';
@@ -48,6 +52,10 @@ export function describeItem(id: string): string {
       const info = mv ? ` ${typeName(mv.type)} · ${mv.cat === 'Status' ? 'Estado' : `Potencia ${mv.power || '—'}`}.` : '';
       return `Enseña ${moveName(d.move!)} a un Pokémon.${info} No se gasta.`;
     }
+    case 'held': return 'Un objeto para que lo lleve un Pokémon.';
+    case 'battle': return 'Se usa en combate.';
+    case 'valuable': return 'No sirve para nada, pero en las tiendas lo compran bien.';
+    default: return '';
   }
 }
 
@@ -59,7 +67,7 @@ export class MenuScene extends Phaser.Scene {
 
   constructor() { super('menu'); }
 
-  create(data: { screen?: 'shop' | 'pc' }) {
+  create(data: { screen?: 'shop' | 'pc' | 'trade' | 'starter' | 'nick'; at?: { x: number; y: number }; uid?: string; shop?: string }) {
     uiCamera(this);
     this.stack = [];
     this.closeOnPop = false;
@@ -68,8 +76,11 @@ export class MenuScene extends Phaser.Scene {
     void loadDex();
     this.off = session.net.on((m) => this.onMsg(m));
     this.events.once('shutdown', () => { this.off?.(); this.dialog.close(); });
-    if (data?.screen === 'shop') this.push(this.shopScreen(), true);
+    if (data?.screen === 'shop') this.push(this.shopMenuScreen(data.shop ?? 'centro'), true);
     else if (data?.screen === 'pc') this.push(this.boxScreen(), true);
+    else if (data?.screen === 'trade' && data.at) this.startTrade(data.at);
+    else if (data?.screen === 'starter' && data.at) this.startStarter(data.at);
+    else if (data?.screen === 'nick' && data.uid) this.startNick(data.uid);
     else this.push(this.rootScreen());
   }
 
@@ -128,6 +139,7 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Mochila', go: () => this.push(this.bagScreen()) },
       { label: 'Pokévial', go: () => this.vial() },
       { label: 'Mapa', go: () => this.push(this.mapScreen()) },
+      { label: 'Medallas', go: () => this.push(this.medalsScreen()) },
       { label: 'Caja', go: () => this.push(this.boxScreen()) },
       { label: 'Opciones', go: () => this.push(this.optionsScreen()) },
       { label: 'Guardar', go: () => session.net.send({ t: 'save' }) },
@@ -146,9 +158,10 @@ export class MenuScene extends Phaser.Scene {
     const drawInfo = () => {
       info.removeAll(true);
       const me = session.me, w = session.world;
-      const tags = [w.settings.nuzlocke ? 'Nuzlocke' : '', w.settings.soulLink ? 'Soul Link' : '', 
-        w.settings.difficulty !== 'normal' ? (w.settings.difficulty === 'dificil' ? 'Difícil' : 'Experta') : ''].filter(Boolean).join(' · ');
-      info.add(windowBox(this, 4, 4, 236, tags ? 176 : 150));
+      const tags = [w.settings.nuzlocke ? `Nuzlocke ${nuzlockeLevel(w.settings).name}` : '', w.settings.soulLink ? 'Soul Link' : '',
+        w.settings.difficulty !== 'normal' ? `Rivales: ${w.settings.difficulty === 'dificil' ? 'Difícil' : 'Experta'}` : ''].filter(Boolean).join(' · ');
+      const tagText = label(this, 20, 146, tags, 16, C.accent, { wordWrap: { width: 204 }, lineSpacing: 2 });
+      info.add(windowBox(this, 4, 4, 236, tags ? 156 + tagText.height : 150));
       info.add(label(this, 20, 16, mePlayer()?.name ?? '', 24));
       info.add(label(this, 20, 46, 'Dinero', 20, C.text));
       info.add(label(this, 224, 46, money(me.money), 20, C.text).setOrigin(1, 0));
@@ -158,7 +171,7 @@ export class MenuScene extends Phaser.Scene {
       info.add(label(this, 224, 94, `${me.caught.length}`, 20).setOrigin(1, 0));
       info.add(label(this, 20, 118, 'Pokévial', 20));
       info.add(label(this, 224, 118, `${me.vial.uses}/${me.vial.max}`, 20).setOrigin(1, 0));
-      if (tags) info.add(label(this, 20, 146, tags, 16, C.accent));
+      if (tags) info.add(tagText); else tagText.destroy();
     };
     drawInfo();
     return { root, update: (t) => list.update(this.controls, t), refresh: drawInfo };
@@ -174,7 +187,7 @@ export class MenuScene extends Phaser.Scene {
   private confirmScreen(question: string, yes: () => void): Screen {
     const root = this.add.container(0, 0);
     root.add(windowBox(this, 4, H - 100, W - 8, 96));
-    root.add(label(this, 24, H - 86, question, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 4 }));
+    root.add(fitText(label(this, 24, H - 88, question, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
     root.add(windowBox(this, W - 120, H - 196, 116, 92));
     const list = new ListMenu(this, { x: W - 106, y: H - 182, w: 92, rows: 2, rowH: 32, size: 24 }, [{ label: 'Sí' }, { label: 'No' }], {
       pick: (i) => { this.pop(); if (i === 0) yes(); }, back: () => this.pop(),
@@ -183,17 +196,30 @@ export class MenuScene extends Phaser.Scene {
     return { root, update: (t) => list.update(this.controls, t) };
   }
 
-  /** Lista de opciones en una ventana abajo a la derecha, con la pregunta en la caja de texto. */
-  private choiceScreen(title: string, choices: [string, () => void][]): Screen {
+  /**
+   * Lista de opciones en una ventana abajo a la derecha, con la pregunta en la caja de texto. Si las opciones
+   * traen explicación, sale a la izquierda la de la opción en la que está el cursor (para compararlas).
+   */
+  private choiceScreen(title: string, choices: [string, () => void, string?][]): Screen {
     const root = this.add.container(0, 0);
-    root.add(windowBox(this, 4, H - 76, W - 8, 72));
-    root.add(label(this, 24, H - 58, title, 22, C.text, { wordWrap: { width: W - 64 } }));
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 88, title, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
     const rows = choices.length + 1;
     const bw = 240, bh = rows * 30 + 26;
-    root.add(windowBox(this, W - bw - 4, H - 80 - bh, bw, bh));
-    const list = new ListMenu(this, { x: W - bw + 10, y: H - 80 - bh + 13, w: bw - 28, rows, rowH: 30, size: 22 },
+    root.add(windowBox(this, W - bw - 4, H - 104 - bh, bw, bh));
+    const hints = choices.some((c) => c[2]);
+    const hy = H - 104 - Math.max(bh, 150), hw = W - bw - 12, hh = Math.max(bh, 150);
+    const hintHead = label(this, 18, hy + 12, '', 18, C.accent);
+    const hint = label(this, 18, hy + 36, '', 18, C.text, { wordWrap: { width: hw - 28 }, lineSpacing: 2 });
+    const showHint = (i: number) => {
+      hintHead.setText(choices[i]?.[2] ? choices[i][0] : '');
+      hint.setText(choices[i]?.[2] ?? 'Vuelve sin elegir nada.');
+      fitText(hint, hh - 44, 18);
+    };
+    if (hints) { root.add([windowBox(this, 4, hy, hw, hh), hintHead, hint]); showHint(0); }
+    const list = new ListMenu(this, { x: W - bw + 10, y: H - 104 - bh + 13, w: bw - 28, rows, rowH: 30, size: 22 },
       [...choices.map(([l]) => ({ label: l })), { label: 'Cancelar' }], {
-        pick: (i) => { this.pop(); choices[i]?.[1](); }, back: () => this.pop(),
+        pick: (i) => { this.pop(); choices[i]?.[1](); }, back: () => this.pop(), move: hints ? showHint : undefined,
       });
     root.add(list.container);
     return { root, update: (t) => list.update(this.controls, t) };
@@ -206,7 +232,7 @@ export class MenuScene extends Phaser.Scene {
     const source = () => (pickFor?.graveyard ? session.me.graveyard : session.me.team);
     const panels = this.add.container(0, 0);
     root.add(panels);
-    const msg = label(this, 24, H - 56, '', 22, C.text, { wordWrap: { width: 340 } });
+    const msg = autoFit(label(this, 24, H - 62, '', 22, C.text, { wordWrap: { width: 340 } }), 56, 22);
     root.add(windowBox(this, 4, H - 72, 376, 68));
     root.add(msg);
     const cancel = this.add.container(0, 0);
@@ -231,9 +257,15 @@ export class MenuScene extends Phaser.Scene {
         // Icono saltando un poco cuando está seleccionado.
         const icon = monIcon(this, x + 38, y + 40, m.num, panels, 2);
         if (sel && !faint) this.tweens.add({ targets: icon, y: y + 34, yoyo: true, repeat: -1, duration: 180 });
-        panels.add(label(this, x + 74, y + 8, speciesName(m.species), 22, C.light));
+        panels.add(label(this, x + 74, y + 8, monName(m), 22, C.light));
         panels.add(label(this, x + 236, y + 8, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
         panels.add(label(this, x + 20, y + 60, `Nv.${m.level}`, 20, m.capped ? '#ffd860' : C.light));
+        if (m.item) {
+          // Lleva un objeto: un cuadradito dorado junto al icono, como en los juegos.
+          const g = this.add.graphics();
+          g.fillStyle(0xffd860, 1).fillRect(x + 56, y + 52, 10, 10).lineStyle(2, 0x584010, 1).strokeRect(x + 56, y + 52, 10, 10);
+          panels.add(g);
+        }
         if (pickFor?.tm) {
           const ok = m.tmOk?.includes(pickFor.tm), known = m.moves.some((mv) => mv.id === ITEMS[pickFor.tm!]?.move);
           panels.add(label(this, x + 236, y + 52, known ? 'YA LA SABE' : ok ? 'APTO' : 'NO APTO', 22, ok ? C.light : '#ffb0b0').setOrigin(1, 0));
@@ -263,9 +295,11 @@ export class MenuScene extends Phaser.Scene {
         draw();
         return;
       }
-      this.push(this.choiceScreen(`¿Qué hacer con ${speciesName(m.species)}?`, [
+      this.push(this.choiceScreen(`¿Qué hacer con ${monName(m)}?`, [
         ['Datos', () => this.push(this.summaryScreen(index))],
         ['Recordar mov.', () => this.push(this.relearnScreen(m.uid))],
+        ['Objeto', () => this.heldMenu(m)],
+        ['Mote', () => void this.askNickname(m)],
         ['Mover', () => { swapFrom = index; draw(); }],
         ['A la Caja', () => session.net.send({ t: 'box', uid: m.uid })],
       ]));
@@ -315,7 +349,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(sprite);
       const key = spriteKey(m.num, false, m.shiny);
       void loadBattleSprite(this, key, m.num, false, m.shiny).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
-      body.add(label(this, 20, 16, `${speciesName(m.species)}`, 24));
+      body.add(label(this, 20, 16, `${monName(m)}`, 24));
       body.add(label(this, 184, 16, GENDER[m.gender], 24, m.gender === 'F' ? C.bad : C.accent).setOrigin(1, 0));
       body.add(label(this, 20, 44, `Nv. ${m.level}${m.shiny ? '  ★' : ''}`, 20, m.capped ? C.warn : C.text));
       let tx = 20;
@@ -335,12 +369,14 @@ export class MenuScene extends Phaser.Scene {
         body.add(label(this, x, 16, 'INFORMACIÓN', 20, C.accent));
         const where = m.zone ? MAPS[m.zone]?.name ?? m.zone : 'Pueblo Barajas (inicial)';
         const rows: [string, string][] = [
-          ['Naturaleza', natureName(m.nature)], ['Habilidad', abilityName(m.ability)], ['Capturado en', where],
+          ['Naturaleza', natureName(m.nature)], ['Habilidad', abilityName(m.ability)], ['Objeto', m.item ? itemName(m.item) : 'Ninguno'], ['Capturado en', where],
           ['Exp. siguiente', m.capped ? 'en pausa (tope)' : m.expNext ? String(m.expNext - m.exp) : '—'],
         ];
         rows.forEach(([k, v], j) => {
-          body.add(label(this, x, 44 + j * 26, k, 18, C.dim));
-          body.add(label(this, W - 20, 44 + j * 26, v, 18).setOrigin(1, 0));
+          body.add(label(this, x, 40 + j * 21, k, 18, C.dim));
+          const t = label(this, W - 20, 40 + j * 21, v, 18).setOrigin(1, 0);
+          for (let size = 18; t.width > W - 20 - x - 104 && size > 12; size--) t.setFontSize(size);
+          body.add(t);
         });
         body.add(bar(this, x, 150, W - 20 - x, m.expNext ? (m.exp - m.expLevel) / (m.expNext - m.expLevel) : 1, 'exp'));
         body.add(label(this, x, 166, 'CARACTERÍSTICAS', 20, C.accent));
@@ -441,7 +477,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(frame(this, 270, 4, 238, 292, 0xe8e0f8, 0x504088, 10));
       if (m) {
         monIcon(this, 300, 34, m.num, body, 1.1);
-        body.add(label(this, 330, 14, speciesName(m.species), 18, C.text));
+        body.add(label(this, 330, 14, monName(m), 18, C.text));
         (dex()?.species[m.species]?.types ?? []).forEach((t, j) => body.add(typePill(this, 330 + j * 62, 38, t, 58, 18)));
       }
       const id = list[sel];
@@ -456,7 +492,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(label(this, 282, 172, id ? info.desc : '', 16, C.text, { wordWrap: { width: 214 }, lineSpacing: 2 }));
       // Abajo: la pregunta.
       body.add(frame(this, 4, 302, W - 8, 78, 0x283040, 0x8898b8, 8, 3));
-      body.add(label(this, 20, 314, m ? `¿Qué movimiento quieres que recuerde ${speciesName(m.species)}?` : '', 19, C.light, { stroke: '#101010', strokeThickness: 3, wordWrap: { width: W - 40 } }));
+      body.add(label(this, 20, 314, m ? `¿Qué movimiento quieres que recuerde ${monName(m)}?` : '', 19, C.light, { stroke: '#101010', strokeThickness: 3, wordWrap: { width: W - 40 } }));
       body.add(label(this, W - 16, 356, 'Aceptar: aprender · Atrás: salir', 14, '#a8b8d8').setOrigin(1, 0));
     };
     const pick = () => {
@@ -502,7 +538,7 @@ export class MenuScene extends Phaser.Scene {
       const m = mon();
       if (!m) return;
       body.add(frame(this, 4, 4, 204, 268, 0xf8f0d8, 0x484848, 10));
-      body.add(label(this, 16, 12, speciesName(m.species), 22, C.text));
+      body.add(label(this, 16, 12, monName(m), 22, C.text));
       body.add(label(this, 196, 12, GENDER[m.gender], 22, GENDER_COLOR[m.gender]).setOrigin(1, 0));
       body.add(label(this, 16, 40, `Nv. ${m.level}`, 19, C.dim));
       const moves = [...m.moves.map((mv) => ({ ...mv })), { id: newMove, pp: dex()?.moves[newMove]?.pp ?? 0, maxpp: dex()?.moves[newMove]?.pp ?? 0 }];
@@ -559,7 +595,7 @@ export class MenuScene extends Phaser.Scene {
       // Puntos de bolsillo.
       POCKETS.forEach((_, i) => {
         const g = this.add.graphics();
-        g.fillStyle(i === pocket ? 0xffffff : 0x5a7ca8, 1); g.fillCircle(48 + i * 24, 88, 7);
+        g.fillStyle(i === pocket ? 0xffffff : 0x5a7ca8, 1); g.fillCircle(24 + i * 21, 88, 7);
         left.add(g);
       });
       left.add(windowBox(this, 4, 108, 188, 172));
@@ -591,6 +627,16 @@ export class MenuScene extends Phaser.Scene {
   private useFromBag(id: string) {
     const def = ITEMS[id];
     if (def.kind === 'ball') return this.say(['Las Poké Balls se usan en combate contra Pokémon salvajes.']);
+    if (def.kind === 'battle') return this.say(['Este objeto solo se puede usar en combate.']);
+    if (def.kind === 'valuable') return this.say([`${itemName(id)} no sirve para nada... pero en las tiendas te lo compran bien.`]);
+    if (def.kind === 'repel' || def.kind === 'escape') return session.net.send({ t: 'useItem', item: id, uid: '' });
+    const give = () => this.push(this.partyScreen({ title: `¿A quién le das ${itemName(id)}?`, onPick: (m) => session.net.send({ t: 'hold', uid: m.uid, item: id }) }));
+    if (def.kind === 'held') return give();
+    if (def.hold) {
+      return this.push(this.choiceScreen(`¿Qué quieres hacer con ${itemName(id)}?`, [
+        ['Usar', () => this.useOn(id)], ['Equipar', give],
+      ]));
+    }
     if (def.kind === 'expshare') {
       const on = !session.me.expShare;
       session.net.send({ t: 'setting', expShare: on });
@@ -607,14 +653,20 @@ export class MenuScene extends Phaser.Scene {
         onPick: (m) => {
           if (!m.tmOk?.includes(id)) {
             const known = m.moves.some((mv) => mv.id === move);
-            return this.say([known ? `${speciesName(m.species)} ya conoce ${moveName(move)}.` : `${speciesName(m.species)} no puede aprender ${moveName(move)}.`]);
+            return this.say([known ? `${monName(m)} ya conoce ${moveName(move)}.` : `${monName(m)} no puede aprender ${moveName(move)}.`]);
           }
           if (m.moves.length < 4) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
           this.push(this.forgetScreen(m.uid, move, (j) => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })));
-          this.say([`${speciesName(m.species)} quiere aprender ${moveName(move)}, pero ya conoce cuatro movimientos.`]);
+          this.say([`${monName(m)} quiere aprender ${moveName(move)}, pero ya conoce cuatro movimientos.`]);
         },
       }));
     }
+    this.useOn(id);
+  }
+
+  /** Elegir en qué Pokémon usar un objeto (y, si hace falta, qué movimiento, característica o cuántos). */
+  private useOn(id: string) {
+    const def = ITEMS[id];
     this.push(this.partyScreen({
       title: `¿Usar ${itemName(id)} en qué Pokémon?`,
       onPick: (m) => {
@@ -622,13 +674,90 @@ export class MenuScene extends Phaser.Scene {
           this.push(this.choiceScreen('¿Qué movimiento?', m.moves.map((mv, j) => [`${moveName(mv.id)} ${mv.pp}/${mv.maxpp}`, () => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })] as [string, () => void])));
         } else if (def.kind === 'iv' && !def.all) {
           this.push(this.choiceScreen('¿Qué característica?', STAT_ES.map(([, n], j) => [n, () => session.net.send({ t: 'useItem', item: id, uid: m.uid, move: j })] as [string, () => void])));
+        } else if (def.kind === 'level') {
+          // Caramelos Raros: elegir cuántos dar de golpe (hasta el tope de nivel).
+          const room = levelCap(session.world.medals) - m.level;
+          const have = def.infinite ? room : Math.min(room, session.me.bag[id] ?? 0);
+          if (have <= 1) return session.net.send({ t: 'useItem', item: id, uid: m.uid });
+          this.push(this.countScreen(`${itemName(id)}: ¿cuántos le das a ${monName(m)}? (Nv. ${m.level})`, have,
+            (n) => `Nv. ${m.level} → ${m.level + n}`, (n) => session.net.send({ t: 'useItem', item: id, uid: m.uid, count: n })));
         } else session.net.send({ t: 'useItem', item: id, uid: m.uid });
       },
     }));
   }
 
-  // ------------------------------------------------------------------ Tienda
-  private shopScreen(): Screen {
+  /** Elegir una cantidad (▲▼ de uno en uno, ◀▶ de diez en diez), como al comprar. */
+  private countScreen(title: string, max: number, info: (n: number) => string, ok: (n: number) => void): Screen {
+    const root = this.add.container(0, 0);
+    let n = 1;
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 86, title, 22, C.text, { wordWrap: { width: W - 64 } }), 52, 22));
+    root.add(label(this, 24, H - 30, '▲ ▼ cantidad · ◀ ▶ de 10 en 10', 16, C.dim));
+    root.add(windowBox(this, W - 268, H - 184, 264, 80));
+    const t = label(this, W - 250, H - 168, '', 24, C.text);
+    const extra = label(this, W - 22, H - 168, '', 22, C.text).setOrigin(1, 0);
+    root.add([t, extra]);
+    const draw = () => { t.setText(`×${String(n).padStart(2, '0')}`); extra.setText(info(n)); };
+    draw();
+    return {
+      root,
+      update: (time) => {
+        if (this.controls.repeat('up', time)) n = n >= max ? 1 : n + 1;
+        else if (this.controls.repeat('down', time)) n = n <= 1 ? max : n - 1;
+        else if (this.controls.repeat('right', time)) n = Math.min(max, n + 10);
+        else if (this.controls.repeat('left', time)) n = Math.max(1, n - 10);
+        else if (this.controls.pressed('ok')) { this.pop(); ok(n); return; }
+        else if (this.controls.pressed('back')) { this.pop(); return; }
+        draw();
+      },
+    };
+  }
+
+  /** "Objeto" en el menú de un Pokémon: equipar, cambiar o guardar lo que lleva. */
+  private heldMenu(m: PokemonView) {
+    const pick = () => this.push(this.holdPickScreen(m));
+    if (!m.item) return pick();
+    this.push(this.choiceScreen(`${monName(m)} lleva ${itemName(m.item)}.`, [
+      ['Cambiar', pick], ['Guardar', () => session.net.send({ t: 'hold', uid: m.uid, item: null })],
+    ]));
+  }
+
+  /** Objetos de la Mochila que se pueden equipar. */
+  private holdPickScreen(m: PokemonView): Screen {
+    const root = this.page(`¿Qué le das a ${monName(m)}?`);
+    root.add(windowBox(this, 4, 44, W - 8, 236));
+    root.add(windowBox(this, 4, 284, W - 8, 96));
+    const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
+    root.add(desc);
+    const ids = () => Object.keys(session.me.bag).filter((id) => holdable(id) && session.me.bag[id] > 0).sort((a, b) => itemName(a).localeCompare(itemName(b), 'es'));
+    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: `×${session.me.bag[id]}` })), { label: 'Volver' }];
+    const describe = (i: number) => desc.setText(ids()[i] ? describeItem(ids()[i]) : ids().length ? 'Volver sin equipar nada.' : 'No tienes objetos para equipar. Los venden en algunas tiendas y se encuentran por las rutas.');
+    const list = new ListMenu(this, { x: 22, y: 58, w: W - 48, rows: 7, rowH: 31, size: 22 }, items(), {
+      move: describe, back: () => this.pop(),
+      pick: (i) => { const id = ids()[i]; this.pop(); if (id) session.net.send({ t: 'hold', uid: m.uid, item: id }); },
+    });
+    root.add(list.container);
+    describe(0);
+    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); describe(list.index); } };
+  }
+
+  // ------------------------------------------------------------------ Tiendas
+  /** Mostrador: Comprar, Vender o Salir (como en los juegos). */
+  private shopMenuScreen(shop: string): Screen {
+    const root = this.add.container(0, 0);
+    const name = SHOPS[shop]?.name ?? 'Tienda';
+    root.add(windowBox(this, 4, H - 100, W - 8, 96));
+    root.add(fitText(label(this, 24, H - 88, `${name}. ¿Qué deseas?`, 22, C.text, { wordWrap: { width: W - 64 }, lineSpacing: 3 }), 82, 22));
+    root.add(windowBox(this, W - 200, H - 222, 196, 118));
+    const list = new ListMenu(this, { x: W - 186, y: H - 208, w: 168, rows: 3, rowH: 30, size: 22 }, [{ label: 'Comprar' }, { label: 'Vender' }, { label: 'Salir' }], {
+      pick: (i) => (i === 0 ? this.push(this.shopScreen(shop)) : i === 1 ? this.push(this.sellScreen()) : this.pop()),
+      back: () => this.pop(),
+    });
+    root.add(list.container);
+    return { root, update: (t) => list.update(this.controls, t) };
+  }
+
+  private shopScreen(shop = 'centro'): Screen {
     const root = this.add.container(0, 0);
     root.add(screenBg(this));
     root.add(windowBox(this, 4, 4, 188, 76));
@@ -642,23 +771,65 @@ export class MenuScene extends Phaser.Scene {
     root.add(own);
     const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
     root.add(desc);
+    // Lo que se vende depende de las medallas: al conseguir más, la tienda trae género nuevo.
+    const { items: stock, next } = shopStock(shop, session.world.medals);
     const describe = (i: number) => {
-      const id = SHOP[i];
+      const id = stock[i];
       cash.setText(money(session.me.money));
-      desc.setText(id ? describeItem(id) : 'Gracias, ¡vuelve pronto!');
+      desc.setText(id ? describeItem(id) : next !== null && i === stock.length ? `Con ${next} ${next === 1 ? 'medalla' : 'medallas'} traeremos género nuevo.` : 'Gracias, ¡vuelve pronto!');
       own.setText(id ? `En la Mochila:\n\n${session.me.bag[id] ?? 0}` : '');
     };
-    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 },
-      [...SHOP.map((id) => ({ label: itemName(id), right: money(ITEMS[id].price) })), { label: 'Salir' }], {
-        move: describe, back: () => this.pop(),
-        pick: (i) => (SHOP[i] ? this.push(this.quantityScreen(SHOP[i])) : this.pop()),
-      });
+    const rows: ListItem[] = stock.map((id) => ({ label: itemName(id), right: money(ITEMS[id].price), disabled: ITEMS[id].price > session.me.money }));
+    if (next !== null) rows.push({ label: `Más con ${next} medallas`, color: C.dim, disabled: true });
+    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 }, [...rows, { label: 'Salir' }], {
+      move: describe, back: () => this.pop(),
+      pick: (i) => (stock[i] ? this.push(this.quantityScreen(stock[i], shop)) : i === rows.length ? this.pop() : undefined),
+    });
     root.add(list.container);
     describe(0);
     return { root, update: (t) => list.update(this.controls, t), refresh: () => describe(list.index) };
   }
 
-  private quantityScreen(id: string): Screen {
+  /** Vender: los objetos de la Mochila que compran (la mitad de lo que cuestan, o su valor si es un objeto valioso). */
+  private sellScreen(): Screen {
+    const root = this.add.container(0, 0);
+    root.add(screenBg(this));
+    root.add(windowBox(this, 4, 4, 188, 76));
+    const cash = label(this, 98, 40, '', 22).setOrigin(0.5, 0);
+    root.add(label(this, 98, 16, 'Dinero', 18, C.dim).setOrigin(0.5, 0));
+    root.add(cash);
+    root.add(windowBox(this, 4, 84, 188, 196));
+    const own = label(this, 98, 120, '', 18, C.text, { align: 'center' }).setOrigin(0.5, 0);
+    root.add(own);
+    root.add(windowBox(this, 196, 4, W - 200, 276));
+    root.add(windowBox(this, 4, 284, W - 8, 96));
+    const desc = label(this, 22, 298, '', 20, C.text, { wordWrap: { width: W - 48 }, lineSpacing: 2 });
+    root.add(desc);
+    const ids = () => Object.keys(session.me.bag).filter((id) => sellPrice(id) > 0 && session.me.bag[id] > 0).sort((a, b) => itemName(a).localeCompare(itemName(b), 'es'));
+    const items = (): ListItem[] => [...ids().map((id) => ({ label: itemName(id), right: money(sellPrice(id)) })), { label: 'Salir' }];
+    const describe = (i: number) => {
+      const id = ids()[i];
+      cash.setText(money(session.me.money));
+      desc.setText(id ? `Te pagan ${money(sellPrice(id))} por cada uno. ${describeItem(id)}` : ids().length ? 'Gracias, ¡vuelve pronto!' : 'No tienes nada que nos interese.');
+      own.setText(id ? `En la Mochila:\n\n${session.me.bag[id] ?? 0}` : '');
+    };
+    const list = new ListMenu(this, { x: 210, y: 18, w: W - 230, rows: 8, rowH: 31, size: 20 }, items(), {
+      move: describe, back: () => this.pop(),
+      pick: (i) => {
+        const id = ids()[i];
+        if (!id) return this.pop();
+        const have = session.me.bag[id] ?? 0;
+        const go = (n: number) => this.push(this.confirmScreen(`¿Vender ${n} × ${itemName(id)} por ${money(n * sellPrice(id))}?`, () => session.net.send({ t: 'sell', item: id, qty: n })));
+        if (have <= 1) return go(1);
+        this.push(this.countScreen(`${itemName(id)}. ¿Cuántos quieres vender?`, have, (n) => money(n * sellPrice(id)), go));
+      },
+    });
+    root.add(list.container);
+    describe(0);
+    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); describe(list.index); } };
+  }
+
+  private quantityScreen(id: string, shop = 'centro'): Screen {
     const root = this.add.container(0, 0);
     let n = 1;
     const price = ITEMS[id].price;
@@ -679,7 +850,7 @@ export class MenuScene extends Phaser.Scene {
         else if (this.controls.repeat('down', time)) n = n <= 1 ? max : n - 1;
         else if (this.controls.repeat('right', time)) n = Math.min(max, n + 10);
         else if (this.controls.repeat('left', time)) n = Math.max(1, n - 10);
-        else if (this.controls.pressed('ok')) { session.net.send({ t: 'buy', item: id, qty: n }); this.pop(); return; }
+        else if (this.controls.pressed('ok')) { session.net.send({ t: 'buy', item: id, qty: n, shop }); this.pop(); return; }
         else if (this.controls.pressed('back')) { this.pop(); return; }
         draw();
       },
@@ -711,7 +882,7 @@ export class MenuScene extends Phaser.Scene {
       body.add(frame(this, 4, 44, 152, 178, 0xf8f0d8, 0x484848, 8));
       body.add(frame(this, 4, 226, 152, 154, 0xf8f0d8, 0x484848, 8));
       if (!m) { sprite.setVisible(false); spriteFor = ''; return; }
-      body.add(label(this, 14, 10, `${speciesName(m.species)}${m.shiny ? '★' : ''}`, 21, C.text));
+      body.add(label(this, 14, 10, `${monName(m)}${m.shiny ? '★' : ''}`, 21, C.text));
       body.add(label(this, 146, 10, GENDER[m.gender], 21, GENDER_COLOR[m.gender]).setOrigin(1, 0));
       if (spriteFor !== m.uid) {
         spriteFor = m.uid;
@@ -781,7 +952,7 @@ export class MenuScene extends Phaser.Scene {
           body.add(frame(this, x, y, 134, 58, j === teamCur ? 0xfff4c8 : 0xf0f8ff, j === teamCur ? 0xf85838 : 0x5080b0, 8, j === teamCur ? 4 : 3));
           if (m) {
             monIcon(this, x + 26, y + 29, m.num, body, 1);
-            body.add(label(this, x + 52, y + 6, speciesName(m.species), 16, C.text));
+            body.add(label(this, x + 52, y + 6, monName(m), 16, C.text));
             body.add(label(this, x + 52, y + 30, `Nv.${m.level}`, 16, C.dim));
           }
         }
@@ -793,7 +964,7 @@ export class MenuScene extends Phaser.Scene {
         const m = team[teamCur];
         if (!m) return;
         if (team.length <= 1) return this.say(['¡Es tu último Pokémon en el equipo!']);
-        this.push(this.choiceScreen(`${speciesName(m.species)}`, [
+        this.push(this.choiceScreen(`${monName(m)}`, [
           ['Dejar en la Caja', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
           ['Datos', () => { this.pop(); this.push(this.summaryScreen(teamCur)); }],
           ['Cancelar', () => this.pop()],
@@ -805,7 +976,7 @@ export class MenuScene extends Phaser.Scene {
       const m = box[boxNo * PER + cur];
       if (!m) return;
       if (team.length >= 6) return this.say(['Tu equipo está completo. Deja antes un Pokémon en la Caja.']);
-      this.push(this.choiceScreen(`${speciesName(m.species)} Nv.${m.level}`, [
+      this.push(this.choiceScreen(`${monName(m)} Nv.${m.level}`, [
         ['Sacar al equipo', () => { session.net.send({ t: 'box', uid: m.uid }); this.pop(); }],
         ['Cancelar', () => this.pop()],
       ]));
@@ -854,10 +1025,11 @@ export class MenuScene extends Phaser.Scene {
 
   private graveyardScreen(): Screen {
     return this.partyScreen({
-      title: 'Cementerio. La Ceniza Sagrada devuelve a la vida.', graveyard: true,
+      title: 'Cementerio. Aquí descansan los Pokémon caídos en el Nuzlocke.', graveyard: true,
       onPick: (m) => {
+        // (Partidas antiguas: la Ceniza Sagrada que ya tuvieras aún funciona; ya no se reparte.)
         if ((session.me.bag.sacredash ?? 0) > 0) session.net.send({ t: 'useItem', item: 'sacredash', uid: m.uid });
-        else this.say([`${speciesName(m.species)} descansa en paz. Necesitas una Ceniza Sagrada.`]);
+        else this.say([`${monName(m)} (${speciesName(m.species)}, Nv. ${m.level}) descansa en paz.`]);
       },
     });
   }
@@ -871,71 +1043,46 @@ export class MenuScene extends Phaser.Scene {
   private mapScreen(): Screen {
     const root = this.add.container(0, 0);
     type Node = { x: number; y: number; name: string; map?: string; town: boolean; fly?: boolean };
-    const nodes: Node[] = [
-      { x: 150, y: 286, name: 'Pueblo Barajas', map: 'map.pueblo-barajas', town: true, fly: true },
-      { x: 150, y: 228, name: 'Ruta 1', map: 'map.ruta-1', town: false, fly: true },
-      { x: 150, y: 168, name: 'Gimnasio provisional', map: 'map.ruta-1', town: true },
-      { x: 76, y: 120, name: '???', town: true },
-      { x: 236, y: 104, name: '???', town: true },
-      { x: 330, y: 74, name: '???', town: true },
-      { x: 410, y: 140, name: '???', town: true },
-      { x: 372, y: 236, name: '???', town: true },
-      { x: 262, y: 262, name: '???', town: true },
-      { x: 456, y: 222, name: '???', town: true },
-    ];
-    const roads: [number, number][] = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 9], [6, 7], [7, 8], [8, 0], [4, 8]];
-    // Mar, aguas poco profundas y la isla (con relieve hecho a mano y montañas).
-    const g = this.add.graphics();
-    g.fillStyle(0x183c78, 1); g.fillRect(0, 0, W, H);
-    let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const blob = (grow: number) => {
-      const pts: Phaser.Math.Vector2[] = [];
-      for (let k = 0; k < 64; k++) {
-        const a = (k / 64) * Math.PI * 2;
-        const r = 1 + 0.12 * Math.sin(a * 3 + 1) + 0.08 * Math.sin(a * 5 + 2) + 0.05 * Math.sin(a * 9);
-        pts.push(new Phaser.Math.Vector2(262 + Math.cos(a) * (215 + grow) * r, 176 + Math.sin(a) * (128 + grow) * r));
-      }
-      return pts;
-    };
-    g.fillStyle(0x2858a0, 1); g.fillPoints(blob(34), true);
-    g.fillStyle(0x3874b8, 1); g.fillPoints(blob(16), true);
-    g.fillStyle(0xd8c890, 1); g.fillPoints(blob(4), true);
-    const land = blob(0);
-    g.fillStyle(0x3c7838, 1); g.fillPoints(land, true);
-    const poly = new Phaser.Geom.Polygon(land);
-    for (let k = 0; k < 900; k++) {
-      const x = 40 + rnd() * 450, y = 40 + rnd() * 280;
-      if (!Phaser.Geom.Polygon.Contains(poly, x, y)) continue;
-      g.fillStyle(rnd() < 0.5 ? 0x2c6028 : 0x4c8c44, 1); g.fillRect(Math.floor(x), Math.floor(y), 4, 4);
+    const nodes: Node[] = REGION.nodes;
+    const roads = REGION.roads;
+    // Terreno en pixel art (se dibuja una vez y se guarda como textura).
+    const lines: [number, number][][] = REGION.lines ?? roads.map(([a, b]) => [[nodes[a].x, nodes[a].y], [nodes[b].x, nodes[b].y]]);
+    if (!this.textures.exists('region-art')) {
+      const mountainMaps = ['map.altos-de-sello', 'map.cueva-relieve', 'map.cantera-relieve', 'map.calle-victoria', 'map.meseta-baraja', 'map.ruta-11'];
+      const art = drawRegionArt({
+        width: W, height: 330, lines,
+        towns: nodes.filter((n) => n.town).map((n) => [n.x, n.y]),
+        mountains: nodes.filter((n) => mountainMaps.includes(n.map ?? '')).map((n) => [n.x, n.y]),
+      });
+      this.textures.addCanvas('region-art', art);
     }
-    for (const [mx, my] of [[96, 70], [120, 84], [300, 160], [318, 150], [440, 100]]) {
-      g.fillStyle(0x8c8c98, 1); g.fillTriangle(mx - 18, my + 14, mx + 18, my + 14, mx, my - 16);
-      g.fillStyle(0xe8e8f0, 1); g.fillTriangle(mx - 6, my - 6, mx + 6, my - 6, mx, my - 16);
-    }
-    g.fillStyle(0x3874b8, 1); g.fillEllipse(300, 200, 50, 22); // lago
-    root.add(g);
+    const bgFill = this.add.graphics();
+    bgFill.fillStyle(0x1f4a98, 1); bgFill.fillRect(0, 0, W, H);
+    root.add([bgFill, this.add.image(0, 0, 'region-art').setOrigin(0)]);
     const visited = (n: Node) => !!n.map && session.me.visited.includes(n.map);
-    const here = (() => {
-      const id = mePlayer()?.map ?? '';
-      if (!MAPS[id]?.interior) return id;
-      return Object.values(MAPS).find((m) => !m.interior && m.warps?.some((w) => w.to === id))?.id ?? id;
-    })();
+    const here = areaOf(mePlayer()?.map ?? '');
     // Rutas y ciudades.
     const roadsG = this.add.graphics();
-    for (const [a, b] of roads) {
-      const on = visited(nodes[a]) && visited(nodes[b]);
-      roadsG.lineStyle(10, 0x6a4010, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
-      roadsG.lineStyle(6, on ? 0xf8b030 : 0xb09060, 1); roadsG.lineBetween(nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y);
-    }
+    // Caminos en ángulo recto; en naranja los tramos entre sitios ya visitados.
+    lines.forEach((pl, li) => {
+      const a = nodes.findIndex((n) => n.town && n.x === pl[0][0] && n.y === pl[0][1]);
+      const b = nodes.findIndex((n) => n.town && n.x === pl[pl.length - 1][0] && n.y === pl[pl.length - 1][1]);
+      const on = a >= 0 && b >= 0 && visited(nodes[a]) && visited(nodes[b]);
+      void li;
+      for (const [w, col] of [[8, 0x6a4010], [4, on ? 0xf8b030 : 0xc0a070]] as [number, number][]) {
+        roadsG.lineStyle(w, col, 1);
+        for (let i = 1; i < pl.length; i++) roadsG.lineBetween(pl[i - 1][0], pl[i - 1][1], pl[i][0], pl[i][1]);
+        for (const [x, y] of pl) { roadsG.fillStyle(col, 1); roadsG.fillRect(x - w / 2, y - w / 2, w, w); }
+      }
+    });
     for (const n of nodes) {
       if (n.town) {
-        roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 14);
-        roadsG.fillStyle(visited(n) ? 0xf8b030 : 0xb09060, 1); roadsG.fillCircle(n.x, n.y, 12);
-        roadsG.fillStyle(visited(n) ? 0x2898c8 : 0x506070, 1); roadsG.fillCircle(n.x, n.y, 7);
+        roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 12);
+        roadsG.fillStyle(visited(n) ? 0xf8b030 : 0xc0a070, 1); roadsG.fillCircle(n.x, n.y, 10);
+        roadsG.fillStyle(visited(n) ? 0x2898c8 : 0x506070, 1); roadsG.fillCircle(n.x, n.y, 6);
       } else {
-        roadsG.fillStyle(0x184818, 1); roadsG.fillRect(n.x - 7, n.y - 7, 14, 14);
-        roadsG.fillStyle(visited(n) ? 0x40d040 : 0x709070, 1); roadsG.fillRect(n.x - 5, n.y - 5, 10, 10);
+        roadsG.fillStyle(0x184818, 1); roadsG.fillRect(n.x - 6, n.y - 6, 12, 12);
+        roadsG.fillStyle(visited(n) ? 0x40d040 : 0x709070, 1); roadsG.fillRect(n.x - 4, n.y - 4, 8, 8);
       }
     }
     root.add(roadsG);
@@ -963,7 +1110,7 @@ export class MenuScene extends Phaser.Scene {
       bottom.add(label(this, 18, 336, name, 22, C.text));
       const canFly = n.fly && visited(n) && n.map !== here;
       bottom.add(label(this, W - 16, 344, canFly ? 'Aceptar: viajar aquí' : n.map === here ? 'Estás aquí' : '', 16, C.accent).setOrigin(1, 0));
-      bottom.add(label(this, W - 16, 8, 'Región Mint', 18, C.light, { stroke: '#183c78', strokeThickness: 4 }).setOrigin(1, 0));
+      bottom.add(label(this, W - 16, 8, REGION.name, 18, C.light, { stroke: '#183c78', strokeThickness: 4 }).setOrigin(1, 0));
     };
     draw();
     const move = (dx: number, dy: number) => {
@@ -996,6 +1143,178 @@ export class MenuScene extends Phaser.Scene {
           this.push(this.confirmScreen(`¿Viajar a ${n.name}?${session.mode === 'coop' ? ' Tu compañero viajará contigo.' : ''}`, () => { session.net.send({ t: 'travel', map: m.id }); this.close(); }));
         }
       },
+    };
+  }
+
+  // ------------------------------------------------------------------ medallas y Cartas Origen
+  private medalsScreen(): Screen {
+    const root = this.page('Medallas y Cartas Origen');
+    const types = ['Normal', 'Bug', 'Grass', 'Water', 'Fire', 'Flying', 'Electric', 'Rock', 'Fighting', 'Ground', 'Poison', 'Ice', 'Psychic', 'Fairy'];
+    const elite = [['Steel', 'trainer.liga.ferrea'], ['Ghost', 'trainer.liga.velo'], ['Dark', 'trainer.liga.umbria'], ['Dragon', 'trainer.liga.draco']] as const;
+    root.add(windowBox(this, 4, 44, W - 8, 336));
+    const n = session.world.medals;
+    const g = this.add.graphics();
+    root.add(g);
+    types.forEach((t, i) => {
+      const x = 46 + (i % 7) * 70, y = 86 + Math.floor(i / 7) * 92;
+      const got = i < n;
+      g.fillStyle(0x303848, 1); g.fillCircle(x, y, 24);
+      g.fillStyle(got ? TYPE_COLORS[t] : 0x8890a0, 1); g.fillCircle(x, y, 20);
+      if (got) { g.fillStyle(0xffffff, 0.6); g.fillCircle(x - 7, y - 7, 5); }
+      root.add(label(this, x, y + 28, got ? MEDALS[i].replace('Medalla ', '') : '???', 13, got ? C.text : C.dim).setOrigin(0.5, 0));
+    });
+    root.add(label(this, 24, 264, 'Cartas Origen del Alto Mando', 18, C.text));
+    elite.forEach(([t, flag], i) => {
+      const x = 46 + i * 70, y = 316;
+      const got = !!session.world.flags[flag];
+      g.fillStyle(0x303848, 1); g.fillRect(x - 18, y - 24, 36, 48);
+      g.fillStyle(got ? TYPE_COLORS[t] : 0x8890a0, 1); g.fillRect(x - 15, y - 21, 30, 42);
+      root.add(label(this, x, y + 26, got ? typeName(t) : '???', 13, got ? C.text : C.dim).setOrigin(0.5, 0));
+    });
+    const cartas = n + elite.filter(([, f]) => session.world.flags[f]).length;
+    root.add(label(this, W - 24, 264, `Cartas Origen: ${cartas}/18`, 18, C.accent).setOrigin(1, 0));
+    root.add(label(this, W - 24, 290, `Tope de nivel: ${levelCap(n)}`, 18, C.text).setOrigin(1, 0));
+    return { root, update: () => { if (this.controls.pressed('back') || this.controls.pressed('ok')) this.pop(); } };
+  }
+
+  // ------------------------------------------------------------------ Primer Pokémon (Profesora Valeria)
+  /** Mote: se escribe en un campo encima del juego. */
+  private async askNickname(m: PokemonView) {
+    const v = await askText(this, `Mote para ${speciesName(m.species)} (vacío: sin mote)`, m.nickname ?? '', 12, speciesName(m.species));
+    if (v !== null) session.net.send({ t: 'nickname', uid: m.uid, name: v });
+  }
+
+  /** Al recibir un Pokémon nuevo (capturado, regalado o el inicial), como en los juegos: ¿ponerle mote? */
+  private startNick(uid: string) {
+    let busy = false;
+    this.push({ root: this.add.container(0, 0), update: () => { if (!busy) this.close(); } }, true);
+    const m = [...session.me.team, ...session.me.box].find((x) => x.uid === uid);
+    if (!m) return;
+    const nuz = session.world.settings.nuzlocke;
+    this.push(this.choiceScreen(`¿Quieres ponerle un mote a ${speciesName(m.species)}?${nuz ? ' (En el Nuzlocke, ¡mejor con mote!)' : ''}`, [
+      ['Sí', () => { busy = true; void this.askNickname(m).finally(() => { busy = false; }); }],
+      ['No', () => undefined],
+    ]));
+  }
+
+  /**
+   * El primer Pokémon. El modo se eligió en la pantalla de inicio: en Nuzlocke el inicial es al azar entre los de
+   * todas las generaciones; si no, se elige entre los tres de la mesa.
+   */
+  private startStarter(at: { x: number; y: number }) {
+    this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
+    const send = (choice: string) => { session.net.send({ t: 'starter', x: at.x, y: at.y, choice }); this.close(); };
+    // Las reglas ya se eligieron en la pantalla de inicio: en Nuzlocke el inicial es una sorpresa.
+    if (session.world.settings.nuzlocke) return send('');
+    this.push(this.starterPickScreen((id) => send(id)));
+  }
+
+  /** Los tres iniciales sobre la mesa de la Profesora, con su imagen. */
+  private starterPickScreen(onPick: (id: string) => void): Screen {
+    const root = this.page('¿Qué Pokémon eliges?');
+    const list = STARTERS.starters;
+    const cards = list.map((s, i) => {
+      const x = 24 + i * 162;
+      const box = windowBox(this, x, 70, 150, 220);
+      root.add(box);
+      const sprite = this.add.sprite(x + 75, 220, '__DEFAULT').setOrigin(0.5, 1).setVisible(false);
+      root.add(sprite);
+      void loadDex().then((d) => {
+        const num = d?.species[s.species]?.num ?? 0;
+        const key = spriteKey(num, false);
+        void loadBattleSprite(this, key, num, false).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
+      });
+      root.add(label(this, x + 75, 236, speciesName(s.species), 22, C.text).setOrigin(0.5, 0));
+      root.add(label(this, x + 75, 262, ['Planta', 'Fuego', 'Agua'][i] ?? '', 16, C.dim).setOrigin(0.5, 0));
+      return box;
+    });
+    const cursor = this.add.graphics();
+    root.add(cursor);
+    root.add(label(this, 24, 310, '←→: elegir · Aceptar: confirmar', 16, C.dim));
+    let i = 0;
+    const draw = () => { cursor.clear(); cursor.lineStyle(4, 0xf83838, 1); cursor.strokeRect(24 + i * 162 - 2, 68, 154, 224); };
+    draw();
+    void cards;
+    return {
+      root,
+      update: (t) => {
+        const c = this.controls;
+        if (c.repeat('left', t)) { i = (i + list.length - 1) % list.length; draw(); }
+        else if (c.repeat('right', t)) { i = (i + 1) % list.length; draw(); }
+        else if (c.pressed('back')) this.pop();
+        else if (c.pressed('ok')) { const s = list[i]; this.push(this.confirmScreen(`¿Te quedas con ${speciesName(s.species)}?`, () => onPick(s.id))); }
+      },
+    };
+  }
+
+  // ------------------------------------------------------------------ Don Prodigio
+  private startTrade(at: { x: number; y: number }) {
+    // Pantalla vacía de fondo: cuando se vuelve a ella (cambio hecho o cancelado), se cierra el menú.
+    this.push({ root: this.add.container(0, 0), update: () => this.close() }, true);
+    this.push(this.partyScreen({
+      title: '¿Qué Pokémon le das a Don Prodigio?',
+      onPick: (m) => this.push(this.tradeSpeciesScreen(at, m)),
+    }));
+  }
+
+  /** Lista de todas las especies (menos legendarios y singulares). Una letra salta a los que empiezan por ella. */
+  private tradeSpeciesScreen(at: { x: number; y: number }, give: PokemonView): Screen {
+    const root = this.page(`Cambiar a ${monName(give)} (Nv. ${give.level}) por...`);
+    root.add(windowBox(this, 4, 44, 236, 336));
+    root.add(windowBox(this, 244, 44, W - 248, 336));
+    const info = this.add.container(0, 0);
+    root.add(info);
+    root.add(label(this, 260, 340, 'Una letra: saltar a esa inicial · ←→: de 10 en 10', 14, C.dim));
+    let order: string[] = [];
+    const show = (i: number) => {
+      info.removeAll(true);
+      const id = order[i];
+      const d = id ? dex()?.species[id] : undefined;
+      if (!d) return;
+      const sprite = this.add.sprite(330, 190, '__DEFAULT').setOrigin(0.5, 1).setVisible(false);
+      info.add(sprite);
+      const key = spriteKey(d.num, false);
+      void loadBattleSprite(this, key, d.num, false).then((ok) => { if (ok && sprite.active) showBattleSprite(sprite, key, options.animatedSprites); });
+      info.add(label(this, 260, 210, `${speciesName(id)}  ·  Nv. ${give.level}`, 22));
+      info.add(label(this, 260, 240, d.types.map(typeName).join(' / '), 18, C.dim));
+      const st = d.stats;
+      info.add(label(this, 260, 268, `PS ${st.hp} · Atq ${st.atk} · Def ${st.def}\nAtE ${st.spa} · DfE ${st.spd} · Vel ${st.spe}`, 16, C.text));
+    };
+    const list = new ListMenu(this, { x: 16, y: 58, w: 212, rows: 10, rowH: 31, size: 20 }, [], {
+      move: show, back: () => this.pop(),
+      pick: (i) => {
+        const id = order[i];
+        if (!id) return;
+        this.push(this.confirmScreen(`¿Dar a ${monName(give)} y recibir a ${speciesName(id)} al nivel ${give.level}? Solo puedes hacer un cambio con este Don Prodigio.`, () => {
+          session.net.send({ t: 'trade', x: at.x, y: at.y, uid: give.uid, species: id });
+          this.close();
+        }));
+      },
+    });
+    root.add(list.container);
+    const onKey = (ev: KeyboardEvent) => {
+      if (this.top()?.root !== root || !/^[a-zñ]$/i.test(ev.key)) return;
+      // Las teclas de aceptar, cancelar y avance rápido no saltan (Z, X y Q por defecto).
+      if (Object.values(options.keys).includes(ev.key.toUpperCase())) return;
+      const k = ev.key.toLowerCase();
+      const j = order.findIndex((id) => speciesName(id).toLowerCase().startsWith(k));
+      if (j >= 0) { list.index = j; list.render(); show(j); }
+    };
+    this.input.keyboard?.on('keydown', onKey);
+    void loadDex().then((d) => {
+      order = dexOrder(d).filter((id) => canTradeFor(id));
+      list.setItems(order.map((id) => ({ label: `${String(d.species[id].num).padStart(4, '0')} ${speciesName(id)}` })), false);
+      show(0);
+    });
+    return {
+      root,
+      update: (t) => {
+        const c = this.controls;
+        if (c.repeat('right', t) && order.length) { list.index = Math.min(order.length - 1, list.index + 10); list.render(); show(list.index); return; }
+        if (c.repeat('left', t) && order.length) { list.index = Math.max(0, list.index - 10); list.render(); show(list.index); return; }
+        list.update(c, t);
+      },
+      destroy: () => { this.input.keyboard?.off('keydown', onKey); },
     };
   }
 
@@ -1076,22 +1395,24 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Avance rápido', right: `×${options.gameSpeed}` },
       { label: 'Sprites animados', right: options.animatedSprites ? 'Sí' : 'No' },
       { label: 'Día y noche', right: options.dayNight ? 'Sí' : 'No' },
+      { label: 'Cámara', right: ZOOM_NAMES[options.zoom] },
       { label: 'Eficacia en combate', right: options.hints ? 'Sí' : 'No' },
       { label: 'Repartir Experiencia', right: session.me.expShare ? 'Sí' : 'No' },
       { label: 'Tecla Aceptar', right: waitingKey === 'ok' ? 'Pulsa...' : options.keys.ok },
       { label: 'Tecla Cancelar / correr', right: waitingKey === 'back' ? 'Pulsa...' : options.keys.back },
       { label: 'Tecla Menú', right: waitingKey === 'menu' ? 'Pulsa...' : options.keys.menu },
       { label: 'Tecla Avance rápido', right: waitingKey === 'fast' ? 'Pulsa...' : options.keys.fast },
-      { label: 'Partida', right: `${s.nuzlocke ? 'Nuzlocke' : 'Normal'} · ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
+      { label: 'Partida', right: `${s.nuzlocke ? `Nuzlocke ${nuzlockeLevel(s).name.toLowerCase()}` : 'Normal'} · rivales ${s.difficulty === 'dificil' ? 'difícil' : s.difficulty}`, disabled: true },
     ];
     const change = (i: number, dir: number) => {
       if (i === 0) options.textSpeed = ((options.textSpeed + dir + 4) % 4) as 0 | 1 | 2 | 3;
       if (i === 1) options.gameSpeed = (((options.gameSpeed - 1 + dir + 3) % 3) + 1) as 1 | 2 | 3;
       if (i === 2) options.animatedSprites = !options.animatedSprites;
       if (i === 3) options.dayNight = !options.dayNight;
-      if (i === 4) options.hints = !options.hints;
-      if (i === 5) session.net.send({ t: 'setting', expShare: !session.me.expShare });
-      if (i >= 6 && i <= 9) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 6];
+      if (i === 4) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
+      if (i === 5) options.hints = !options.hints;
+      if (i === 6) session.net.send({ t: 'setting', expShare: !session.me.expShare });
+      if (i >= 7 && i <= 10) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 7];
       saveOptions();
       list.setItems(rows());
     };

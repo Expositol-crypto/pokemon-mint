@@ -1,0 +1,275 @@
+{
+ "id": "map.ruta-15",
+ "name": "Ruta 15",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-15",
+ "encounterRate": 0.09,
+ "area": "map.ruta-15",
+ "spawn": [
+  {
+   "x": 1,
+   "y": 14
+  },
+  {
+   "x": 1,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 14,
+   "to": "map.ruta-4",
+   "tx": 58,
+   "ty": 11
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "to": "map.ruta-4",
+   "tx": 58,
+   "ty": 12
+  },
+  {
+   "x": 27,
+   "y": 4,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 27,
+   "y": 5,
+   "to": "map.puerto-mazo",
+   "tx": 1,
+   "ty": 13
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.puente1",
+   "x": 18,
+   "y": 4,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Sara",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
+   "reward": 1508,
+   "team": [
+    {
+     "species": "chinchou",
+     "level": 28,
+     "moves": [
+      "discharge",
+      "bubblebeam",
+      "takedown",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "quagsire",
+     "level": 28,
+     "moves": [
+      "aquatail",
+      "mudshot",
+      "slam",
+      "watergun"
+     ]
+    },
+    {
+     "species": "bruxish",
+     "level": 30,
+     "moves": [
+      "psyshock",
+      "aquajet",
+      "crunch",
+      "confusion"
+     ]
+    },
+    {
+     "species": "luvdisc",
+     "level": 31,
+     "moves": [
+      "waterpulse",
+      "watergun",
+      "takedown",
+      "flail"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.puente2",
+   "x": 20,
+   "y": 6,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Chica Lucía",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
+   "reward": 1508,
+   "team": [
+    {
+     "species": "beautifly",
+     "level": 28,
+     "moves": [
+      "aircutter",
+      "gust",
+      "megadrain",
+      "absorb"
+     ]
+    },
+    {
+     "species": "noctowl",
+     "level": 29,
+     "moves": [
+      "uproar",
+      "airslash",
+      "extrasensory",
+      "takedown"
+     ]
+    },
+    {
+     "species": "heracross",
+     "level": 31,
+     "moves": [
+      "brickbreak",
+      "pinmissile",
+      "takedown",
+      "counter"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-15.paso1",
+   "x": 12,
+   "y": 7,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Joven Pablo",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
+   "reward": 1528,
+   "team": [
+    {
+     "species": "audino",
+     "level": 28,
+     "moves": [
+      "hypervoice",
+      "pound",
+      "zenheadbutt",
+      "disarmingvoice"
+     ]
+    },
+    {
+     "species": "ursaring",
+     "level": 29,
+     "moves": [
+      "slash",
+      "hammerarm",
+      "playrough",
+      "covet"
+     ]
+    },
+    {
+     "species": "chansey",
+     "level": 30,
+     "moves": [
+      "doubleedge",
+      "fling",
+      "disarmingvoice",
+      "takedown"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 15\nRuta 4 · Puerto Mazo (camino de la costa)\nDificultad: ★★☆",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.1",
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.2",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-15.oculto1",
+   "item": "stardust",
+   "qty": 1,
+   "hidden": true,
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTT...\"\"...TTTTT~~~~~~~TTTTT",
+  "TTT...\"\"\"..TTT,,=======,,,,,",
+  "TTT...,,,,,,,,,,=======,,,,,",
+  "TTT...,,,,,,,,,,=======,,TTT",
+  "TTT...,,\"..T.TTT~~~~~~~TTTTT",
+  "TTT..\",,...T.TTT~~~~~~~TTTTT",
+  "TTT..\",,...TTTTT~~~~~~~TTTTT",
+  "TTT..\",,...TTTTT~~~~~~~TTTTT",
+  "TTT..\",,...TTTTT~~~~~~~TTTTT",
+  "TTT..\",,...TTTTT~~~~~~~TTTTT",
+  "TTT...,,.F.TTTTT~~~~~~~TTTTT",
+  ",,,,,,,,...TTTTT~~~~~~~TTTTT",
+  ",,,,,,,,...TTTTT~~~~~~~TTTTT",
+  "T.T........TTTTT~~~~~~~TTTTT",
+  "TTT........TTTTT~~~~~~~TTTTT",
+  "TTT........TTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTT~~~~~~~TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

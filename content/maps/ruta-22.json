@@ -1,0 +1,382 @@
+{
+ "id": "map.ruta-22",
+ "name": "Ruta 22",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-22",
+ "encounterRate": 0.09,
+ "area": "map.ruta-22",
+ "spawn": [
+  {
+   "x": 38,
+   "y": 9
+  },
+  {
+   "x": 38,
+   "y": 10
+  }
+ ],
+ "warps": [
+  {
+   "x": 39,
+   "y": 9,
+   "to": "map.villa-arcilla",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 39,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "to": "map.pueblo-barajas",
+   "tx": 28,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "to": "map.pueblo-barajas",
+   "tx": 28,
+   "ty": 10
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.sendero1",
+   "x": 33,
+   "y": 12,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t4",
+   "name": "Dama Clara",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "ambipom",
+     "level": 68,
+     "moves": [
+      "doubleedge",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "victreebel",
+     "level": 70,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
+     "level": 71,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.sendero2",
+   "x": 9,
+   "y": 23,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t2",
+   "name": "Joven Lucas",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "zangoose",
+     "level": 68,
+     "moves": [
+      "doubleedge",
+      "closecombat",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "watchog",
+     "level": 69,
+     "moves": [
+      "strength",
+      "flamethrower",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "porygonz",
+     "level": 70,
+     "moves": [
+      "doubleedge",
+      "foulplay",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "slaking",
+     "level": 72,
+     "moves": [
+      "doubleedge",
+      "outrage",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso1",
+   "x": 27,
+   "y": 8,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Pablo",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "sandslash",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "clodsire",
+     "level": 71,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso2",
+   "x": 17,
+   "y": 19,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Lucía",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "simisage",
+     "level": 69,
+     "moves": [
+      "energyball",
+      "focusblast",
+      "facade",
+      "protect"
+     ]
+    },
+    {
+     "species": "parasect",
+     "level": 70,
+     "moves": [
+      "energyball",
+      "leechlife",
+      "sludgebomb",
+      "protect"
+     ]
+    },
+    {
+     "species": "seismitoad",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "surf",
+      "powerwhip",
+      "protect"
+     ]
+    },
+    {
+     "species": "cacturne",
+     "level": 72,
+     "moves": [
+      "leafstorm",
+      "foulplay",
+      "bodyslam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 37,
+   "y": 9
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de Villa Arcilla.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 37,
+   "y": 10
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Obrero",
+   "text": "Lo siento, el Paso Arcilla está cerrado por obras. Lleva hasta Villa Arcilla, muy lejos de aquí.\nDicen que lo abrirán cuando alguien gane a Ramiro, el líder de allí.",
+   "if": {
+    "not": "medal.10"
+   },
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 22\nPaso Arcilla · Villa Arcilla y Pueblo Barajas\nDificultad: ★★☆",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.1",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 25,
+   "y": 18
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.2",
+   "item": "elixir",
+   "qty": 1,
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.3",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.oculto1",
+   "item": "starpiece",
+   "qty": 1,
+   "hidden": true,
+   "x": 31,
+   "y": 4
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
+  "TTT....TTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
+  ",,,,,,.TTTTTTTTTTTT.......TTTT..\"F..TTTT",
+  ",,,,,,.TTTTTTTTTTTT.......TTTT._____TTTT",
+  "TTT.,,.TTTTTTTTTTTT.......T.TT....\"..TTT",
+  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
+  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTT....\"..T.T",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
+  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.......\"\"TTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.......\"\"TTTT..F,,\".TTTTTTTTTTTTTT",
+  "TTT.,,....F..\"\"TTTT...,,\".TTTTTTTTTTTTTT",
+  "TTT.,,.._______TTTT.F.,,\".TTTTTTTTTTTTTT",
+  "TTT.,,..\"\"......T.T...,,..TTTTTTTTTTTTTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
+  "TTTF,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
+  "TTT.....\"\"......TTT.......TTTTTTTTTTTTTT",
+  "TTTTTTTTT.TTTTTTTTT.......TTTTTTTTTTTTTT",
+  "TTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

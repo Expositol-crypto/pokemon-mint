@@ -1,0 +1,204 @@
+{
+ "id": "map.gimnasio-pueblo-brillo",
+ "name": "Gimnasio de Pueblo Brillo",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.pueblo-brillo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.pueblo-brillo",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.pueblo-brillo",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.pueblo-brillo",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym2.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l2",
+   "name": "Scalper Lía",
+   "leader": true,
+   "medal": 1,
+   "doubles": true,
+   "intro": "Cada carta holográfica de bichos de este pueblo es mía. ¡Mía!\nSi me ganas, a lo mejor te dejo mirar una.",
+   "defeat": "Mis holos... Vale. Las devolveré a la tienda del pueblo.\nLa Medalla Holo y la Carta Origen de tipo Bicho son tuyas.",
+   "reward": 1400,
+   "prizes": [
+    {
+     "item": "tm.uturn",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    }
+   ],
+   "team": [
+    {
+     "species": "combee",
+     "level": 17,
+     "moves": [
+      "bugbite",
+      "gust",
+      "strugglebug"
+     ]
+    },
+    {
+     "species": "spinarak",
+     "level": 18,
+     "moves": [
+      "leechlife",
+      "poisonsting",
+      "nightshade",
+      "infestation"
+     ]
+    },
+    {
+     "species": "sizzlipede",
+     "level": 19,
+     "moves": [
+      "flamewheel",
+      "ember",
+      "bite",
+      "wrap"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Lía",
+   "if": {
+    "not": "trainer.gym2.lider"
+   },
+   "text": "Combatimos juntos: Lía y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Lía",
+   "if": {
+    "flag": "trainer.gym2.lider"
+   },
+   "text": "Lía ha montado una exposición gratuita con sus cartas holográficas. ¡Hay cola para verla!"
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym2.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t3",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Lía tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 440,
+   "team": [
+    {
+     "species": "dewpider",
+     "level": 15
+    },
+    {
+     "species": "tarountula",
+     "level": 16
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym2.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t6",
+   "name": "Aprendiz Bruno",
+   "intro": "Lía nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 460,
+   "team": [
+    {
+     "species": "vivillon",
+     "level": 16
+    },
+    {
+     "species": "illumise",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "map.liga-4",
+ "name": "Liga: sala de Draco",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.liga-3",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.liga-3",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.liga-3",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "to": "map.liga-5",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.draco",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-draco",
+   "name": "Director Draco",
+   "doubles": true,
+   "intro": "Soy Draco, director financiero. El dinero de la Grading Company es tan poderoso como un dragón.\n¡Y yo los tengo a los dos!",
+   "defeat": "Mis dragones... han caído. La Carta Origen de tipo Dragón es tuya. Solo quedan Ámbar y el presidente.",
+   "reward": 16000,
+   "team": [
+    {
+     "species": "dragonite",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "hurricane",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "garchomp",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "salamence",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "hurricane",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "baxcalibur",
+     "level": 100,
+     "moves": [
+      "glaiverush",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "haxorus",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "goodra",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "superpower",
+      "powerwhip",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "SALA DE DRACO\nDirector Financiero · Tipo Dragón"
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

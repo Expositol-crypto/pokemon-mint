@@ -1,0 +1,258 @@
+{
+ "id": "map.cantera-relieve",
+ "name": "Cantera Relieve",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.cueva-relieve",
+ "encounterRate": 0.09,
+ "area": "map.cantera-relieve",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-b",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 8,
+   "y": 17
+  }
+ ],
+ "warps": [
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.centro-cantera-relieve",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.gimnasio-cantera-relieve",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 25,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-cantera-relieve-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "to": "map.cueva-relieve",
+   "tx": 12,
+   "ty": 43
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "to": "map.cueva-relieve",
+   "tx": 13,
+   "ty": 43
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-9",
+   "tx": 8,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-9",
+   "tx": 9,
+   "ty": 1
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-23",
+   "tx": 59,
+   "ty": 16
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-23",
+   "tx": 59,
+   "ty": 17
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CANTERA RELIEVE\nPiedra, sellos y polvo."
+  },
+  {
+   "type": "npc",
+   "x": 26,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Anciano",
+   "text": "En la cantera se encontraron fragmentos de unas tablas antiguas. Dicen que con ellos se hizo la tinta de las Cartas Origen.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Al sur, el camino a Ciudad Torneo está cortado por rocas. ¡Hace falta la medalla de Gonzalo!",
+   "idle": "still"
+  },
+  {
+   "type": "gift",
+   "id": "gift.cantera.tabla",
+   "x": 9,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-l8",
+   "name": "Gonzalo",
+   "item": "masterball",
+   "qty": 1,
+   "text": "¡Por fin llegas! Tallando una estatua encontré esto enterrado: un trozo de la Tabla Origen.\nDice: «Arceus solo acude a quien gana las cartas, nunca a quien las compra». Lacre no lo sabe... y no debe saberlo.\nY toma esto: el Sindicato lo escondía en la cantera. Úsala bien.",
+   "after": "Con la Master Ball atraparás a cualquier Pokémon. Guárdala para alguien muy especial.",
+   "sets": "story.tabla",
+   "if": {
+    "flag": "medal.11"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Paseo todas las tardes por Cantera Relieve. ¡Así me entero de todo lo que pasa!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 3,
+   "dir": "left",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
+   "walk": "LLL...RRR..."
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT........F.TT.,,.TT..FFFFF...TT",
+  "TT.HHHHHHHHHTT.,,.TT..........TT",
+  "TT.HHHHHHHHH...,,...F.........TT",
+  "TT.HHHHHHHHH...,,.............TT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH...,,...........TTTT",
+  "TT.HHHHHHHHH.F.,,....HHHHHHHTTTT",
+  "TT.HHHHHHHHH...,,.F..HHHHHHHTTTT",
+  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,..........F..TT",
+  "TT.............,,.........F...TT",
+  "TT.............,,.......HHHHH.TT",
+  "TTHHHHH....F...,,.......HHHHH.TT",
+  "TTHHHHH........,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHDHH.HDHHH..,,.HHDHH.HDHHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 24,
+  "y": 12
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "id": "map.meseta-baraja",
+ "name": "Meseta Baraja",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.calle-victoria",
+ "encounterRate": 0.09,
+ "area": "map.meseta-baraja",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "obj-gym",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 25,
+   "y": 14
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-meseta-baraja",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "to": "map.casa-meseta-baraja-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.calle-victoria",
+   "tx": 20,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.calle-victoria",
+   "tx": 21,
+   "ty": 1
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "to": "map.liga-1",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "MESETA BARAJA\nSede de la Grading Company y de la Liga Pokémon."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-ejecutivo",
+   "name": "Empleado de la Grading Company",
+   "text": "Bienvenido a la sede. Aquí se decide cuánto vale cada carta de Naipa... y quién manda en la región.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "La Liga es una sucesión de salas. No hay vuelta atrás: ¡prepara bien a tu equipo!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Paseo todas las tardes por Meseta Baraja. ¡Así me entero de todo lo que pasa!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 18,
+   "dir": "left",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia de la Liga",
+   "if": {
+    "not": "medal.14"
+   },
+   "text": "Solo los entrenadores con las 14 medallas pueden entrar en la Liga.",
+   "x": 23,
+   "y": 12
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT...FFFFF..TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT....F..F.....,,...HHHHHHH...TT",
+  "TT.............,,...HHHHHHH...TT",
+  "TTTT.........F.,,...HHHHHHH...TT",
+  "TTTT..F........,,...HHHHHHH...TT",
+  "TTTTHHHHHHH....,,...HHHHHHH...TT",
+  "TTTTHHHHHHH....,,...HHHHHHH...TT",
+  "TT..HHHDHHH....,,...HHHDHHH...TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TT.............,,........HHHHHTT",
+  "TT......HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHDHH.HHDHH..,,.HHDHHH.HDHHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

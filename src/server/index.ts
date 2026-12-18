@@ -1,23 +1,26 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, tileAt, warpAt } from '../shared/content';
+import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, stranded, tileAt, warpAt } from '../shared/content';
 import {
-  DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
+  DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
 import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
-  awardExp, buy, canTravel, finishBattle, hasAble, interact, learnMove, playerState, reorder, spottedBy, toggleBox, trainerTeam,
-  useItem, useVial, worldView, type Trainer,
+  awardExp, buy, canEscape, canTravel, chooseStarter, finishBattle, hasAble, holdItem, interact, learnMove, playerState, reorder, sell, spottedBy, toggleBox,
+  trade, trainerTeam, setMedals, setNickname, useItem, useRepel, useVial, worldView, type Legend, type Trainer,
 } from './game';
+import { createMon, isAble } from './pokemon';
 import { CODE_RE, KEY_RE, ROOM_RE, indexName, pairRoom, publicId, randomCode, soloRoom } from './identity';
-import { AUTOSAVE_MS, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
+import { AUTOSAVE_MS, adoptRedesignedRoutes, cleanSettings, convertLegacyRoom, migrate, newSave, withV4Fields, type RoomSave, type SavedPlayer } from './save';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
   PLAYER: DurableObjectNamespace<PlayerIndex>;
   LOBBY: DurableObjectNamespace<Lobby>;
   ASSETS: Fetcher;
+  /** Solo en desarrollo local (archivo .dev.vars, que no se sube): permite saltar a cualquier mapa para probar. */
+  DEV_TOOLS?: string;
 }
 
 // La app de escritorio se sirve desde otro origen, así que la API admite CORS.
@@ -50,7 +53,7 @@ export default {
     const key = req.headers.get('X-Player-Key') ?? '';
     if (!KEY_RE.test(key)) return json({ error: 'Código de jugador no válido.' }, 400);
     const me = await publicId(key);
-    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string; settings?: unknown }) : {};
+    const body = req.method === 'POST' ? ((await req.json().catch(() => ({}))) as { name?: string; settings?: unknown; ready?: unknown }) : {};
 
     if (path === '/api/me/rooms' && req.method === 'GET') {
       return json({ rooms: await env.PLAYER.get(env.PLAYER.idFromName(await indexName(key))).list() });
@@ -63,11 +66,11 @@ export default {
       return json({ room: name });
     }
 
-    // Crear un código de 6 dígitos para que entre un compañero.
+    // Crear una sala con un código de 6 dígitos para que entre un compañero.
     if (path === '/api/lobby' && req.method === 'POST') {
       for (let i = 0; i < 8; i++) {
         const code = randomCode();
-        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name), cleanSettings(body.settings))) return json({ code });
+        if (await env.LOBBY.get(env.LOBBY.idFromName(code)).open(me, cleanName(body.name))) return json({ code });
       }
       return json({ error: 'No se ha podido crear el código. Prueba otra vez.' }, 503);
     }
@@ -99,20 +102,35 @@ export default {
       return json({ imported: true, created, room: name, mode: converted.mode, partner: partner?.name ?? null });
     }
 
-    const lobby = path.match(/^\/api\/lobby\/([0-9]{6})(\/join)?$/);
+    // Sala del cooperativo: los dos entran, pulsan «Listo» y el anfitrión elige cómo se juega.
+    const lobby = path.match(/^\/api\/lobby\/([0-9]{6})(?:\/(join|ready|start|leave))?$/);
     if (lobby && CODE_RE.test(lobby[1])) {
-      const stub = env.LOBBY.get(env.LOBBY.idFromName(lobby[1]));
-      if (!lobby[2] && req.method === 'GET') return json(await stub.status(me)); // el creador espera a su compañero
-      if (lobby[2] && req.method === 'POST') {
-        const host = await stub.peek();
-        if (!host) return json({ error: 'Ese código no existe o ha caducado.' }, 404);
-        if (host.id === me) return json({ error: 'No puedes unirte a tu propio código.' }, 400);
-        // La partida es de la pareja: si ya habíais jugado juntos, se retoma la misma.
+      const code = lobby[1];
+      const stub = env.LOBBY.get(env.LOBBY.idFromName(code));
+      const action = lobby[2];
+      if (!action && req.method === 'GET') return json(await stub.view(me, code));
+      if (req.method !== 'POST') return json({ error: 'No encontrado' }, 404);
+      if (action === 'join') {
+        const host = await stub.peek(me);
+        if (!host) return json({ error: 'Esa sala no existe, está llena o ha caducado.' }, 404);
+        if (host.id === me) return json({ error: 'No puedes unirte a tu propia sala.' }, 400);
+        // La partida es de la pareja: si ya habíais jugado juntos, se retoma la misma (con sus opciones).
         const name = await pairRoom(host.id, me);
-        await env.ROOM.get(env.ROOM.idFromName(name)).init(name, 'coop', [host.id, me], host.settings);
-        const res = await stub.join(me, cleanName(body.name), name);
+        const saved = await env.ROOM.get(env.ROOM.idFromName(name)).exists();
+        const res = await stub.join(me, cleanName(body.name), name, saved);
         if ('error' in res) return json(res, 409);
-        return json({ room: name, partner: host.name });
+        return json(await stub.view(me, code));
+      }
+      if (action === 'ready') return json(await stub.ready(me, !!body.ready, code));
+      if (action === 'leave') { await stub.leave(me); return json({ ok: true }); }
+      if (action === 'start') {
+        const l = await stub.info();
+        if (!l || l.host !== me) return json({ error: 'Solo el anfitrión elige cómo se juega.' }, 403);
+        if (!l.guest || !l.room || !l.ready.host || !l.ready.guest) return json({ error: 'Los dos tenéis que estar listos.' }, 409);
+        const settings = { ...cleanSettings(body.settings), randomEncounters: true };
+        if (!l.saved) await env.ROOM.get(env.ROOM.idFromName(l.room)).init(l.room, 'coop', [l.host, l.guest], settings);
+        await stub.start(settings);
+        return json(await stub.view(me, code));
       }
     }
     return json({ error: 'No encontrado' }, 404);
@@ -134,11 +152,20 @@ export class Room extends DurableObject<Env> {
   private live: RoomSave | null = null;
   private grassSteps = new Map<string, number>();
 
-  /** Crea la partida si no existe (la llaman la API de solitario y la de códigos). */
+  /**
+   * Crea la partida si no existe (la llaman la API de solitario y la sala). Las reglas (modo y dificultades) se
+   * eligen siempre en la pantalla de inicio, antes de crear la partida: dentro del juego nadie las pregunta.
+   */
   async init(name: string, mode: RoomMode, members: string[], settings: GameSettings = DEFAULT_SETTINGS): Promise<void> {
     if (!(await this.ctx.storage.get('name'))) await this.ctx.storage.put('name', name);
     if (await this.ctx.storage.get('save')) return;
-    await this.ctx.storage.put('save', newSave(mode, members, settings));
+    const save = newSave(mode, members, settings);
+    save.flags['story.reglas'] = true;
+    await this.ctx.storage.put('save', save);
+  }
+  /** ¿Hay ya una partida guardada aquí? (para la sala: si la pareja ya jugó, se sigue con sus opciones). */
+  async exists(): Promise<boolean> {
+    return !!(await this.ctx.storage.get('save'));
   }
 
   /** Versión 1: devuelve el guardado de una sala antigua si quien lo pide jugó en ella. */
@@ -170,7 +197,7 @@ export class Room extends DurableObject<Env> {
   private async load(): Promise<RoomSave | null> {
     if (this.live) return this.live;
     const raw = (await this.ctx.storage.get<RoomSave>('live')) ?? (await this.ctx.storage.get<RoomSave>('save'));
-    if (raw) this.live = migrate(raw);
+    if (raw) this.live = adoptRedesignedRoutes(migrate(raw));
     return this.live;
   }
   private async persistLive() {
@@ -235,8 +262,8 @@ export class Room extends DurableObject<Env> {
     for (const p of this.live!.players) this.sendMe(p);
     this.broadcast({ t: 'world', world: worldView(this.live!) });
   }
-  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc') {
-    if (lines.length || open) this.send(ws, { t: 'dialog', lines, open });
+  private dialog(ws: WebSocket, lines: string[], open?: 'shop' | 'pc' | 'trade' | 'starter', shop?: string) {
+    if (lines.length || open) this.send(ws, { t: 'dialog', lines, open, ...(shop ? { shop } : {}) });
   }
 
   // ---- mensajes ----
@@ -247,6 +274,7 @@ export class Room extends DurableObject<Env> {
 
     if (msg.t === 'ping') return this.send(ws, { t: 'pong' });
     if (msg.t === 'hello') return this.hello(ws, msg);
+    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as { map: string; x: number; y: number; flags?: string[]; medals?: number });
     if (!att?.playerId) return;
     const save = await this.load();
     if (!save) return;
@@ -270,6 +298,11 @@ export class Room extends DurableObject<Env> {
         } else {
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir }, ws);
         }
+        // Repelente: cada paso gasta uno; al acabarse, se avisa (como en los juegos).
+        if (me.repel && me.repel > 0) {
+          me.repel--;
+          if (me.repel === 0) { this.sendMe(me); this.dialog(ws, ['El efecto del Repelente se ha terminado.']); }
+        }
         await this.persistLive();
         const trainer = !this.paused() ? spottedBy(save, me) : null;
         if (trainer && save.players.some(hasAble)) await this.beginTrainerBattle(me, trainer);
@@ -284,19 +317,24 @@ export class Room extends DurableObject<Env> {
         this.grassSteps.set(me.id, steps);
         if (steps <= GRACE_STEPS) return;
         if (Math.random() >= (map.encounterRate ?? GAME.encounterRate)) return;
+        // Con Repelente no salen salvajes de menos nivel que el primero del equipo.
+        const lead = me.team.find(isAble);
+        const minLevel = me.repel && me.repel > 0 && lead ? lead.level : 0;
+        if (minLevel && (ENCOUNTERS[map.encounters]?.levels[1] ?? 0) < minLevel) return;
         this.grassSteps.set(me.id, 0);
-        return this.beginWildBattle(me, map.encounters);
+        return this.beginWildBattle(me, map.encounters, minLevel);
       }
       case 'interact': {
         if (inBattle) return;
         const r = interact(save, me, msg.x, msg.y);
         if (!r) return;
-        if (r.trainer) {
+        if (r.trainer || r.legend) {
           if (this.paused()) return this.dialog(ws, ['Tu compañero no está conectado. Los combates esperan.']);
           if (!save.players.some(hasAble)) return this.dialog(ws, ['No tienes Pokémon en condiciones de luchar.']);
-          return this.beginTrainerBattle(me, r.trainer);
+          if (r.changed) await this.persistLive();
+          return r.trainer ? this.beginTrainerBattle(me, r.trainer) : this.beginLegendBattle(me, r.legend!);
         }
-        this.dialog(ws, r.lines, r.open);
+        this.dialog(ws, r.lines, r.open, r.shop);
         if (r.changed) { await this.persistLive(); this.sendAllState(); }
         return;
       }
@@ -324,14 +362,43 @@ export class Room extends DurableObject<Env> {
         cur.meta.fled = true;
         return this.afterTurn(cur.battle, cur.meta, [`|-message|¡${me.name} ha escapado del combate!`]);
       }
-      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': {
+      case 'starter': {
+        if (inBattle) return;
+        const r = chooseStarter(save, me, msg.x, msg.y, String(msg.choice));
+        if (r.ok) { await this.persistLive(); this.sendAllState(); await this.checkpoint('battle'); }
+        return this.dialog(ws, r.lines);
+      }
+      case 'trade': {
+        if (inBattle) return;
+        const r = trade(save, me, msg.x, msg.y, msg.uid, String(msg.species));
+        if (r.ok) { await this.persistLive(); this.sendAllState(); }
+        return this.dialog(ws, r.lines);
+      }
+      case 'useItem': case 'learn': case 'order': case 'box': case 'buy': case 'vial': case 'setting': case 'nickname': case 'sell': case 'hold': {
         if (inBattle) return this.dialog(ws, ['Ahora estás en un combate.']);
         let lines: string[] = [];
-        if (msg.t === 'useItem') lines = useItem(save, me, msg.item, msg.uid, msg.move).lines;
+        const kind = msg.t === 'useItem' ? ITEMS[msg.item]?.kind : undefined;
+        if (msg.t === 'useItem' && kind === 'escape') return this.escapeRope(ws, save, me, msg.item);
+        if (msg.t === 'useItem' && kind === 'repel') lines = useRepel(me, msg.item).lines;
+        else if (msg.t === 'useItem') {
+          lines = useItem(save, me, msg.item, msg.uid, msg.move, msg.count).lines;
+          for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la Ceniza también revive a la pareja
+        }
         if (msg.t === 'learn') lines = learnMove(me, msg.uid, msg.move, msg.replace).lines;
         if (msg.t === 'order') reorder(me, msg.from, msg.to);
-        if (msg.t === 'box') lines = toggleBox(me, msg.uid).lines;
-        if (msg.t === 'buy') lines = buy(me, msg.item, msg.qty).lines;
+        if (msg.t === 'box') {
+          lines = toggleBox(me, msg.uid, save).lines;
+          for (const p of save.players) if (p !== me) this.sendMe(p); // Soul Link: la pareja también se mueve
+        }
+        if (msg.t === 'nickname') lines = setNickname(me, msg.uid, msg.name).lines;
+        if (msg.t === 'buy') {
+          // Solo se compra en una tienda que esté en el mapa donde estás (y lo que vende depende de las medallas).
+          const shop = String(msg.shop ?? 'centro');
+          const here = MAPS[me.map]?.events?.some((e) => e.type === 'shop' && (e.shop ?? 'centro') === shop);
+          lines = here ? buy(me, msg.item, msg.qty, shop, save.medals).lines : ['Aquí no hay ninguna tienda.'];
+        }
+        if (msg.t === 'sell') lines = MAPS[me.map]?.events?.some((e) => e.type === 'shop') ? sell(me, msg.item, msg.qty).lines : ['Aquí no hay ninguna tienda.'];
+        if (msg.t === 'hold') lines = holdItem(me, msg.uid, msg.item ? String(msg.item) : null).lines;
         if (msg.t === 'vial') lines = useVial(me).lines;
         if (msg.t === 'setting') me.expShare = !!msg.expShare;
         await this.persistLive();
@@ -374,16 +441,17 @@ export class Room extends DurableObject<Env> {
       const map = MAPS[GAME.startMap];
       const i = save.members.indexOf(playerId);
       const spawn = map.spawn[i] ?? map.spawn[0];
-      me = withV4Fields({ id: playerId, name, starter: msg.starter, color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id }, save.mode === 'solo');
+      // Se empieza sin Pokémon: la Profesora Valeria da el primero (es parte de la historia).
+      me = withV4Fields({ id: playerId, name, starter: '', team: [], color: COLORS[i] ?? COLORS[0], x: spawn.x, y: spawn.y, dir: 'down', map: map.id }, save.mode === 'solo');
       save.players.push(me);
       save.players.sort((a, b) => save.members.indexOf(a.id) - save.members.indexOf(b.id));
     } else {
       me.name = name;
-      // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...),
-      // el jugador vuelve a su punto de inicio para no quedarse atrapado.
+      // Si el mapa cambió y la posición guardada quedó dentro de algo sólido (una casa nueva...) o aislada
+      // (una ruta rediseñada), el jugador vuelve a su punto de inicio para no quedarse atrapado.
       if (!MAPS[me.map]) me.map = GAME.startMap;
       const map = MAPS[me.map];
-      if (isBlocked(map, me.x, me.y, save.flags)) {
+      if (isBlocked(map, me.x, me.y, save.flags) || stranded(map, me.x, me.y, save.flags)) {
         const spawn = map.spawn[save.members.indexOf(playerId)] ?? map.spawn[0];
         me.x = spawn.x; me.y = spawn.y;
       }
@@ -406,6 +474,21 @@ export class Room extends DurableObject<Env> {
       me: playerState(save, me), world: worldView(save),
     });
     this.broadcast({ t: 'players', players: this.playersView(), paused: this.paused() }, ws);
+  }
+
+  /** Desarrollo local: lleva al jugador a un mapa y pone marcas o medallas (para probar sin jugar horas). */
+  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number }) {
+    const att = ws.deserializeAttachment() as Attachment;
+    const save = await this.load();
+    const me = save?.players.find((p) => p.id === att?.playerId);
+    if (!save || !me || !MAPS[m.map]) return;
+    for (const f of m.flags ?? []) save.flags[f] = true;
+    if (m.medals) setMedals(save, m.medals);
+    me.map = m.map; me.x = m.x; me.y = m.y;
+    if (!me.visited.includes(m.map)) me.visited.push(m.map);
+    await this.persistLive();
+    this.sendAllState();
+    this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
   }
 
   /** Autoguardado cada 5 minutos mientras alguien juega. */
@@ -435,12 +518,27 @@ export class Room extends DurableObject<Env> {
   }
 
   // ---- combates ----
-  private async beginWildBattle(by: SavedPlayer, encounterId: string) {
+  /** Cuerda Huida: de una cueva o una ruta al último Centro Pokémon (en cooperativo, los dos). */
+  private async escapeRope(ws: WebSocket, save: RoomSave, me: SavedPlayer, item: string) {
+    if ((me.bag[item] ?? 0) <= 0) return this.dialog(ws, ['No te quedan.']);
+    if (!canEscape(MAPS[me.map])) return this.dialog(ws, ['Aquí no sirve de nada. Úsala dentro de una cueva o en una ruta.']);
+    me.bag[item]--;
+    if (me.bag[item] <= 0) delete me.bag[item];
+    const to = me.lastHeal;
+    save.players.forEach((p, i) => { p.map = to.map; p.x = to.x + i; p.y = to.y; p.dir = 'down'; });
+    await this.persistLive();
+    this.sendMe(me);
+    for (const p of save.players) this.broadcast({ t: 'moved', id: p.id, map: p.map, x: p.x, y: p.y, dir: p.dir });
+    return this.dialog(ws, [`¡${me.name} ha usado la Cuerda Huida! Volvéis al último Centro Pokémon.`]);
+  }
+
+  private async beginWildBattle(by: SavedPlayer, encounterId: string, minLevel = 0) {
     const save = this.live!;
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
-    const foes = rollEncounter(table, { count: fighters.length >= 2 ? 2 : 1, random: true, zone: by.map });
+    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map });
+    if (minLevel && foes.every((f) => f.level < minLevel)) return;
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
   }
@@ -449,15 +547,26 @@ export class Room extends DurableObject<Env> {
     const save = this.live!;
     const fighters = save.players.filter(hasAble);
     const diff = PROGRESSION.difficulty[save.settings.difficulty] ?? PROGRESSION.difficulty.normal;
-    const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal };
-    await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], [`${t.name}: ${t.intro}`], diff.ai);
+    const trainer = { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal, sets: t.sets, prizes: t.prizes };
+    // Los líderes, el rival, el Sindicato y la Liga piensan siempre con la IA experta.
+    const ai = t.doubles && !t.casual ? 'expert' : diff.ai;
+    await this.beginBattle(by, fighters, trainerTeam(save, t), 'trainer', trainer, [], t.intro.split('\n').map((l) => `${t.name}: ${l}`), ai, { doubles: t.doubles });
+  }
+
+  /** Un legendario del mapa: combate salvaje que se puede capturar (no gasta el encuentro del Nuzlocke). */
+  private async beginLegendBattle(by: SavedPlayer, e: Legend) {
+    const save = this.live!;
+    const fighters = save.players.filter(hasAble);
+    const foe = createMon(e.species, e.level, Math.random, { zone: by.map, shiny: false });
+    await this.beginBattle(by, fighters, [foe], 'wild', null, [], e.text.split('\n'), 'expert', { legend: e.id });
   }
 
   private async beginBattle(by: SavedPlayer, fighters: SavedPlayer[], foes: ReturnType<typeof rollEncounter>, kind: 'wild' | 'trainer',
-    trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random') {
+    trainer: BattleMeta['trainer'], noCatch: string[], intro: string[], ai: BattleMeta['ai'] = 'random', extra: { doubles?: boolean; legend?: string } = {}) {
     const save = this.live!;
     if (!fighters.length) return;
-    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch });
+    const dex = Object.fromEntries(fighters.map((p) => [p.id, p.caught]));
+    const { battle, meta } = startBattle({ id: crypto.randomUUID(), kind, allies: alliesFor(fighters), foes, zone: by.map, trainer, ai, noCatch, dex, ...extra });
     const log = [...intro.map((l) => `|-message|${l}`), ...drainLog(battle, meta)];
     for (const p of fighters) for (const f of foes) if (!p.seen.includes(f.species)) p.seen.push(f.species);
     // Teletransporte del compañero: todos aparecen junto a quien ha empezado el combate.
@@ -510,38 +619,96 @@ export class Room extends DurableObject<Env> {
   }
 }
 
-/** Código de 6 dígitos para entrar en cooperativo. Caduca a los 15 minutos o al usarse. */
+interface LobbyState {
+  host: string; hostName: string; touchedAt: number;
+  guest?: string; guestName?: string; ready: { host: boolean; guest: boolean };
+  /** Partida de la pareja y si ya existía (entonces se sigue con sus opciones y no se elige nada). */
+  room?: string; saved?: boolean;
+  started?: boolean; settings?: GameSettings; seen?: { host?: boolean; guest?: boolean };
+}
+
+/**
+ * Sala del cooperativo, con un código de 6 dígitos. El anfitrión la crea y su compañero entra con el código;
+ * los dos pulsan «Listo» y entonces el anfitrión elige cómo se va a jugar (Normal, Nuzlocke o Soul Link, y la
+ * dificultad). Solo guarda los ids públicos: la clave secreta de un jugador nunca llega al otro.
+ * Caduca a los 15 minutos sin actividad, y se borra en cuanto los dos han entrado a jugar.
+ */
 export class Lobby extends DurableObject<Env> {
   static TTL = 15 * 60 * 1000;
-  private async get() {
-    const l = await this.ctx.storage.get<{ host: string; hostName: string; createdAt: number; guestName?: string; room?: string; settings?: GameSettings }>('lobby');
-    if (!l) return null;
-    if (Date.now() - l.createdAt > Lobby.TTL) { await this.ctx.storage.deleteAll(); return null; }
+  private async get(): Promise<LobbyState | null> {
+    const l = await this.ctx.storage.get<LobbyState>('lobby');
+    if (!l || !l.ready) return null;
+    if (Date.now() - l.touchedAt > Lobby.TTL) { await this.ctx.storage.deleteAll(); return null; }
     return l;
   }
-  async open(host: string, hostName: string, settings: GameSettings): Promise<boolean> {
+  private async put(l: LobbyState) {
+    l.touchedAt = Date.now();
+    await this.ctx.storage.put('lobby', l);
+  }
+  async open(host: string, hostName: string): Promise<boolean> {
     if (await this.get()) return false; // código en uso
-    await this.ctx.storage.put('lobby', { host, hostName, createdAt: Date.now(), settings });
+    await this.put({ host, hostName, touchedAt: Date.now(), ready: { host: false, guest: false } });
     return true;
   }
-  async peek(): Promise<{ id: string; name: string; settings: GameSettings } | null> {
+  /** El anfitrión, si la sala aún tiene sitio (o si quien pregunta ya estaba dentro). */
+  async peek(who: string): Promise<{ id: string; name: string } | null> {
     const l = await this.get();
-    return l && !l.room ? { id: l.host, name: l.hostName, settings: l.settings ?? DEFAULT_SETTINGS } : null;
+    if (!l || l.started || (l.guest && l.guest !== who)) return null;
+    return { id: l.host, name: l.hostName };
   }
-  async join(guest: string, guestName: string, room: string): Promise<{ ok: true } | { error: string }> {
+  async info(): Promise<LobbyState | null> {
+    return this.get();
+  }
+  async join(guest: string, guestName: string, room: string, saved: boolean): Promise<{ ok: true } | { error: string }> {
     const l = await this.get();
-    if (!l || l.room) return { error: 'Ese código ya se ha usado.' };
-    if (l.host === guest) return { error: 'No puedes unirte a tu propio código.' };
-    await this.ctx.storage.put('lobby', { ...l, guestName, room });
+    if (!l || l.started) return { error: 'Esa sala ya ha empezado o ha caducado.' };
+    if (l.host === guest) return { error: 'No puedes unirte a tu propia sala.' };
+    if (l.guest && l.guest !== guest) return { error: 'La sala ya está llena.' };
+    await this.put({ ...l, guest, guestName, room, saved, ready: { host: l.ready.host, guest: false } });
     return { ok: true };
   }
-  /** Solo el creador ve el estado; al ver que ya hay compañero, el código se libera. */
-  async status(who: string): Promise<{ status: 'waiting' } | { status: 'ready'; room: string; partner: string } | { status: 'expired' }> {
+  async ready(who: string, ready: boolean, code: string) {
     const l = await this.get();
-    if (!l || l.host !== who) return { status: 'expired' };
-    if (!l.room) return { status: 'waiting' };
-    await this.ctx.storage.deleteAll();
-    return { status: 'ready', room: l.room, partner: l.guestName ?? 'Compañero' };
+    if (l && !l.started) {
+      if (who === l.host) l.ready.host = ready;
+      else if (who === l.guest) l.ready.guest = ready;
+      // Si ya teníais partida, se entra directamente con sus opciones en cuanto estáis los dos listos.
+      if (l.guest && l.saved && l.ready.host && l.ready.guest) l.started = true;
+      await this.put(l);
+    }
+    return this.view(who, code);
+  }
+  async start(settings: GameSettings): Promise<void> {
+    const l = await this.get();
+    if (!l) return;
+    await this.put({ ...l, started: true, settings });
+  }
+  /** El invitado sale (la sala vuelve a esperar) o el anfitrión la cierra. */
+  async leave(who: string): Promise<void> {
+    const l = await this.get();
+    if (!l || l.started) return;
+    if (who === l.host) { await this.ctx.storage.deleteAll(); return; }
+    if (who === l.guest) await this.put({ host: l.host, hostName: l.hostName, touchedAt: l.touchedAt, ready: { host: false, guest: false } });
+  }
+  async view(who: string, code: string): Promise<LobbyView> {
+    const l = await this.get();
+    if (!l || (who !== l.host && who !== l.guest)) return { status: 'expired' };
+    const you = who === l.host ? 'host' : 'guest';
+    const phase = l.started ? 'start' : l.guest && l.ready.host && l.ready.guest ? 'choose' : 'waiting';
+    const out: LobbyView = {
+      status: 'open', code, you, phase, saved: !!l.saved,
+      host: { name: l.hostName, ready: l.ready.host },
+      guest: l.guest ? { name: l.guestName ?? 'Compañero', ready: l.ready.guest } : null,
+      ...(l.settings ? { settings: l.settings } : {}),
+    };
+    if (l.started && l.room) {
+      out.room = l.room;
+      // En cuanto los dos lo han visto, el código queda libre.
+      const seen = { ...l.seen, [you]: true };
+      if (seen.host && seen.guest) await this.ctx.storage.deleteAll();
+      else await this.put({ ...l, seen });
+    }
+    return out;
   }
 }
 

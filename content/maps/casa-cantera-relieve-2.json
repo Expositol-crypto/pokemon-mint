@@ -1,0 +1,86 @@
+{
+ "id": "map.casa-cantera-relieve-2",
+ "name": "Cantera Relieve",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.cantera-relieve",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.cantera-relieve",
+   "tx": 4,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.cantera-relieve",
+   "tx": 4,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "gift",
+   "id": "gift.cantera.mt-tumba-rocas",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Minero",
+   "item": "tm.rocktomb",
+   "qty": 1,
+   "text": "Toma esta MT, chaval. La roca es más dura de lo que parece.",
+   "after": "Tumba Rocas baja la Velocidad del rival."
+  },
+  {
+   "type": "gift",
+   "id": "gift.cantera.dani",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-rival",
+   "name": "Dani",
+   "item": "revive",
+   "qty": 3,
+   "text": "...Lo he dejado. Ya no trabajo para el Sindicato.\nToma, unos Revivir. Considéralo una disculpa. Y ahora vamos a por ellos, juntos.",
+   "after": "El Sindicato Holo responde ante la Grading Company. Y la Grading Company es la Liga. Tenemos que llegar hasta arriba."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

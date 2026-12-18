@@ -1,0 +1,309 @@
+{
+ "id": "map.ruta-3",
+ "name": "Ruta 3",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-3",
+ "encounterRate": 0.09,
+ "area": "map.ruta-3",
+ "spawn": [
+  {
+   "x": 10,
+   "y": 45
+  },
+  {
+   "x": 11,
+   "y": 45
+  }
+ ],
+ "warps": [
+  {
+   "x": 10,
+   "y": 46,
+   "to": "map.pueblo-brillo",
+   "tx": 15,
+   "ty": 1
+  },
+  {
+   "x": 11,
+   "y": 46,
+   "to": "map.pueblo-brillo",
+   "tx": 16,
+   "ty": 1
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "to": "map.ciudad-folio",
+   "tx": 15,
+   "ty": 24
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "map.ciudad-folio",
+   "tx": 16,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.sendero1",
+   "x": 8,
+   "y": 40,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-nino",
+   "name": "Joven Rubén",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
+   "reward": 1100,
+   "team": [
+    {
+     "species": "whismur",
+     "level": 21
+    },
+    {
+     "species": "happiny",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.seto1",
+   "x": 17,
+   "y": 30,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Luna",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 1100,
+   "team": [
+    {
+     "species": "quilladin",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.seto2",
+   "x": 6,
+   "y": 24,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Pablo",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 1100,
+   "team": [
+    {
+     "species": "spearow",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.sendero2",
+   "x": 14,
+   "y": 10,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-senora",
+   "name": "Dama Lucía",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 1200,
+   "team": [
+    {
+     "species": "ditto",
+     "level": 23
+    },
+    {
+     "species": "whismur",
+     "level": 24
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.paso1",
+   "x": 12,
+   "y": 35,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Chica Nerea",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 1220,
+   "team": [
+    {
+     "species": "indeedee",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.paso2",
+   "x": 18,
+   "y": 17,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Coleccionista Julia",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
+   "reward": 1220,
+   "team": [
+    {
+     "species": "shroodle",
+     "level": 22
+    },
+    {
+     "species": "noctowl",
+     "level": 24
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Pueblo Brillo no pueden pasar.",
+   "if": {
+    "not": "medal.2"
+   },
+   "x": 10,
+   "y": 44
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia",
+   "text": "Lo siento, el camino está cortado. Los entrenadores sin la medalla de Pueblo Brillo no pueden pasar.",
+   "if": {
+    "not": "medal.2"
+   },
+   "x": 11,
+   "y": 44
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 3\nPueblo Brillo · Ciudad Folio\nDificultad: ★☆☆",
+   "x": 12,
+   "y": 45
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-3.1",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-3.2",
+   "item": "antidote",
+   "qty": 1,
+   "x": 16,
+   "y": 28
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-3.3",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 19,
+   "y": 28
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-3.oculto1",
+   "item": "pearl",
+   "qty": 1,
+   "hidden": true,
+   "x": 14,
+   "y": 43
+  }
+ ],
+ "rows": [
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TTT.,,.............TTTTTTT",
+  "TTT.,,,,,,,,,,,,,,.TTTTTTT",
+  "TTT.,,,,,,,,,,,,,,.TTTTTTT",
+  "TTT...........F.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTT.\"\"\"\"TTTTTTT",
+  "TTTTTTTTTTTTTT..,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTT.,,.TTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,.TTTTTTT",
+  "TTTTTTTTTTTTTTTT,,.TTTTTTT",
+  "TTT.................TTTTTT",
+  "TTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTT.........F...\"\"\"\"TTTTTT",
+  "TTT............\"\"\"\"\"TTTTTT",
+  "TTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTT...TTTTTTTTTTTTTTTTTTT",
+  "TTTF.F\"\"\"...........TTTTTT",
+  "TTT...\"\"\"...........TTTTTT",
+  "TTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTT......\"\"\"\"\"......TTTTTT",
+  "TTTTTTTTTTTTTTTTTT..TTTTTT",
+  "TTTTTTTTTTTTTTTTT...TTTTTT",
+  "TTT.................TTTTTT",
+  "TTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTT",
+  "TTT.....F....\"\"\"\"\"..TTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,....TTTTTTTTTT",
+  "TTTTTTTTT.,,.T..TTTTTTTTTT",
+  "TTTTTTTTT.,,.T..TTTTTTTTTT",
+  "TTTTTTTT.\"\"\"\"T__TTTTTTTTTT",
+  "TTTTTTTT.\"\"\"\"T..TTTTTTTTTT",
+  "TTTTTTTTT\"\"\"\"T..TTTTTTTTTT",
+  "TTTTTTTTT.,,....TTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTT"
+ ]
+}

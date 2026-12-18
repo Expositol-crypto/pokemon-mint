@@ -7,62 +7,21 @@
   <link rel="stylesheet" href="/src/client/style.css" />
 </head>
 <body>
-  <div id="lobby">
-    <h1>Pokémon <span>Mint</span></h1>
-    <p class="sub">Prototipo jugable · fan game sin ánimo de lucro</p>
-    <label>Tu nombre <input id="name" maxlength="12" placeholder="Juan" /></label>
-    <fieldset>
-      <legend>Inicial</legend>
-      <label><input type="radio" name="starter" value="starter.planta" checked /> Snivy</label>
-      <label><input type="radio" name="starter" value="starter.fuego" /> Tepig</label>
-      <label><input type="radio" name="starter" value="starter.agua" /> Oshawott</label>
-    </fieldset>
-    <details id="new-game">
-      <summary>Opciones de partida nueva</summary>
-      <p class="help">Se aplican al crear una partida. Las partidas que ya tienes conservan sus opciones.</p>
-      <label><input type="checkbox" id="opt-nuzlocke" /> Nuzlocke (si un Pokémon se debilita, cae para siempre; un encuentro por zona)</label>
-      <label><input type="checkbox" id="opt-soullink" /> Soul Link en cooperativo (con Nuzlocke)</label>
-      <label>Dificultad
-        <select id="opt-difficulty">
-          <option value="normal">Normal</option>
-          <option value="dificil">Difícil (rivales más fuertes, IA lista)</option>
-          <option value="experta">Experta (aún más fuertes y con más Pokémon)</option>
-        </select>
-      </label>
-    </details>
-    <div class="buttons">
-      <button id="solo">Jugar solo</button>
-      <button id="create">Crear partida cooperativa</button>
-    </div>
-    <div class="join">
-      <input id="code" maxlength="6" inputmode="numeric" placeholder="Código de sala (6 dígitos)" />
-      <button id="join">Unirse</button>
-    </div>
-    <div id="waiting" hidden>
-      <p>Pásale este código a tu compañero:</p>
-      <p id="room-code"></p>
-      <p class="help" id="waiting-text">Esperando a que entre... El código caduca en 15 minutos.</p>
-      <button id="cancel-code">Cancelar</button>
-    </div>
-    <p id="lobby-error"></p>
-    <p class="help">Cada pareja tiene su propia partida: si vuelves a jugar con la misma persona, seguís desde vuestro último guardado. El juego se guarda solo cada 5 minutos y al terminar cada combate.</p>
-    <section id="saves">
-      <h2>Tus partidas en la nube</h2>
-      <ul id="save-list"><li class="muted">Cargando...</li></ul>
-    </section>
-    <details id="account">
-      <summary>Código de jugador (para jugar en otro dispositivo)</summary>
-      <p class="help">Tus partidas se guardan en la nube con este código. Cópialo en la app o en otro navegador para seguir jugando. No lo compartas: quien lo tenga puede usar tus partidas.</p>
-      <div class="join">
-        <input id="my-key" readonly />
-        <button id="copy-key">Copiar</button>
-      </div>
-      <div class="join">
-        <input id="other-key" placeholder="Pega aquí un código de jugador" />
-        <button id="use-key">Usar este código</button>
-      </div>
-    </details>
-    <p class="help">Flechas o WASD para moverte · Mayús para correr · Z o Espacio para hablar y aceptar · X o Esc para cancelar · Enter para abrir el menú · Q para el avance rápido · también con mando.</p>
+  <div id="title">
+    <div class="ball" aria-hidden="true"><i class="band"></i><i class="knob"></i></div>
+    <div class="rails" aria-hidden="true"><i class="red"></i><i class="grey"></i></div>
+    <header>
+      <h1 id="t-head">Pokémon Mint</h1>
+      <button id="t-badge" class="badge" title="Cambiar tu nombre"><b id="t-initial">E</b><span id="t-name">Entrenador</span></button>
+    </header>
+    <main>
+      <div id="t-info" hidden></div>
+      <div id="t-list"></div>
+      <div id="t-hint" hidden></div>
+      <p id="t-error" role="status"></p>
+    </main>
+    <footer>↑ ↓ elegir · ◀ ▶ cambiar · Enter o Z aceptar · Esc o X volver<span>Fan game sin ánimo de lucro</span></footer>
+    <div class="scan" aria-hidden="true"></div>
   </div>
   <div id="game"></div>
   <script type="module" src="/src/client/main.ts"></script>

@@ -1,10 +1,19 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 5;
+export const PROTOCOL_VERSION = 12;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
 export type Difficulty = 'normal' | 'dificil' | 'experta';
+/** Dificultad del Nuzlocke: solo cambia cuántas Cenizas Sagradas da cada líder de gimnasio (3, 1 o ninguna). */
+export type NuzlockeLevel = 'facil' | 'normal' | 'dificil';
+export const NUZLOCKE_LEVELS: { id: NuzlockeLevel; name: string; ashes: number; info: string }[] = [
+  { id: 'facil', name: 'Fácil', ashes: 3, info: 'Cada líder de gimnasio que venzas te da 3 Cenizas Sagradas. Cada Ceniza devuelve a la vida a un Pokémon caído.' },
+  { id: 'normal', name: 'Normal', ashes: 1, info: 'Cada líder de gimnasio que venzas te da 1 Ceniza Sagrada. Piensa bien a quién devuelves a la vida.' },
+  { id: 'dificil', name: 'Difícil', ashes: 0, info: 'No hay Cenizas Sagradas: el Pokémon que cae no vuelve nunca. El Nuzlocke de verdad.' },
+];
+/** Partidas de antes de elegir dificultad: sus reglas decían que nada revive, así que son «Difícil». */
+export const nuzlockeLevel = (s: { nuzlockeLevel?: NuzlockeLevel }) => NUZLOCKE_LEVELS.find((l) => l.id === s.nuzlockeLevel) ?? NUZLOCKE_LEVELS[2];
 
 /** Opciones de la partida: se eligen al crearla y valen para los dos jugadores. */
 export interface GameSettings {
@@ -14,8 +23,25 @@ export interface GameSettings {
   difficulty: Difficulty;
   /** Nuzlocke cooperativo: los Pokémon capturados en la misma zona quedan unidos; si cae uno, cae el otro. */
   soulLink: boolean;
+  /** Solo con Nuzlocke. */
+  nuzlockeLevel?: NuzlockeLevel;
 }
 export const DEFAULT_SETTINGS: GameSettings = { nuzlocke: false, randomEncounters: false, difficulty: 'normal', soulLink: false };
+
+/** Sala del cooperativo (antes de entrar a jugar), tal como la ve cada jugador. Solo nombres, nunca claves. */
+export interface LobbyView {
+  status: 'open' | 'expired';
+  code?: string;
+  you?: 'host' | 'guest';
+  host?: { name: string; ready: boolean };
+  guest?: { name: string; ready: boolean } | null;
+  /** La pareja ya tenía partida: se sigue con sus opciones (no se elige el modo). */
+  saved?: boolean;
+  /** waiting: esperando a que estén los dos listos · choose: el anfitrión elige · start: ¡a jugar! (con `room`). */
+  phase?: 'waiting' | 'choose' | 'start';
+  room?: string;
+  settings?: GameSettings;
+}
 
 export interface PlayerInfo {
   id: string;
@@ -37,6 +63,10 @@ export interface PokemonView {
   /** MT de la Mochila que puede aprender ahora (ids de objeto). */
   tmOk?: string[];
   species: string;
+  /** Mote (si tiene). */
+  nickname?: string;
+  /** Objeto equipado (si lleva). */
+  item?: string;
   num: number;
   level: number;
   exp: number;
@@ -72,6 +102,8 @@ export interface PlayerState {
   vial: { uses: number; max: number };
   expShare: boolean;
   visited: string[];
+  /** Pasos que le quedan al Repelente (0 = sin efecto). */
+  repel: number;
 }
 
 export interface WorldView {
@@ -87,6 +119,7 @@ export interface MonView {
   owner: string | null;   // id del jugador que lo controla (null = salvaje o entrenador rival)
   uid: string | null;
   species: string;        // id (snivy)
+  nickname?: string;
   num: number;            // número de Pokédex para el sprite
   level: number;
   hp: number;
@@ -134,13 +167,21 @@ export type ClientMsg =
   | { t: 'interact'; x: number; y: number }
   | { t: 'action'; slot: number; action: BattleAction }
   | { t: 'run' }
-  | { t: 'useItem'; item: string; uid: string; move?: number }
+  | { t: 'useItem'; item: string; uid: string; move?: number; count?: number }
+  | { t: 'nickname'; uid: string; name: string }
   | { t: 'learn'; uid: string; move: string; replace: number }
   | { t: 'order'; from: number; to: number }
   | { t: 'box'; uid: string }
-  | { t: 'buy'; item: string; qty: number }
+  | { t: 'buy'; item: string; qty: number; shop?: string }
+  | { t: 'sell'; item: string; qty: number }
+  /** Equipar un objeto a un Pokémon (item null: quitárselo y guardarlo en la Mochila). */
+  | { t: 'hold'; uid: string; item: string | null }
   | { t: 'vial' }
   | { t: 'travel'; map: string }
+  /** Don Prodigio en (x, y): entrega `uid` y pide `species`. */
+  | { t: 'trade'; x: number; y: number; uid: string; species: string }
+  /** Recibir el primer Pokémon de la Profesora. Las reglas solo cuentan si la partida aún no las tiene. */
+  | { t: 'starter'; x: number; y: number; choice: string }
   | { t: 'setting'; expShare: boolean }
   | { t: 'save' }
   | { t: 'ping' };
@@ -153,7 +194,7 @@ export type ServerMsg =
   | { t: 'me'; me: PlayerState }
   | { t: 'world'; world: WorldView }
   /** Texto para mostrar en un cuadro de diálogo. open abre una pantalla después (tienda, Caja). */
-  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' }
+  | { t: 'dialog'; lines: string[]; open?: 'shop' | 'pc' | 'trade' | 'starter'; shop?: string }
   | { t: 'battleStart'; battle: BattleView; at: { map: string; x: number; y: number }; by: string; log: string[] }
   | { t: 'battle'; battle: BattleView; log: string[] }
   | { t: 'error'; code: 'full' | 'version' | 'bad' | 'notmember'; message: string }

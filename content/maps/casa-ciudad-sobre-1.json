@@ -1,0 +1,97 @@
+{
+ "id": "map.casa-ciudad-sobre-1",
+ "name": "Bazar de Tomás",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-sobre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 4,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-sobre",
+   "tx": 4,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 2,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-dependiente",
+   "name": "Dependiente",
+   "text": "Lo siento, no quedan sobres. El jefe se los lleva todos al almacén.\nSi alguien le ganara en su gimnasio, a lo mejor cambiaba de idea...",
+   "if": {
+    "not": "medal.1"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 2,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-dependiente",
+   "name": "Dependiente",
+   "text": "¡Volvemos a tener sobres a su precio! Gracias a ti, el bazar está lleno de niños otra vez.",
+   "if": {
+    "flag": "medal.1"
+   }
+  },
+  {
+   "type": "gift",
+   "id": "gift.sobre.mt-trabajo",
+   "x": 10,
+   "y": 6,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Coleccionista",
+   "item": "tm.workup",
+   "qty": 1,
+   "text": "¡Eres quien va a por Tomás! Toma, esta MT te ayudará.",
+   "after": "Avivar sube el Ataque y el Ataque Especial. ¡Perfecto antes de un gimnasio!"
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

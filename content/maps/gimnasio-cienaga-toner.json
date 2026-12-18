@@ -1,0 +1,235 @@
+{
+ "id": "map.gimnasio-cienaga-toner",
+ "name": "Gimnasio de Ciénaga Tóner",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.cienaga-toner",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.cienaga-toner",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.cienaga-toner",
+   "tx": 24,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.cienaga-toner",
+   "tx": 24,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gym11.lider",
+   "x": 10,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-l11",
+   "name": "Scalper Olga",
+   "leader": true,
+   "medal": 10,
+   "doubles": true,
+   "intro": "Yo hice la tinta de las falsificaciones del Sindicato. Veneno puro, como mis Pokémon.\nPero... a veces me pregunto si vale la pena.",
+   "defeat": "Ya está. Lo dejo. Toma la Medalla Tóner y la Carta Origen de tipo Veneno.\nEl Sindicato me obligaba a todo. A partir de hoy, la tinta de Ciénaga Tóner será para cartas de verdad.",
+   "reward": 5000,
+   "prizes": [
+    {
+     "item": "tm.sludgebomb",
+     "qty": 1
+    },
+    {
+     "item": "bottlecap",
+     "qty": 2
+    }
+   ],
+   "team": [
+    {
+     "species": "tentacruel",
+     "level": 71,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "clodsire",
+     "level": 72,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "skuntank",
+     "level": 73,
+     "moves": [
+      "gunkshot",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gengar",
+     "level": 71,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "overqwil",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "crunch",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "amoonguss",
+     "level": 73,
+     "moves": [
+      "leafstorm",
+      "sludgebomb",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Olga",
+   "if": {
+    "not": "trainer.gym11.lider"
+   },
+   "text": "Combatimos juntos: Olga y yo contra ti. ¡Los combates de gimnasio son dobles!"
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Ayudante de Olga",
+   "if": {
+    "flag": "trainer.gym11.lider"
+   },
+   "text": "Olga ha confesado todo a la policía y ahora ayuda a detectar cartas falsas."
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym11.a",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "sight": 10,
+   "sprite": "npc-t1",
+   "name": "Aprendiz Iker",
+   "intro": "¡Para llegar a Olga tendrás que pasar por encima de mí!",
+   "defeat": "Uf... Ve, el líder te espera.",
+   "reward": 1520,
+   "team": [
+    {
+     "species": "toxtricity",
+     "level": 69
+    },
+    {
+     "species": "dragalge",
+     "level": 70
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym11.b",
+   "x": 15,
+   "y": 6,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-t2",
+   "name": "Aprendiz Unai",
+   "intro": "Olga nos enseñó que todo tiene un precio. ¡Hasta este combate!",
+   "defeat": "Hmpf. Ese precio lo has pagado tú.",
+   "reward": 1540,
+   "team": [
+    {
+     "species": "amoonguss",
+     "level": 70
+    },
+    {
+     "species": "toxicroak",
+     "level": 71
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno."
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

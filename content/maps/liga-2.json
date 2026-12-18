@@ -1,0 +1,160 @@
+{
+ "id": "map.liga-2",
+ "name": "Liga: sala de Velo",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.liga-1",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.liga-1",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.liga-1",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "to": "map.liga-3",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.velo",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-velo",
+   "name": "Director Velo",
+   "doubles": true,
+   "intro": "Soy Velo. Hago desaparecer las cartas que no le convienen a la empresa.\nTú también vas a desaparecer...",
+   "defeat": "Me has visto a través del velo... La Carta Origen de tipo Fantasma es tuya.",
+   "reward": 12000,
+   "team": [
+    {
+     "species": "gengar",
+     "level": 100,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "dragapult",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "shadowball",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "mimikyu",
+     "level": 100,
+     "moves": [
+      "playrough",
+      "shadowball",
+      "woodhammer",
+      "protect"
+     ]
+    },
+    {
+     "species": "chandelure",
+     "level": 100,
+     "moves": [
+      "flareblitz",
+      "poltergeist",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "gholdengo",
+     "level": 100,
+     "moves": [
+      "makeitrain",
+      "poltergeist",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "froslass",
+     "level": 100,
+     "moves": [
+      "poltergeist",
+      "icebeam",
+      "psychic",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "SALA DE VELO\nDirector de Archivo · Tipo Fantasma"
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

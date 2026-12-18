@@ -1,0 +1,86 @@
+{
+ "id": "map.casa-cienaga-toner-1",
+ "name": "Ciénaga Tóner",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.cienaga-toner",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.cienaga-toner",
+   "tx": 4,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.cienaga-toner",
+   "tx": 4,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "id": "trade.prodigio4",
+   "x": 6,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-prodigio",
+   "name": "Don Prodigio",
+   "if": {
+    "flag": "medal.11"
+   },
+   "text": "¡Saludos! Soy Don Prodigio, comerciante de cartas... y de Pokémon.\nDame un Pokémon de tu equipo y te daré el que tú quieras, de cualquier región y al mismo nivel. Solo uno, ¿eh? Y nada de legendarios.",
+   "after": "Un trato es un trato. Busca a mis hermanos por Naipa: hay cinco Don Prodigio."
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-prodigio",
+   "name": "Don Prodigio",
+   "text": "Ahora no hago tratos con cualquiera. Vuelve cuando tengas la medalla 11.",
+   "if": {
+    "not": "medal.11"
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

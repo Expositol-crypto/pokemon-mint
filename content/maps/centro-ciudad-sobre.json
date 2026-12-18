@@ -1,0 +1,109 @@
+{
+ "id": "map.centro-ciudad-sobre",
+ "name": "Centro Pokémon",
+ "tileSize": 16,
+ "image": "int-centro",
+ "interior": true,
+ "area": "map.ciudad-sobre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 5,
+   "y": 16
+  },
+  {
+   "x": 7,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 5,
+   "y": 17,
+   "to": "map.ciudad-sobre",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 6,
+   "y": 17,
+   "to": "map.ciudad-sobre",
+   "tx": 7,
+   "ty": 12
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "to": "map.ciudad-sobre",
+   "tx": 7,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 6,
+   "y": 8,
+   "dir": "down",
+   "sprite": "npc-enfermera",
+   "text": "¡Hola! ¡Bienvenido al Centro Pokémon!\nVamos a curar a tus Pokémon y a rellenar el Pokévial..."
+  },
+  {
+   "type": "pc",
+   "x": 4,
+   "y": 10,
+   "text": "Has encendido el PC.\nSe ha conectado al sistema de almacenamiento de Pokémon."
+  },
+  {
+   "type": "shop",
+   "x": 10,
+   "y": 14,
+   "dir": "left",
+   "sprite": "npc-dependiente",
+   "text": "¡Hola! ¿En qué puedo ayudarte?"
+  },
+  {
+   "type": "npc",
+   "x": 2,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "En cada Centro Pokémon hay tienda y PC. ¡Y la enfermera rellena tu Pokévial!"
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "#############",
+  "######C######",
+  "#...#CCCCC...",
+  "#..........##",
+  "#..........##",
+  ".........C###",
+  ".........C###",
+  ".........C###",
+  ".........C###",
+  "#####...#####"
+ ],
+ "healPoint": {
+  "x": 6,
+  "y": 11
+ }
+}

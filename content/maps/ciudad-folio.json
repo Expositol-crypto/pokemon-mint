@@ -1,0 +1,227 @@
+{
+ "id": "map.ciudad-folio",
+ "name": "Ciudad Folio",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-3",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-folio",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 8,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-folio",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-folio",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 19,
+   "y": 22,
+   "to": "map.casa-ciudad-folio-1",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 6,
+   "y": 22,
+   "to": "map.casa-ciudad-folio-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 25,
+   "y": 22,
+   "to": "map.casa-ciudad-folio-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 10,
+   "y": 22,
+   "to": "map.casa-ciudad-folio-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-3",
+   "tx": 4,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-3",
+   "tx": 5,
+   "ty": 1
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "to": "map.ruta-4",
+   "tx": 1,
+   "ty": 10
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "to": "map.ruta-4",
+   "tx": 1,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD FOLIO\nAquí se fabrica el papel de todas las cartas."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-abuelo",
+   "name": "Anciano",
+   "text": "Hortensia controla el papel con el que se imprimen las cartas. Si no le pagan, no imprime.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Al este, camino de Puerto Mazo, hay arbustos que cortan el paso. ¡Hace falta la medalla de Hortensia para cortarlos!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 18,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 22,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.",
+   "idle": "look"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT...FFFFF..TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT..........F..,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.............,,.............TT",
+  "TT.............,,.............TT",
+  "TTHHHHH........,,.HHHHH...F...TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.......TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.......TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
+  "TTHHHHD.HHDHH..,,.HDHHH.HDHHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}

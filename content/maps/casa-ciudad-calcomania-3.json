@@ -1,0 +1,91 @@
+{
+ "id": "map.casa-ciudad-calcomania-3",
+ "name": "Boutique Calcomanía",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 26,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 26,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Boutique Calcomanía",
+   "if": {
+    "not": "medal.5"
+   },
+   "text": "Aún no tenemos género. Vuelve cuando tengas 5 medallas."
+  },
+  {
+   "type": "shop",
+   "shop": "boutique",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Boutique Calcomanía",
+   "text": "Mentas para cambiar el carácter de tus Pokémon y chapas para entrenarlos.\nLos mejores productos los reservo para Entrenadores con muchas medallas.",
+   "if": {
+    "flag": "medal.5"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 2,
+   "text": "BOUTIQUE CALCOMANÍA\nLo que se vende aquí cambia con las medallas que tienes."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

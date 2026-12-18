@@ -1,0 +1,160 @@
+{
+ "id": "map.liga-3",
+ "name": "Liga: sala de Umbría",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.liga-2",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.liga-2",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.liga-2",
+   "tx": 10,
+   "ty": 5
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "to": "map.liga-4",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.umbria",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-umbria",
+   "name": "Directora Umbría",
+   "doubles": true,
+   "intro": "Soy Umbría. Dirijo el Sindicato Holo en las sombras. Cada robo, cada falsificación... los ordené yo.",
+   "defeat": "Has sacado mis secretos a la luz. La Carta Origen de tipo Siniestro es tuya.",
+   "reward": 14000,
+   "team": [
+    {
+     "species": "tyranitar",
+     "level": 100,
+     "moves": [
+      "foulplay",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "kingambit",
+     "level": 100,
+     "moves": [
+      "foulplay",
+      "flashcannon",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "hydreigon",
+     "level": 100,
+     "moves": [
+      "outrage",
+      "crunch",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "weavile",
+     "level": 100,
+     "moves": [
+      "foulplay",
+      "icebeam",
+      "megakick",
+      "protect"
+     ]
+    },
+    {
+     "species": "umbreon",
+     "level": 100,
+     "moves": [
+      "foulplay",
+      "doubleedge",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "krookodile",
+     "level": 100,
+     "moves": [
+      "earthquake",
+      "foulplay",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "SALA DE UMBRÍA\nDirectora de Operaciones · Tipo Siniestro"
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

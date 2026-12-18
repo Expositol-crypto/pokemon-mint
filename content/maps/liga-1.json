@@ -1,0 +1,160 @@
+{
+ "id": "map.liga-1",
+ "name": "Liga: sala de Férrea",
+ "tileSize": 16,
+ "image": "int-gym",
+ "interior": true,
+ "area": "map.meseta-baraja",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 9,
+   "y": 11
+  },
+  {
+   "x": 11,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.meseta-baraja",
+   "tx": 23,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "to": "map.meseta-baraja",
+   "tx": 23,
+   "ty": 12
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "to": "map.meseta-baraja",
+   "tx": 23,
+   "ty": 12
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "to": "map.liga-2",
+   "tx": 10,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.liga.ferrea",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "sight": 10,
+   "sprite": "npc-ferrea",
+   "name": "Directora Férrea",
+   "doubles": true,
+   "intro": "Soy Férrea, directora de Certificación de la Grading Company. Cada carta pasa por mis manos de acero.\nLa Carta Origen de tipo Acero es mía. ¡Inténtalo!",
+   "defeat": "Mi acero se ha doblado... La Carta Origen de tipo Acero es tuya. Sigue adelante.",
+   "reward": 10000,
+   "team": [
+    {
+     "species": "metagross",
+     "level": 100,
+     "moves": [
+      "psychic",
+      "meteormash",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "scizor",
+     "level": 100,
+     "moves": [
+      "bugbuzz",
+      "flashcannon",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "aegislash",
+     "level": 100,
+     "moves": [
+      "flashcannon",
+      "shadowball",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "corviknight",
+     "level": 100,
+     "moves": [
+      "bravebird",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "skarmory",
+     "level": 100,
+     "moves": [
+      "bravebird",
+      "flashcannon",
+      "bodypress",
+      "protect"
+     ]
+    },
+    {
+     "species": "excadrill",
+     "level": 100,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "SALA DE FÉRREA\nDirectora de Certificación · Tipo Acero"
+  }
+ ],
+ "rows": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#####..........#####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####...........####",
+  "#####..#....#..#####",
+  "#####..#....#..#####",
+  "#########...########",
+  "####################",
+  "####################"
+ ]
+}

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { CURRENT_SAVE_VERSION, MIGRATIONS, convertLegacyRoom, migrate } from '../src/server/save';
+import { CURRENT_SAVE_VERSION, MIGRATIONS, adoptRedesignedRoutes, convertLegacyRoom, migrate } from '../src/server/save';
 import { publicId } from '../src/server/identity';
 import { MAPS, STARTERS } from '../src/shared/content';
 
@@ -73,4 +73,20 @@ test('al pasar a la v4 cada jugador conserva su inicial (y en solitario, su comp
   assert.equal(coop.settings.nuzlocke, false);
   const solo = migrate(structuredClone(fixtures.find((x) => x.f === 'v1-solo.json')!.data));
   assert.deepEqual(solo.players[0].team.map((m) => m.species), ['oshawott', STARTERS.soloPartner.species]);
+});
+
+test('rutas rediseñadas: quien ya cruzó una ruta no tiene que volver a pelear con sus entrenadores nuevos', () => {
+  const v6 = fixtures.find((x) => x.data.saveVersion === CURRENT_SAVE_VERSION)!.data;
+  const routeTrainers = (slug: string) => (MAPS[`map.${slug}`].events ?? [])
+    .filter((e) => e.type === 'trainer').map((e) => (e as { id: string }).id).filter((id) => id.startsWith(`trainer.${slug}.`));
+  const s = migrate(structuredClone(v6));
+  // Venció a un entrenador de la Ruta 4 de antes (ese id ya no existe) y a uno de la Ruta 6 que sigue igual.
+  s.flags = { ...s.flags, 'trainer.ruta-4.o1': true, [routeTrainers('ruta-6')[0]]: true };
+  adoptRedesignedRoutes(s);
+  for (const id of routeTrainers('ruta-4')) assert.equal(s.flags[id], true, `${id} cuenta como vencido`);
+  assert.equal(routeTrainers('ruta-6').filter((id) => s.flags[id]).length, 1, 'la Ruta 6 no cambia');
+  assert.equal(routeTrainers('ruta-5').filter((id) => s.flags[id]).length, 0, 'una ruta que no ha pisado sigue igual');
+  const again = structuredClone(s.flags);
+  adoptRedesignedRoutes(s);
+  assert.deepEqual(s.flags, again, 'aplicarlo otra vez no cambia nada');
 });

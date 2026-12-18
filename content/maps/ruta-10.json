@@ -1,0 +1,286 @@
+{
+ "id": "map.ruta-10",
+ "name": "Ruta 10",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-10",
+ "encounterRate": 0.09,
+ "area": "map.ruta-10",
+ "spawn": [
+  {
+   "x": 27,
+   "y": 14
+  },
+  {
+   "x": 27,
+   "y": 15
+  }
+ ],
+ "warps": [
+  {
+   "x": 28,
+   "y": 14,
+   "to": "map.ciudad-torneo",
+   "tx": 1,
+   "ty": 12
+  },
+  {
+   "x": 28,
+   "y": 15,
+   "to": "map.ciudad-torneo",
+   "tx": 1,
+   "ty": 13
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "to": "map.ruta-17",
+   "tx": 66,
+   "ty": 15
+  },
+  {
+   "x": 0,
+   "y": 16,
+   "to": "map.ruta-17",
+   "tx": 66,
+   "ty": 16
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-10.sendero1",
+   "x": 10,
+   "y": 10,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-montanero",
+   "name": "Montañero Pablo",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 3048,
+   "team": [
+    {
+     "species": "flygon",
+     "level": 63,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "nidoqueen",
+     "level": 64,
+     "moves": [
+      "earthquake",
+      "sludgewave",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "hippowdon",
+     "level": 64,
+     "moves": [
+      "earthquake",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "grapploct",
+     "level": 66,
+     "moves": [
+      "closecombat",
+      "surf",
+      "bodyslam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-10.paso1",
+   "x": 15,
+   "y": 9,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 3068,
+   "team": [
+    {
+     "species": "flygon",
+     "level": 62,
+     "moves": [
+      "outrage",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "excadrill",
+     "level": 63,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "torterra",
+     "level": 65,
+     "moves": [
+      "headlongrush",
+      "woodhammer",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.historia.ejecutivo",
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-ejecutivo",
+   "name": "Ejecutivo Holo",
+   "doubles": true,
+   "intro": "La Grading Company no tolera a los entrometidos. Soy ejecutivo del Sindicato Holo y tengo órdenes de pararte aquí.",
+   "defeat": "Informaré al presidente... Esto no le va a gustar.",
+   "reward": 5200,
+   "team": [
+    {
+     "species": "houndoom",
+     "level": 64
+    },
+    {
+     "species": "tyranitar",
+     "level": 65
+    },
+    {
+     "species": "crobat",
+     "level": 64
+    },
+    {
+     "species": "bisharp",
+     "level": 65
+    }
+   ],
+   "x": 27,
+   "y": 13
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.9"
+   },
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "npc",
+   "dir": "down",
+   "sprite": "npc-holo2",
+   "name": "Recluta Holo",
+   "text": "¡Alto! Este camino es propiedad del Sindicato Holo.\nSolo pasa quien tenga la medalla de Ciudad Torneo. Y no creo que el Scalper te la dé.",
+   "if": {
+    "not": "medal.9"
+   },
+   "x": 26,
+   "y": 15
+  },
+  {
+   "type": "sign",
+   "text": "RUTA 10\nCiudad Torneo · Ruta 17\nDificultad: ★★☆",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.1",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.2",
+   "item": "ultraball",
+   "qty": 1,
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-10.oculto1",
+   "item": "cometshard",
+   "qty": 1,
+   "hidden": true,
+   "x": 11,
+   "y": 9
+  }
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTT...F..TTTTTTTTTTTTTTTT",
+  "TTTTTTT......TTTTTTTTTTTTTTTT",
+  "TTTTTTT......TTTTTTTTTTTTTTTT",
+  "TTTTTTT._____TTTT..\"......TTT",
+  "TTT.....\"\"....TTT..\"......TTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,...TTT",
+  "TTT.,,,,\"\",,,,,,,,,,,,,...TTT",
+  "TTT.,,..\"\"....T.T.\".\",,...TTT",
+  "TTT.,,.TTT.TTTT.T...\",,...TTT",
+  "TTT.,,.TTT.TTTTTT...\",,...TTT",
+  "TTT.,,.TTTTTTTTTT...\",,...TTT",
+  "TTT.,,.TTTTTTTTTT....,,...T.T",
+  "TTT.,,.TTTTTTTTTT....,,,,,,,,",
+  ",,,,,,.TTTTTTTTTT....,,,,,,,,",
+  ",,,,,,.TTTTTTTTTT.........T.T",
+  "TTT....TTTTTTTTTT...F.....TTT",
+  "TTTTTTTTTTTTTTTTT.........TTT",
+  "TTTTTTTTTTTTTTTTT.........TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

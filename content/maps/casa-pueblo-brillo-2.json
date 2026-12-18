@@ -1,0 +1,73 @@
+{
+ "id": "map.casa-pueblo-brillo-2",
+ "name": "Pueblo Brillo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.pueblo-brillo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.pueblo-brillo",
+   "tx": 3,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.pueblo-brillo",
+   "tx": 3,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "gift",
+   "id": "gift.brillo.ultraball",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Coleccionista",
+   "item": "greatball",
+   "qty": 5,
+   "text": "Me sobran Super Balls. Toma, para tus capturas.",
+   "after": "Las Super Balls atrapan mejor que las Poké Balls normales."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

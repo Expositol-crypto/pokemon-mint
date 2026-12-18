@@ -1,0 +1,15 @@
+{
+ "id": "enc.ruta-14",
+ "name": "Encuentros de Ruta 14",
+ "count": 2,
+ "levels": [
+  86,
+  90
+ ],
+ "slots": [
+  {
+   "species": "rattata",
+   "weight": 1
+  }
+ ]
+}

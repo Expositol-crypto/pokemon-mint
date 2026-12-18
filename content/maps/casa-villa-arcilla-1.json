@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-villa-arcilla-1",
+ "name": "Villa Arcilla",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.villa-arcilla",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 19,
+   "ty": 23
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 19,
+   "ty": 23
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Arqueólogo",
+   "text": "En las ruinas encontramos un grabado: dieciocho cartas alrededor de un Pokémon enorme. Arceus..."
+  },
+  {
+   "type": "gift",
+   "id": "gift.arcilla.mt-excavar",
+   "x": 11,
+   "y": 4,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "item": "tm.dig",
+   "qty": 1,
+   "text": "¡He encontrado esta MT excavando! Para ti.",
+   "after": "Excavar esquiva un turno y ataca al siguiente."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

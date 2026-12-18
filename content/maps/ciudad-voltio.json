@@ -1,0 +1,227 @@
+{
+ "id": "map.ciudad-voltio",
+ "name": "Ciudad Voltio",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-16",
+ "encounterRate": 0.09,
+ "area": "map.ciudad-voltio",
+ "spawn": [
+  {
+   "x": 15,
+   "y": 14
+  },
+  {
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "bld-center",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "sprite": "bld-gym-a",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "bld-apartment",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "sprite": "house-small",
+   "x": 25,
+   "y": 17
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "map.centro-ciudad-voltio",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-voltio",
+   "tx": 10,
+   "ty": 11
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 6,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "to": "map.casa-ciudad-voltio-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "to": "map.ruta-16",
+   "tx": 43,
+   "ty": 4
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "to": "map.ruta-16",
+   "tx": 43,
+   "ty": 5
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "to": "map.ruta-8",
+   "tx": 10,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "to": "map.ruta-8",
+   "tx": 11,
+   "ty": 1
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "CIUDAD VOLTIO\nLa ciudad que nunca se desconecta."
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "sprite": "npc-ejecutivo",
+   "name": "Empleado de la Grading Company",
+   "text": "Cada carta que Nerea abre la certificamos nosotros. Una nota alta, un precio alto. Así funciona el negocio.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Chica",
+   "text": "Al sur está la Cueva Relieve. Hay que cruzarla para llegar a Cantera Relieve.",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 19,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "Mi Pokémon siempre se echa la siesta a esta hora. ¡Yo también quiero!",
+   "walk": "RRR...LLL..."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 18,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!",
+   "idle": "look"
+  }
+ ],
+ "flyPoint": {
+  "x": 15,
+  "y": 14
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.............,,.............TT",
+  "TT...FFFFF..TT.,,.TT..........TT",
+  "TT..........TT.,,.TT..........TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TT.............,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTT...........,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
+  "TTTTHHHHHHH..F.,,...HHHHHHHHH.TT",
+  "TT..HHHDHHH..F.,,...HHHHDHHHH.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT...F.........,,.............TT",
+  "TT.............,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,.............TT",
+  "TTHHHHH.HHHHH..,,........HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
+  "TTHHHHD.HDHHH..,,.HHDHHH.HDHHHTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+ ],
+ "healPoint": {
+  "x": 7,
+  "y": 12
+ }
+}
