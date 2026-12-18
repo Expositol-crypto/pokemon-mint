@@ -1,0 +1,78 @@
+{
+ "id": "map.descanso-ruta-17",
+ "name": "Casa de descanso (Ruta 17)",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ruta-17",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ruta-17",
+   "tx": 37,
+   "ty": 19
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ruta-17",
+   "tx": 37,
+   "ty": 19
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora de la casa",
+   "text": "¡Bienvenido a la casa de descanso! Se nota que vienes de lejos.\nDeja que tus Pokémon se echen una siesta aquí un ratito..."
+  },
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Excursionista",
+   "text": "Los entrenadores de esta ruta son durillos. Descansa bien antes de seguir."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-11",
@@ -28,85 +34,85 @@
  "area": "map.ruta-11",
  "spawn": [
   {
-   "x": 7,
-   "y": 34
+   "x": 15,
+   "y": 53
   },
   {
-   "x": 8,
-   "y": 34
+   "x": 16,
+   "y": 53
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 35,
+   "x": 15,
+   "y": 54,
    "to": "map.villa-arcilla",
    "tx": 17,
    "ty": 1
   },
   {
-   "x": 8,
-   "y": 35,
+   "x": 16,
+   "y": 54,
    "to": "map.villa-arcilla",
    "tx": 18,
    "ty": 1
   },
   {
-   "x": 8,
+   "x": 24,
    "y": 0,
    "to": "map.ruta-21",
-   "tx": 14,
-   "ty": 34
+   "tx": 8,
+   "ty": 56
   },
   {
-   "x": 9,
+   "x": 25,
    "y": 0,
    "to": "map.ruta-21",
-   "tx": 15,
-   "ty": 34
+   "tx": 9,
+   "ty": 56
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.ruta-11.sendero1",
-   "x": 5,
-   "y": 30,
+   "x": 13,
+   "y": 48,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-t9",
-   "name": "Científica Nora",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
+   "sprite": "npc-t8",
+   "name": "Explorador Iván",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3020,
    "team": [
     {
-     "species": "weezing",
+     "species": "stunfisk",
      "level": 69,
      "moves": [
-      "gunkshot",
-      "fireblast",
+      "earthquake",
       "thunderbolt",
-      "protect"
-     ]
-    },
-    {
-     "species": "salazzle",
-     "level": 70,
-     "moves": [
-      "flareblitz",
-      "gunkshot",
       "foulplay",
       "protect"
      ]
     },
     {
-     "species": "seviper",
+     "species": "mudsdale",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gliscor",
      "level": 71,
      "moves": [
-      "gunkshot",
-      "doubleedge",
       "earthquake",
+      "dualwingbeat",
+      "doubleedge",
       "protect"
      ]
     }
@@ -115,43 +121,78 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.1",
-   "x": 5,
-   "y": 16,
+   "x": 2,
+   "y": 36,
    "dir": "right",
    "sight": 3,
-   "sprite": "npc-t10",
-   "name": "Científico Álex",
-   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
-   "defeat": "Hipótesis refutada.",
+   "sprite": "npc-t9",
+   "name": "Científica Vera",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "venusaur",
+     "level": 69,
+     "moves": [
+      "petaldance",
+      "sludgebomb",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gengar",
+     "level": 71,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.bosque1",
+   "x": 26,
+   "y": 20,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Campista Clara",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 3312,
    "team": [
     {
-     "species": "arbok",
+     "species": "mudsdale",
      "level": 69,
      "moves": [
-      "gunkshot",
-      "doubleedge",
       "earthquake",
+      "closecombat",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "muk",
-     "level": 71,
+     "species": "golem",
+     "level": 70,
      "moves": [
-      "gunkshot",
-      "fireblast",
-      "thunderbolt",
+      "earthquake",
+      "stoneedge",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "overqwil",
+     "species": "claydol",
      "level": 72,
      "moves": [
-      "gunkshot",
-      "crunch",
-      "doubleedge",
+      "earthquake",
+      "psychic",
+      "icebeam",
       "protect"
      ]
     }
@@ -160,43 +201,43 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.sendero2",
-   "x": 6,
-   "y": 5,
-   "dir": "right",
+   "x": 27,
+   "y": 9,
+   "dir": "left",
    "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Luna",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "sprite": "npc-t5",
+   "name": "Montañero Mario",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 3312,
    "team": [
     {
-     "species": "steelix",
+     "species": "bastiodon",
      "level": 69,
      "moves": [
-      "earthquake",
       "flashcannon",
+      "powergem",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "runerigus",
-     "level": 70,
+     "species": "swampert",
+     "level": 71,
      "moves": [
       "earthquake",
-      "shadowball",
-      "energyball",
+      "surf",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "sandslash",
+     "species": "armaldo",
      "level": 72,
      "moves": [
-      "earthquake",
-      "doubleedge",
-      "gunkshot",
+      "stoneedge",
+      "xscissor",
+      "superpower",
       "protect"
      ]
     }
@@ -205,33 +246,88 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.paso1",
-   "x": 16,
-   "y": 21,
+   "x": 17,
+   "y": 43,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Hugo",
-   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
-   "defeat": "¡Me has dejado más plano que un valle!",
+   "sprite": "npc-t10",
+   "name": "Científico Óscar",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 3332,
    "team": [
     {
-     "species": "klawf",
-     "level": 69,
+     "species": "salazzle",
+     "level": 68,
      "moves": [
-      "powergem",
-      "highhorsepower",
-      "bodyslam",
+      "flareblitz",
+      "gunkshot",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "relicanth",
+     "species": "ariados",
+     "level": 70,
+     "moves": [
+      "sludgewave",
+      "bugbuzz",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "garbodor",
      "level": 71,
      "moves": [
-      "headsmash",
-      "surf",
+      "gunkshot",
+      "psychic",
+      "thunderbolt",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.paso3",
+   "x": 26,
+   "y": 13,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Julia",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "overqwil",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "crunch",
       "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxtricity",
+     "level": 71,
+     "moves": [
+      "gunkshot",
+      "thunderbolt",
+      "boomburst",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxapex",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
       "protect"
      ]
     }
@@ -246,8 +342,8 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 7,
-   "y": 33
+   "x": 15,
+   "y": 52
   },
   {
    "type": "npc",
@@ -258,8 +354,8 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 8,
-   "y": 33
+   "x": 16,
+   "y": 52
   },
   {
    "type": "npc",
@@ -271,8 +367,8 @@
     "not": "story.calco"
    },
    "text": "Al otro lado de esta pared están las ruinas de las Cartas Origen. Y nadie entra sin saber qué busca.\nTengo un grabado que nadie sabe leer... pero dicen que tu abuela Remedios entiende la escritura antigua.\nEl Paso Arcilla, al oeste del pueblo, ya está abierto: lleva directo a Pueblo Barajas. Vuelve cuando ella lo haya leído.",
-   "x": 7,
-   "y": 33
+   "x": 15,
+   "y": 52
   },
   {
    "type": "npc",
@@ -284,92 +380,180 @@
     "not": "story.calco"
    },
    "text": "El profesor no deja pasar a nadie hasta que alguien traduzca el grabado. ¡Ve a ver a tu abuela!",
-   "x": 8,
-   "y": 33
+   "x": 16,
+   "y": 52
   },
   {
    "type": "sign",
    "text": "RUTA 11\nVilla Arcilla · Ruta 21\nDificultad: ★★☆",
-   "x": 9,
-   "y": 34
+   "x": 17,
+   "y": 53
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.escondido1",
+   "item": "tm.icywind",
+   "qty": 1,
+   "x": 26,
+   "y": 38
   },
   {
    "type": "item",
    "id": "item.ruta-11.1",
-   "item": "maxrevive",
+   "item": "elixir",
    "qty": 1,
-   "x": 7,
-   "y": 19
+   "x": 12,
+   "y": 30
   },
   {
    "type": "item",
    "id": "item.ruta-11.2",
-   "item": "hyperpotion",
-   "qty": 1,
-   "x": 19,
-   "y": 15
+   "item": "ultraball",
+   "qty": 3,
+   "x": 2,
+   "y": 39
   },
   {
    "type": "item",
    "id": "item.ruta-11.3",
-   "item": "maxrevive",
+   "item": "timerball",
+   "qty": 3,
+   "x": 12,
+   "y": 35
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.4",
+   "item": "fullrestore",
    "qty": 1,
-   "x": 19,
-   "y": 14
+   "x": 4,
+   "y": 35
+  },
+  {
+   "type": "heal",
+   "dir": "down",
+   "sprite": "npc-senora",
+   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
+   "x": 17,
+   "y": 35
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!",
-   "x": 13,
-   "y": 19
+   "x": 14,
+   "y": 40
   },
   {
    "type": "item",
    "id": "item.ruta-11.oculto1",
-   "item": "bignugget",
-   "qty": 1,
+   "item": "duskball",
+   "qty": 3,
    "hidden": true,
-   "x": 18,
-   "y": 19
+   "x": 20,
+   "y": 48
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-11.oculto2",
+   "item": "balmmushroom",
+   "qty": 3,
+   "hidden": true,
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-11.1",
+   "berry": "lumberry",
+   "qty": 2,
+   "x": 16,
+   "y": 35
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.vasija1",
+   "item": "fragmento-vasija",
+   "qty": 1,
+   "if": {
+    "flag": "quest.arcilla.vasija.start"
+   },
+   "x": 3,
+   "y": 40
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-senora",
+   "name": "Paseante",
+   "text": "Me encanta pasear por la Ruta 11. Eso sí, los entrenadores de los pasos estrechos no te dejan pasar sin luchar.",
+   "x": 20,
+   "y": 39
   }
  ],
  "rows": [
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTT.,,....TTTTTTTTTTTT",
-  "TTTTTTT.,,.TF.TTTTTTTTTTTT",
-  "TTTTTT.\"\"\"\"T..TTTTTTTTTTTT",
-  "TTTTTT..,,.T..TTTTTTTTTTTT",
-  "TTTTTTT.,,.T__TTTTTTTTTTTT",
-  "TTTTTTT.,,.T..TTTTTTTTTTTT",
-  "TTTTTTT.,,....TTTTTTTTTTTT",
-  "TTTTTTTTCCTTTTTTTTTTTTTTTT",
-  "TTTTTTTTCCTTTTTTTTTTTTTTTT",
-  "TTTTTTTTCCTTTTTTTTTTTTTTTT",
-  "TTTTTTTTCCTTTTTTTTTTTTTTTT",
-  "TTTTT..\",,\".........TTTTTT",
-  "TTTTT...,,\".....\"\"\".TTTTTT",
-  "TTTTT...,,,,,,,,\"\"\".TTTTTT",
-  "TTTTT...,,,,,,,,....TTTTTT",
-  "TTTTT.........,,....TTTTTT",
-  "TTTTT.........,,....TTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTTTT",
-  "TTTTTTTTTTTTTT,,.TTTTTTTTT",
-  "TTTTTTTTTTTTTT,,.TTTTTTTTT",
-  "TTTTTT........,,FTTTTTTTTT",
-  "TTTTTT.,,,,,,,,,.TTTTTTTTT",
-  "TTTTTT.,,,,,,,,,.TTTTTTTTT",
-  "TTTTTT.,,........TTTTTTTTT",
-  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
-  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
-  "TTTTTT\"\"\"\"TTTTTTTTTTTTTTTT",
-  "TTTTT.\"\"\"\"TTTTTTTTTTTTTTTT",
-  "TTTTT..,,.TTTTTTTTTTTTTTTT",
-  "TTTTTT.,,.TTTTTTTTTTTTTTTT",
-  "TTTTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTTTT,,.TTTTTTTTTTTTTTTT",
-  "TTTTTTT,,TTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT__T.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT.FT.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,..TT",
+  "TTTTTTTTTTTTTTTTTTTT..T\"\"\"\".TT",
+  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT\"\".TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT\"\".TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTT,,,,,,,,,,,,,,,,,,,,TTTT",
+  "TTTTTT,,,,,,,,,,,,,,,,,,,,TTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"TTT\"\"TTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\".....TTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\".....TTTTTTTTTTTTTTTTT",
+  "TTTTTT,,TTT..TTTTTTTTTTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
+  "TT....,,.............TTTTTTTTT",
+  "TT....,,.......\"\"\"\"\"\"TTTT..TTT",
+  "TT....,,,,,,,,,,,\"\"\"\"R.....TTT",
+  "TTF...,,,,,,,,,,,\"\"\".R.....TTT",
+  "TT.............,,\"\"\".TTTT..TTT",
+  "TT.............,,.H..TTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
+  "TTTTTTTTTTTTT..,,.TF.TTTTTTTTT",
+  "TTTTTTTTTTTTT..,,.T__TTTTTTTTT",
+  "TTTTTTTTTTTTTT.,,.T..TTTTTTTTT",
+  "TTTTTTTTTTTTTT.,,....TTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 18,
+   "y": 40
+  }
  ],
  "season": "autumn"
 }

@@ -1,0 +1,91 @@
+{
+ "id": "map.descanso-ruta-19",
+ "name": "Casa de descanso (Ruta 19)",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ruta-19",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ruta-19",
+   "tx": 10,
+   "ty": 51
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ruta-19",
+   "tx": 10,
+   "ty": 51
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora de la casa",
+   "text": "¡Bienvenido a la casa de descanso! Se nota que vienes de lejos.\nDeja que tus Pokémon se echen una siesta aquí un ratito..."
+  },
+  {
+   "type": "quest",
+   "id": "quest.ruta19.fantasma",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Señora de la casa",
+   "title": "El fantasma de la casa",
+   "text": "Por las noches algo hace ruido en el desván. Mi marido dice que es el viento... pero el viento no se ríe.\nSi tienes un Pokémon de tipo Fantasma, ¿podría hablar con él? Entre fantasmas se entienden.",
+   "hint": "Trae un Pokémon de tipo Fantasma en el equipo a la casa de descanso de la Ruta 19.",
+   "done": "...¿Era un Gastly jugando al escondite? ¡Qué susto! Ya se ha ido a dormir. Toma, una etiqueta que dejó en el desván.",
+   "after": "Ya no hay ruidos. Bueno, mi marido ronca, pero eso no cuenta.",
+   "want": {
+    "type": "Ghost"
+   },
+   "reward": {
+    "item": "spelltag",
+    "qty": 1,
+    "money": 5000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

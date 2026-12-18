@@ -1,6 +1,6 @@
 # Cómo se hacen las ciudades y los gimnasios
 
-Las 15 ciudades y los 14 gimnasios de Naipa salen de `scripts/world/build.ts`, como las rutas
+Las 16 ciudades y los 14 gimnasios de Naipa salen de `scripts/world/build.ts`, como las rutas
 ([`docs/rutas.md`](rutas.md)). Cada ciudad tiene su plano en `scripts/world/towns.ts` y cada gimnasio el suyo en
 `scripts/world/gyms.ts`. Después de cambiar algo:
 
@@ -28,25 +28,38 @@ No se copia ningún mapa: solo las ideas que hacen que una ciudad o un gimnasio 
 - **Los gimnasios son un puzle con su tema**, con el líder al fondo sobre un escenario, su ayudante al lado, el
   guía junto a la puerta y dos estatuas a la entrada (cambian de texto al ganar).
 
-## Las 15 ciudades
+## Las 16 ciudades
 
-| Ciudad | Tamaño | Cómo es |
-| --- | --- | --- |
-| Ciudad Sobre | 36×30 | Avenida de adoquín desde la Ruta 1 hasta una plaza con fuente; gimnasio con jardín vallado. |
-| Pueblo Brillo | 30×26 | Primavera. Flores, caminos de tierra y el gimnasio-invernadero entre setos. |
-| Ciudad Folio | 34×30 | Plaza de losas, almacén de papel con cajas e hileras de árboles. |
-| Puerto Mazo | 40×30 | Calle mayor, muelle empedrado con contenedores, embarcaderos y un faro. |
-| Ciudad Calcomanía | 36×30 | La gran imprenta: plaza de baldosas, quiosco de prensa, carteles. |
-| Altos de Sello | 30×28 | Otoño. Pueblo de montaña en dos terrazas (se baja saltando y se sube por la escalera). |
-| Ciudad Voltio | 38×30 | Cuadrícula de calles con farolas, bocas de riego y quiosco. |
-| Cantera Relieve | 34×30 | Patio de losa con la estatua que tallan y bordillos de roca. |
-| Ciudad Torneo | 38×30 | Gran plaza con el trofeo, gradas de bancos y la taquilla. |
-| Villa Arcilla | 32×28 | Otoño. Las ruinas valladas con bustos y estatuas antiguas. |
-| Ciénaga Tóner | 34×30 | Charcas, pasarelas de madera y hierba alta por todas partes. |
-| Ciudad Escarcha | 34×28 | Invierno. Plaza de losas con el gran abeto, bancos y farolas. |
-| Ciudad Gradua | 38×30 | Avenidas de baldosa, jardines de setos, bustos y la casa de subastas. |
-| Ciudad Ilustre | 34×30 | Primavera. Galería al aire libre, esculturas y terrazas de café. |
-| Meseta Baraja | 32×30 | La explanada de la Liga con estatuas y el monumento. |
+| Ciudad | Tamaño | Casas | Cómo es |
+| --- | --- | --- | --- |
+| Ciudad Sobre | 36×42 | 8 | Avenida de adoquín desde la Ruta 1 hasta una plaza con fuente; gimnasio con jardín vallado. |
+| Pueblo Brillo | 30×39 | 6 | Primavera. Flores, caminos de tierra y el gimnasio-invernadero entre setos. |
+| Ciudad Folio | 34×42 | 8 | Plaza de losas, almacén de papel con cajas e hileras de árboles. |
+| Puerto Mazo | 40×42 | 8 | Calle mayor, muelle empedrado con contenedores, embarcaderos y un faro. Al sur, el mar (Ruta 24). |
+| Ciudad Calcomanía | 36×43 | 8 | La gran imprenta: plaza de baldosas, quiosco de prensa, carteles. |
+| Altos de Sello | 30×40 | 6 | Otoño. Pueblo de montaña en dos terrazas (se baja saltando y se sube por la escalera). |
+| Ciudad Voltio | 38×42 | 8 | Cuadrícula de calles con farolas, bocas de riego y quiosco. |
+| Cantera Relieve | 34×30 | 4 | Patio de losa con la estatua que tallan y bordillos de roca. |
+| Ciudad Torneo | 38×43 | 8 | Gran plaza con el trofeo, gradas de bancos y la taquilla. |
+| Villa Arcilla | 32×41 | 6 | Otoño. Las ruinas valladas con bustos y estatuas antiguas. |
+| Ciénaga Tóner | 34×42 | 7 | Charcas, pasarelas de madera y hierba alta por todas partes. |
+| Ciudad Escarcha | 34×41 | 7 | Invierno. Plaza de losas con el gran abeto, bancos y farolas. |
+| Ciudad Gradua | 38×42 | 8 | Avenidas de baldosa, jardines de setos, bustos y la casa de subastas. |
+| Ciudad Ilustre | 34×43 | 7 | Primavera. Galería al aire libre, esculturas y terrazas de café. |
+| Meseta Baraja | 32×30 | 4 | La explanada de la Liga con estatuas y el monumento. |
+| Isla Comodín | 38×32 | 4 | Isla en medio del mar (solo se llega nadando): playa, faro en las rocas, plaza con la estatua del Comodín y muelle. |
+
+(Casas: en las que se puede entrar, sin contar el Centro ni el gimnasio.)
+
+### El barrio nuevo
+
+Desde la versión 9, 13 ciudades tienen un **barrio nuevo** en el lado sin salida (norte o sur): una calle de tierra
+con 3 o 4 casas más, flores entre casa y casa, un árbol de bayas y alguien paseando. Lo hace `barrio()` en
+`scripts/world/towns.ts`, que agranda el plano (`TB.grow`: mueve todo lo que ya había) y une la calle con el
+pueblo por un camino de 2 hasta una casilla a la que se llega desde el Centro. En sus casas vive la gente de las
+misiones secundarias (`BARRIO` en `scripts/world/quests.ts`; ver [`docs/misiones.md`](misiones.md)); si faltan,
+vecinos con algo que contar. Las casas del barrio van después de las de siempre, así que sus interiores tienen
+números nuevos (`map.casa-<ciudad>-5`...) y los de antes no cambian.
 
 ### Cómo se dibuja una ciudad
 

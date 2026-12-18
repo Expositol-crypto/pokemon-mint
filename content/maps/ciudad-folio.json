@@ -35,172 +35,220 @@
  "spawn": [
   {
    "x": 22,
-   "y": 26
+   "y": 38
   },
   {
    "x": 23,
-   "y": 26
+   "y": 38
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
    "x": 12,
-   "y": 1
+   "y": 13
   },
   {
    "sprite": "bld-center",
    "x": 19,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "bld-house-orange",
    "x": 2,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "deco-crates",
    "x": 2,
-   "y": 20
+   "y": 32
   },
   {
    "sprite": "deco-crates",
    "x": 6,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "deco-container",
    "x": 3,
-   "y": 24
+   "y": 36
   },
   {
    "sprite": "bld-shop-cafe",
    "x": 25,
-   "y": 4
+   "y": 16
   },
   {
    "sprite": "bld-house-blue",
    "x": 3,
-   "y": 2
+   "y": 14
   },
   {
    "sprite": "bld-house-teal",
    "x": 9,
-   "y": 22
+   "y": 34
   },
   {
    "sprite": "deco-tree",
    "x": 20,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-tree",
    "x": 24,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-tree",
    "x": 28,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-board",
    "x": 13,
-   "y": 17
+   "y": 29
   },
   {
    "sprite": "deco-bench",
    "x": 19,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 8
+   "y": 20
   },
   {
    "sprite": "deco-lamp",
    "x": 23,
-   "y": 8
+   "y": 20
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 17
+   "y": 29
   },
   {
    "sprite": "deco-lamp",
    "x": 23,
-   "y": 17
+   "y": 29
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 25,
+   "y": 2
   }
  ],
  "warps": [
   {
    "x": 22,
-   "y": 25,
+   "y": 37,
    "to": "map.centro-ciudad-folio",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 16,
-   "y": 9,
+   "y": 21,
    "to": "map.gimnasio-ciudad-folio",
    "tx": 9,
    "ty": 15
   },
   {
    "x": 6,
-   "y": 18,
+   "y": 30,
    "to": "map.casa-ciudad-folio-1",
    "tx": 7,
    "ty": 11
   },
   {
    "x": 29,
-   "y": 12,
+   "y": 24,
    "to": "map.casa-ciudad-folio-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 5,
-   "y": 8,
+   "y": 20,
    "to": "map.casa-ciudad-folio-3",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 11,
-   "y": 26,
+   "y": 38,
    "to": "map.casa-ciudad-folio-4",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 4,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 21,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 27,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 16,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-3",
-   "tx": 4,
+   "tx": 14,
    "ty": 1
   },
   {
    "x": 17,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-3",
-   "tx": 5,
+   "tx": 15,
    "ty": 1
   },
   {
    "x": 33,
-   "y": 14,
+   "y": 26,
    "to": "map.ruta-4",
    "tx": 1,
    "ty": 10
   },
   {
    "x": 33,
-   "y": 15,
+   "y": 27,
    "to": "map.ruta-4",
    "tx": 1,
    "ty": 11
@@ -210,13 +258,21 @@
   {
    "type": "sign",
    "x": 15,
-   "y": 26,
+   "y": 38,
    "text": "CIUDAD FOLIO\nAquí se fabrica el papel de todas las cartas."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-folio.1",
+   "x": 8,
+   "y": 7,
+   "berry": "oranberry",
+   "qty": 2
   },
   {
    "type": "npc",
    "x": 14,
-   "y": 16,
+   "y": 28,
    "dir": "up",
    "sprite": "npc-abuelo",
    "name": "Anciano",
@@ -226,7 +282,7 @@
   {
    "type": "npc",
    "x": 20,
-   "y": 12,
+   "y": 24,
    "dir": "left",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -236,7 +292,7 @@
   {
    "type": "npc",
    "x": 27,
-   "y": 22,
+   "y": 34,
    "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
@@ -246,7 +302,7 @@
   {
    "type": "npc",
    "x": 11,
-   "y": 14,
+   "y": 26,
    "dir": "right",
    "sprite": "npc-nino",
    "name": "Niño",
@@ -256,10 +312,22 @@
  ],
  "flyPoint": {
   "x": 22,
-  "y": 26
+  "y": 38
  },
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TT........................TT",
+  "TT..............................TT",
+  "TT.......................HHHHH..TT",
+  "TT.HHHHH.................HHHHH..TT",
+  "TT.HHHHH..HHHHHH...HHHHH.HHHHH..TT",
+  "TT.HHHHH..HHHHHH...HHHHH.HHHHH..TT",
+  "TT.HDHHHF.HHDHHH...HHDHH.HHDHH..TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
   "TTTTTTTTTTTT.........TTTTTTTTTTTTT",
   "TTT.......TT............TTTT....TT",
   "TTT.......hhHHHHHHHHHhh.........TT",
@@ -292,6 +360,6 @@
  ],
  "healPoint": {
   "x": 22,
-  "y": 26
+  "y": 38
  }
 }

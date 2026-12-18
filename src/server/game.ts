@@ -2,8 +2,8 @@
 // viaje rápido, entrenadores, experiencia y final de combate (Nuzlocke incluido).
 // Código puro sobre el guardado (RoomSave) para poder probarlo con node:test.
 import {
-  ITEMS, MAPS, MEDALS, PROGRESSION, STARTERS, abilityName, canReach, canTradeFor, condOk, eventAt, holdable, isBlocked, itemName, levelCap, medalFlag, moveName,
-  natureName, sellPrice, shopStock, speciesName, vialUses, type MapData, type MapEvent,
+  ITEMS, MAPS, MEDALS, PROGRESSION, STARTERS, abilityName, berryFlag, canReach, canTradeFor, condOk, eventAt, holdable, isBlocked, itemName, levelCap,
+  medalFlag, moveName, natureName, questStart, sellPrice, shopStock, speciesName, typeName, vialUses, type MapData, type MapEvent, type QuestWant,
 } from '../shared/content';
 import { Dex } from '@pkmn/sim';
 import { nuzlockeLevel, type Dir, type NuzlockeLevel, type PlayerState, type WorldView } from '../shared/protocol';
@@ -401,6 +401,43 @@ export function setMedals(save: RoomSave, n: number) {
 }
 
 /** Hablar con alguien, leer un cartel, entrar en el Centro o recoger un objeto. */
+/** Nombre de un objeto con su cantidad, resaltado (entre [[ ]] el cliente lo pinta de otro color). */
+const itemsText = (item: string, qty: number) => `[[${qty > 1 ? `${qty} × ` : ''}${itemName(item)}]]`;
+const pocketOf = (item: string) => (ITEMS[item]?.kind === 'tm' ? 'el bolsillo de MT' : ITEMS[item]?.kind === 'quest' ? 'Objetos clave' : 'la Mochila');
+
+/** ¿Cumple el jugador lo que pide la misión? (sin entregar nada todavía) */
+export function questMet(want: QuestWant, save: RoomSave, p: SavedPlayer): boolean {
+  if (want.item && (p.bag[want.item] ?? 0) < (want.qty ?? 1)) return false;
+  if (want.species && !p.team.some((m) => want.species!.includes(m.species))) return false;
+  if (want.type && !p.team.some((m) => Dex.species.get(m.species).types.includes(want.type!))) return false;
+  if (want.flag && ![want.flag].flat().every((f) => save.flags[f])) return false;
+  if (want.caught && p.caught.length < want.caught) return false;
+  return true;
+}
+
+/** Lo que dice una misión que aún no se ha cumplido: la pista y, si hace falta, lo que falta. */
+function questMissing(want: QuestWant, save: RoomSave, p: SavedPlayer): string[] {
+  const out: string[] = [];
+  if (want.item) {
+    const have = p.bag[want.item] ?? 0, need = want.qty ?? 1;
+    if (have < need) out.push(`(Tienes ${have} de ${need} × ${itemName(want.item)}.)`);
+  }
+  if (want.caught && p.caught.length < want.caught) out.push(`(Has capturado ${p.caught.length} de ${want.caught} especies.)`);
+  if (want.type && !p.team.some((m) => Dex.species.get(m.species).types.includes(want.type!))) out.push(`(Hace falta un Pokémon de tipo ${typeName(want.type)} en el equipo.)`);
+  return out;
+}
+
+/** Da un Pokémon de regalo al jugador (al equipo o, si está lleno, a la Caja). */
+function giftMon(save: RoomSave, p: SavedPlayer, species: string, level: number): string[] {
+  const mon = createMon(species, Math.min(level, levelCap(save.medals)), Math.random, { shiny: false });
+  mon.zone = p.map;
+  addUnique(p.seen, species); addUnique(p.caught, species);
+  const lines = [`¡${p.name} ha recibido a [[${nameOf(mon)}]]!`];
+  if (p.team.length < MAX_TEAM) p.team.push(mon);
+  else { p.box.push(mon); lines.push(`${nameOf(mon)} se ha enviado a la Caja.`); }
+  return lines;
+}
+
 export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): Interaction | null {
   const map = MAPS[p.map];
   if (!map || !canReach(map, p.x, p.y, x, y, save.flags)) return null;
@@ -449,6 +486,60 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
     case 'trainer':
       if (save.flags[e.id]) return { lines: [e.defeat] };
       return { lines: [e.intro], trainer: e };
+    case 'berry': {
+      // Un árbol da fruto una vez al día; en cooperativo, las bayas son para los dos.
+      const flag = berryFlag(e.id);
+      if (save.flags[flag]) return { lines: [`Es un árbol de ${itemName(e.berry)}.`, 'Ya no le quedan bayas. Mañana volverá a dar fruto.'] };
+      for (const k of Object.keys(save.flags)) if (k.startsWith(`${e.id}@`)) delete save.flags[k];
+      save.flags[flag] = true;
+      for (const q of save.players) q.bag[e.berry] = (q.bag[e.berry] ?? 0) + e.qty;
+      const who = save.players.length > 1 ? 'Habéis cogido' : 'Has cogido';
+      return { lines: [`¡Es un árbol de ${itemName(e.berry)}!`, `¡${who} ${itemsText(e.berry, e.qty)}!`, 'Mañana volverá a dar fruto.'], changed: true };
+    }
+    case 'quest': {
+      if (save.flags[e.id]) return { lines: e.after.split('\n'), changed };
+      if (!save.flags[questStart(e.id)]) {
+        save.flags[questStart(e.id)] = true;
+        const lines = [...e.text.split('\n')];
+        if (e.give) {
+          p.bag[e.give.item] = (p.bag[e.give.item] ?? 0) + e.give.qty;
+          lines.push(`¡${p.name} ha recibido ${itemsText(e.give.item, e.give.qty)}!`, `${p.name} ha guardado ${itemsText(e.give.item, e.give.qty)} en ${pocketOf(e.give.item)}.`);
+        }
+        lines.push(`Nueva misión: [[${e.title}]]. (Mira el diario en Menú > Misiones.)`);
+        return { lines, changed: true };
+      }
+      if (!questMet(e.want, save, p)) return { lines: [...e.hint.split('\n'), ...questMissing(e.want, save, p)], changed };
+      // Cumplida: se entrega lo pedido y cada jugador recibe la recompensa.
+      if (e.want.item) p.bag[e.want.item] -= e.want.qty ?? 1;
+      save.flags[e.id] = true;
+      const lines = [...e.done.split('\n')];
+      if (e.want.item) lines.push(`${p.name} ha entregado ${itemsText(e.want.item, e.want.qty ?? 1)}.`);
+      const r = e.reward;
+      for (const q of save.players) {
+        if (r.item) q.bag[r.item] = (q.bag[r.item] ?? 0) + (r.qty ?? 1);
+        if (r.money) q.money += r.money;
+        if (r.species) lines.push(...giftMon(save, q, r.species, r.level ?? 10));
+      }
+      const all = save.players.length > 1 ? 'Cada uno recibe' : `${p.name} recibe`;
+      if (r.item) lines.push(`¡${all} ${itemsText(r.item, r.qty ?? 1)}!`);
+      if (r.money) lines.push(`¡${all} [[${r.money} ₽]]!`);
+      lines.push(`¡Misión cumplida: [[${e.title}]]!`, ...e.after.split('\n'));
+      return { lines, changed: true };
+    }
+    case 'questStep': {
+      const flag = `${e.quest}.${e.step}`;
+      if (save.flags[flag]) return { lines: e.after.split('\n'), changed };
+      if (!save.flags[questStart(e.quest)] || save.flags[e.quest]) return e.before ? { lines: e.before.split('\n'), changed } : null;
+      if (e.take && (p.bag[e.take.item] ?? 0) < e.take.qty) return { lines: (e.need ?? e.before ?? '...').split('\n'), changed };
+      const lines = [...e.text.split('\n')];
+      if (e.take) { p.bag[e.take.item] -= e.take.qty; lines.push(`${p.name} ha entregado ${itemsText(e.take.item, e.take.qty)}.`); }
+      if (e.give) {
+        p.bag[e.give.item] = (p.bag[e.give.item] ?? 0) + e.give.qty;
+        lines.push(`¡${p.name} ha recibido ${itemsText(e.give.item, e.give.qty)}!`, `${p.name} ha guardado ${itemsText(e.give.item, e.give.qty)} en ${pocketOf(e.give.item)}.`);
+      }
+      save.flags[flag] = true;
+      return { lines, changed: true };
+    }
   }
 }
 

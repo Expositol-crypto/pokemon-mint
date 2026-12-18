@@ -1,0 +1,91 @@
+{
+ "id": "map.descanso-ruta-12",
+ "name": "Casa de descanso (Ruta 12)",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ruta-12",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ruta-12",
+   "tx": 39,
+   "ty": 19
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ruta-12",
+   "tx": 39,
+   "ty": 19
+  }
+ ],
+ "events": [
+  {
+   "type": "heal",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora de la casa",
+   "text": "¡Bienvenido a la casa de descanso! Se nota que vienes de lejos.\nDeja que tus Pokémon se echen una siesta aquí un ratito..."
+  },
+  {
+   "type": "quest",
+   "id": "quest.ruta12.leche",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Excursionista cansado",
+   "title": "Leche para el camino",
+   "text": "Llevo tres días andando y me he quedado sin provisiones. Daría lo que fuera por una Leche Mu-mu.\n¿No tendrás una? Se compran en algunas tiendas.",
+   "hint": "Trae una Leche Mu-mu al excursionista de la casa de descanso de la Ruta 12.",
+   "done": "¡Leche Mu-mu! ¡Gracias! Toma, unas bayas de las que me sobraban. Te curan cualquier problema.",
+   "after": "Ya tengo fuerzas para seguir. ¡Hasta la próxima ruta!",
+   "want": {
+    "item": "moomoomilk"
+   },
+   "reward": {
+    "item": "lumberry",
+    "qty": 3,
+    "money": 2000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

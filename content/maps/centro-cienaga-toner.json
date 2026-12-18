@@ -32,21 +32,21 @@
    "y": 17,
    "to": "map.cienaga-toner",
    "tx": 26,
-   "ty": 8
+   "ty": 20
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.cienaga-toner",
    "tx": 26,
-   "ty": 8
+   "ty": 20
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.cienaga-toner",
    "tx": 26,
-   "ty": 8
+   "ty": 20
   }
  ],
  "events": [

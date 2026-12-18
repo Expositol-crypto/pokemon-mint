@@ -35,203 +35,251 @@
  "spawn": [
   {
    "x": 12,
-   "y": 26
+   "y": 38
   },
   {
    "x": 13,
-   "y": 26
+   "y": 38
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
    "x": 14,
-   "y": 1
+   "y": 13
   },
   {
    "sprite": "deco-fountain",
    "x": 16,
-   "y": 12
+   "y": 24
   },
   {
    "sprite": "deco-bench",
    "x": 12,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-bench",
    "x": 22,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 9
+   "y": 21
   },
   {
    "sprite": "deco-lamp",
    "x": 25,
-   "y": 9
+   "y": 21
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 25,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "bld-center",
    "x": 9,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "deco-lamp",
    "x": 16,
-   "y": 20
+   "y": 32
   },
   {
    "sprite": "deco-lamp",
    "x": 19,
-   "y": 20
+   "y": 32
   },
   {
    "sprite": "deco-lamp",
    "x": 16,
-   "y": 23
+   "y": 35
   },
   {
    "sprite": "deco-lamp",
    "x": 19,
-   "y": 23
+   "y": 35
   },
   {
    "sprite": "bld-house-blue",
    "x": 3,
-   "y": 5
+   "y": 17
   },
   {
    "sprite": "bld-house-teal",
    "x": 25,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "bld-shop-cafe",
    "x": 27,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-table",
    "x": 32,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "deco-pot",
    "x": 26,
-   "y": 13
+   "y": 25
   },
   {
    "sprite": "bld-house-small2",
    "x": 3,
-   "y": 19
+   "y": 31
   },
   {
    "sprite": "deco-tree",
    "x": 29,
-   "y": 1
+   "y": 13
   },
   {
    "sprite": "deco-tree",
    "x": 8,
-   "y": 18
+   "y": 30
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 23,
+   "y": 3
   }
  ],
  "warps": [
   {
    "x": 12,
-   "y": 25,
+   "y": 37,
    "to": "map.centro-ciudad-sobre",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 18,
-   "y": 9,
+   "y": 21,
    "to": "map.gimnasio-ciudad-sobre",
    "tx": 9,
    "ty": 16
   },
   {
    "x": 5,
-   "y": 11,
+   "y": 23,
    "to": "map.casa-ciudad-sobre-1",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 27,
-   "y": 25,
+   "y": 37,
    "to": "map.casa-ciudad-sobre-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 31,
-   "y": 14,
+   "y": 26,
    "to": "map.casa-ciudad-sobre-3",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 5,
-   "y": 23,
+   "y": 35,
    "to": "map.casa-ciudad-sobre-4",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-ciudad-sobre-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "to": "map.casa-ciudad-sobre-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 8,
+   "to": "map.casa-ciudad-sobre-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "to": "map.casa-ciudad-sobre-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 17,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-1",
    "tx": 14,
    "ty": 1
   },
   {
    "x": 18,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-1",
    "tx": 15,
    "ty": 1
   },
   {
    "x": 0,
-   "y": 15,
+   "y": 27,
    "to": "map.ruta-2",
-   "tx": 22,
-   "ty": 10
+   "tx": 44,
+   "ty": 8
   },
   {
    "x": 0,
-   "y": 16,
+   "y": 28,
    "to": "map.ruta-2",
-   "tx": 22,
-   "ty": 11
+   "tx": 44,
+   "ty": 9
   }
  ],
  "events": [
   {
    "type": "sign",
    "x": 15,
-   "y": 27,
+   "y": 39,
    "text": "CIUDAD SOBRE\nLa ciudad de los sobres... que nadie puede comprar."
   },
   {
    "type": "npc",
    "x": 28,
-   "y": 17,
+   "y": 29,
    "dir": "left",
    "sprite": "npc-holo",
    "name": "Recluta Holo",
@@ -243,7 +291,7 @@
   {
    "type": "npc",
    "x": 28,
-   "y": 17,
+   "y": 29,
    "dir": "left",
    "sprite": "npc-chico",
    "name": "Chico",
@@ -255,7 +303,7 @@
   {
    "type": "npc",
    "x": 15,
-   "y": 19,
+   "y": 31,
    "dir": "up",
    "sprite": "npc-nino",
    "name": "Niño",
@@ -265,7 +313,7 @@
   {
    "type": "npc",
    "x": 20,
-   "y": 19,
+   "y": 31,
    "dir": "up",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -275,7 +323,7 @@
   {
    "type": "npc",
    "x": 20,
-   "y": 22,
+   "y": 34,
    "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
@@ -285,7 +333,7 @@
   {
    "type": "npc",
    "x": 13,
-   "y": 20,
+   "y": 32,
    "dir": "right",
    "sprite": "npc-chico",
    "name": "Chico",
@@ -295,11 +343,23 @@
  ],
  "flyPoint": {
   "x": 12,
-  "y": 26
+  "y": 38
  },
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTT.........TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT....TTTT..............TT....TTTT",
+  "TT................................TT",
+  "TTT..............HHHHH...........TTT",
+  "TTT..............HHHHH.HHHHH.....TTT",
+  "TT.HHHHHH..HHHHH.HHHHH.HHHHH......TT",
+  "TT.HHHHHH..HHHHH.HHHHH.HHHHHFF....TT",
+  "TTTHHDHHH..HHDHH.HHDHH.HDHHHFF...TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT,,TTT.........TTTTTTTTTTTTT",
   "TTTTTT.....|TT...........|TTTT..TTTT",
   "TT.........|FFHHHHHHHHHFF|...HH...TT",
   "TTT........|FFHHHHHHHHHFF|...HH...TT",
@@ -331,6 +391,6 @@
  ],
  "healPoint": {
   "x": 12,
-  "y": 26
+  "y": 38
  }
 }

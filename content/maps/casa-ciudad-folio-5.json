@@ -1,0 +1,100 @@
+{
+ "id": "map.casa-ciudad-folio-5",
+ "name": "Casa de Bruno el papelero",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-folio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 4,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 4,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "questStep",
+   "quest": "quest.brillo.carta",
+   "step": "entregada",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Bruno el papelero",
+   "text": "¿Una carta? ¿Para mí? ¿De Violeta, de Pueblo Brillo?\n...Dile que sí. Que sí a todo. ¡Corre, díselo!",
+   "after": "Voy a contestarle en papel de lino. Es lo más bonito que tengo.",
+   "take": {
+    "item": "carta-brillo",
+    "qty": 1
+   },
+   "need": "Hola. ¿Me buscabas? No sé de qué me hablas...",
+   "before": "Soy Bruno, papelero. No, el líder de Puerto Mazo no: otro Bruno. Siempre igual."
+  },
+  {
+   "type": "quest",
+   "id": "quest.folio.papel",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Maestra Papelera",
+   "title": "Papel de lino",
+   "text": "Soy la maestra papelera de Folio: hago el papel de las cartas más caras de Naipa.\nMi aprendiz perdió un pliego de papel de lino en la Ruta 4. ¿Me lo traes? Vale una fortuna.",
+   "hint": "Busca el pliego de papel de lino en la Ruta 4, al este de Ciudad Folio.",
+   "done": "¡Mi papel de lino! Intacto. Toma: con esto, los Pokémon de tipo Planta pegan más fuerte.",
+   "after": "Con este pliego haré la carta más bonita del año.",
+   "want": {
+    "item": "papel-lino"
+   },
+   "reward": {
+    "item": "miracleseed",
+    "qty": 1,
+    "money": 2500
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { Dex } from '@pkmn/sim';
 import {
   DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, NAMES, OBJECT_SPRITES, PROGRESSION, REGION, SHOPS, STARTERS, STARTING_BAG, ES, canEnter, canReach, condOk, isSolid,
-  ICE, forcedStep, medalFlag, switchOf, tileAt, warpAt, type Flags, type MapEvent,
+  ICE, forcedStep, medalFlag, switchOf, tileAt, warpAt, type Flags, type MapData, type MapEvent,
 } from '../src/shared/content';
 import type { Dir } from '../src/shared/protocol';
 import { simulateStory } from '../src/shared/progress';
@@ -50,15 +50,19 @@ for (const map of Object.values(MAPS)) {
     // En los adornos solo las filas de su base (una farola, un faro: se pasa por detrás de la parte alta).
     for (let y = o.y + (def.base ? def.h - def.base : 2); y < o.y + def.h; y++) for (let x = o.x; x < o.x + def.w; x++) {
       const ch = map.rows[y]?.[x];
-      if (ch === undefined || !['house', 'door'].includes(map.legend[ch])) err(`${map.id}: ${o.sprite} en (${o.x},${o.y}) tapa la casilla (${x},${y}), que no es casa ni puerta`);
+      // Las rocas del mar van sobre el arrecife (agua que no se puede cruzar).
+      const under = o.sprite.startsWith('deco-searock') ? ['reef'] : ['house', 'door'];
+      if (ch === undefined || !under.includes(map.legend[ch])) err(`${map.id}: ${o.sprite} en (${o.x},${o.y}) tapa la casilla (${x},${y}), que no es casa ni puerta`);
     }
   }
-  map.spawn.forEach((s, i) => { if (isSolid(map, s.x, s.y)) err(`${map.id}: el punto de inicio ${i} está sobre una casilla sólida`); });
+  // En las rutas del mar se aparece nadando (agua), y a los pasos de agua a agua se llega nadando.
+  const swim = (m: MapData, x: number, y: number) => tileAt(m, x, y) === 'water' && m.encounterTile === 'water';
+  map.spawn.forEach((s, i) => { if (isSolid(map, s.x, s.y) && !swim(map, s.x, s.y)) err(`${map.id}: el punto de inicio ${i} está sobre una casilla sólida`); });
   if (map.area && !MAPS[map.area]) err(`${map.id}: el área "${map.area}" no existe`);
   for (const w of map.warps ?? []) {
     const to = MAPS[w.to];
     if (!to) { err(`${map.id}: el paso a "${w.to}" lleva a un mapa que no existe`); continue; }
-    if (isSolid(to, w.tx, w.ty)) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
+    if (isSolid(to, w.tx, w.ty) && !(tileAt(to, w.tx, w.ty) === 'water' && tileAt(map, w.x, w.y) === 'water')) err(`${map.id}: el paso a ${w.to} llega a una casilla sólida (${w.tx},${w.ty})`);
     if (warpAt(to, w.tx, w.ty) && !(w.to === map.id && tileAt(to, w.tx, w.ty) === 'pad')) err(`${map.id}: el paso a ${w.to} llega encima de otro paso (${w.tx},${w.ty})`);
     if (!(to.warps ?? []).some((b) => b.to === map.id)) err(`${map.id}: ${w.to} no tiene un paso de vuelta`);
   }
@@ -152,10 +156,47 @@ for (const [id, def] of Object.entries(ITEMS)) {
     else if (!NAMES.moves[def.move]) err(`items.json: falta el nombre en español de "${def.move}"`);
     continue;
   }
+  if (def.kind === 'quest') {
+    // Objetos de misión: con nombre y descripción propios; no se venden.
+    if (!def.name || !def.desc) err(`items.json: al objeto de misión "${id}" le falta el nombre o la descripción`);
+    if (def.price !== 0 || def.pocket !== 'key') err(`items.json: el objeto de misión "${id}" va en Objetos clave y no se vende (precio 0)`);
+    continue;
+  }
   if (!NAMES.items[id]) err(`items.json: falta el nombre en español de "${id}"`);
   if (def.kind === 'evolution' && id !== 'linkingcord' && !Dex.items.get(id).exists) err(`items.json: "${id}" no existe en el motor`);
 }
 for (const id of Object.keys(STARTING_BAG)) if (!ITEMS[id]) err(`items.json: "${id}" (Mochila inicial) no existe`);
+// Misiones: ids únicos; lo que piden, dan y regalan existe; cada paso es de una misión que existe; cada objeto de
+// misión sale en alguna; los objetos del suelo que solo se ven con una misión empezada son de una misión que existe.
+{
+  type Q = { id: string; want: { item?: string; species?: string[]; type?: string }; reward: { item?: string; species?: string }; give?: { item: string } };
+  const quests = new Map<string, string>();
+  const used = new Set<string>();
+  const evs = Object.values(MAPS).flatMap((m) => (m.events ?? []).map((e) => ({ m, e: e as unknown as Record<string, unknown> & { type: string; x: number; y: number } })));
+  const item = (at: string, it: string | undefined) => { if (!it) return; used.add(it); if (!ITEMS[it]) err(`${at}: el objeto "${it}" no existe`); };
+  for (const { m, e } of evs) {
+    const at = `${m.id} (${e.x},${e.y})`;
+    if (e.type === 'quest') {
+      const q = e as unknown as Q;
+      if (quests.has(q.id)) err(`${at}: la misión ${q.id} ya está en ${quests.get(q.id)}`);
+      quests.set(q.id, m.id);
+      item(at, q.want.item); item(at, q.reward.item); item(at, q.give?.item);
+      for (const sp of [...(q.want.species ?? []), ...(q.reward.species ? [q.reward.species] : [])]) if (!Dex.species.get(sp).exists) err(`${at}: la especie "${sp}" no existe`);
+      if (q.want.type && !Dex.types.get(q.want.type).exists) err(`${at}: el tipo "${q.want.type}" no existe`);
+      for (const k of ['title', 'text', 'hint', 'done', 'after']) if (!e[k]) err(`${at}: a la misión ${q.id} le falta "${k}"`);
+    }
+    if (e.type === 'questStep') { item(at, (e.take as { item?: string } | undefined)?.item); item(at, (e.give as { item?: string } | undefined)?.item); }
+    if (e.type === 'berry' && ITEMS[e.berry as string]?.pocket !== 'berries') err(`${at}: el árbol da "${e.berry}", que no es una baya`);
+  }
+  for (const { m, e } of evs) {
+    const at = `${m.id} (${e.x},${e.y})`;
+    if (e.type === 'questStep' && !quests.has(e.quest as string)) err(`${at}: el paso es de la misión ${e.quest}, que no existe`);
+    const need = ([] as string[]).concat((e.if as { flag?: string | string[] } | undefined)?.flag ?? []).find((f) => f.endsWith('.start'));
+    if (need && need.startsWith('quest.') && !quests.has(need.slice(0, -6))) err(`${at}: depende de la misión ${need.slice(0, -6)}, que no existe`);
+    if (e.type === 'item') used.add(e.item as string);
+  }
+  for (const [id, def] of Object.entries(ITEMS)) if (def.kind === 'quest' && !used.has(id)) err(`items.json: el objeto de misión "${id}" no sale en ninguna misión`);
+}
 // Tiendas: cada objeto existe, se puede pagar y no se repite; las medallas de cada tanda van subiendo.
 const shopsOnMaps = new Set(Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e) => e.type === 'shop').map((e) => (e as { shop?: string }).shop ?? 'centro')));
 for (const [shop, def] of Object.entries(SHOPS)) {

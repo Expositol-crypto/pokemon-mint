@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-8",
@@ -42,25 +48,25 @@
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 18,
-   "ty": 28
+   "ty": 40
   },
   {
    "x": 11,
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 19,
-   "ty": 28
+   "ty": 40
   },
   {
-   "x": 17,
-   "y": 35,
+   "x": 15,
+   "y": 48,
    "to": "map.cueva-relieve",
    "tx": 7,
    "ty": 1
   },
   {
-   "x": 18,
-   "y": 35,
+   "x": 16,
+   "y": 48,
    "to": "map.cueva-relieve",
    "tx": 8,
    "ty": 1
@@ -71,28 +77,98 @@
    "type": "trainer",
    "id": "trainer.ruta-8.sendero1",
    "x": 8,
-   "y": 6,
+   "y": 5,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-t3",
-   "name": "Ciclista Mario",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
+   "sprite": "npc-montanero",
+   "name": "Montañero Samuel",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 2260,
    "team": [
     {
-     "species": "ampharos",
+     "species": "archeops",
      "level": 50,
      "moves": [
-      "discharge",
-      "dragonpulse",
-      "powergem",
-      "thunderwave"
+      "rockslide",
+      "pluck",
+      "thrash",
+      "tailwind"
      ]
     },
     {
-     "species": "pachirisu",
+     "species": "rampardos",
+     "level": 52,
+     "moves": [
+      "headsmash",
+      "ancientpower",
+      "takedown",
+      "zenheadbutt"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.lago1",
+   "x": 12,
+   "y": 20,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "npc-t8",
+   "name": "Explorador Julia",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 2260,
+   "team": [
+    {
+     "species": "sandaconda",
+     "level": 50,
+     "moves": [
+      "bulldoze",
+      "headbutt",
+      "brutalswing",
+      "slam"
+     ]
+    },
+    {
+     "species": "dugtrio",
      "level": 51,
+     "moves": [
+      "earthquake",
+      "triattack",
+      "nightslash",
+      "earthpower"
+     ]
+    },
+    {
+     "species": "rhyperior",
+     "level": 52,
+     "moves": [
+      "earthquake",
+      "stoneedge",
+      "megahorn",
+      "drillrun"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.puente1",
+   "x": 14,
+   "y": 36,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Clara",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 2476,
+   "team": [
+    {
+     "species": "pachirisu",
+     "level": 50,
      "moves": [
       "discharge",
       "swift",
@@ -101,58 +177,33 @@
      ]
     },
     {
-     "species": "morpeko",
-     "level": 52,
-     "moves": [
-      "crunch",
-      "spark",
-      "bulletseed",
-      "bite"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-8.puente1",
-   "x": 17,
-   "y": 23,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Óscar",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 2476,
-   "team": [
-    {
-     "species": "gliscor",
+     "species": "togedemaru",
      "level": 50,
      "moves": [
-      "acrobatics",
-      "crabhammer",
-      "poisonjab",
-      "swordsdance"
+      "wildcharge",
+      "fellstinger",
+      "tackle",
+      "discharge"
      ]
     },
     {
-     "species": "hippowdon",
-     "level": 51,
+     "species": "dracozolt",
+     "level": 52,
      "moves": [
-      "earthquake",
-      "sandtomb",
-      "doubleedge",
-      "crunch"
+      "dragontail",
+      "thundershock",
+      "stomp",
+      "aerialace"
      ]
     },
     {
-     "species": "torterra",
+     "species": "galvantula",
      "level": 53,
      "moves": [
-      "woodhammer",
-      "earthquake",
-      "crunch",
-      "leechseed"
+      "discharge",
+      "leechlife",
+      "slash",
+      "thunderwave"
      ]
     }
    ]
@@ -160,54 +211,54 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-8.puente2",
-   "x": 19,
-   "y": 26,
+   "x": 16,
+   "y": 39,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Lucas",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t10",
+   "name": "Científico Adrián",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 2476,
    "team": [
     {
-     "species": "aerodactyl",
+     "species": "lanturn",
      "level": 50,
      "moves": [
-      "stoneedge",
-      "wingattack",
-      "crunch",
-      "rockslide"
+      "hydropump",
+      "discharge",
+      "takedown",
+      "thunderwave"
      ]
     },
     {
-     "species": "stunfisk",
+     "species": "heliolisk",
      "level": 50,
      "moves": [
       "thunderbolt",
-      "mudshot",
-      "muddywater",
-      "discharge"
+      "pound",
+      "bulldoze",
+      "thunderwave"
      ]
     },
     {
-     "species": "palossand",
-     "level": 51,
+     "species": "jolteon",
+     "level": 52,
      "moves": [
-      "earthpower",
-      "shadowball",
-      "gigadrain",
-      "bulldoze"
+      "discharge",
+      "doubleedge",
+      "bite",
+      "thunderwave"
      ]
     },
     {
-     "species": "relicanth",
+     "species": "emolga",
      "level": 53,
      "moves": [
-      "headsmash",
-      "hydropump",
-      "doubleedge",
-      "aquatail"
+      "discharge",
+      "acrobatics",
+      "quickattack",
+      "voltswitch"
      ]
     }
    ]
@@ -215,26 +266,71 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-8.puente3",
-   "x": 17,
-   "y": 28,
+   "x": 14,
+   "y": 41,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Luna",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
+   "sprite": "npc-t8",
+   "name": "Campista Lucas",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 2476,
    "team": [
     {
-     "species": "eelektross",
+     "species": "runerigus",
      "level": 49,
      "moves": [
-      "wildcharge",
-      "thrash",
-      "crunch",
-      "discharge"
+      "shadowball",
+      "brutalswing",
+      "slam",
+      "protect"
      ]
     },
+    {
+     "species": "claydol",
+     "level": 51,
+     "moves": [
+      "earthpower",
+      "extrasensory",
+      "ancientpower",
+      "psybeam"
+     ]
+    },
+    {
+     "species": "clodsire",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "sludgewave",
+      "megahorn",
+      "toxic"
+     ]
+    },
+    {
+     "species": "sandslash",
+     "level": 53,
+     "moves": [
+      "earthquake",
+      "crushclaw",
+      "gyroball",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.paso1",
+   "x": 13,
+   "y": 15,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Sara",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2496,
+   "team": [
     {
      "species": "emolga",
      "level": 50,
@@ -246,71 +342,81 @@
      ]
     },
     {
-     "species": "ampharos",
-     "level": 52,
-     "moves": [
-      "discharge",
-      "dragonpulse",
-      "dazzlinggleam",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "manectric",
-     "level": 53,
-     "moves": [
-      "wildcharge",
-      "firefang",
-      "bite",
-      "thunderwave"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-8.paso1",
-   "x": 16,
-   "y": 17,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Diego",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 2496,
-   "team": [
-    {
-     "species": "raichu",
-     "level": 49,
-     "moves": [
-      "thunderbolt",
-      "irontail",
-      "slam",
-      "nastyplot"
-     ]
-    },
-    {
      "species": "stunfisk",
-     "level": 50,
+     "level": 52,
      "moves": [
       "thunderbolt",
       "mudshot",
       "muddywater",
       "discharge"
      ]
-    },
-    {
-     "species": "pawmot",
-     "level": 52,
-     "moves": [
-      "closecombat",
-      "wildcharge",
-      "bite",
-      "thunderwave"
-     ]
     }
    ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-8.pareja",
+   "x": 13,
+   "y": 30,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Gemelas Lucía y Julia",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 2496,
+   "team": [
+    {
+     "species": "mrrime",
+     "level": 52,
+     "moves": [
+      "psychic",
+      "freezedry",
+      "dazzlinggleam",
+      "protect"
+     ]
+    },
+    {
+     "species": "swoobat",
+     "level": 53,
+     "moves": [
+      "psychic",
+      "airslash",
+      "assurance",
+      "calmmind"
+     ]
+    },
+    {
+     "species": "carbink",
+     "level": 51,
+     "moves": [
+      "moonblast",
+      "powergem",
+      "flail",
+      "stealthrock"
+     ]
+    },
+    {
+     "species": "orbeetle",
+     "level": 51,
+     "moves": [
+      "bugbuzz",
+      "psychic",
+      "calmmind",
+      "psybeam"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-8.1",
+   "berry": "sitrusberry",
+   "qty": 2,
+   "x": 24,
+   "y": 21
   },
   {
    "type": "npc",
@@ -345,57 +451,108 @@
   {
    "type": "item",
    "id": "item.ruta-8.escondido1",
-   "item": "ultraball",
+   "item": "dawnstone",
    "qty": 1,
-   "x": 17,
-   "y": 8
+   "x": 3,
+   "y": 7
   },
   {
    "type": "item",
    "id": "item.ruta-8.oculto1",
-   "item": "rarebone",
+   "item": "leafstone",
    "qty": 1,
    "hidden": true,
-   "x": 11,
-   "y": 15
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-8.islote1",
+   "item": "tm.crunch",
+   "qty": 1,
+   "x": 23,
+   "y": 20
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.pila3",
+   "item": "pila",
+   "qty": 1,
+   "if": {
+    "flag": "quest.voltio.pila.start"
+   },
+   "x": 9,
+   "y": 13
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Vengo a coger bayas a los árboles de por aquí. Cada día vuelven a dar fruto, ¿lo sabías?",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Pescador",
+   "text": "Pescar es como coleccionar cartas: mucha paciencia y, de vez en cuando, una sorpresa brillante.",
+   "dir": "right",
+   "x": 20,
+   "y": 23
   }
  ],
  "rows": [
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
-  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
-  "TTTTTTTTT\"\"\"\"TTTTTTTTTTTTT",
-  "TTTTTTTT..,,.TTTTTTTTTTTTT",
-  "TTTTTTTT..,,.TTT..TTTTTTTT",
-  "TTTTTTTTT.,,.~....TTTTTTTT",
-  "TTTTTTTTT.,,.~....TTTTTTTT",
-  "TTTTTTTTT.,,.TTT\"\"TTTTTTTT",
-  "TTTTTTTTT.,,.TTTTTTTTTTTTT",
-  "TTTTTTTTTF,,........TTTTTT",
-  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
-  "TTTTTTTTT.,,,,,,,,,.TTTTTT",
-  "TTTTTTTTT........,,.TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
-  "TTTTTTTTTTTTTTTT.,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~T",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTT"
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTTTTTT",
+  "TTT..TTT..,,.TTTTTTTTTTTTTTTTT",
+  "TTT.....~\"\"\"\"TTTTTTTTTTTTTTTTT",
+  "TTT.....~.,,.TTTTTTTTTTTTTTTTT",
+  "TTT..TTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.....TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,,,,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT.,,,,,,.TTTTTTTTTTTTT",
+  "TTTTTTTTT..F..,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~TTTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
+  "TTTTTTTTTTTT..,,.h~~~~~..~~TTT",
+  "TTTTTTTTTTTT..,,.h~~~~~..~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
+  "TTTTTTTTTTTTT.,,.====~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,..~~~~~~~~~~TT",
+  "TTTTTTTTTTTTT.,,..~~~~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~TTTTT",
+  "TTTTTTTTTTTTT.,,.TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,,TTTTTTTTTTTTT",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "T~~~~~~~~~~~~~===~~~~~~~~~~~~T",
+  "TTTTTTTTTTTTTT,,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT"
  ]
 }

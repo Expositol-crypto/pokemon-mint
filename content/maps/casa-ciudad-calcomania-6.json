@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-calcomania-6",
+ "name": "Casa de la abuela Brasa",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 11,
+   "ty": 38
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 11,
+   "ty": 38
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.calco.fuego",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela Brasa",
+   "title": "Calor de hogar",
+   "text": "Brrr... Se me ha roto la estufa y en esta casa hace un frío que pela.\nSi traes un Pokémon de tipo Fuego, que caliente un poco la casa, te doy algo que guardaba mi marido.",
+   "hint": "Trae un Pokémon de tipo Fuego en el equipo para calentar la casa.",
+   "done": "¡Ay, qué gustito! Esto es mejor que la estufa. Toma, una piedra que siempre está caliente.",
+   "after": "Ya no tengo frío. Y mi gato tampoco.",
+   "want": {
+    "type": "Fire"
+   },
+   "reward": {
+    "item": "heatrock",
+    "qty": 1,
+    "money": 2000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

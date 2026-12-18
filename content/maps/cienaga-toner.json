@@ -35,134 +35,182 @@
  "spawn": [
   {
    "x": 26,
-   "y": 8
+   "y": 20
   },
   {
    "x": 27,
-   "y": 8
+   "y": 20
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-b",
    "x": 12,
-   "y": 0
+   "y": 12
   },
   {
    "sprite": "bld-center",
    "x": 23,
-   "y": 3
+   "y": 15
   },
   {
    "sprite": "bld-house-dark",
    "x": 3,
-   "y": 2
+   "y": 14
   },
   {
    "sprite": "house-small",
    "x": 24,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "bld-house-small2",
    "x": 14,
-   "y": 15
+   "y": 27
   },
   {
    "sprite": "deco-bench",
    "x": 10,
-   "y": 26
+   "y": 38
   },
   {
    "sprite": "deco-lamp",
    "x": 7,
-   "y": 23
+   "y": 35
   },
   {
    "sprite": "deco-lamp",
    "x": 22,
-   "y": 13
+   "y": 25
   },
   {
    "sprite": "deco-board",
    "x": 10,
-   "y": 12
+   "y": 24
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 26,
+   "y": 2
   }
  ],
  "warps": [
   {
    "x": 26,
-   "y": 7,
+   "y": 19,
    "to": "map.centro-cienaga-toner",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 16,
-   "y": 9,
+   "y": 21,
    "to": "map.gimnasio-cienaga-toner",
    "tx": 9,
    "ty": 15
   },
   {
    "x": 5,
-   "y": 9,
+   "y": 21,
    "to": "map.casa-cienaga-toner-1",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 25,
-   "y": 21,
+   "y": 33,
    "to": "map.casa-cienaga-toner-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 16,
-   "y": 19,
+   "y": 31,
    "to": "map.casa-cienaga-toner-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 0,
-   "y": 10,
-   "to": "map.ruta-12",
-   "tx": 62,
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-cienaga-toner-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "to": "map.casa-cienaga-toner-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "to": "map.casa-cienaga-toner-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 28,
+   "y": 8,
+   "to": "map.casa-cienaga-toner-7",
+   "tx": 3,
    "ty": 9
   },
   {
    "x": 0,
-   "y": 11,
+   "y": 22,
    "to": "map.ruta-12",
-   "tx": 62,
+   "tx": 76,
+   "ty": 9
+  },
+  {
+   "x": 0,
+   "y": 23,
+   "to": "map.ruta-12",
+   "tx": 76,
    "ty": 10
   },
   {
    "x": 20,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-21",
-   "tx": 5,
+   "tx": 21,
    "ty": 1
   },
   {
    "x": 21,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-21",
-   "tx": 6,
+   "tx": 22,
    "ty": 1
   },
   {
    "x": 33,
-   "y": 10,
+   "y": 22,
    "to": "map.ruta-23",
    "tx": 1,
    "ty": 10
   },
   {
    "x": 33,
-   "y": 11,
+   "y": 23,
    "to": "map.ruta-23",
    "tx": 1,
    "ty": 11
@@ -172,13 +220,21 @@
   {
    "type": "sign",
    "x": 19,
-   "y": 13,
+   "y": 25,
    "text": "CIÉNAGA TÓNER\nTinta, barro y secretos."
+  },
+  {
+   "type": "berry",
+   "id": "berry.cienaga-toner.1",
+   "x": 24,
+   "y": 7,
+   "berry": "leppaberry",
+   "qty": 2
   },
   {
    "type": "npc",
    "x": 14,
-   "y": 12,
+   "y": 24,
    "dir": "down",
    "sprite": "npc-holo",
    "name": "Recluta Holo",
@@ -190,7 +246,7 @@
   {
    "type": "npc",
    "x": 14,
-   "y": 12,
+   "y": 24,
    "dir": "down",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -202,7 +258,7 @@
   {
    "type": "npc",
    "x": 28,
-   "y": 8,
+   "y": 20,
    "dir": "left",
    "sprite": "npc-montanero",
    "name": "Montañero",
@@ -212,7 +268,7 @@
   {
    "type": "npc",
    "x": 22,
-   "y": 26,
+   "y": 38,
    "dir": "up",
    "sprite": "npc-senora",
    "name": "Señora",
@@ -222,11 +278,23 @@
  ],
  "flyPoint": {
   "x": 26,
-  "y": 8
+  "y": 20
  },
  "rows": [
-  "TTTTTTTTTTTT.........TTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.........TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT...........T..TT.........TTT",
+  "TTT............................TTT",
+  "TT..........HHHHH.........HHHHHTTT",
+  "TT..........HHHHH..HHHHH..HHHHHTTT",
+  "TT.HHHHH....HHHHH..HHHHH..HHHHH.TT",
+  "TT.HHHHHFF..HHHHHFFHHHHH..HHHHH.TT",
+  "TT.HHDHHFF..HHDHHFFHDHHHF.HHDHHTTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.........TTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.........TTTTTTTTTTTTT",
   "TTT.....TT..HHHHHHHHHTTT......TTTT",
   "TT..........HHHHHHHHH..........TTT",
   "TT.HHHHH....HHHHHHHHH...........TT",
@@ -258,6 +326,6 @@
  ],
  "healPoint": {
   "x": 26,
-  "y": 8
+  "y": 20
  }
 }

@@ -1,0 +1,89 @@
+{
+ "id": "map.casa-puerto-mazo-6",
+ "name": "Casa del pescador",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 13,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 13,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.mazo.pesca",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Pescador Ramón",
+   "title": "El pez más feo del mar",
+   "text": "Llevo cuarenta años pescando y nunca he visto un Feebas. Dicen que es el Pokémon más feo del mar...\n...y que se convierte en el más bonito. Si me enseñas un Magikarp, un Feebas o un Wailmer, te doy algo especial.",
+   "hint": "Enséñame un Magikarp, un Feebas o un Wailmer de tu equipo. Salen nadando por el mar.",
+   "done": "¡Qué maravilla! Toma esta escama: con ella, un Feebas se convierte en Milotic si se la equipas y lo intercambias.\nBueno, aquí basta con que suba de nivel con ella. ¡Cosas de Naipa!",
+   "after": "Algún día pescaré un Feebas. Algún día.",
+   "want": {
+    "species": [
+     "magikarp",
+     "gyarados",
+     "feebas",
+     "milotic",
+     "wailmer",
+     "wailord"
+    ]
+   },
+   "reward": {
+    "item": "prismscale",
+    "qty": 1,
+    "money": 1000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

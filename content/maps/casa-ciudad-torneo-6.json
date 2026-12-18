@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-torneo-6",
+ "name": "Casa del sparring",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 12,
+   "ty": 38
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 12,
+   "ty": 38
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.torneo.lucha",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Karateka",
+   "title": "Compañero de entreno",
+   "text": "¡Uf, uf! Necesito un compañero para entrenar y mi Machop está de vacaciones.\n¿Tienes un Pokémon de tipo Lucha? Tráelo, que hacemos unos golpes.",
+   "hint": "Trae un Pokémon de tipo Lucha en el equipo.",
+   "done": "¡Uf! ¡Qué golpes! Me rindo. Toma, un cinturón negro. Mi maestro me daría uno, pero el tuyo se lo merece más.",
+   "after": "Mañana entreno otra vez. ¡Ven cuando quieras!",
+   "want": {
+    "type": "Fighting"
+   },
+   "reward": {
+    "item": "blackbelt",
+    "qty": 1,
+    "money": 3000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

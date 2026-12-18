@@ -26,7 +26,8 @@ export function loadWorldAssets(scene: Phaser.Scene) {
   for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave', 'fence', 'hedge', ...Object.values(GROUNDS).map((g) => g.key)]) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const s of ['winter', 'autumn', 'spring']) for (const k of ['grass', 'tree', 'tallgrass']) scene.load.image(`bw.${k}-${s}`, `${BASE}${k}-${s}.png`);
   for (const k of Object.keys(OBJECT_SPRITES)) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
-  for (const k of ['obj-bush', 'obj-rock']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
+  for (const k of ['obj-bush', 'obj-rock', 'item-balls']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
+  scene.load.spritesheet('bw.berrytrees', `${BASE}berrytrees.png`, { frameWidth: 16, frameHeight: 32 });
   for (const k of ['hero-surf', 'heroine-surf']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
   for (const k of INTERIORS) { scene.load.image(`bw.${k}`, `${BASE}${k}.png`); scene.load.image(`bw.${k}-hi`, `${BASE}${k}-hi.png`); }
   scene.load.spritesheet('bw.flowers', `${BASE}flowers.png`, { frameWidth: 16, frameHeight: 16 });
@@ -463,7 +464,7 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   const water = img(scene, 'bw.water');
   const waterFrames = Math.floor(water.width / 48);
   // Bajo los puentes también hay agua (el río sigue por debajo).
-  const wet = ['water', 'bridge', 'pool', 'walk'];
+  const wet = ['water', 'bridge', 'pool', 'walk', 'reef'];
   const waterLayers = Array.from({ length: waterFrames }, (_, f) => layer(scene, `map.water.${f}`, map, (g) =>
     cells(wet, (x, y) => drawAutotile(g, water, f * 48, x * T, y * T, (dx, dy) => isAt(wet, x + dx, y + dy, true)))).setVisible(f === 0));
   const flowers = img(scene, 'bw.flowers');

@@ -25,6 +25,14 @@ interface Base {
   idle?: 'still' | 'look';
 }
 export interface Prize { item: string; qty: number; nuzlocke?: boolean }
+/**
+ * Lo que pide una misión para darse por cumplida (todo lo que se ponga): objetos de la Mochila (se entregan), un
+ * Pokémon del equipo de una de las especies o de un tipo (solo hay que enseñarlo), marcas (combates ganados,
+ * pasos de la misión) o un número de especies capturadas en la Pokédex.
+ */
+export interface QuestWant { item?: string; qty?: number; species?: string[]; type?: string; flag?: string | string[]; caught?: number }
+/** Recompensa de una misión (para cada jugador): un objeto, dinero o un Pokémon. */
+export interface QuestReward { item?: string; qty?: number; money?: number; species?: string; level?: number }
 export type MapEvent = Base & (
   | { type: 'sign'; text: string }
   | { type: 'npc'; dir: Dir; sprite: string; name: string; text: string }
@@ -38,6 +46,28 @@ export type MapEvent = Base & (
   | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
   /** La Profesora: da el primer Pokémon (en Nuzlocke, uno al azar). `after`: lo que dice luego. */
   | { type: 'starter'; dir: Dir; sprite: string; name: string; text: string; after: string }
+  /**
+   * Árbol de bayas: da `qty` bayas de su clase y vuelve a dar fruto al día siguiente (marca `${id}@${día}`, ver
+   * berryDay). En cooperativo, las bayas son para los dos.
+   */
+  | { type: 'berry'; id: string; berry: string; qty: number }
+  /**
+   * Misión secundaria: quien la encarga. Marcas: `${id}.start` al encargarla y `${id}` al cumplirla. `give`: lo
+   * que da al empezar (un paquete que entregar...). `hint`: lo que dice mientras tanto (también sale en el diario).
+   */
+  | {
+    type: 'quest'; id: string; dir: Dir; sprite: string; name: string; title: string; text: string; hint: string;
+    done: string; after: string; want: QuestWant; give?: Prize; reward: QuestReward;
+  }
+  /**
+   * Paso de una misión en otro sitio (a quien entregar el paquete, el niño perdido...). Solo hace algo con la
+   * misión empezada: entonces se lleva `take` (si no lo tienes, dice `need`), da `give`, dice `text` y pone la
+   * marca `${quest}.${step}`. Antes dice `before` (si no, nada); después, `after`.
+   */
+  | {
+    type: 'questStep'; quest: string; step: string; dir: Dir; sprite: string; name: string; text: string; after: string;
+    before?: string; need?: string; take?: Prize; give?: Prize;
+  }
   /** Pokémon legendario quieto en el mapa: se lucha contra él al hablarle y desaparece al capturarlo. */
   | { type: 'legend'; id: string; species: string; level: number; text: string }
   | {
@@ -125,16 +155,42 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   'deco-container': { w: 5, h: 3, offsetX: 0, base: 3 },
   'deco-kiosk': { w: 3, h: 5, offsetX: 0, base: 3 },
   'deco-lighthouse': { w: 4, h: 8, offsetX: 0, base: 5 },
+  // Desde la versión 9 (scripts/assets/extract_items.py): rocas de adorno en las rutas y en el mar.
+  'deco-boulder': { w: 1, h: 1, offsetX: 0, base: 1 },
+  'deco-searock': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-searock2': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-searock-s': { w: 1, h: 1, offsetX: 0, base: 1 },
 };
 
 export type Season = 'winter' | 'autumn' | 'spring';
+
+/**
+ * Cómo se ve cada objeto en el suelo (public/assets/bw/item-balls.png, scripts/assets/extract_items.py): las Poké
+ * Balls se ven como lo que son, las MT en una Ball dorada y los objetos de misión en una Ball menta; lo demás, en
+ * una Poké Ball normal.
+ */
+export const BALL_FRAMES = ['pokeball', 'greatball', 'ultraball', 'masterball', 'premierball', 'netball', 'nestball', 'duskball', 'quickball',
+  'timerball', 'repeatball', 'healball', 'fastball', 'levelball', 'moonball', 'heavyball', 'loveball', 'tm', 'quest'];
+export function groundFrame(item: string): number {
+  const d = ITEMS[item];
+  const key = d?.kind === 'tm' ? 'tm' : d?.kind === 'quest' ? 'quest' : item;
+  return Math.max(0, BALL_FRAMES.indexOf(key));
+}
+/** Árboles de bayas que hay dibujados (public/assets/bw/berrytrees.png): dos filas de 4 fotogramas por baya. */
+export const BERRY_TREES = ['oranberry', 'sitrusberry', 'pechaberry', 'cheriberry', 'chestoberry', 'rawstberry', 'aspearberry', 'persimberry',
+  'lumberry', 'leppaberry', 'liechiberry', 'salacberry', 'petayaberry', 'occaberry', 'passhoberry', 'yacheberry'];
+/** El día (UTC) para los árboles de bayas: cada día vuelven a dar fruto. */
+export const berryDay = (now = Date.now()) => Math.floor(now / 86_400_000);
+export const berryFlag = (id: string, now = Date.now()) => `${id}@${berryDay(now)}`;
+/** Marcas de las misiones. */
+export const questStart = (id: string) => `${id}.start`;
 
 export interface EncounterSlot { species: string; weight: number; moves?: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
 export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare'
-  | 'ev' | 'ability' | 'repel' | 'escape' | 'battle' | 'held' | 'valuable';
+  | 'ev' | 'ability' | 'repel' | 'escape' | 'battle' | 'held' | 'valuable' | 'quest';
 export type Pocket = 'items' | 'medicine' | 'balls' | 'berries' | 'held' | 'battle' | 'tms' | 'key';
 export type BallKind = 'net' | 'nest' | 'repeat' | 'timer' | 'quick' | 'dusk' | 'heal' | 'fast' | 'level' | 'moon' | 'heavy' | 'love' | 'master';
 export interface ItemDef {
@@ -154,6 +210,8 @@ export interface ItemDef {
   hold?: boolean;
   /** Descripción para la Mochila y la tienda. */
   desc?: string;
+  /** Nombre propio (los objetos de misión, que no existen en los juegos). */
+  name?: string;
   /** MT: movimiento que enseña y su número. */
   move?: string; num?: number;
   /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
@@ -165,7 +223,7 @@ export const GAME = game;
 export const MAPS: Record<string, MapData> = Object.fromEntries((MAP_FILES as MapData[]).map((m) => [m.id, m]));
 export const ENCOUNTERS: Record<string, EncounterTable> = Object.fromEntries((ENCOUNTER_FILES as EncounterTable[]).map((e) => [e.id, e]));
 /** Mapa de la región para el menú: lugares (con su posición en pantalla) y caminos. */
-export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][] };
+export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][]; seaLines?: [number, number][][] };
 /** El lugar del mapa de la región al que pertenece un mapa (las casas y Centros, a su ciudad). */
 export function areaOf(mapId: string): string {
   const m = MAPS[mapId];
@@ -421,7 +479,7 @@ export const moveName = (id: string) => NAMES.moves[id] ?? id;
 export const itemName = (id: string) => {
   const d = ITEMS[id];
   if (d?.kind === 'tm' && d.move) return `MT${String(d.num ?? 0).padStart(2, '0')} ${moveName(d.move)}`;
-  return NAMES.items[id] ?? id;
+  return d?.name ?? NAMES.items[id] ?? id;
 };
 export const typeName = (t: string) => NAMES.types[t] ?? t;
 export const natureName = (n: string) => NAMES.natures[n] ?? n;

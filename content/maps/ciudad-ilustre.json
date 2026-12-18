@@ -102,6 +102,26 @@
    "sprite": "deco-lamp",
    "x": 24,
    "y": 16
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 3,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "sprite": "house-small",
+   "x": 18,
+   "y": 32
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 25,
+   "y": 33
   }
  ],
  "warps": [
@@ -141,32 +161,60 @@
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 37,
+   "to": "map.casa-ciudad-ilustre-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 37,
+   "to": "map.casa-ciudad-ilustre-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 37,
+   "to": "map.casa-ciudad-ilustre-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 27,
+   "y": 37,
+   "to": "map.casa-ciudad-ilustre-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 33,
    "y": 15,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 15
+   "ty": 13
   },
   {
    "x": 33,
    "y": 16,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 16
+   "ty": 14
   },
   {
    "x": 12,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 10,
-   "ty": 78
+   "ty": 79
   },
   {
    "x": 13,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 11,
-   "ty": 78
+   "ty": 79
   }
  ],
  "events": [
@@ -175,6 +223,14 @@
    "x": 14,
    "y": 14,
    "text": "CIUDAD ILUSTRE\nArte, firmas y ediciones de lujo."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-ilustre.1",
+   "x": 8,
+   "y": 36,
+   "berry": "lumberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -242,6 +298,19 @@
   "TT\"\"\"\"\"\"..:::::::::::::::.......TT",
   "TT\"\"\"\"\"\"..................FFFFFFTT",
   "TT\"\"\"\"\"\"TTTT..TT..TT..TT..FFFFFFTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTT........,,....TTTTTTTTTTTT",
+  "TTT.............,,..............TT",
+  "TT........HHHHH.,,.............TTT",
+  "TT........HHHHH.,,HHHHH........TTT",
+  "TTTHHHHH..HHHHH.,,HHHHH..HHHHHHTTT",
+  "TTTHHHHH..HHHHH.,,HHHHHFFHHHHHHTTT",
+  "TT.HHDHHF.HHDHH.,,HDHHHFFHHDHHHTTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

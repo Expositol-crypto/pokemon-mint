@@ -122,6 +122,26 @@
    "sprite": "deco-lamp",
    "x": 27,
    "y": 19
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 10,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 28,
+   "y": 31
   }
  ],
  "warps": [
@@ -168,32 +188,60 @@
    "ty": 9
   },
   {
+   "x": 4,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 23,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 18,
    "y": 0,
    "to": "map.ruta-9",
-   "tx": 17,
-   "ty": 53
+   "tx": 12,
+   "ty": 68
   },
   {
    "x": 19,
    "y": 0,
    "to": "map.ruta-9",
-   "tx": 18,
-   "ty": 53
+   "tx": 13,
+   "ty": 68
   },
   {
    "x": 0,
    "y": 14,
    "to": "map.ruta-10",
-   "tx": 27,
-   "ty": 14
+   "tx": 51,
+   "ty": 7
   },
   {
    "x": 0,
    "y": 15,
    "to": "map.ruta-10",
-   "tx": 27,
-   "ty": 15
+   "tx": 51,
+   "ty": 8
   }
  ],
  "events": [
@@ -202,6 +250,14 @@
    "x": 17,
    "y": 9,
    "text": "CIUDAD TORNEO\nSede de los torneos de Naipa."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-torneo.1",
+   "x": 8,
+   "y": 36,
+   "berry": "sitrusberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -280,6 +336,19 @@
   "TTT.........,.HHDHH..HHDHHH.........TT",
   "TTT.........,,,,,,,,,,,,,,,,,,,.....TT",
   "TT....TT................TTTT..TT....TT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTT......TT..TT.,,.TTTT........TTTT",
+  "TT.................,,...............TT",
+  "TT.................,,.......HHHHH..TTT",
+  "TT.HHHHH...........,,.......HHHHH..TTT",
+  "TT.HHHHH..HHHHHH...,,HHHHH..HHHHH...TT",
+  "TT.HHHHH..HHHHHHFF.,,HHHHHFFHHHHHFF.TT",
+  "TTTHDHHHF.HHDHHHFF.,,HHDHHFFHHDHHFF.TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {

@@ -32,21 +32,21 @@
    "y": 17,
    "to": "map.puerto-mazo",
    "tx": 9,
-   "ty": 9
+   "ty": 21
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.puerto-mazo",
    "tx": 9,
-   "ty": 9
+   "ty": 21
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.puerto-mazo",
    "tx": 9,
-   "ty": 9
+   "ty": 21
   }
  ],
  "events": [

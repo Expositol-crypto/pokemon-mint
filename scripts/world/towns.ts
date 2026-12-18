@@ -127,6 +127,110 @@ export class TB {
   storySpot(x: number, y: number, dir: Dir) { this.story.push({ x, y, dir }); }
   walkable(x: number, y: number) { return WALK.has(this.at(x, y)); }
   rows() { return this.g.map((r) => r.join('')); }
+  /** Agranda el plano `n` casillas por un lado (con árboles) y mueve todo lo ya puesto para que siga en su sitio. */
+  grow(side: Side, n: number) {
+    const dx = side === 'W' ? n : 0, dy = side === 'N' ? n : 0;
+    const w2 = this.w + (side === 'E' || side === 'W' ? n : 0), h2 = this.h + (side === 'N' || side === 'S' ? n : 0);
+    const g2 = Array.from({ length: h2 }, () => Array.from({ length: w2 }, () => 'T'));
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) g2[y + dy][x + dx] = this.g[y][x];
+    this.g = g2; this.w = w2; this.h = h2;
+    const sh = (p: P) => { p.x += dx; p.y += dy; };
+    this.objects.forEach(sh); sh(this.center); if (this.gym) sh(this.gym); this.lots.forEach((l) => sh(l.door));
+    for (const cells of Object.values(this.exits)) cells!.forEach(sh);
+    sh(this.sign); sh(this.fly); this.story.forEach(sh); this.spots.forEach(sh);
+  }
+}
+
+/** Casas que caben en un barrio (de hasta 7 de alto, para que quepan encima de la calle). */
+const BARRIO_HOUSES = ['bld-house-blue', 'house-small', 'bld-house-teal', 'bld-house-small2'];
+
+/**
+ * Barrio nuevo en un lado del pueblo sin salida: una calle con `count` casas (con su puerta a la calle), jardines
+ * vallados con flores, farolas, un banco, un árbol de bayas y un camino que lo une al pueblo atravesando los árboles
+ * por donde la calle de dentro queda más cerca. Así cada ciudad crece sin tocar su plano. Devuelve el sprite de cada
+ * casa nueva (ya añadidas a `b.lots`) y dónde va el árbol de bayas.
+ */
+export function barrio(b: TB, side: 'N' | 'S', count: number, seed: number): { sprites: string[]; berry: P | null } {
+  let s = seed;
+  const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const D = side === 'N' ? 12 : 13;
+  const oldH = b.h;
+  b.grow(side, D);
+  // Filas del barrio: casas encima de la calle (con la puerta abajo, a la calle) y árboles alrededor.
+  const top = side === 'N' ? 2 : oldH + 1;           // primera fila de casas
+  const street = top + 7;                              // calle (2 filas)
+  const x0 = 2, x1 = b.w - 3;
+  b.rect(x0, top, x1, street + 1, '.');
+  b.rect(x0, street, x1, street + 1, ',');
+  b.ragged(x0, top, x1, street + 1, seed);
+  b.rect(x0 + 1, street, x1 - 1, street + 1, ',');
+  // Camino al pueblo: la columna (de 2) donde una casilla de paso del pueblo queda más cerca de la calle.
+  const dir = side === 'N' ? 1 : -1;
+  const from = side === 'N' ? street + 2 : street - 1;  // primera fila, saliendo de la calle hacia el pueblo
+  const inTown = (y: number) => (side === 'N' ? y >= D : y < oldH);
+  // Casillas del pueblo a las que se llega desde el Centro (para no unir el barrio con un rincón cerrado).
+  const reach = new Set<string>([`${b.fly.x},${b.fly.y}`]);
+  for (const q = [b.fly]; q.length;) {
+    const p = q.shift()!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const n = { x: p.x + dx, y: p.y + dy };
+      if (n.x < 0 || n.y < 0 || n.x >= b.w || n.y >= b.h || reach.has(`${n.x},${n.y}`) || !b.walkable(n.x, n.y)) continue;
+      reach.add(`${n.x},${n.y}`); q.push(n);
+    }
+  }
+  let best: { x: number; y: number; score: number } | null = null;
+  for (let x = x0 + 2; x <= x1 - 3; x++) {
+    for (let k = 0; k < 16; k++) {
+      const y = from + dir * k;
+      if ([x, x + 1].some((xx) => ['H', 'D', '|', 'h', '~'].includes(b.at(xx, y)))) break;
+      if (inTown(y) && reach.has(`${x},${y}`) && reach.has(`${x + 1},${y}`)) {
+        const score = k + Math.abs(x - b.w / 2) / 40;
+        if (!best || score < best.score) best = { x, y, score };
+        break;
+      }
+    }
+  }
+  if (!best) throw new Error('barrio: no hay por dónde unir el barrio con el pueblo');
+  const cx = best.x;
+  for (let y = from; y !== best.y; y += dir) { b.set(cx, y, ','); b.set(cx + 1, y, ','); }
+  // Casas a los lados del camino, con un hueco entre ellas (jardín vallado o flores).
+  const sprites: string[] = [];
+  const slots: number[] = [];
+  // Dos tramos (a cada lado del camino al pueblo); en cada uno, casas con 2 casillas de jardín entre ellas.
+  const segs: [number, number][] = [[x0 + 1, cx - 1], [cx + 2, x1 - 1]];
+  let k = 0;
+  for (const [a, z] of segs) {
+    let x = a;
+    while (slots.length < count) {
+      let sp = BARRIO_HOUSES[(Math.floor(seed / 7) + k) % BARRIO_HOUSES.length];
+      if (x + BUILDINGS[sp].w - 1 > z) sp = BARRIO_HOUSES.find((q) => x + BUILDINGS[q].w - 1 <= z) ?? '';
+      if (!sp) break;
+      slots.push(x); sprites.push(sp); k++;
+      x += BUILDINGS[sp].w + 1 + (r() < 0.5 ? 1 : 0);
+    }
+  }
+  // De izquierda a derecha, para que las casas tengan un orden fijo.
+  const order = slots.map((_, i) => i).sort((i, j) => slots[i] - slots[j]);
+  const sx = order.map((i) => slots[i]), ss = order.map((i) => sprites[i]);
+  slots.splice(0, slots.length, ...sx); sprites.splice(0, sprites.length, ...ss);
+  slots.forEach((hx, i) => {
+    const sp = sprites[i], { h } = BUILDINGS[sp];
+    b.lot(sp, hx, street - h);
+  });
+  // Entre casa y casa: jardín con flores (o una farola) y, en uno, el árbol de bayas.
+  let berry: P | null = null;
+  for (let i = 0; i < slots.length; i++) {
+    const gx = slots[i] + BUILDINGS[sprites[i]].w;
+    const nx = slots[i + 1] ?? x1;
+    if (gx > cx - 2 && gx < cx + 3) continue;
+    if (nx - gx >= 2) {
+      if (!berry && r() < 0.7 && b.at(gx, street - 2) === '.') { berry = { x: gx, y: street - 2 }; b.rect(gx, street - 1, gx, street - 1, 'F'); }
+      else b.rect(gx, street - 2, Math.min(nx - 1, gx + 1), street - 1, 'F');
+    }
+  }
+  b.walker(cx - 2, street, 'left', 'LL..RR..');
+  b.spot(Math.min(x1 - 2, cx + 4), street + 1, 'up', 'look');
+  return { sprites, berry };
 }
 
 export interface TownCtx { gymSprite: string | null; houses: (string | undefined)[]; tallgrass: boolean }
@@ -254,6 +358,8 @@ export const TOWNS: Record<string, { w: number; h: number; draw: Blueprint }> = 
       b.ragged(2, 2, 37, 9, 41);
       b.rect(0, 21, 39, 29, '~');
       b.exit('W', 9, '-', 3); b.exit('E', 9, '-', 3);
+      // Al sur, el mar: nadando se llega a la Ruta 24 y a Isla Comodín (desde la versión 9).
+      b.exit('S', 20, '~', 1);
       b.rect(0, 9, 39, 10, '-');
       b.rect(2, 16, 37, 20, '%');
       b.gymSprite = 'bld-gym-a';
@@ -618,6 +724,53 @@ export const TOWNS: Record<string, { w: number; h: number; draw: Blueprint }> = 
       b.fly = { x: b.center.x, y: b.center.y + 1 };
       b.spot(12, 15, 'right', 'look'); b.spot(17, 17, 'up', 'still'); b.spot(21, 15, 'left', 'look');
       b.walker(9, 12, 'right', 'RR..LL..'); b.walker(20, 23, 'right', 'RR..LL..');
+    },
+  },
+  // Isla Comodín (desde la versión 9): isla en medio del mar, al sur de Puerto Mazo. Solo se llega nadando.
+  // Playa alrededor, un faro sobre las rocas del noreste, la plaza con la estatua del Comodín y un muelle.
+  'isla-comodin': {
+    w: 38, h: 32,
+    draw(b, c) {
+      b.rect(0, 0, 37, 31, '~');
+      b.rect(4, 4, 33, 27, ',');
+      b.rect(6, 6, 31, 25, '.');
+      // Esquinas redondeadas de la playa.
+      for (const [x, y] of [[4, 4], [5, 4], [4, 5], [33, 4], [32, 4], [33, 5], [4, 27], [5, 27], [4, 26], [33, 27], [32, 27], [33, 26]]) b.set(x, y, '~');
+      // Llegadas: al norte (desde Puerto Mazo) y al oeste (hacia el Remolino), nadando.
+      b.exit('N', 18, '~', 1); b.exit('W', 14, '~', 1);
+      // Caminos de arena: de la playa norte a la del sur y de la playa oeste a la del este.
+      b.rect(18, 4, 19, 27, ','); b.rect(4, 12, 33, 13, ',');
+      // Plaza con la estatua del Comodín.
+      b.rect(14, 14, 23, 18, ':');
+      b.deco('deco-monument', 17, 13);
+      // Centro Pokémon y casas.
+      b.center = b.building('bld-center', 8, 7);
+      b.lot(c.houses[0] ?? 'bld-house-teal', 21, 7);
+      b.lot(c.houses[1] ?? 'house-small', 7, 14);
+      b.paint(8, 20, 8, 20, ',');
+      b.lot(c.houses[2] ?? 'bld-house-small2', 26, 15);
+      b.paint(24, 14, 25, 20, ','); b.paint(26, 20, 28, 20, ',');
+      b.lot(c.houses[3] ?? 'bld-house-blue', 12, 19);
+      b.paint(13, 26, 17, 26, ',');
+      // El faro, sobre una explanada de piedra en la punta noreste.
+      b.rect(28, 1, 35, 8, '%');
+      b.rect(26, 4, 27, 5, '%');
+      b.deco('deco-lighthouse', 30, 0);
+      // Muelle de madera en la playa norte y cajas de pescadores.
+      b.rect(12, 1, 13, 3, '=');
+      b.deco('deco-crates', 8, 4);
+      // Hierba alta (como en las rutas) y unos árboles.
+      if (c.tallgrass) { b.rect(6, 21, 10, 25, '"'); b.rect(20, 21, 23, 25, '"'); }
+      for (const [x, y] of [[6, 6], [7, 6], [6, 7], [31, 24], [31, 25], [30, 25], [16, 6], [16, 7], [31, 16], [31, 17]]) b.set(x, y, 'T');
+      b.deco('deco-tree', 27, 22); b.deco('deco-tree', 6, 8);
+      b.deco('deco-bench', 14, 17); b.deco('deco-bench', 22, 17);
+      for (const [x, y] of [[14, 14], [23, 14]]) b.deco('deco-lamp', x, y - 2);
+      b.rect(10, 13, 11, 13, 'F'); b.rect(15, 8, 16, 10, 'F'); b.rect(29, 21, 30, 22, 'F'); b.rect(24, 23, 25, 24, 'F');
+      b.sign = { x: 16, y: 5 };
+      b.fly = { x: b.center.x, y: b.center.y + 1 };
+      b.storySpot(20, 5, 'down');
+      b.spot(16, 17, 'right', 'look'); b.spot(21, 15, 'left', 'still'); b.spot(5, 13, 'right', 'look'); b.spot(29, 6, 'up', 'look');
+      b.walker(9, 13, 'right', 'RRRR..LLLL..'); b.walker(20, 24, 'down', 'DD..UU..');
     },
   },
 };

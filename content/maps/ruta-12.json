@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-12",
@@ -28,41 +34,48 @@
  "area": "map.ruta-12",
  "spawn": [
   {
-   "x": 62,
+   "x": 76,
    "y": 9
   },
   {
-   "x": 62,
+   "x": 76,
    "y": 10
   }
  ],
  "warps": [
   {
-   "x": 63,
+   "x": 77,
    "y": 9,
    "to": "map.cienaga-toner",
    "tx": 1,
-   "ty": 10
+   "ty": 22
   },
   {
-   "x": 63,
+   "x": 77,
    "y": 10,
    "to": "map.cienaga-toner",
    "tx": 1,
-   "ty": 11
+   "ty": 23
+  },
+  {
+   "x": 39,
+   "y": 18,
+   "to": "map.descanso-ruta-12",
+   "tx": 3,
+   "ty": 9
   },
   {
    "x": 0,
-   "y": 19,
+   "y": 4,
    "to": "map.ruta-18",
-   "tx": 46,
+   "tx": 60,
    "ty": 7
   },
   {
    "x": 0,
-   "y": 20,
+   "y": 5,
    "to": "map.ruta-18",
-   "tx": 46,
+   "tx": 60,
    "ty": 8
   }
  ],
@@ -70,23 +83,468 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-12.sendero1",
-   "x": 55,
+   "x": 69,
    "y": 12,
    "dir": "up",
    "sight": 4,
    "sprite": "npc-t8",
-   "name": "Explorador Elena",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "name": "Explorador Paula",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3260,
    "team": [
     {
+     "species": "dracovish",
+     "level": 74,
+     "moves": [
+      "outrage",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "greninja",
+     "level": 75,
+     "moves": [
+      "surf",
+      "darkpulse",
+      "gunkshot",
+      "protect"
+     ]
+    },
+    {
+     "species": "blastoise",
+     "level": 76,
+     "moves": [
+      "wavecrash",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
      "species": "relicanth",
-     "level": 73,
+     "level": 77,
      "moves": [
       "headsmash",
       "surf",
       "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.puente1",
+   "x": 56,
+   "y": 10,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Pablo",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "dustox",
+     "level": 74,
+     "moves": [
+      "bugbuzz",
+      "sludgebomb",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "weezing",
+     "level": 74,
+     "moves": [
+      "gunkshot",
+      "fireblast",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxicroak",
+     "level": 76,
+     "moves": [
+      "closecombat",
+      "gunkshot",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "glimmora",
+     "level": 77,
+     "moves": [
+      "gunkshot",
+      "powergem",
+      "earthpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.puente2",
+   "x": 53,
+   "y": 8,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Celia",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
+   "reward": 3260,
+   "team": [
+    {
+     "species": "weezing",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "fireblast",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "amoonguss",
+     "level": 73,
+     "moves": [
+      "leafstorm",
+      "sludgebomb",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "toxtricity",
+     "level": 75,
+     "moves": [
+      "gunkshot",
+      "thunderbolt",
+      "boomburst",
+      "protect"
+     ]
+    },
+    {
+     "species": "clodsire",
+     "level": 76,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "victreebel",
+     "level": 77,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.seto1",
+   "x": 24,
+   "y": 22,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Vera",
+   "intro": "¡La nieve es mi elemento!",
+   "defeat": "Me derrito de vergüenza...",
+   "reward": 3576,
+   "team": [
+    {
+     "species": "jynx",
+     "level": 74,
+     "moves": [
+      "icebeam",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "samurott",
+     "level": 74,
+     "moves": [
+      "surf",
+      "megahorn",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "clawitzer",
+     "level": 76,
+     "moves": [
+      "crabhammer",
+      "sludgewave",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "golduck",
+     "level": 77,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrrime",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "psychic",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.seto2",
+   "x": 19,
+   "y": 7,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Lucas",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 3576,
+   "team": [
+    {
+     "species": "politoed",
+     "level": 74,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "milotic",
+     "level": 74,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 76,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "dondozo",
+     "level": 76,
+     "moves": [
+      "wavecrash",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "blastoise",
+     "level": 78,
+     "moves": [
+      "wavecrash",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.1",
+   "x": 16,
+   "y": 3,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t9",
+   "name": "Científica Nora",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
+   "reward": 3576,
+   "team": [
+    {
+     "species": "gengar",
+     "level": 73,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "revavroom",
+     "level": 74,
+     "moves": [
+      "spinout",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "seviper",
+     "level": 75,
+     "moves": [
+      "gunkshot",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "victreebel",
+     "level": 75,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "tentacruel",
+     "level": 77,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "swalot",
+     "level": 78,
+     "moves": [
+      "gunkshot",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.2",
+   "x": 4,
+   "y": 26,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Científico Rubén",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 3576,
+   "team": [
+    {
+     "species": "vileplume",
+     "level": 73,
+     "moves": [
+      "petaldance",
+      "sludgewave",
+      "moonblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "weezing",
+     "level": 75,
+     "moves": [
+      "gunkshot",
+      "fireblast",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "clodsire",
+     "level": 76,
+     "moves": [
+      "earthquake",
+      "gunkshot",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "roserade",
+     "level": 76,
+     "moves": [
+      "petaldance",
+      "sludgebomb",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "salazzle",
+     "level": 78,
+     "moves": [
+      "flareblitz",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.paso1",
+   "x": 62,
+   "y": 8,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Clara",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 3596,
+   "team": [
+    {
+     "species": "wishiwashi",
+     "level": 73,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "earthquake",
       "protect"
      ]
     },
@@ -101,292 +559,22 @@
      ]
     },
     {
-     "species": "gastrodon",
-     "level": 75,
-     "moves": [
-      "earthquake",
-      "surf",
-      "sludgewave",
-      "protect"
-     ]
-    },
-    {
-     "species": "gorebyss",
+     "species": "inteleon",
      "level": 75,
      "moves": [
       "surf",
       "icebeam",
-      "psychic",
+      "darkpulse",
       "protect"
      ]
     },
     {
-     "species": "golduck",
+     "species": "mantine",
      "level": 77,
-     "moves": [
-      "surf",
-      "doubleedge",
-      "icebeam",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.puente1",
-   "x": 38,
-   "y": 21,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Julia",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
-   "reward": 3260,
-   "team": [
-    {
-     "species": "alomomola",
-     "level": 73,
-     "moves": [
-      "surf",
-      "icebeam",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "dewgong",
-     "level": 74,
-     "moves": [
-      "icebeam",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "clawitzer",
-     "level": 75,
-     "moves": [
-      "crabhammer",
-      "sludgewave",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "relicanth",
-     "level": 77,
-     "moves": [
-      "headsmash",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.puente2",
-   "x": 35,
-   "y": 19,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Hugo",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 3260,
-   "team": [
-    {
-     "species": "swalot",
-     "level": 73,
-     "moves": [
-      "gunkshot",
-      "doubleedge",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "glimmora",
-     "level": 73,
-     "moves": [
-      "gunkshot",
-      "powergem",
-      "earthpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "weezing",
-     "level": 75,
-     "moves": [
-      "gunkshot",
-      "fireblast",
-      "thunderbolt",
-      "protect"
-     ]
-    },
-    {
-     "species": "toxapex",
-     "level": 75,
-     "moves": [
-      "gunkshot",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "toxicroak",
-     "level": 77,
-     "moves": [
-      "closecombat",
-      "gunkshot",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.seto1",
-   "x": 24,
-   "y": 7,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Lucía",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
-   "reward": 3576,
-   "team": [
-    {
-     "species": "drapion",
-     "level": 72,
-     "moves": [
-      "sludgebomb",
-      "crunch",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "victreebel",
-     "level": 73,
-     "moves": [
-      "leafstorm",
-      "sludgewave",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "beedrill",
-     "level": 75,
-     "moves": [
-      "sludgebomb",
-      "xscissor",
-      "brickbreak",
-      "protect"
-     ]
-    },
-    {
-     "species": "glimmora",
-     "level": 76,
-     "moves": [
-      "gunkshot",
-      "powergem",
-      "earthpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "grafaiai",
-     "level": 76,
-     "moves": [
-      "doubleedge",
-      "gunkshot",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "tentacruel",
-     "level": 78,
-     "moves": [
-      "gunkshot",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.seto2",
-   "x": 19,
-   "y": 20,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Celia",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 3576,
-   "team": [
-    {
-     "species": "vaporeon",
-     "level": 73,
-     "moves": [
-      "surf",
-      "doubleedge",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "kabutops",
-     "level": 75,
-     "moves": [
-      "surf",
-      "stoneedge",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "gyarados",
-     "level": 75,
      "moves": [
       "surf",
       "hurricane",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "dracovish",
-     "level": 77,
-     "moves": [
-      "outrage",
-      "surf",
       "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "greninja",
-     "level": 78,
-     "moves": [
-      "surf",
-      "darkpulse",
-      "gunkshot",
       "protect"
      ]
     }
@@ -394,50 +582,40 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-12.1",
-   "x": 4,
-   "y": 22,
-   "dir": "up",
-   "sight": 3,
+   "id": "trainer.ruta-12.paso2",
+   "x": 47,
+   "y": 8,
+   "dir": "down",
+   "sight": 2,
    "sprite": "npc-t9",
-   "name": "Científica Clara",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
-   "reward": 3576,
+   "name": "Científica Elena",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
+   "reward": 3596,
    "team": [
     {
-     "species": "beedrill",
-     "level": 74,
+     "species": "roserade",
+     "level": 73,
      "moves": [
+      "petaldance",
       "sludgebomb",
-      "xscissor",
-      "brickbreak",
+      "uproar",
       "protect"
      ]
     },
     {
-     "species": "dustox",
-     "level": 74,
+     "species": "dragalge",
+     "level": 73,
      "moves": [
-      "bugbuzz",
-      "sludgebomb",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "weezing",
-     "level": 76,
-     "moves": [
+      "outrage",
       "gunkshot",
-      "fireblast",
-      "thunderbolt",
+      "surf",
       "protect"
      ]
     },
     {
      "species": "toxicroak",
-     "level": 76,
+     "level": 74,
      "moves": [
       "closecombat",
       "gunkshot",
@@ -446,12 +624,22 @@
      ]
     },
     {
-     "species": "glimmora",
-     "level": 78,
+     "species": "skuntank",
+     "level": 75,
      "moves": [
       "gunkshot",
-      "powergem",
-      "earthpower",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "beedrill",
+     "level": 77,
+     "moves": [
+      "sludgebomb",
+      "xscissor",
+      "brickbreak",
       "protect"
      ]
     }
@@ -459,20 +647,50 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-12.paso1",
-   "x": 44,
-   "y": 19,
-   "dir": "down",
+   "id": "trainer.ruta-12.paso3",
+   "x": 30,
+   "y": 11,
+   "dir": "up",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Samuel",
+   "name": "Explorador Gael",
    "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
    "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3596,
    "team": [
     {
+     "species": "golduck",
+     "level": 74,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "politoed",
+     "level": 75,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "blastoise",
+     "level": 76,
+     "moves": [
+      "wavecrash",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
      "species": "barbaracle",
-     "level": 72,
+     "level": 76,
      "moves": [
       "surf",
       "stoneedge",
@@ -481,30 +699,67 @@
      ]
     },
     {
-     "species": "bruxish",
+     "species": "walrein",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-12.jefe",
+   "x": 12,
+   "y": 20,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Entrenadora Guay Julia",
+   "intro": "¿Has llegado hasta aquí? Entonces sabes luchar. ¡Veamos cuánto!",
+   "defeat": "Pocas veces he visto a alguien tan fuerte. Nos volveremos a ver.",
+   "reward": 6620,
+   "team": [
+    {
+     "species": "crabominable",
+     "level": 73,
+     "moves": [
+      "closecombat",
+      "icebeam",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "amoonguss",
      "level": 74,
      "moves": [
-      "wavecrash",
-      "psychic",
-      "icebeam",
+      "leafstorm",
+      "sludgebomb",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "tatsugiri",
+     "species": "quaquaval",
      "level": 75,
      "moves": [
-      "outrage",
-      "surf",
-      "lunge",
+      "closecombat",
+      "wavecrash",
+      "bravebird",
       "protect"
      ]
     },
     {
-     "species": "pyukumuku",
-     "level": 76,
+     "species": "walrein",
+     "level": 77,
      "moves": [
-      "counter",
+      "icebeam",
+      "surf",
+      "earthquake",
       "protect"
      ]
     },
@@ -517,146 +772,48 @@
       "doubleedge",
       "protect"
      ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.paso2",
-   "x": 29,
-   "y": 19,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Adrián",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 3596,
-   "team": [
-    {
-     "species": "nidoking",
-     "level": 74,
-     "moves": [
-      "earthquake",
-      "sludgewave",
-      "outrage",
-      "protect"
-     ]
     },
     {
-     "species": "skuntank",
-     "level": 74,
-     "moves": [
-      "gunkshot",
-      "foulplay",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "amoonguss",
-     "level": 76,
-     "moves": [
-      "leafstorm",
-      "sludgebomb",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "venusaur",
-     "level": 77,
-     "moves": [
-      "petaldance",
-      "sludgebomb",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "overqwil",
-     "level": 78,
-     "moves": [
-      "gunkshot",
-      "crunch",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-12.jefe",
-   "x": 13,
-   "y": 9,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t6",
-   "name": "Entrenadora Guay Nerea",
-   "intro": "¿Has llegado hasta aquí? Entonces sabes luchar. ¡Veamos cuánto!",
-   "defeat": "Pocas veces he visto a alguien tan fuerte. Nos volveremos a ver.",
-   "reward": 6620,
-   "team": [
-    {
-     "species": "pyukumuku",
-     "level": 74,
-     "moves": [
-      "counter",
-      "protect"
-     ]
-    },
-    {
-     "species": "azumarill",
-     "level": 75,
-     "moves": [
-      "mistyexplosion",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "relicanth",
-     "level": 76,
-     "moves": [
-      "headsmash",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "luvdisc",
-     "level": 76,
-     "moves": [
-      "surf",
-      "icebeam",
-      "terablast",
-      "protect"
-     ]
-    },
-    {
-     "species": "dondozo",
-     "level": 78,
-     "moves": [
-      "wavecrash",
-      "doubleedge",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "blastoise",
+     "species": "beedrill",
      "level": 79,
      "moves": [
-      "wavecrash",
-      "doubleedge",
-      "outrage",
+      "sludgebomb",
+      "xscissor",
+      "brickbreak",
       "protect"
      ]
     }
    ]
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-12.1",
+   "berry": "yacheberry",
+   "qty": 2,
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-12.2",
+   "berry": "petayaberry",
+   "qty": 3,
+   "x": 34,
+   "y": 15
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-12.3",
+   "berry": "yacheberry",
+   "qty": 2,
+   "x": 34,
+   "y": 17
+  },
+  {
+   "type": "sign",
+   "text": "CASA DE DESCANSO\nPasa y descansa un rato. ¡Aquí cuidan de tus Pokémon!",
+   "x": 45,
+   "y": 11
   },
   {
    "type": "npc",
@@ -667,7 +824,7 @@
    "if": {
     "not": "medal.11"
    },
-   "x": 61,
+   "x": 75,
    "y": 9
   },
   {
@@ -679,7 +836,7 @@
    "if": {
     "not": "medal.11"
    },
-   "x": 61,
+   "x": 75,
    "y": 10
   },
   {
@@ -692,7 +849,7 @@
     "not": "story.tabla"
    },
    "text": "¡Espera! Gonzalo ha llamado desde Cantera Relieve: ha encontrado algo enterrado en la cantera.\nDice que es importante para parar a Lacre. Ve por la Ruta 23, al este de la ciénaga: ¡ahora que Olga ha cerrado el grifo de tinta, ya se puede pasar!",
-   "x": 61,
+   "x": 75,
    "y": 9
   },
   {
@@ -705,106 +862,147 @@
     "not": "story.tabla"
    },
    "text": "Dani dice que primero vayas a ver a Gonzalo a Cantera Relieve. ¡Por la Ruta 23, al este!",
-   "x": 61,
+   "x": 75,
    "y": 10
   },
   {
    "type": "sign",
    "text": "RUTA 12\nCiénaga Tóner · Ruta 18\nDificultad: ★★★",
-   "x": 62,
+   "x": 76,
    "y": 11
   },
   {
    "type": "item",
    "id": "item.ruta-12.escondido1",
-   "item": "moonstone",
+   "item": "tm.powergem",
    "qty": 1,
-   "x": 53,
+   "x": 73,
    "y": 18
   },
   {
    "type": "item",
    "id": "item.ruta-12.isla",
-   "item": "thunderstone",
+   "item": "moonstone",
    "qty": 1,
-   "x": 38,
-   "y": 4
+   "x": 56,
+   "y": 19
   },
   {
    "type": "item",
    "id": "item.ruta-12.1",
-   "item": "ultraball",
-   "qty": 1,
+   "item": "quickball",
+   "qty": 3,
    "x": 20,
    "y": 11
   },
   {
    "type": "item",
    "id": "item.ruta-12.2",
-   "item": "hyperpotion",
-   "qty": 1,
+   "item": "quickball",
+   "qty": 3,
    "x": 10,
-   "y": 19
+   "y": 9
   },
   {
-   "type": "heal",
-   "dir": "down",
-   "sprite": "npc-senora",
-   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
-   "x": 27,
-   "y": 5
+   "type": "item",
+   "id": "item.ruta-12.3",
+   "item": "ultraball",
+   "qty": 3,
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-12.4",
+   "item": "maxpotion",
+   "qty": 1,
+   "x": 17,
+   "y": 3
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nCon el Pokévial curas a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
    "x": 10,
-   "y": 6
+   "y": 20
   },
   {
    "type": "item",
    "id": "item.ruta-12.oculto1",
-   "item": "starpiece",
+   "item": "thunderstone",
    "qty": 1,
    "hidden": true,
-   "x": 20,
-   "y": 7
+   "x": 25,
+   "y": 3
   },
   {
    "type": "item",
    "id": "item.ruta-12.oculto2",
-   "item": "starpiece",
+   "item": "bignugget",
    "qty": 1,
    "hidden": true,
-   "x": 17,
-   "y": 11
+   "x": 10,
+   "y": 26
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-12.4",
+   "berry": "petayaberry",
+   "qty": 2,
+   "x": 6,
+   "y": 26
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡He encontrado una Super Ball en la hierba! Las Balls del suelo se ven del color de lo que llevan dentro.",
+   "x": 10,
+   "y": 6
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTT.\".TT.\".TT.\".TTTTT~~~~..~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTT\"\".TT.\"....\".TTTTT~~~~..~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT........TTTT\"\".TT.\"....\".TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT...,,,,,,,,,\"\".TT.\".T..\".TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT...,,,,,,,,,\"\".TT.\".T..\".TTTTT~~~~~~~~TTTTTT......\"\"\".....TTT",
-  "TTT...,,...TT.T.\".TT.\".TT.\".TTTTT~~~~~~~~TTTTTT.,,,,,\"\"\",,,,,,,,",
-  "TTT...,,\"..TT.T.\".TT.\".TT.\".TTTTT~~~~~~~~TTTTTT.,,,,,\"\"\",,,,,,,,",
-  "TTT..\",,\"..TTTT.\".TT.\".TT.\".TTTTT~~~~~~~~TTTTTT.,,...\"\"\".....T.T",
-  "TTT..\",,\"..TTTT.\".TT.\".TT.\".TTTTT~~~~~~~~TTTTTT.,,.TRRT.TTTTTTTT",
-  "TTT.\"\",,\"..TTTT.\".TT.\".TT\"\".TTTTT~~~~~~~~TTTTTT.,,.T..T.TTTTTTTT",
-  "TTT.\"\",,\"..TTTT\"\".TT.\".TT\"\".TTTTT~~~~~~~~TTTTTT.,,.T..TTTTTTTTTT",
-  "TTT.\"\",,\"..TTTT\"\".TT.\".TT\"\".TTTTT~~~~~~~~TTTTTT.,,.T..TTTTTTTTTT",
-  "TTT.\"\",,...TTTT\"\".TTF\".TT.\".TTTTT~~~~~~~~TTTTTT.,,.T..TTTTTTTTTT",
-  "TTT...,,...TTTT.\".TT.\".TT.\".TTTTT~~~~~~~~TTTTTT.,,.\"...TTTTTTTTT",
-  "TTT...,,...TTTT.\"FTT\"\".TT.\".TTTT.~~~~~~~~TTTTTT.,,F\"...TTTTTTTTT",
-  ",,,,,,,,.\".TTTT.\".TT\"\"\"TT.\".T.T,,========,,T.TT.,,.TTTTTTTTTTTTT",
-  ",,,,,,,,\"\".TTTT.\".T.\"\"\"TT.\".,,,,,========,,,,,,,,,.TTTTTTTTTTTTT",
-  "TTT....\"\"\".TTTT.\"...\"\"\"TT\"\".,,,,,========,,,,,,,,,.TTTTTTTTTTTTT",
-  "TTT....\"\"\".TTTT.\"...\"\"\"TT\"\".TTTTT~~~~~~~~TTTTTT....TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT.\".TT.\"\"TT\"\".TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT........TTTT.\".TT.\".TT..\".TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  ",,,,,,,,...TTTT.\".TT.\".TT..\".TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  ",,,,,,,,...TTTT.\"....\".TT..\".TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,TT.TTTT.\"....\".TT..\".TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,TTHTTTT.\".T..\".TT..\".TTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,...TTTT.\".T..\".TT..\".TTT....F.........T.T,,========,,T.TT..\"\"......TTT",
+  "TTT...,,...TTTT.\".TT.\".TTF.\".,,,,,,,,,,,,,,,,,,,,,,========,,,,,,,,\"\",,,,,,,,,",
+  "TTT...,,F..TTTT.\".TT.\".TT..\".,,,,,,,,,,,,,,,,,,,,,,========,,,,,,,,\"\",,,,,,,,,",
+  "TTT...,,...TTTT.\".TT.\"\"TT..\".T.T..............TTTT.~~~~~~~~TTTTTT..\"\"......T.T",
+  "TTT..\",,...TTTT.\".TT.\"\"TT..\"\"T.T|||.|.........TTTTT~~~~~~~~TTTTTTTTTT.TTRRTTTT",
+  "TTT..\",,...TTTT.\".TT.\"\"TT..\"\"TTT|...|.........TTTTT~~~~~~~~TTTTTTTTTT.TT..TTTT",
+  "TTT.\"\",,.\"\"TTTT.\".TT.\"\"TT.\"\"\"TTT|...|.........TTTTT~~~~~~~~TTTTTTTTTTTTT..TTTT",
+  "TTT.\"\",,.\"\"TTTTF\".TT.\"\"TT.\"\"\"TTT|...|.HHHHH...TTTTT~~~~~~~~TTTTTTTTTTTTT..TTTT",
+  "TTT.\"\",,.\"\"TTTT.\".TT.\".TT.\"\".TTT|...|.HHHHH...TTTTT~~~~~~~~TTTTTTTTTTTTT..TTTT",
+  "TTT.\"\",,.\"\"TTTT.\".TT.\".TT..\".TTT|...|.HHHHH...TTTTT~~~~~~~~TTTTTTTTTTTT\"...TTT",
+  "TTT...,,.\".TTTT.\".TT\"\".TT..\".TTT|||||.HDHHH...TTTTT~~~~~~~~TTTTTTTTTTTT\"...TTT",
+  "TTT...,,...TTTT.\"\"TT\"\".TT..\".TTT..............TTTTT~~~~..~~TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,...T.TT.\"\"TT\"\".TT..\".TTT..............TTTTT~~~~..~~TTTTTTTTTTTTTTTTTTT",
+  "TTT...,,,,,,,,,.\"\"TT\"\".TT..\".TTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT..F,,,,,,,,,.\"\"TT\"\".T...\".TTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT......\".TTTT.\"\"TT.\".....\".TTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT....\"\"\".TTTT.\"\"TT.\".....\".TTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT....\"\"\".TTTTTTTTTTTTTTTTTTTTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTT....\"\"\".TTTTTTTTTTTTTTTTTTTTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..............TTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "sprite": "house-small",
+   "x": 38,
+   "y": 13
+  }
  ]
 }

@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-22",
@@ -28,24 +34,24 @@
  "area": "map.ruta-22",
  "spawn": [
   {
-   "x": 38,
+   "x": 62,
    "y": 9
   },
   {
-   "x": 38,
+   "x": 62,
    "y": 10
   }
  ],
  "warps": [
   {
-   "x": 39,
+   "x": 63,
    "y": 9,
    "to": "map.villa-arcilla",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 39,
+   "x": 63,
    "y": 10,
    "to": "map.villa-arcilla",
    "tx": 1,
@@ -53,14 +59,14 @@
   },
   {
    "x": 0,
-   "y": 6,
+   "y": 14,
    "to": "map.pueblo-barajas",
    "tx": 28,
    "ty": 9
   },
   {
    "x": 0,
-   "y": 7,
+   "y": 15,
    "to": "map.pueblo-barajas",
    "tx": 28,
    "ty": 10
@@ -70,29 +76,54 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-22.sendero1",
-   "x": 33,
-   "y": 12,
-   "dir": "up",
+   "x": 58,
+   "y": 7,
+   "dir": "down",
    "sight": 4,
-   "sprite": "npc-t4",
-   "name": "Dama Clara",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Álex",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 3020,
    "team": [
     {
-     "species": "ambipom",
-     "level": 68,
+     "species": "blissey",
+     "level": 69,
      "moves": [
       "doubleedge",
-      "gunkshot",
-      "foulplay",
+      "earthquake",
+      "fireblast",
       "protect"
      ]
     },
     {
+     "species": "gumshoos",
+     "level": 71,
+     "moves": [
+      "doubleedge",
+      "earthquake",
+      "wildcharge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.bosque1",
+   "x": 33,
+   "y": 11,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Cazabichos Diego",
+   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
+   "defeat": "Volveré a buscar bichos.",
+   "reward": 3020,
+   "team": [
+    {
      "species": "victreebel",
-     "level": 70,
+     "level": 69,
      "moves": [
       "leafstorm",
       "sludgewave",
@@ -101,12 +132,12 @@
      ]
     },
     {
-     "species": "indeedee",
+     "species": "exeggutor",
      "level": 71,
      "moves": [
-      "hypervoice",
+      "woodhammer",
       "psychic",
-      "energyball",
+      "doubleedge",
       "protect"
      ]
     }
@@ -119,29 +150,64 @@
    "y": 23,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t2",
-   "name": "Joven Lucas",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "sprite": "npc-senora",
+   "name": "Dama Nerea",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
    "reward": 3312,
    "team": [
     {
-     "species": "zangoose",
-     "level": 68,
+     "species": "grafaiai",
+     "level": 70,
      "moves": [
       "doubleedge",
-      "closecombat",
       "gunkshot",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "watchog",
+     "species": "jumpluff",
+     "level": 70,
+     "moves": [
+      "leafstorm",
+      "aerialace",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ferrothorn",
+     "level": 72,
+     "moves": [
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso1",
+   "x": 53,
+   "y": 11,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Joven Lucas",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "unfezant",
      "level": 69,
      "moves": [
-      "strength",
-      "flamethrower",
-      "thunderbolt",
+      "bravebird",
+      "uproar",
+      "heatwave",
       "protect"
      ]
     },
@@ -156,47 +222,12 @@
      ]
     },
     {
-     "species": "slaking",
-     "level": 72,
-     "moves": [
-      "doubleedge",
-      "outrage",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-22.paso1",
-   "x": 27,
-   "y": 8,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Pablo",
-   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
-   "defeat": "¡Me has dejado más plano que un valle!",
-   "reward": 3332,
-   "team": [
-    {
-     "species": "sandslash",
-     "level": 70,
-     "moves": [
-      "earthquake",
-      "doubleedge",
-      "gunkshot",
-      "protect"
-     ]
-    },
-    {
-     "species": "clodsire",
+     "species": "oranguru",
      "level": 71,
      "moves": [
+      "hypervoice",
+      "psychic",
       "earthquake",
-      "gunkshot",
-      "doubleedge",
       "protect"
      ]
     }
@@ -205,53 +236,198 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-22.paso2",
-   "x": 17,
-   "y": 19,
-   "dir": "down",
+   "x": 27,
+   "y": 14,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t5",
+   "name": "Montañero Iván",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 3332,
+   "team": [
+    {
+     "species": "excadrill",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "ironhead",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gliscor",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "dualwingbeat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "swampert",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "krookodile",
+     "level": 72,
+     "moves": [
+      "earthquake",
+      "foulplay",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.paso3",
+   "x": 16,
+   "y": 22,
+   "dir": "up",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Lucía",
+   "name": "Explorador Gael",
    "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
    "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3332,
    "team": [
     {
-     "species": "simisage",
+     "species": "ferrothorn",
      "level": 69,
      "moves": [
-      "energyball",
-      "focusblast",
-      "facade",
-      "protect"
-     ]
-    },
-    {
-     "species": "parasect",
-     "level": 70,
-     "moves": [
-      "energyball",
-      "leechlife",
-      "sludgebomb",
-      "protect"
-     ]
-    },
-    {
-     "species": "seismitoad",
-     "level": 70,
-     "moves": [
-      "earthquake",
-      "surf",
       "powerwhip",
+      "flashcannon",
+      "thunderbolt",
       "protect"
      ]
     },
     {
-     "species": "cacturne",
+     "species": "camerupt",
+     "level": 71,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "appletun",
      "level": 72,
      "moves": [
+      "outrage",
       "leafstorm",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.1",
+   "x": 22,
+   "y": 3,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Campista Hugo",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "lopunny",
+     "level": 69,
+     "moves": [
+      "hypervoice",
+      "closecombat",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "shiinotic",
+     "level": 70,
+     "moves": [
+      "moonblast",
+      "energyball",
+      "pollenpuff",
+      "protect"
+     ]
+    },
+    {
+     "species": "obstagoon",
+     "level": 71,
+     "moves": [
+      "doubleedge",
+      "throatchop",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "torterra",
+     "level": 72,
+     "moves": [
+      "headlongrush",
+      "woodhammer",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.2",
+   "x": 12,
+   "y": 27,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "npc-chico",
+   "name": "Coleccionista Pablo",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "farigiraf",
+     "level": 70,
+     "moves": [
+      "doubleedge",
+      "psychic",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "braviary",
+     "level": 71,
+     "moves": [
+      "bravebird",
+      "doubleedge",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "ambipom",
+     "level": 72,
+     "moves": [
+      "doubleedge",
+      "gunkshot",
       "foulplay",
-      "bodyslam",
       "protect"
      ]
     }
@@ -266,7 +442,7 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 37,
+   "x": 61,
    "y": 9
   },
   {
@@ -278,7 +454,7 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 37,
+   "x": 61,
    "y": 10
   },
   {
@@ -291,7 +467,7 @@
     "not": "medal.10"
    },
    "x": 2,
-   "y": 6
+   "y": 14
   },
   {
    "type": "npc",
@@ -303,81 +479,159 @@
     "not": "medal.10"
    },
    "x": 2,
-   "y": 7
+   "y": 15
   },
   {
    "type": "sign",
    "text": "RUTA 22\nPaso Arcilla · Villa Arcilla y Pueblo Barajas\nDificultad: ★★☆",
-   "x": 38,
+   "x": 62,
    "y": 11
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.escondido1",
+   "item": "tm.rockslide",
+   "qty": 1,
+   "x": 49,
+   "y": 5
   },
   {
    "type": "item",
    "id": "item.ruta-22.1",
    "item": "maxrevive",
    "qty": 1,
-   "x": 25,
+   "x": 42,
    "y": 18
   },
   {
    "type": "item",
    "id": "item.ruta-22.2",
-   "item": "elixir",
-   "qty": 1,
-   "x": 24,
-   "y": 23
+   "item": "quickball",
+   "qty": 3,
+   "x": 23,
+   "y": 3
   },
   {
    "type": "item",
    "id": "item.ruta-22.3",
-   "item": "maxrevive",
-   "qty": 1,
-   "x": 22,
-   "y": 23
+   "item": "duskball",
+   "qty": 3,
+   "x": 13,
+   "y": 27
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.4",
+   "item": "timerball",
+   "qty": 3,
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "heal",
+   "dir": "down",
+   "sprite": "npc-senora",
+   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
+   "x": 20,
+   "y": 10
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
    "x": 25,
-   "y": 8
+   "y": 11
   },
   {
    "type": "item",
    "id": "item.ruta-22.oculto1",
-   "item": "starpiece",
+   "item": "waterstone",
    "qty": 1,
    "hidden": true,
-   "x": 31,
-   "y": 4
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-22.oculto2",
+   "item": "pearlstring",
+   "qty": 1,
+   "hidden": true,
+   "x": 55,
+   "y": 8
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-22.1",
+   "berry": "sitrusberry",
+   "qty": 2,
+   "x": 18,
+   "y": 17
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.vasija3",
+   "item": "fragmento-vasija",
+   "qty": 1,
+   "if": {
+    "flag": "quest.arcilla.vasija.start"
+   },
+   "x": 18,
+   "y": 15
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
+   "x": 18,
+   "y": 16
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
-  "TTT....TTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
-  ",,,,,,.TTTTTTTTTTTT.......TTTT..\"F..TTTT",
-  ",,,,,,.TTTTTTTTTTTT.......TTTT._____TTTT",
-  "TTT.,,.TTTTTTTTTTTT.......T.TT....\"..TTT",
-  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
-  "TTT.,,.TTTTTTTTTTTT...,,,,,,,,,,,,\",,,,,",
-  "TTT.,,.TTTTTTTTTTTT...,,\".TTTT....\"..T.T",
-  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
-  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTT.TTTTTT",
-  "TTT.,,.TTTTTTTTTTTT...,,\".TTTTTTTTTTTTTT",
-  "TTT.,,.......\"\"TTTT...,,\".TTTTTTTTTTTTTT",
-  "TTT.,,.......\"\"TTTT..F,,\".TTTTTTTTTTTTTT",
-  "TTT.,,....F..\"\"TTTT...,,\".TTTTTTTTTTTTTT",
-  "TTT.,,.._______TTTT.F.,,\".TTTTTTTTTTTTTT",
-  "TTT.,,..\"\"......T.T...,,..TTTTTTTTTTTTTT",
-  "TTT.,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
-  "TTTF,,,,\"\",,,,,,,,,,,,,,..TTTTTTTTTTTTTT",
-  "TTT.....\"\"......TTT.......TTTTTTTTTTTTTT",
-  "TTTTTTTTT.TTTTTTTTT.......TTTTTTTTTTTTTT",
-  "TTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTT.TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTRRTTTTT..\"\"\".TTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT,,,\"\"\"\",,,,,,\"\"\",,,,",
+  "TTTTTTTTTTTTTTTTTT\"\"....H.TTTTTTTTTTTTTTTTTT,,,\"\"\"\",,,,,,\"\"\",,,,",
+  "TTTTTTTTTTTTTTTTTT\"\"......TTTTTTT.TTTTTTTTTT,,TTTTTTT.T..\"\"\".T.T",
+  "TTTTTTTTTTTTTTTTTT\"..,,,,,,,,,,,,\"\",,,,TTTTT,,TTTTTTT.TTTTTTTTTT",
+  "TTT....TTTTTTTTTTT\"..,,,,,,,,,,,,\"\",,,,TTTTT,,TTTTTTTTTTTTTTTTTT",
+  ",,,,,,.TTTTTTTTTTT\"..,,...T.TTTTTTTTT,,TTTTT,,TTTTTTTTTTTTTTTTTT",
+  ",,,,,,..\"..F.TTTTT...,,...T.TTTTTTTTT,,TTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTT.,,..\"....TTTTT..\",,..HTTTTTTTTTTT,,TTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTF,,..\"....TTTTT..\",,...TTTTTTTTTTT,,TTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTT.,,.._____TTTTT..\",,...TTTTTTTTTTT,,T\"...,,TTTTTTTTTTTTTTTTTT",
+  "TTT.,,......\".TTTT..\",,...TTTTTTTTTTT,,T\"...,,TTTTTTTTTTTTTTTTTT",
+  "TTT.,,,,,,,,\",,,,,,,,,,...TTTTTTTTTTT,,TT..T,,TTTTTTTTTTTTTTTTTT",
+  "TTT.,,,,,,,,\",,,,,,,,,,..FTTTTTTTTTTT,,TT..T,,TTTTTTTTTTTTTTTTTT",
+  "TTT.........\".TT.T.......FTTTTTTTTTTT,,\"\"\",,,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.T..TTT.T........TTTTTTTTTTT,,\"\"\",,,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.T..TTTTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 16
+  }
  ],
  "season": "autumn"
 }

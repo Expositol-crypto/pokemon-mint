@@ -122,6 +122,26 @@
    "sprite": "deco-lamp",
    "x": 29,
    "y": 18
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "sprite": "house-small",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 28,
+   "y": 33
   }
  ],
  "warps": [
@@ -168,32 +188,60 @@
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 11,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 22,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 0,
    "y": 16,
    "to": "map.ruta-5",
-   "tx": 46,
-   "ty": 14
+   "tx": 56,
+   "ty": 23
   },
   {
    "x": 0,
    "y": 17,
    "to": "map.ruta-5",
-   "tx": 46,
-   "ty": 15
+   "tx": 56,
+   "ty": 24
   },
   {
    "x": 22,
    "y": 0,
    "to": "map.ruta-6",
-   "tx": 10,
-   "ty": 35
+   "tx": 15,
+   "ty": 55
   },
   {
    "x": 23,
    "y": 0,
    "to": "map.ruta-6",
-   "tx": 11,
-   "ty": 35
+   "tx": 16,
+   "ty": 55
   }
  ],
  "events": [
@@ -214,6 +262,14 @@
    "x": 3,
    "y": 15,
    "text": "CIUDAD CALCOMANÍA\nLa gran imprenta de Naipa."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.1",
+   "x": 8,
+   "y": 36,
+   "berry": "pechaberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -289,6 +345,19 @@
   "TTTHHHHH...,...HHH......:HHHDHHH..TT",
   "TT.HDHHH...,............:::::.....TT",
   "TT..,,,,,,,,....TT......TT....TT..TT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTT.....TT..TT....,,TTTTTT......TTTT",
+  "TTT...............,,..............TT",
+  "TTTHHHHH..........,,..............TT",
+  "TTTHHHHH..HHHHH...,,..............TT",
+  "TTTHHHHH..HHHHH...,,HHHHHH..HHHHH.TT",
+  "TTTHHHHH..HHHHHFF.,,HHHHHHFFHHHHH.TT",
+  "TT.HHDHHF.HDHHHFF.,,HHDHHHFFHHDHH.TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

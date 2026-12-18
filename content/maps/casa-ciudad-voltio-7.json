@@ -1,0 +1,81 @@
+{
+ "id": "map.casa-ciudad-voltio-7",
+ "name": "Casa del streamer",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 23,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 23,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.voltio.streamer",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Streamer Chispa",
+   "title": "El reto del streamer",
+   "text": "¡Hola, chat! Tenemos invitado. Reto: ganar al Entrenador Guay de la Ruta 7 sin rendirse.\nSi lo consigues, te doy algo de mi colección. ¿Aceptas? ¡Claro que aceptas!",
+   "hint": "Gana al Entrenador Guay del final de la Ruta 7 y vuelve.",
+   "done": "¡LO HA HECHO! ¡Chat, lo ha hecho! Toma, te lo has ganado: un pañuelo para ser el más rápido.",
+   "after": "Tu combate tiene ya un millón de visitas. ¡Bueno, mil!",
+   "want": {
+    "flag": "trainer.ruta-7.jefe"
+   },
+   "reward": {
+    "item": "choicescarf",
+    "qty": 1
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

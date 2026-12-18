@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-ciudad-escarcha-6",
+ "name": "Casa del escultor de hielo",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-escarcha",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-escarcha",
+   "tx": 12,
+   "ty": 36
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-escarcha",
+   "tx": 12,
+   "ty": 36
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.escarcha.hielo",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Escultor de hielo",
+   "title": "Escultura helada",
+   "text": "Hago esculturas de hielo, pero este año no hiela lo suficiente.\n¿Me enseñas un Pokémon de tipo Hielo? Con un Rayo Hielo bastaría.",
+   "hint": "Trae un Pokémon de tipo Hielo en el equipo.",
+   "done": "¡Perfecto! ¡Mira qué Lapras de hielo! Toma, una piedra helada: algunos Pokémon evolucionan con ella.",
+   "after": "Mi escultura ha ganado el concurso. ¡La mitad del premio es tuyo! ...Bueno, ya te di la piedra.",
+   "want": {
+    "type": "Ice"
+   },
+   "reward": {
+    "item": "icestone",
+    "qty": 1,
+    "money": 5000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

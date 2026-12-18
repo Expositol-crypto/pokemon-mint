@@ -1,0 +1,82 @@
+{
+ "id": "map.casa-altos-de-sello-5",
+ "name": "Casa del palomero",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.altos-de-sello",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.altos-de-sello",
+   "tx": 12,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.altos-de-sello",
+   "tx": 12,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.sello.volador",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Palomero",
+   "title": "Alas para el correo",
+   "text": "Entreno Pokémon para el correo aéreo, pero ya estoy mayor. ¿Me enseñas un Pokémon de tipo Volador?\nQuiero ver si vale para llevar cartas.",
+   "hint": "Trae un Pokémon de tipo Volador en el equipo.",
+   "done": "¡Buenas alas! Valdría para el correo, sí señor. Toma, para que no tenga miedo a los ataques de tierra.",
+   "after": "Las mejores cartas de Naipa viajan en Pokémon como el tuyo.",
+   "want": {
+    "type": "Flying"
+   },
+   "reward": {
+    "item": "airballoon",
+    "qty": 1,
+    "money": 2000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

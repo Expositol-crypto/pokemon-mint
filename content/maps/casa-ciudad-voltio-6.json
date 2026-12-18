@@ -1,0 +1,83 @@
+{
+ "id": "map.casa-ciudad-voltio-6",
+ "name": "Casa del inventor",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 13,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-voltio",
+   "tx": 13,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.voltio.pila",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Inventor Watt",
+   "title": "Pilas para reciclar",
+   "text": "Estoy construyendo una máquina que recarga pilas con Pokémon eléctricos. Me faltan pilas viejas.\nLa gente las tira por las rutas de alrededor: la 7, la 16 y la 8. ¿Me traes 3?",
+   "hint": "Busca 3 pilas gastadas en las rutas 7, 16 y 8.",
+   "done": "¡Tres pilas! Mira, mira: ¡bzzzt! ¡Funciona! Toma, un imán de los buenos.",
+   "after": "Mi máquina ya recarga 100 pilas al día. Y mi Pikachu está encantado.",
+   "want": {
+    "item": "pila",
+    "qty": 3
+   },
+   "reward": {
+    "item": "magnet",
+    "qty": 1,
+    "money": 5000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-2",
@@ -28,39 +34,39 @@
  "area": "map.ruta-2",
  "spawn": [
   {
-   "x": 22,
-   "y": 10
+   "x": 44,
+   "y": 8
   },
   {
-   "x": 22,
-   "y": 11
+   "x": 44,
+   "y": 9
   }
  ],
  "warps": [
   {
-   "x": 23,
-   "y": 10,
+   "x": 45,
+   "y": 8,
    "to": "map.ciudad-sobre",
    "tx": 1,
-   "ty": 15
+   "ty": 27
   },
   {
-   "x": 23,
-   "y": 11,
+   "x": 45,
+   "y": 9,
    "to": "map.ciudad-sobre",
    "tx": 1,
-   "ty": 16
+   "ty": 28
   },
   {
    "x": 0,
-   "y": 18,
+   "y": 22,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 19,
+   "y": 23,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 14
@@ -70,37 +76,41 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.sendero1",
-   "x": 17,
-   "y": 13,
+   "x": 40,
+   "y": 11,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t4",
-   "name": "Dama Luna",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-t6",
+   "name": "Chica Julia",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
    "reward": 860,
    "team": [
     {
-     "species": "wooloo",
+     "species": "eevee",
      "level": 17
     }
    ]
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-2.1",
-   "x": 10,
-   "y": 7,
+   "id": "trainer.ruta-2.bosque1",
+   "x": 20,
+   "y": 12,
    "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ciclista Nora",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 936,
    "team": [
     {
-     "species": "beautifly",
+     "species": "beedrill",
+     "level": 17
+    },
+    {
+     "species": "shelmet",
      "level": 18
     }
    ]
@@ -108,19 +118,42 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.paso1",
-   "x": 13,
-   "y": 12,
+   "x": 31,
+   "y": 22,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t7",
-   "name": "Dragonero Lucas",
-   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
-   "defeat": "Ya veo... Mis dragones te respetan.",
+   "sprite": "npc-nino",
+   "name": "Cazabichos Hugo",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
    "reward": 956,
    "team": [
     {
-     "species": "trumbeak",
+     "species": "volbeat",
      "level": 17
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.paso2",
+   "x": 13,
+   "y": 15,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Campista Lucía",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
+   "reward": 956,
+   "team": [
+    {
+     "species": "taillow",
+     "level": 17
+    },
+    {
+     "species": "aipom",
+     "level": 18
     }
    ]
   },
@@ -149,8 +182,8 @@
      "level": 17
     }
    ],
-   "x": 22,
-   "y": 9
+   "x": 44,
+   "y": 7
   },
   {
    "type": "npc",
@@ -161,8 +194,8 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 21,
-   "y": 10
+   "x": 43,
+   "y": 8
   },
   {
    "type": "npc",
@@ -173,30 +206,52 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 21,
-   "y": 11
+   "x": 43,
+   "y": 9
   },
   {
    "type": "sign",
    "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo\nDificultad: ★☆☆",
-   "x": 22,
-   "y": 12
+   "x": 44,
+   "y": 10
   },
   {
    "type": "item",
    "id": "item.ruta-2.1",
-   "item": "greatball",
-   "qty": 1,
-   "x": 11,
-   "y": 8
+   "item": "nestball",
+   "qty": 2,
+   "x": 10,
+   "y": 4
   },
   {
    "type": "item",
    "id": "item.ruta-2.2",
-   "item": "greatball",
+   "item": "netball",
+   "qty": 2,
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.3",
+   "item": "tm.firefang",
    "qty": 1,
-   "x": 8,
-   "y": 22
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.4",
+   "item": "paralyzeheal",
+   "qty": 1,
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nLos Pokémon de una ruta suben de nivel cuanto más lejos estás de casa.",
+   "x": 11,
+   "y": 12
   },
   {
    "type": "item",
@@ -204,37 +259,82 @@
    "item": "tinymushroom",
    "qty": 1,
    "hidden": true,
+   "x": 3,
+   "y": 26
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-2.1",
+   "berry": "rawstberry",
+   "qty": 2,
+   "x": 8,
+   "y": 26
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.gafas",
+   "item": "gafas-lupas",
+   "qty": 1,
+   "if": {
+    "flag": "quest.sobre.gafas.start"
+   },
    "x": 11,
-   "y": 12
+   "y": 26
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
+   "x": 7,
+   "y": 11
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTT.....\"\"\".TTT..\"\"\".T.T",
-  "TTT..F.,,,,,,,,,,\"\"\",,,,",
-  "TTT....,,,,,,,,,,\"\"\",,,,",
-  "TTT....,,\"\".T.T..\"\"\".T.T",
-  "TTT.TT.,,\"\".T.TTT.TTTTTT",
-  "TTT.TT.,,...TTTTT.TTTTTT",
-  "TTT.\"..,,...TTTTTTTTTTTT",
-  "TTT.\"..,,...TTTTTTTTTTTT",
-  "TTT.\"..,,.F.TTTTTTTTTTTT",
-  ",,,,,,,,,...TTTTTTTTTTTT",
-  ",,,,,,,,,...TTTTTTTTTTTT",
-  "TTT.\".......TTTTTTTTTTTT",
-  "TTTF\".......TTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT......\"\"..T.T",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,,,,\"\",,,,,",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,,,,\"\",,,,,",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,...\"\"..T.T",
+  "TTT........HTTTTTTTTTTTTTTTTTTTTT.,,.TTT.TTTTT",
+  "TTT.........TTTTTTTT.TTTTTTTTTTTT.,,.TTT.TTTTT",
+  "TTT....,,,,,,,,,,,\"\"\",,,,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,,,,,,,,,,\"\"\",,,,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,...T.TTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,F..T.TTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.TT\",,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.TT.,,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,\"\"\",,,,,,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,\"\"\",,,,,,,.TTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTTTTTTTTT.T....TTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTT",
+  "TTT........HTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 11,
+   "y": 24
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 11,
+   "y": 11
+  }
  ],
  "season": "spring"
 }

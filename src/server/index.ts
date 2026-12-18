@@ -567,7 +567,8 @@ export class Room extends DurableObject<Env> {
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
-    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map });
+    // Nadando por el mar salen Pokémon de tipo Agua.
+    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map, water: MAPS[by.map]?.encounterTile === 'water' });
     if (minLevel && foes.every((f) => f.level < minLevel)) return;
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);

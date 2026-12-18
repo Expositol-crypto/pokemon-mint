@@ -92,6 +92,21 @@
    "sprite": "deco-lamp",
    "x": 11,
    "y": 15
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "sprite": "house-small",
+   "x": 10,
+   "y": 28
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 17,
+   "y": 29
   }
  ],
  "warps": [
@@ -131,32 +146,53 @@
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 11,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 29,
    "y": 13,
    "to": "map.ruta-2",
    "tx": 1,
-   "ty": 18
+   "ty": 22
   },
   {
    "x": 29,
    "y": 14,
    "to": "map.ruta-2",
    "tx": 1,
-   "ty": 19
+   "ty": 23
   },
   {
    "x": 14,
    "y": 0,
    "to": "map.ruta-3",
    "tx": 10,
-   "ty": 45
+   "ty": 70
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.ruta-3",
    "tx": 11,
-   "ty": 45
+   "ty": 70
   }
  ],
  "events": [
@@ -165,6 +201,14 @@
    "x": 16,
    "y": 12,
    "text": "PUEBLO BRILLO\nDonde brillan las cartas holográficas."
+  },
+  {
+   "type": "berry",
+   "id": "berry.pueblo-brillo.1",
+   "x": 8,
+   "y": 32,
+   "berry": "oranberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -263,6 +307,19 @@
   "TT.HHHHHHHH.,F.HHHHHFF..,.HHTT",
   "TT.HHHHDHHH.,.HHHDHHFF..,.HHTT",
   "TTTT..T,,,,,,,,,,,,,,,,,,.TTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTT............,,..........TTT",
+  "TT.............,,..........TTT",
+  "TT.HHHHH.......,,..........TTT",
+  "TT.HHHHH..HHHHH,,..........TTT",
+  "TTTHHHHH..HHHHH,,HHHHHH.....TT",
+  "TTTHHHHH..HHHHH,,HHHHHHFF...TT",
+  "TTTHHDHHF.HDHHH,,HHDHHHFF..TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
