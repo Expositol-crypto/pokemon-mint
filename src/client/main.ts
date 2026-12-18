@@ -121,6 +121,15 @@ async function importLegacy(): Promise<string | null> {
   return null;
 }
 
+// Versión de prueba (sin combates): una etiqueta fija para no confundirla con el juego de verdad.
+void fetch(`${SERVER}/api/health`).then((r) => r.json()).then((h: { prueba?: string }) => {
+  if (h.prueba !== 'sin-combates') return;
+  const tag = document.createElement('div');
+  tag.className = 'prueba-tag';
+  tag.textContent = 'Prueba · sin combates';
+  document.body.append(tag);
+}).catch(() => undefined);
+
 const title = initTitle({
   api,
   enter,

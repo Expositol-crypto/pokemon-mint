@@ -7,7 +7,7 @@ import {
   allyResults, alliesFor, deserialize, growInBattle, drainLog, newlyDefeated, rollEncounter, serialize, startBattle, submitAction, view, type BattleMeta,
 } from './battle';
 import {
-  awardExp, buy, canEscape, canTravel, chooseStarter, finishBattle, hasAble, holdItem, interact, learnMove, playerState, reorder, sell, spottedBy, toggleBox,
+  awardExp, buy, canEscape, canTravel, chooseStarter, finishBattle, hasAble, holdItem, interact, learnMove, playerState, reorder, sell, spottedBy, toggleBox, winAgainstTrainer,
   trade, trainerTeam, setMedals, setNickname, useItem, useRepel, useVial, worldView, type Legend, type Trainer,
 } from './game';
 import { createMon, isAble } from './pokemon';
@@ -21,6 +21,8 @@ export interface Env {
   ASSETS: Fetcher;
   /** Solo en desarrollo local (archivo .dev.vars, que no se sube): permite saltar a cualquier mapa para probar. */
   DEV_TOOLS?: string;
+  /** Solo en la versión de prueba (previews.vars de wrangler.jsonc en su rama): sin combates, con todo el mapa a mano. */
+  MODO_PRUEBA?: string;
 }
 
 // La app de escritorio se sirve desde otro origen, así que la API admite CORS.
@@ -46,7 +48,7 @@ export default {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('Se esperaba WebSocket', { status: 426 });
       return env.ROOM.get(env.ROOM.idFromName(room[1])).fetch(req);
     }
-    if (path === '/api/health') return json({ ok: true, contentVersion: GAME.contentVersion });
+    if (path === '/api/health') return json({ ok: true, contentVersion: GAME.contentVersion, ...(env.MODO_PRUEBA === '1' ? { prueba: 'sin-combates' } : {}) });
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
 
     // Todo lo demás necesita el código de jugador.
@@ -231,6 +233,10 @@ export class Room extends DurableObject<Env> {
     const online = this.onlineIds();
     return (this.live?.players ?? []).map((p) => ({ id: p.id, name: p.name, starter: p.starter, color: p.color, online: online.has(p.id), map: p.map, x: p.x, y: p.y, dir: p.dir }));
   }
+  /** Versión de prueba: no hay combates (ni salvajes ni de Entrenadores). */
+  private get sinCombates(): boolean {
+    return this.env.MODO_PRUEBA === '1';
+  }
   /** En cooperativo, la partida solo avanza con los dos dentro. */
   private paused(): boolean {
     if (!this.live || this.live.mode !== 'coop') return false;
@@ -304,11 +310,13 @@ export class Room extends DurableObject<Env> {
           if (me.repel === 0) { this.sendMe(me); this.dialog(ws, ['El efecto del Repelente se ha terminado.']); }
         }
         await this.persistLive();
-        const trainer = !this.paused() ? spottedBy(save, me) : null;
-        if (trainer && save.players.some(hasAble)) await this.beginTrainerBattle(me, trainer);
+        const trainer = this.sinCombates || !this.paused() ? spottedBy(save, me) : null;
+        if (trainer && this.sinCombates) await this.skipTrainerBattle(me, trainer);
+        else if (trainer && save.players.some(hasAble)) await this.beginTrainerBattle(me, trainer);
         return;
       }
       case 'grass': {
+        if (this.sinCombates) return;
         const map = MAPS[me.map];
         if (!map || me.x !== msg.x || me.y !== msg.y || tileAt(map, msg.x, msg.y) !== map.encounterTile) return;
         if (this.paused() || inBattle || !hasAble(me)) return;
@@ -328,6 +336,8 @@ export class Room extends DurableObject<Env> {
         if (inBattle) return;
         const r = interact(save, me, msg.x, msg.y);
         if (!r) return;
+        if (r.trainer && this.sinCombates) return this.skipTrainerBattle(me, r.trainer);
+        if (r.legend && this.sinCombates) return this.dialog(ws, [...r.lines, '(Prueba sin combates: este combate está desactivado.)']);
         if (r.trainer || r.legend) {
           if (this.paused()) return this.dialog(ws, ['Tu compañero no está conectado. Los combates esperan.']);
           if (!save.players.some(hasAble)) return this.dialog(ws, ['No tienes Pokémon en condiciones de luchar.']);
@@ -457,6 +467,8 @@ export class Room extends DurableObject<Env> {
       }
     }
     ensureInfinite(me.bag); // Caramelo Raro infinito también en partidas antiguas
+    // Versión de prueba: todo el mapa cuenta como visitado, así el viaje rápido llega a cualquier pueblo.
+    if (this.sinCombates) for (const id of Object.keys(MAPS)) if (!me.visited.includes(id)) me.visited.push(id);
     // Si el mismo jugador abre otra pestaña, cerramos la conexión anterior.
     for (const other of this.ctx.getWebSockets()) {
       const a = other.deserializeAttachment() as Attachment;
@@ -541,6 +553,17 @@ export class Room extends DurableObject<Env> {
     if (minLevel && foes.every((f) => f.level < minLevel)) return;
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);
+  }
+
+  /** Versión de prueba: el Entrenador cuenta como vencido sin pelear, y la historia sigue igual (medallas, marcas...). */
+  private async skipTrainerBattle(by: SavedPlayer, t: Trainer) {
+    const save = this.live!;
+    const lines = [...t.intro.split('\n').map((l) => `${t.name}: ${l}`), '(Prueba sin combates: cuenta como ganado.)'];
+    winAgainstTrainer(save, { id: t.id, name: t.name, reward: t.reward, defeat: t.defeat, medal: t.medal, sets: t.sets, prizes: t.prizes }, save.players, lines);
+    await this.persistLive();
+    this.sendAllState();
+    this.broadcast({ t: 'dialog', lines: lines.flatMap((l) => l.split('\n')) });
+    await this.checkpoint('battle');
   }
 
   private async beginTrainerBattle(by: SavedPlayer, t: Trainer) {

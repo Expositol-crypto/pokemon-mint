@@ -605,41 +605,7 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     if (end.winner === 'wild') nuzlockeLost(save, involved, lines);
   }
 
-  if (end.winner === 'players' && meta.trainer) {
-    save.flags[meta.trainer.id] = true;
-    lines.push(`${meta.trainer.name}: ${meta.trainer.defeat}`);
-    for (const p of involved) { p.money += meta.trainer.reward; }
-    lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${meta.trainer.reward} ₽ por ganar.`);
-    // Moneda Amuleto: si alguien del equipo la lleva, el premio se duplica.
-    for (const p of involved) {
-      if (!p.team.some((m) => m.item === 'amuletcoin')) continue;
-      p.money += meta.trainer.reward;
-      lines.push(`¡Gracias a la Moneda Amuleto, ${involved.length > 1 ? `${p.name} recibe` : 'recibes'} ${meta.trainer.reward} ₽ más!`);
-    }
-    if (meta.trainer.sets) save.flags[meta.trainer.sets] = true;
-    const medalWon = meta.trainer.medal !== undefined && save.medals <= meta.trainer.medal;
-    if (meta.trainer.medal !== undefined && medalWon) {
-      const before = vialUses(save.medals);
-      setMedals(save, meta.trainer.medal + 1);
-      const who = involved.length > 1 ? 'Habéis conseguido' : 'Has conseguido';
-      lines.push(`¡${who} la ${MEDALS[meta.trainer.medal] ?? 'medalla'} y su Carta Origen! El tope de nivel sube a ${levelCap(save.medals)}.`);
-      if (vialUses(save.medals) > before) {
-        lines.push(`¡Un Pokévial más! Ahora tienes ${vialUses(save.medals)}.`);
-        for (const p of involved) p.vial += vialUses(save.medals) - before;
-      }
-    }
-    // Nuzlocke: cada líder da Cenizas Sagradas según la dificultad (3 en Fácil, 1 en Normal, ninguna en Difícil).
-    const ashes = save.settings.nuzlocke && medalWon ? nuzlockeLevel(save.settings).ashes : 0;
-    if (ashes > 0) {
-      for (const p of involved) p.bag.sacredash = (p.bag.sacredash ?? 0) + ashes;
-      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${ashes > 1 ? `${ashes} × ` : ''}${itemName('sacredash')}]] por el Nuzlocke.`);
-    }
-    for (const prize of meta.trainer.prizes ?? []) {
-      if (prize.nuzlocke && !save.settings.nuzlocke) continue;
-      for (const p of involved) p.bag[prize.item] = (p.bag[prize.item] ?? 0) + prize.qty;
-      lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${prize.qty > 1 ? `${prize.qty} × ` : ''}${itemName(prize.item)}]].`);
-    }
-  }
+  if (end.winner === 'players' && meta.trainer) winAgainstTrainer(save, meta.trainer, involved, lines);
   // Legendario: desaparece al capturarlo; si se le derrota o se huye, sigue esperando.
   if (meta.legend && meta.caught.length) save.flags[meta.legend] = true;
   if (end.winner === 'wild') {
@@ -650,6 +616,43 @@ export function finishBattle(save: RoomSave, meta: BattleMeta, end: EndInfo): st
     lines.push('No quedan Pokémon en condiciones de luchar... Volvéis corriendo al último Centro Pokémon.');
   }
   return lines;
+}
+
+/** Lo que da ganar a un Entrenador: marca de vencido, dinero, medalla, Pokévial, premios y marcas de historia. */
+export function winAgainstTrainer(save: RoomSave, trainer: NonNullable<BattleMeta['trainer']>, involved: SavedPlayer[], lines: string[]) {
+  save.flags[trainer.id] = true;
+  lines.push(`${trainer.name}: ${trainer.defeat}`);
+  for (const p of involved) { p.money += trainer.reward; }
+  lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} ${trainer.reward} ₽ por ganar.`);
+  // Moneda Amuleto: si alguien del equipo la lleva, el premio se duplica.
+  for (const p of involved) {
+    if (!p.team.some((m) => m.item === 'amuletcoin')) continue;
+    p.money += trainer.reward;
+    lines.push(`¡Gracias a la Moneda Amuleto, ${involved.length > 1 ? `${p.name} recibe` : 'recibes'} ${trainer.reward} ₽ más!`);
+  }
+  if (trainer.sets) save.flags[trainer.sets] = true;
+  const medalWon = trainer.medal !== undefined && save.medals <= trainer.medal;
+  if (trainer.medal !== undefined && medalWon) {
+    const before = vialUses(save.medals);
+    setMedals(save, trainer.medal + 1);
+    const who = involved.length > 1 ? 'Habéis conseguido' : 'Has conseguido';
+    lines.push(`¡${who} la ${MEDALS[trainer.medal] ?? 'medalla'} y su Carta Origen! El tope de nivel sube a ${levelCap(save.medals)}.`);
+    if (vialUses(save.medals) > before) {
+      lines.push(`¡Un Pokévial más! Ahora tienes ${vialUses(save.medals)}.`);
+      for (const p of involved) p.vial += vialUses(save.medals) - before;
+    }
+  }
+  // Nuzlocke: cada líder da Cenizas Sagradas según la dificultad (3 en Fácil, 1 en Normal, ninguna en Difícil).
+  const ashes = save.settings.nuzlocke && medalWon ? nuzlockeLevel(save.settings).ashes : 0;
+  if (ashes > 0) {
+    for (const p of involved) p.bag.sacredash = (p.bag.sacredash ?? 0) + ashes;
+    lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${ashes > 1 ? `${ashes} × ` : ''}${itemName('sacredash')}]] por el Nuzlocke.`);
+  }
+  for (const prize of trainer.prizes ?? []) {
+    if (prize.nuzlocke && !save.settings.nuzlocke) continue;
+    for (const p of involved) p.bag[prize.item] = (p.bag[prize.item] ?? 0) + prize.qty;
+    lines.push(`${involved.length > 1 ? 'Cada uno ha recibido' : 'Has recibido'} [[${prize.qty > 1 ? `${prize.qty} × ` : ''}${itemName(prize.item)}]].`);
+  }
 }
 
 /**

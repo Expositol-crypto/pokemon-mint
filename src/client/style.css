@@ -85,3 +85,11 @@ html, body { margin: 0; height: 100%; background: #161616; color: #f0f0f0; font-
 .asktext div { display: flex; gap: 12px; margin-top: 14px; }
 .asktext button { flex: 1; font: inherit; font-size: 26px; line-height: 1; padding: 6px 6px 12px; cursor: pointer; color: #f8f8f8; background: #3a8a74; border: 4px solid #245a4c; }
 .asktext button[type=button] { background: #7a7a7a; border-color: #4a4a4a; }
+
+/* Etiqueta de la versión de prueba (solo aparece si el servidor lo dice). */
+.prueba-tag {
+  position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 50;
+  padding: 4px 12px; border-radius: 999px; background: #c62828; color: #fff;
+  font: 700 12px/1.3 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase;
+  pointer-events: none; opacity: .92; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
