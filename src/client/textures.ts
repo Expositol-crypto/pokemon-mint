@@ -26,7 +26,8 @@ export function loadWorldAssets(scene: Phaser.Scene) {
   for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave', 'fence', 'hedge', ...Object.values(GROUNDS).map((g) => g.key)]) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const s of ['winter', 'autumn', 'spring']) for (const k of ['grass', 'tree', 'tallgrass']) scene.load.image(`bw.${k}-${s}`, `${BASE}${k}-${s}.png`);
   for (const k of Object.keys(OBJECT_SPRITES)) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
-  for (const k of ['obj-bush', 'obj-rock']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
+  for (const k of ['obj-bush', 'obj-rock', 'item-balls']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
+  scene.load.spritesheet('bw.berrytrees', `${BASE}berrytrees.png`, { frameWidth: 16, frameHeight: 32 });
   for (const k of ['hero-surf', 'heroine-surf']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 32, frameHeight: 32 });
   for (const k of INTERIORS) { scene.load.image(`bw.${k}`, `${BASE}${k}.png`); scene.load.image(`bw.${k}-hi`, `${BASE}${k}-hi.png`); }
   scene.load.spritesheet('bw.flowers', `${BASE}flowers.png`, { frameWidth: 16, frameHeight: 16 });

@@ -1,5 +1,8 @@
 import Phaser from 'phaser';
-import { BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, canEnter, condOk, eventPos, fieldOpen, forcedStep, reachEvent, tileAt, warpAt, type MapData, type MapEvent } from '../../shared/content';
+import {
+  BERRY_TREES, BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, berryFlag, canEnter, condOk, eventPos, fieldOpen, forcedStep, groundFrame, questStart, reachEvent, tileAt, warpAt,
+  type MapData, type MapEvent,
+} from '../../shared/content';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { ZOOMS, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
@@ -61,6 +64,8 @@ export class WorldScene extends Phaser.Scene {
   private eventObjs = new Map<MapEvent, Phaser.GameObjects.GameObject>();
   /** Gente del pueblo: la que pasea (dónde estaba) y la que mira a su alrededor (cuándo vuelve a girarse). */
   private people = new Map<MapEvent, { x: number; y: number; nextLook: number }>();
+  /** Bocadillos de quien encarga misiones: «!» (aún no la ha dado) o «…» (en curso). */
+  private questMarks = new Map<MapEvent, Phaser.GameObjects.Container>();
   private quietUntil = 0;
   /** Arbustos y rocas que siguen en pie en esta visita al mapa. */
   private obstacles = new Map<string, Phaser.GameObjects.Sprite>();
@@ -94,6 +99,7 @@ export class WorldScene extends Phaser.Scene {
     this.avatars.clear();
     this.eventObjs.clear();
     this.people.clear();
+    this.questMarks.clear();
     this.step = null;
     this.locked = false;
     this.heldDir = null;
@@ -277,7 +283,22 @@ export class WorldScene extends Phaser.Scene {
         const at = eventPos(e);
         const s = this.add.sprite(px(at.x), py(at.y), tex, DIR_ROW[at.dir ?? dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(at.y) + 0.1);
         this.eventObjs.set(e, s);
-        if (e.type === 'npc' || e.type === 'gift') this.people.set(e, { x: at.x, y: at.y, nextLook: 0 });
+        if (e.type === 'npc' || e.type === 'gift' || e.type === 'quest' || e.type === 'questStep') this.people.set(e, { x: at.x, y: at.y, nextLook: 0 });
+        // Quien encarga una misión lleva un bocadillo encima: «!» si aún no te la ha dado, «?» mientras está en curso.
+        if (e.type === 'quest') {
+          const mark = this.add.container(px(at.x), py(at.y) - TS * 1.2).setDepth(py(at.y) + 0.2).setScale(S);
+          const bang = this.add.graphics();
+          bang.fillStyle(0x3a2a00, 1); bang.fillRoundedRect(-6, -17, 12, 16, 3);
+          bang.fillStyle(0xffe070, 1); bang.fillRoundedRect(-5, -16, 10, 14, 3);
+          bang.fillStyle(0x3a2a00, 1); bang.fillRect(-1, -14, 2, 7); bang.fillRect(-1, -5, 2, 2);
+          const dots = this.add.graphics();
+          dots.fillStyle(0x30384a, 1); dots.fillRoundedRect(-7, -13, 14, 10, 3);
+          dots.fillStyle(0xf0f4ff, 1); dots.fillRoundedRect(-6, -12, 12, 8, 3);
+          dots.fillStyle(0x30384a, 1); for (const dx of [-4, -1, 2]) dots.fillRect(dx, -9, 2, 2);
+          mark.add([bang, dots]);
+          this.tweens.add({ targets: mark, y: mark.y - 4, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
+          this.questMarks.set(e, mark);
+        }
       } else if (e.type === 'sign') {
         const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
         g.fillStyle(0x6b4a2b, 1); g.fillRect(7, 8, 2, 8);
@@ -294,12 +315,15 @@ export class WorldScene extends Phaser.Scene {
         this.tweens.add({ targets: g, alpha: 1, scale: { from: 0.4, to: 1.1 }, yoyo: true, duration: 260, repeat: -1, repeatDelay: 2600 + Math.random() * 2400, ease: 'Sine.out' });
         this.eventObjs.set(e, g);
       } else if (e.type === 'item') {
-        const g = this.add.graphics().setDepth(py(e.y)).setScale(S).setPosition(e.x * TS, e.y * TS);
-        const cx = 8, cy = 9;
-        g.fillStyle(0xffffff, 1); g.fillCircle(cx, cy, 5);
-        g.fillStyle(0xe03030, 1); g.slice(cx, cy, 5, Math.PI, 0, false); g.fillPath();
-        g.lineStyle(1, 0x202020, 1); g.strokeCircle(cx, cy, 5); g.lineBetween(cx - 5, cy, cx + 5, cy);
-        this.eventObjs.set(e, g);
+        // La Ball del suelo: la de su tipo si es una Poké Ball, dorada si es una MT, menta si es de una misión.
+        const s = this.add.image(e.x * TS, e.y * TS, 'bw.item-balls', groundFrame(e.item)).setOrigin(0, 0).setScale(S).setDepth(py(e.y));
+        this.eventObjs.set(e, s);
+      } else if (e.type === 'berry') {
+        // Árbol de bayas (16 x 32): con bayas o sin ellas (refreshEvents cambia el fotograma). Se mece un poco.
+        const k = Math.max(0, BERRY_TREES.indexOf(e.berry));
+        const s = this.add.sprite(px(e.x), py(e.y), 'bw.berrytrees', k * 8 + 4).setOrigin(0.5, 1).setScale(S).setDepth(py(e.y) + 0.1);
+        s.setData('berryRow', k * 8);
+        this.eventObjs.set(e, s);
       } else if (e.type === 'legend') {
         // Un resplandor dorado que late: algo enorme espera ahí.
         const g = this.add.graphics().setDepth(py(e.y)).setPosition(px(e.x), py(e.y) - TS / 2);
@@ -319,8 +343,16 @@ export class WorldScene extends Phaser.Scene {
     for (const [e, o] of this.eventObjs) {
       let on = condOk(e.if, flags);
       if ((e.type === 'item' || e.type === 'legend') && flags[e.id]) on = false;
+      if (e.type === 'berry') (o as Phaser.GameObjects.Sprite).setFrame((o.getData('berryRow') as number) + (flags[berryFlag(e.id)] ? 0 : 4));
       if (e.type === 'sign' && this.map.interior) on = false;
       (o as Phaser.GameObjects.Sprite).setVisible(on);
+      const mark = this.questMarks.get(e);
+      if (mark && e.type === 'quest') {
+        const started = !!flags[questStart(e.id)];
+        mark.setVisible(on && !flags[e.id]);
+        (mark.list[0] as Phaser.GameObjects.Graphics).setVisible(!started);
+        (mark.list[1] as Phaser.GameObjects.Graphics).setVisible(started);
+      }
     }
     // Barreras e interruptores del gimnasio: solo se redibujan si ha cambiado alguna de sus marcas.
     const key = JSON.stringify(flags);
@@ -590,7 +622,7 @@ export class WorldScene extends Phaser.Scene {
     const p = mePlayer()!;
     // La persona se gira hacia ti al hablarle.
     const obj = this.eventObjs.get(e);
-    if (obj instanceof Phaser.GameObjects.Sprite && e.type !== 'heal' && e.type !== 'shop') obj.setFrame(DIR_ROW[OPPOSITE[p.dir]] * 4);
+    if (obj instanceof Phaser.GameObjects.Sprite && e.type !== 'heal' && e.type !== 'shop' && e.type !== 'berry') obj.setFrame(DIR_ROW[OPPOSITE[p.dir]] * 4);
     const st = this.people.get(e);
     if (st) st.nextLook = time + 6000;
     const at = eventPos(e);

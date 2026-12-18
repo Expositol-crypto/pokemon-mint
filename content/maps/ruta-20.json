@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-20",
@@ -28,39 +34,39 @@
  "area": "map.ruta-20",
  "spawn": [
   {
-   "x": 52,
+   "x": 68,
    "y": 7
   },
   {
-   "x": 52,
+   "x": 68,
    "y": 8
   }
  ],
  "warps": [
   {
-   "x": 53,
+   "x": 69,
    "y": 7,
    "to": "map.ruta-14",
    "tx": 1,
-   "ty": 4
+   "ty": 15
   },
   {
-   "x": 53,
+   "x": 69,
    "y": 8,
    "to": "map.ruta-14",
    "tx": 1,
-   "ty": 5
+   "ty": 16
   },
   {
    "x": 0,
-   "y": 15,
+   "y": 7,
    "to": "map.ciudad-ilustre",
    "tx": 32,
    "ty": 15
   },
   {
    "x": 0,
-   "y": 16,
+   "y": 8,
    "to": "map.ciudad-ilustre",
    "tx": 32,
    "ty": 16
@@ -70,143 +76,23 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-20.1",
-   "x": 47,
+   "x": 63,
    "y": 4,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ciclista Luna",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "butterfree",
-     "level": 87,
-     "moves": [
-      "bugbuzz",
-      "hurricane",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "ledian",
-     "level": 87,
-     "moves": [
-      "bugbuzz",
-      "airslash",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "chatot",
-     "level": 88,
-     "moves": [
-      "hypervoice",
-      "aerialace",
-      "uturn",
-      "protect"
-     ]
-    },
-    {
-     "species": "skarmory",
-     "level": 90,
-     "moves": [
-      "bravebird",
-      "flashcannon",
-      "bodypress",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-20.seto1",
-   "x": 34,
-   "y": 20,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Dama Sara",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
-   "reward": 3780,
-   "team": [
-    {
-     "species": "aromatisse",
-     "level": 86,
-     "moves": [
-      "moonblast",
-      "energyball",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "florges",
-     "level": 86,
-     "moves": [
-      "mistyexplosion",
-      "petaldance",
-      "pollenpuff",
-      "protect"
-     ]
-    },
-    {
-     "species": "dachsbun",
-     "level": 87,
-     "moves": [
-      "playrough",
-      "doubleedge",
-      "psychicfangs",
-      "protect"
-     ]
-    },
-    {
-     "species": "azumarill",
-     "level": 89,
-     "moves": [
-      "mistyexplosion",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "tinkaton",
-     "level": 90,
-     "moves": [
-      "gigatonhammer",
-      "playrough",
-      "foulplay",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-20.seto2",
-   "x": 29,
-   "y": 9,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Iván",
+   "sprite": "npc-t2",
+   "name": "Joven Mario",
    "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
    "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 3780,
    "team": [
     {
-     "species": "talonflame",
-     "level": 86,
+     "species": "toucannon",
+     "level": 87,
      "moves": [
       "bravebird",
-      "flareblitz",
-      "doubleedge",
+      "hypervoice",
+      "overheat",
       "protect"
      ]
     },
@@ -221,12 +107,12 @@
      ]
     },
     {
-     "species": "pelipper",
-     "level": 88,
+     "species": "farfetchd",
+     "level": 89,
      "moves": [
       "bravebird",
-      "surf",
-      "gunkshot",
+      "uproar",
+      "closecombat",
       "protect"
      ]
     },
@@ -244,43 +130,33 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-20.seto3",
-   "x": 24,
-   "y": 18,
+   "id": "trainer.ruta-20.lago1",
+   "x": 48,
+   "y": 11,
    "dir": "down",
-   "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Chica Nerea",
+   "sight": 4,
+   "sprite": "npc-t6",
+   "name": "Chica Elena",
    "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
    "defeat": "Tendré que esperar a otro.",
-   "reward": 4148,
+   "reward": 3780,
    "team": [
     {
-     "species": "wigglytuff",
-     "level": 85,
+     "species": "dedenne",
+     "level": 87,
      "moves": [
-      "doubleedge",
-      "mistyexplosion",
-      "fireblast",
-      "protect"
-     ]
-    },
-    {
-     "species": "grimmsnarl",
-     "level": 86,
-     "moves": [
-      "foulplay",
+      "thunderbolt",
       "playrough",
-      "superpower",
+      "seedbomb",
       "protect"
      ]
     },
     {
-     "species": "sylveon",
-     "level": 88,
+     "species": "alcremie",
+     "level": 87,
      "moves": [
       "mistyexplosion",
-      "doubleedge",
+      "energyball",
       "psychic",
       "protect"
      ]
@@ -296,6 +172,61 @@
      ]
     },
     {
+     "species": "mawile",
+     "level": 90,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.seto1",
+   "x": 32,
+   "y": 22,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t4",
+   "name": "Dama Nerea",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
+   "reward": 4148,
+   "team": [
+    {
+     "species": "tinkaton",
+     "level": 87,
+     "moves": [
+      "gigatonhammer",
+      "playrough",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "klefki",
+     "level": 87,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "alcremie",
+     "level": 89,
+     "moves": [
+      "mistyexplosion",
+      "energyball",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
      "species": "mimikyu",
      "level": 90,
      "moves": [
@@ -306,12 +237,152 @@
      ]
     },
     {
-     "species": "granbull",
+     "species": "comfey",
      "level": 91,
      "moves": [
       "playrough",
-      "dazzlinggleam",
+      "petaldance",
+      "pollenpuff",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.seto2",
+   "x": 26,
+   "y": 5,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Rubén",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 4148,
+   "team": [
+    {
+     "species": "gliscor",
+     "level": 85,
+     "moves": [
+      "earthquake",
+      "dualwingbeat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "flamigo",
+     "level": 87,
+     "moves": [
+      "bravebird",
       "closecombat",
+      "megakick",
+      "protect"
+     ]
+    },
+    {
+     "species": "swellow",
+     "level": 88,
+     "moves": [
+      "bravebird",
+      "facade",
+      "uturn",
+      "protect"
+     ]
+    },
+    {
+     "species": "noctowl",
+     "level": 88,
+     "moves": [
+      "bravebird",
+      "doubleedge",
+      "moonblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "vespiquen",
+     "level": 89,
+     "moves": [
+      "attackorder",
+      "hurricane",
+      "sludgebomb",
+      "protect"
+     ]
+    },
+    {
+     "species": "chatot",
+     "level": 91,
+     "moves": [
+      "hypervoice",
+      "aerialace",
+      "uturn",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.2",
+   "x": 23,
+   "y": 3,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Dragonero Lucas",
+   "intro": "¡Siente el rugido de mis dragones!",
+   "defeat": "Rugían un poco bajito, ¿no?",
+   "reward": 4148,
+   "team": [
+    {
+     "species": "ninjask",
+     "level": 87,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "gougingfire",
+     "level": 87,
+     "moves": [
+      "flareblitz",
+      "outrage",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "togekiss",
+     "level": 88,
+     "moves": [
+      "playrough",
+      "airslash",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ledian",
+     "level": 90,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "sigilyph",
+     "level": 91,
+     "moves": [
+      "psychic",
+      "airslash",
+      "energyball",
       "protect"
      ]
     }
@@ -320,63 +391,73 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-20.sendero1",
-   "x": 12,
-   "y": 10,
+   "x": 10,
+   "y": 26,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t7",
-   "name": "Dragonero Rubén",
-   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
-   "defeat": "Ya veo... Mis dragones te respetan.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Celia",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 4148,
    "team": [
     {
-     "species": "archeops",
+     "species": "noctowl",
+     "level": 86,
+     "moves": [
+      "bravebird",
+      "doubleedge",
+      "moonblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "gliscor",
      "level": 87,
      "moves": [
-      "stoneedge",
-      "airslash",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "jumpluff",
-     "level": 88,
-     "moves": [
-      "leafstorm",
-      "aerialace",
+      "earthquake",
+      "dualwingbeat",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "drifblim",
-     "level": 89,
+     "species": "talonflame",
+     "level": 87,
      "moves": [
-      "shadowball",
-      "airslash",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "ragingbolt",
-     "level": 89,
-     "moves": [
-      "outrage",
-      "supercellslam",
+      "bravebird",
+      "flareblitz",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "tyrantrum",
+     "species": "mandibuzz",
+     "level": 89,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "farfetchd",
+     "level": 90,
+     "moves": [
+      "bravebird",
+      "uproar",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "gyarados",
      "level": 91,
      "moves": [
-      "headsmash",
-      "outrage",
-      "closecombat",
+      "surf",
+      "hurricane",
+      "doubleedge",
       "protect"
      ]
     }
@@ -385,53 +466,53 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-20.paso1",
-   "x": 39,
-   "y": 11,
+   "x": 56,
+   "y": 12,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Álex",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "sprite": "npc-t2",
+   "name": "Joven Álex",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 4168,
    "team": [
     {
-     "species": "altaria",
+     "species": "farfetchd",
      "level": 86,
      "moves": [
       "bravebird",
-      "outrage",
+      "uproar",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "yanmega",
+     "level": 88,
+     "moves": [
+      "bugbuzz",
+      "dualwingbeat",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "pidgeot",
+     "species": "tropius",
      "level": 88,
      "moves": [
+      "leafstorm",
       "hurricane",
-      "facade",
-      "uturn",
-      "protect"
-     ]
-    },
-    {
-     "species": "dodrio",
-     "level": 88,
-     "moves": [
-      "bravebird",
       "doubleedge",
-      "lunge",
       "protect"
      ]
     },
     {
-     "species": "mantine",
+     "species": "vivillon",
      "level": 90,
      "moves": [
-      "surf",
+      "bugbuzz",
       "hurricane",
-      "earthquake",
+      "energyball",
       "protect"
      ]
     }
@@ -440,8 +521,63 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-20.paso2",
-   "x": 17,
-   "y": 6,
+   "x": 37,
+   "y": 15,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Chica Julia",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
+   "reward": 4168,
+   "team": [
+    {
+     "species": "wigglytuff",
+     "level": 87,
+     "moves": [
+      "doubleedge",
+      "mistyexplosion",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "aromatisse",
+     "level": 87,
+     "moves": [
+      "moonblast",
+      "energyball",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "hatterene",
+     "level": 89,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "powerwhip",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrmime",
+     "level": 90,
+     "moves": [
+      "psychic",
+      "dazzlinggleam",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-20.paso3",
+   "x": 19,
+   "y": 22,
    "dir": "down",
    "sight": 2,
    "sprite": "npc-senora",
@@ -451,38 +587,18 @@
    "reward": 4168,
    "team": [
     {
-     "species": "alcremie",
+     "species": "togekiss",
      "level": 86,
      "moves": [
-      "mistyexplosion",
-      "energyball",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "gardevoir",
-     "level": 88,
-     "moves": [
-      "mistyexplosion",
-      "psychic",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "dedenne",
-     "level": 89,
-     "moves": [
-      "thunderbolt",
       "playrough",
-      "seedbomb",
+      "airslash",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "mawile",
-     "level": 90,
+     "species": "klefki",
+     "level": 87,
      "moves": [
       "playrough",
       "flashcannon",
@@ -491,90 +607,242 @@
      ]
     },
     {
-     "species": "hatterene",
+     "species": "whimsicott",
+     "level": 87,
+     "moves": [
+      "moonblast",
+      "energyball",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "granbull",
+     "level": 88,
+     "moves": [
+      "playrough",
+      "dazzlinggleam",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "wigglytuff",
+     "level": 90,
+     "moves": [
+      "doubleedge",
+      "mistyexplosion",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "tinkaton",
      "level": 91,
      "moves": [
-      "mistyexplosion",
-      "psychic",
-      "powerwhip",
+      "gigatonhammer",
+      "playrough",
+      "foulplay",
       "protect"
      ]
     }
    ]
   },
   {
+   "type": "berry",
+   "id": "berry.ruta-20.1",
+   "berry": "petayaberry",
+   "qty": 3,
+   "x": 49,
+   "y": 24
+  },
+  {
    "type": "sign",
    "text": "RUTA 20\nRuta 14 · Ciudad Ilustre (el paseo de los artistas)\nDificultad: ★★★",
-   "x": 52,
+   "x": 68,
    "y": 9
   },
   {
    "type": "item",
    "id": "item.ruta-20.escondido1",
-   "item": "waterstone",
+   "item": "bottlecap",
    "qty": 1,
-   "x": 45,
-   "y": 22
+   "x": 61,
+   "y": 23
   },
   {
    "type": "item",
    "id": "item.ruta-20.escondido2",
-   "item": "thunderstone",
+   "item": "leafstone",
    "qty": 1,
-   "x": 10,
-   "y": 14
+   "x": 28,
+   "y": 2
   },
   {
    "type": "item",
    "id": "item.ruta-20.1",
    "item": "elixir",
    "qty": 1,
-   "x": 22,
-   "y": 8
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-20.2",
+   "item": "maxpotion",
+   "qty": 1,
+   "x": 66,
+   "y": 12
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-20.3",
+   "item": "maxrevive",
+   "qty": 1,
+   "x": 64,
+   "y": 16
+  },
+  {
+   "type": "heal",
+   "dir": "down",
+   "sprite": "npc-senora",
+   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
+   "x": 35,
+   "y": 12
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nSi un movimiento no afecta al rival, prueba con otro tipo de ataque.",
-   "x": 50,
+   "x": 66,
    "y": 6
   },
   {
    "type": "item",
    "id": "item.ruta-20.oculto1",
-   "item": "elixir",
+   "item": "maxrevive",
    "qty": 1,
    "hidden": true,
-   "x": 32,
-   "y": 6
+   "x": 5,
+   "y": 25
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-20.oculto2",
+   "item": "duskball",
+   "qty": 3,
+   "hidden": true,
+   "x": 35,
+   "y": 15
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-20.islote1",
+   "item": "tm.moonblast",
+   "qty": 1,
+   "x": 50,
+   "y": 23
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-20.2",
+   "berry": "liechiberry",
+   "qty": 2,
+   "x": 58,
+   "y": 16
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-20.3",
+   "berry": "petayaberry",
+   "qty": 2,
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-20.4",
+   "berry": "petayaberry",
+   "qty": 2,
+   "x": 24,
+   "y": 26
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-senora",
+   "name": "Paseante",
+   "text": "Me encanta pasear por la Ruta 20. Eso sí, los entrenadores de los pasos estrechos no te dejan pasar sin luchar.",
+   "x": 64,
+   "y": 4
+  },
+  {
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Pescador",
+   "text": "Desde aquí se ve el islote. Alguien dejó allí una Ball y nadie ha ido a por ella.",
+   "dir": "down",
+   "x": 47,
+   "y": 18
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT......FTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT.......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT.......TTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTT",
-  "TTTTTTT.______TTTTT.\"..TT.\".TT.\".TT.\"\"TTTT.........TTT",
-  "TTT.....\"\".....TT.T.\"..TT.\".TT.\".TT.\"\"TTTT.\".......TTT",
-  "TTT.,,,,\"\",,,,,,,,,.\"..TT\"\"...F\".TT\"\"\"TTTT.\"..,,,,,,,,",
-  "TTT.,,,,\"\",,,,,,,,,.\"..TT\"\"....\"\"TT\"\".TTTT\"\"..,,,,,,,,",
-  "TTT.,,..\"\".....TTTT.\"..TT\"\".T..\"\"TT\"\".TTTT\"\"..,,...T.T",
-  "TTT.,,.TTRRT.TTTTTTF\"\".TT.\".T..\"\"TT\"\".TTTT\"\"..,,...TTT",
-  "TTT.,,.TT..T.TTTTTT.\"\".TT.\".TT\"\".TT.\"FT.TT\"\"..,,...TTT",
-  "TTT.,,.TT..TTTTTTTT.\"\"\"TT.\".TT\"\".TT.\".,,,,,,,,,,...TTT",
-  "TTT.,,.T....TTTTTTT.\"\"\"TT.\".TT\"\"FTT.\".,,,,,,,,,,...TTT",
-  "TTT.,,.T....TTTTTTT.\"\"\"TT.\".TT\"\".TT.\".TTTT....F....TTT",
-  ",,,,,,.TTTTTTTTTTTT\"\"\"\"TTF\".TT\"\".TT.\".TTTT.........TTT",
-  ",,,,,,.TTTTTTTTTTTT\"\"..TT.\".TT.\".TT.\".TTTTTT~~TTTTTTTT",
-  "TTT....TTTTTTTTTTTT\"\"..TT.\".TT.\".TT.\".TTTTTT..TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"\"..T..\".TT.\".TTF\".TTTTTT..TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT.\".....\".TT.\"FTT\"\"\"TTTTTT..TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT.\".....\".TT.\".T.\"\"\"TTTTTT..TTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT.\"..TT.\".TT.\"...\"\"\"TTTTT\"...TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT.\"..TT.\".TT.\"....\".TTTTT\"...TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT.\".....R\".TT.\".TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT.\"......\".TT.\".TTTTTTTTTTTTTTTTTTTTTT.H.......TTT",
+  "TTTTTTTTTTTTTTTTTTTTT.\"..T...\"FTT.\".TTTTTTTTTTTTTTTTTTTTTT.........TTT",
+  "TTT....TTTTTTTTTTTTTT.\"..T...\".TT.\".TTTTTTTTTTTTTTTTTTTTTT.........TTT",
+  ",,,,,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTTTTTTTTTTTTTTTTTTTTH\"..,,,,,,,,",
+  ",,,,,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTTTTTTTTTTTTTTTTTTTT.\"..,,,,,,,,",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTTTTTTTTTTTTTTTTTTTT\"\"..,,...T.T",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTTTTTTTTTTTTTTTTTTTT\"...,,...TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTTTTTTTTTT.TTTTTTTTT\"\"..,,...TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".TTTT..............TT.T\"\"..,,...TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\".,,,,,,,,,,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTTF,,.TTTTTTTTTTTTTT.\"..TT..\"HTT.\".,,,,,,,,,,,,,,,,,,,,,,,,,,,,...TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TTF\".T.TT..............TTTT.........TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT.\"HT.TTTh..hhh=hhhhhTTTTT.........TTT",
+  "TTT.,,.TTTTTTTTTTTTTT.\"..TT..\".TT\"\".TTTTT~~~~~~=~~~~~TTTTTTT~~TTTTTTTT",
+  "TTT.,,..F.......TTTTT.\"..TT..\".TT\"\".TTTTT~~~~~~=~~~~~TTTTTTT..TTTTTTTT",
+  "TTT.,,..........TTTTT.\"\"\"TT..\"\"TT\"\".TTTTT~~~~~~~~~~~~TTTTTTT..TTTTTTTT",
+  "TTT.,,..........TTTTT.\"\"\"TT..\"\"TT\"\"\"TTTTT~~~~~~~~~~~~TTTTTTT..TTTTTTTT",
+  "TTT.,,..________TTTTT.\"\"\"TT..\"\"TT\"\"\"TTTTT~~~~~~~~~~~~TTTTTTT..TTTTTTTT",
+  "TTT.,,.......\"...TT.TF\"\"\"TT..\"\"T..\"\"TTTTT~~~~~~~~~~~~TTTTTT\"...TTTTTTT",
+  "TTT.,,,,,,,,,\",,,,,,,.\"\"\"TT..\"....\".TTTTT~~~~~~~~..~~TTTTTT\"...TTTTTTT",
+  "TTT.,,,,,,,,,\",,,,,,,.\"\".TT..\"....\".TTTTT~~~~~~~~..~~TTTTTTTTTTTTTTTTT",
+  "TTT..........\"...TTTT.\"\".TT..\".TT.\".TTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.TTTTTTTTTTH\"\".TT..\".TT.\".TTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TT~T~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 58,
+   "y": 7
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 59,
+   "y": 4
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 35,
+   "y": 16
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 21,
+   "y": 26
+  }
  ],
  "season": "spring"
 }

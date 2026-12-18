@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-18",
@@ -28,28 +34,28 @@
  "area": "map.ruta-18",
  "spawn": [
   {
-   "x": 46,
+   "x": 62,
    "y": 7
   },
   {
-   "x": 46,
+   "x": 62,
    "y": 8
   }
  ],
  "warps": [
   {
-   "x": 47,
+   "x": 63,
    "y": 7,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 19
+   "ty": 23
   },
   {
-   "x": 47,
+   "x": 63,
    "y": 8,
    "to": "map.ruta-12",
    "tx": 1,
-   "ty": 20
+   "ty": 24
   },
   {
    "x": 0,
@@ -70,260 +76,32 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-18.sendero1",
-   "x": 42,
+   "x": 58,
    "y": 10,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Elena",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
-   "reward": 3300,
-   "team": [
-    {
-     "species": "glaceon",
-     "level": 74,
-     "moves": [
-      "icebeam",
-      "doubleedge",
-      "alluringvoice",
-      "protect"
-     ]
-    },
-    {
-     "species": "pyukumuku",
-     "level": 75,
-     "moves": [
-      "counter",
-      "protect"
-     ]
-    },
-    {
-     "species": "araquanid",
-     "level": 77,
-     "moves": [
-      "bugbuzz",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "kabutops",
-     "level": 78,
-     "moves": [
-      "surf",
-      "stoneedge",
-      "superpower",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-18.pescador1",
-   "x": 26,
-   "y": 13,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-montanero",
-   "name": "Pescador Álex",
-   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
-   "defeat": "Hoy no pican ni los combates.",
-   "reward": 3300,
-   "team": [
-    {
-     "species": "bibarel",
-     "level": 74,
-     "moves": [
-      "surf",
-      "strength",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "arctovish",
-     "level": 76,
-     "moves": [
-      "icebeam",
-      "surf",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "gastrodon",
-     "level": 76,
-     "moves": [
-      "earthquake",
-      "surf",
-      "sludgewave",
-      "protect"
-     ]
-    },
-    {
-     "species": "qwilfish",
-     "level": 78,
-     "moves": [
-      "gunkshot",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-18.puente1",
-   "x": 11,
-   "y": 16,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Iván",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
-   "reward": 3620,
-   "team": [
-    {
-     "species": "absol",
-     "level": 76,
-     "moves": [
-      "foulplay",
-      "closecombat",
-      "megahorn",
-      "protect"
-     ]
-    },
-    {
-     "species": "cacturne",
-     "level": 77,
-     "moves": [
-      "leafstorm",
-      "foulplay",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "thievul",
-     "level": 77,
-     "moves": [
-      "foulplay",
-      "psychic",
-      "playrough",
-      "protect"
-     ]
-    },
-    {
-     "species": "incineroar",
-     "level": 79,
-     "moves": [
-      "flareblitz",
-      "darkestlariat",
-      "closecombat",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-18.puente2",
-   "x": 7,
-   "y": 14,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Médium Irene",
-   "intro": "Uuuh... ¿Notas ese frío?",
-   "defeat": "Ya no noto nada...",
-   "reward": 3620,
-   "team": [
-    {
-     "species": "morpeko",
-     "level": 76,
-     "moves": [
-      "aurawheel",
-      "foulplay",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "sableye",
-     "level": 76,
-     "moves": [
-      "poltergeist",
-      "foulplay",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "liepard",
-     "level": 77,
-     "moves": [
-      "foulplay",
-      "gunkshot",
-      "hypervoice",
-      "protect"
-     ]
-    },
-    {
-     "species": "bombirdier",
-     "level": 79,
-     "moves": [
-      "bravebird",
-      "foulplay",
-      "hypervoice",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-18.paso1",
-   "x": 31,
-   "y": 13,
-   "dir": "down",
-   "sight": 2,
    "sprite": "npc-t8",
    "name": "Explorador Nerea",
    "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
    "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 3640,
+   "reward": 3300,
    "team": [
     {
-     "species": "cramorant",
+     "species": "basculin",
      "level": 75,
      "moves": [
-      "bravebird",
-      "surf",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "swanna",
-     "level": 76,
-     "moves": [
-      "bravebird",
-      "surf",
+      "wavecrash",
       "doubleedge",
+      "headsmash",
       "protect"
      ]
     },
     {
-     "species": "barraskewda",
+     "species": "veluza",
      "level": 76,
      "moves": [
+      "psychic",
       "surf",
-      "closecombat",
       "doubleedge",
       "protect"
      ]
@@ -342,20 +120,65 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-18.paso2",
-   "x": 17,
-   "y": 17,
+   "id": "trainer.ruta-18.pescador1",
+   "x": 42,
+   "y": 14,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-abuelo",
+   "name": "Pescador Gael",
+   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
+   "defeat": "Hoy no pican ni los combates.",
+   "reward": 3300,
+   "team": [
+    {
+     "species": "gorebyss",
+     "level": 75,
+     "moves": [
+      "surf",
+      "icebeam",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "octillery",
+     "level": 76,
+     "moves": [
+      "surf",
+      "gunkshot",
+      "fireblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 78,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.lago1",
+   "x": 28,
+   "y": 19,
    "dir": "up",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Diego",
-   "intro": "¡Te cambio una carta rara por un combate!",
-   "defeat": "Me quedo con la carta, gracias.",
-   "reward": 3640,
+   "sight": 4,
+   "sprite": "npc-t9",
+   "name": "Médium Nora",
+   "intro": "Los espíritus me dijeron que vendrías...",
+   "defeat": "Los espíritus no dijeron que perdería.",
+   "reward": 3620,
    "team": [
     {
      "species": "liepard",
-     "level": 75,
+     "level": 74,
      "moves": [
       "foulplay",
       "gunkshot",
@@ -364,32 +187,317 @@
      ]
     },
     {
-     "species": "obstagoon",
-     "level": 76,
+     "species": "weavile",
+     "level": 75,
      "moves": [
-      "doubleedge",
-      "throatchop",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "incineroar",
-     "level": 78,
-     "moves": [
-      "flareblitz",
-      "darkestlariat",
-      "closecombat",
+      "foulplay",
+      "icebeam",
+      "megakick",
       "protect"
      ]
     },
     {
      "species": "bombirdier",
-     "level": 79,
+     "level": 77,
      "moves": [
       "bravebird",
       "foulplay",
       "hypervoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "pangoro",
+     "level": 77,
+     "moves": [
+      "closecombat",
+      "foulplay",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "honchkrow",
+     "level": 79,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.puente1",
+   "x": 9,
+   "y": 15,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Elena",
+   "intro": "¡La nieve es mi elemento!",
+   "defeat": "Me derrito de vergüenza...",
+   "reward": 3620,
+   "team": [
+    {
+     "species": "gastrodon",
+     "level": 75,
+     "moves": [
+      "earthquake",
+      "surf",
+      "sludgewave",
+      "protect"
+     ]
+    },
+    {
+     "species": "beartic",
+     "level": 77,
+     "moves": [
+      "icebeam",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "wugtrio",
+     "level": 77,
+     "moves": [
+      "surf",
+      "foulplay",
+      "earthpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "mantine",
+     "level": 79,
+     "moves": [
+      "surf",
+      "hurricane",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.puente2",
+   "x": 7,
+   "y": 17,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Nadador Álex",
+   "intro": "¡Cien largos al día! ¡Y ahora, un combate!",
+   "defeat": "Mejor vuelvo a la orilla...",
+   "reward": 3620,
+   "team": [
+    {
+     "species": "walrein",
+     "level": 75,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "kabutops",
+     "level": 76,
+     "moves": [
+      "surf",
+      "stoneedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "wishiwashi",
+     "level": 77,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "araquanid",
+     "level": 79,
+     "moves": [
+      "bugbuzz",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.paso1",
+   "x": 47,
+   "y": 14,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Coleccionista Irene",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
+   "reward": 3640,
+   "team": [
+    {
+     "species": "weavile",
+     "level": 75,
+     "moves": [
+      "foulplay",
+      "icebeam",
+      "megakick",
+      "protect"
+     ]
+    },
+    {
+     "species": "lokix",
+     "level": 75,
+     "moves": [
+      "bugbuzz",
+      "darkpulse",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "spiritomb",
+     "level": 77,
+     "moves": [
+      "poltergeist",
+      "foulplay",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "honchkrow",
+     "level": 78,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.paso2",
+   "x": 33,
+   "y": 15,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Nadadora Clara",
+   "intro": "¡Nado más rápido que un Lumineon! ¡A ver tú!",
+   "defeat": "Me han dejado atrás...",
+   "reward": 3640,
+   "team": [
+    {
+     "species": "vanilluxe",
+     "level": 75,
+     "moves": [
+      "icebeam",
+      "hypervoice",
+      "flashcannon",
+      "protect"
+     ]
+    },
+    {
+     "species": "empoleon",
+     "level": 76,
+     "moves": [
+      "wavecrash",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 76,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "palafin",
+     "level": 78,
+     "moves": [
+      "wavecrash",
+      "closecombat",
+      "outrage",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-18.paso3",
+   "x": 15,
+   "y": 18,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Coleccionista Luna",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
+   "reward": 3640,
+   "team": [
+    {
+     "species": "spiritomb",
+     "level": 76,
+     "moves": [
+      "poltergeist",
+      "foulplay",
+      "psychic",
+      "protect"
+     ]
+    },
+    {
+     "species": "honchkrow",
+     "level": 76,
+     "moves": [
+      "bravebird",
+      "foulplay",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "thievul",
+     "level": 78,
+     "moves": [
+      "foulplay",
+      "psychic",
+      "playrough",
+      "protect"
+     ]
+    },
+    {
+     "species": "mabosstiff",
+     "level": 79,
+     "moves": [
+      "crunch",
+      "doubleedge",
+      "outrage",
       "protect"
      ]
     }
@@ -400,60 +508,90 @@
    "id": "item.ruta-18.1",
    "item": "maxrevive",
    "qty": 1,
-   "x": 23,
-   "y": 17
+   "x": 39,
+   "y": 18
   },
   {
    "type": "sign",
    "text": "RUTA 18\nRuta 12 · Ciudad Escarcha (el puerto helado)\nDificultad: ★★☆",
-   "x": 46,
+   "x": 62,
    "y": 9
   },
   {
    "type": "item",
    "id": "item.ruta-18.escondido1",
-   "item": "maxrevive",
+   "item": "icestone",
    "qty": 1,
-   "x": 40,
+   "x": 56,
    "y": 15
   },
   {
    "type": "item",
    "id": "item.ruta-18.oculto1",
-   "item": "pearlstring",
+   "item": "thunderstone",
    "qty": 1,
    "hidden": true,
-   "x": 41,
-   "y": 9
+   "x": 58,
+   "y": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.oculto2",
+   "item": "timerball",
+   "qty": 3,
+   "hidden": true,
+   "x": 53,
+   "y": 13
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-18.islote1",
+   "item": "tm.dazzlinggleam",
+   "qty": 1,
+   "x": 26,
+   "y": 8
+  },
+  {
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Pescador",
+   "text": "Hoy no pica nada. Ayer saqué una bota vieja... y una Poké Ball dentro de la bota.",
+   "dir": "up",
+   "x": 28,
+   "y": 11
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTT.\"\"\"..TTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTT..\"F..TTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTT._____TTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.....\"\"....TTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTF,,,,\"\",,,,,,,",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.,,,,\"\",,,,,,,",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.,,..\"\"....T.T",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.,,.T~~T.TTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.,,.T..T.TTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTT.,,.T..TTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTT.TTTT.TT.,,.T..TTTTTTT",
-  "TTT,,=========,,TTT.~~~~~~~~~.,,,,,,,.....TTTTTT",
-  ",,,,,=========,,,,,.~~~~~~~~~.,,,,,,,.....TTTTTT",
-  ",,,,,=========,,,,,.~~~~~~~~~.TTTT....TTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTT.TTTTT.TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTT~~TT~~T~~~TTTTTTTTTTTTTTTTTTTTTTTT.\"\"\"..TTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTT..\"\"..TTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT..\"F..TTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT._____TTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTT.....\"\"....TTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTF,,,,\"\",,,,,,,",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~..~~~~TTTTTTTTTTTTTTTTTTT.,,,,\"\",,,,,,,",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~..~~~~TTTTTTTTTTTTTTTTTTT.,,..\"\"....T.T",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTT.,,.T~~T.TTTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~=~~TTTTTTTTTTTTTTTTTTT.,,.T..T.TTTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~=~~TTTTTTTTTTTTTTTTTTT.,,.T..TTTTTTT",
+  "TTTTT~~~~~~~TTTTTTT~~~~~~~~~=~~TTTTTTTTTTTTTTTTTTT.,,.T..TTTTTTT",
+  "TTTTT~~~~~~~TTTTTTThhhhh..hh=hhTTTTTTTTTTT.TTTT.TT.,,.....TTTTTT",
+  ",,,,,=======,,TTTT..............T.T.~~~~~~~~~.,,,,,,,.....TTTTTT",
+  ",,,,,=======,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.,,,,,,,.TTTTTTTTTT",
+  "TTT,,=======,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.TTTT....TTTTTTTTTT",
+  "TTTTT~~~~~~~TTT.TT..............TTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTT.TTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "season": "winter"
 }

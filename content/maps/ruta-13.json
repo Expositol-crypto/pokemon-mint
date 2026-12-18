@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-13",
@@ -29,67 +35,112 @@
  "spawn": [
   {
    "x": 10,
-   "y": 49
+   "y": 57
   },
   {
    "x": 11,
-   "y": 49
+   "y": 57
   }
  ],
  "warps": [
   {
    "x": 10,
-   "y": 50,
+   "y": 58,
    "to": "map.ciudad-escarcha",
    "tx": 10,
    "ty": 1
   },
   {
    "x": 11,
-   "y": 50,
+   "y": 58,
    "to": "map.ciudad-escarcha",
    "tx": 11,
    "ty": 1
   },
   {
-   "x": 9,
+   "x": 13,
    "y": 0,
    "to": "map.ruta-19",
    "tx": 8,
-   "ty": 61
+   "ty": 81
   },
   {
-   "x": 10,
+   "x": 14,
    "y": 0,
    "to": "map.ruta-19",
    "tx": 9,
-   "ty": 61
+   "ty": 81
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.ruta-13.seto1",
-   "x": 20,
-   "y": 44,
+   "x": 24,
+   "y": 52,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Dama Irene",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-t9",
+   "name": "Médium Elena",
+   "intro": "Uuuh... ¿Notas ese frío?",
+   "defeat": "Ya no noto nada...",
    "reward": 3500,
    "team": [
     {
-     "species": "armarouge",
-     "level": 79,
+     "species": "farigiraf",
+     "level": 80,
      "moves": [
-      "armorcannon",
+      "doubleedge",
       "psychic",
-      "energyball",
+      "earthquake",
       "protect"
      ]
     },
+    {
+     "species": "oranguru",
+     "level": 80,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironboulder",
+     "level": 81,
+     "moves": [
+      "mightycleave",
+      "psychic",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "meowstic",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "energyball",
+      "thunderbolt",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.seto2",
+   "x": 8,
+   "y": 47,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-senora",
+   "name": "Dama Nerea",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
+   "reward": 3500,
+   "team": [
     {
      "species": "lunatone",
      "level": 80,
@@ -101,21 +152,31 @@
      ]
     },
     {
-     "species": "gothitelle",
-     "level": 81,
+     "species": "starmie",
+     "level": 80,
      "moves": [
       "psychic",
-      "foulplay",
-      "energyball",
+      "surf",
+      "icebeam",
       "protect"
      ]
     },
     {
-     "species": "grumpig",
+     "species": "claydol",
+     "level": 81,
+     "moves": [
+      "earthquake",
+      "psychic",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "reuniclus",
      "level": 83,
      "moves": [
       "psychic",
-      "earthpower",
+      "superpower",
       "energyball",
       "protect"
      ]
@@ -124,16 +185,199 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-13.seto2",
-   "x": 8,
-   "y": 39,
+   "id": "trainer.ruta-13.1",
+   "x": 5,
+   "y": 49,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Esquiadora Paula",
+   "intro": "¡La nieve es mi elemento!",
+   "defeat": "Me derrito de vergüenza...",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "dewgong",
+     "level": 79,
+     "moves": [
+      "icebeam",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "arctozolt",
+     "level": 79,
+     "moves": [
+      "icebeam",
+      "thunderbolt",
+      "hypervoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrrime",
+     "level": 81,
+     "moves": [
+      "icebeam",
+      "psychic",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "cetitan",
+     "level": 82,
+     "moves": [
+      "icebeam",
+      "doubleedge",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "walrein",
+     "level": 83,
+     "moves": [
+      "icebeam",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.sendero1",
+   "x": 27,
+   "y": 36,
    "dir": "left",
-   "sight": 2,
+   "sight": 4,
+   "sprite": "npc-t10",
+   "name": "Científico Iván",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
+   "reward": 3500,
+   "team": [
+    {
+     "species": "wobbuffet",
+     "level": 79,
+     "moves": [
+      "mirrorcoat",
+      "counter"
+     ]
+    },
+    {
+     "species": "reuniclus",
+     "level": 81,
+     "moves": [
+      "psychic",
+      "superpower",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "kingambit",
+     "level": 82,
+     "moves": [
+      "foulplay",
+      "flashcannon",
+      "focusblast",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
+     "level": 83,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.lago1",
+   "x": 20,
+   "y": 21,
+   "dir": "left",
+   "sight": 4,
    "sprite": "npc-t5",
-   "name": "Montañero Óscar",
+   "name": "Montañero Álex",
    "intro": "¡Uf, qué subida! Un combate para descansar.",
    "defeat": "Pues no he descansado nada...",
-   "reward": 3500,
+   "reward": 3840,
+   "team": [
+    {
+     "species": "klefki",
+     "level": 80,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 81,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "ferrothorn",
+     "level": 82,
+     "moves": [
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "copperajah",
+     "level": 82,
+     "moves": [
+      "flashcannon",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "mawile",
+     "level": 84,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-13.paso1",
+   "x": 23,
+   "y": 40,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Luna",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
+   "reward": 3860,
    "team": [
     {
      "species": "escavalier",
@@ -146,118 +390,8 @@
      ]
     },
     {
-     "species": "klinklang",
-     "level": 81,
-     "moves": [
-      "flashcannon",
-      "thunderbolt",
-      "uproar",
-      "protect"
-     ]
-    },
-    {
-     "species": "orthworm",
-     "level": 82,
-     "moves": [
-      "flashcannon",
-      "doubleedge",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "bronzong",
-     "level": 83,
-     "moves": [
-      "psychic",
-      "flashcannon",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-13.seto3",
-   "x": 20,
-   "y": 34,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Celia",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
-   "reward": 3500,
-   "team": [
-    {
-     "species": "delibird",
-     "level": 79,
-     "moves": [
-      "bravebird",
-      "icebeam",
-      "gunkshot",
-      "protect"
-     ]
-    },
-    {
-     "species": "froslass",
-     "level": 80,
-     "moves": [
-      "poltergeist",
-      "icebeam",
-      "psychic",
-      "protect"
-     ]
-    },
-    {
-     "species": "glaceon",
-     "level": 81,
-     "moves": [
-      "icebeam",
-      "doubleedge",
-      "alluringvoice",
-      "protect"
-     ]
-    },
-    {
-     "species": "vanilluxe",
-     "level": 83,
-     "moves": [
-      "icebeam",
-      "hypervoice",
-      "flashcannon",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-13.sendero1",
-   "x": 11,
-   "y": 23,
-   "dir": "left",
-   "sight": 4,
-   "sprite": "npc-t3",
-   "name": "Ciclista Elena",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
-   "reward": 3840,
-   "team": [
-    {
-     "species": "archaludon",
-     "level": 79,
-     "moves": [
-      "outrage",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
      "species": "steelix",
-     "level": 79,
+     "level": 81,
      "moves": [
       "earthquake",
       "flashcannon",
@@ -266,160 +400,22 @@
      ]
     },
     {
-     "species": "scizor",
-     "level": 80,
+     "species": "aegislash",
+     "level": 81,
      "moves": [
-      "bugbuzz",
       "flashcannon",
+      "shadowball",
       "closecombat",
       "protect"
      ]
     },
     {
-     "species": "magnezone",
-     "level": 81,
-     "moves": [
-      "supercellslam",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "klinklang",
+     "species": "gholdengo",
      "level": 83,
      "moves": [
-      "flashcannon",
-      "thunderbolt",
-      "uproar",
-      "protect"
-     ]
-    },
-    {
-     "species": "bronzong",
-     "level": 84,
-     "moves": [
+      "makeitrain",
+      "poltergeist",
       "psychic",
-      "flashcannon",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-13.1",
-   "x": 18,
-   "y": 5,
-   "dir": "left",
-   "sight": 3,
-   "sprite": "npc-senora",
-   "name": "Médium Clara",
-   "intro": "Los espíritus me dijeron que vendrías...",
-   "defeat": "Los espíritus no dijeron que perdería.",
-   "reward": 3840,
-   "team": [
-    {
-     "species": "reuniclus",
-     "level": 79,
-     "moves": [
-      "psychic",
-      "superpower",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "medicham",
-     "level": 81,
-     "moves": [
-      "closecombat",
-      "psychic",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "jynx",
-     "level": 81,
-     "moves": [
-      "icebeam",
-      "psychic",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "gothitelle",
-     "level": 83,
-     "moves": [
-      "psychic",
-      "foulplay",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "sigilyph",
-     "level": 84,
-     "moves": [
-      "psychic",
-      "airslash",
-      "energyball",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-13.paso1",
-   "x": 10,
-   "y": 28,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Luna",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
-   "reward": 3860,
-   "team": [
-    {
-     "species": "excadrill",
-     "level": 79,
-     "moves": [
-      "earthquake",
-      "ironhead",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "togedemaru",
-     "level": 80,
-     "moves": [
-      "thunderbolt",
-      "ironhead",
-      "poisonjab",
-      "protect"
-     ]
-    },
-    {
-     "species": "wobbuffet",
-     "level": 81,
-     "moves": [
-      "mirrorcoat",
-      "counter"
-     ]
-    },
-    {
-     "species": "klefki",
-     "level": 83,
-     "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
       "protect"
      ]
     }
@@ -428,63 +424,53 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-13.paso2",
-   "x": 14,
-   "y": 11,
-   "dir": "right",
+   "x": 19,
+   "y": 26,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Álex",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-chico",
+   "name": "Coleccionista Sara",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
    "reward": 3860,
    "team": [
     {
-     "species": "klefki",
-     "level": 78,
-     "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "solrock",
+     "species": "hatterene",
      "level": 79,
      "moves": [
+      "mistyexplosion",
       "psychic",
-      "stoneedge",
-      "flareblitz",
+      "powerwhip",
       "protect"
      ]
     },
     {
-     "species": "exeggutor",
+     "species": "armarouge",
      "level": 80,
      "moves": [
-      "woodhammer",
+      "armorcannon",
       "psychic",
-      "doubleedge",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "rabsca",
+     "species": "bruxish",
+     "level": 82,
+     "moves": [
+      "wavecrash",
+      "psychic",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "orbeetle",
      "level": 82,
      "moves": [
       "bugbuzz",
       "psychic",
-      "poltergeist",
-      "protect"
-     ]
-    },
-    {
-     "species": "ironcrown",
-     "level": 82,
-     "moves": [
-      "tachyoncutter",
-      "psychic",
-      "doubleedge",
+      "energyball",
       "protect"
      ]
     },
@@ -501,6 +487,79 @@
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.ruta-13.paso3",
+   "x": 19,
+   "y": 10,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Vera",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3860,
+   "team": [
+    {
+     "species": "gardevoir",
+     "level": 79,
+     "moves": [
+      "mistyexplosion",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "togedemaru",
+     "level": 81,
+     "moves": [
+      "thunderbolt",
+      "ironhead",
+      "poisonjab",
+      "protect"
+     ]
+    },
+    {
+     "species": "durant",
+     "level": 81,
+     "moves": [
+      "flashcannon",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "xatu",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "airslash",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "mrmime",
+     "level": 84,
+     "moves": [
+      "psychic",
+      "dazzlinggleam",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-13.1",
+   "berry": "sitrusberry",
+   "qty": 2,
+   "x": 6,
+   "y": 17
+  },
+  {
    "type": "npc",
    "dir": "down",
    "sprite": "npc-guardia",
@@ -510,7 +569,7 @@
     "not": "medal.12"
    },
    "x": 10,
-   "y": 48
+   "y": 56
   },
   {
    "type": "npc",
@@ -522,43 +581,67 @@
     "not": "medal.12"
    },
    "x": 11,
-   "y": 48
+   "y": 56
   },
   {
    "type": "sign",
    "text": "RUTA 13\nCiudad Escarcha · Ruta 19\nDificultad: ★★★",
    "x": 12,
-   "y": 49
+   "y": 57
   },
   {
    "type": "item",
    "id": "item.ruta-13.escondido1",
-   "item": "moonstone",
+   "item": "firestone",
    "qty": 1,
-   "x": 15,
-   "y": 20
+   "x": 5,
+   "y": 5
   },
   {
    "type": "item",
    "id": "item.ruta-13.escondido2",
-   "item": "moonstone",
+   "item": "thunderstone",
    "qty": 1,
-   "x": 2,
-   "y": 7
+   "x": 4,
+   "y": 54
   },
   {
    "type": "item",
    "id": "item.ruta-13.1",
-   "item": "maxrevive",
-   "qty": 1,
-   "x": 11,
-   "y": 9
+   "item": "timerball",
+   "qty": 3,
+   "x": 21,
+   "y": 53
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.2",
+   "item": "ultraball",
+   "qty": 3,
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.3",
+   "item": "ultraball",
+   "qty": 3,
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "heal",
+   "dir": "down",
+   "sprite": "npc-senora",
+   "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
+   "x": 9,
+   "y": 43
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nLas parejas de Entrenadores luchan en combate doble. Lleva al menos dos Pokémon en forma.",
-   "x": 14,
-   "y": 9
+   "x": 16,
+   "y": 8
   },
   {
    "type": "item",
@@ -566,62 +649,125 @@
    "item": "starpiece",
    "qty": 1,
    "hidden": true,
-   "x": 13,
+   "x": 19,
+   "y": 31
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.oculto2",
+   "item": "bottlecap",
+   "qty": 1,
+   "hidden": true,
+   "x": 23,
+   "y": 43
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-13.islote1",
+   "item": "tm.heatwave",
+   "qty": 1,
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-13.2",
+   "berry": "salacberry",
+   "qty": 2,
+   "x": 11,
    "y": 3
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
+   "x": 26,
+   "y": 55
+  },
+  {
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Pescador",
+   "text": "Desde aquí se ve el islote. Alguien dejó allí una Ball y nadie ha ido a por ella.",
+   "dir": "left",
+   "x": 13,
+   "y": 21
   }
  ],
  "rows": [
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTT..,,........TTTTTTT",
-  "TTTTTTT\"\",,........TTTTTTT",
-  "TT\"\"TTT\"\",,........TTTTTTT",
-  "TT....R..,,,,,,,,..TTTTTTT",
-  "TT....R..,,,,,,,,..TTTTTTT",
-  "TT..TTT\"\"\"\"....,,..TTTTTTT",
-  "TTTTTTT\"\"......,,..TTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTT",
-  "TTTTTTTTTTTTTT.,,TTTTTTTTT",
-  "TTTTTTTTTTTTTT.,,TTTTTTTTT",
-  "TTTTTTTF.......,,.TTTTTTTT",
-  "TTTTTTT.,,,,,,,,,.TTTTTTTT",
-  "TTTTTTT.,,,,,,,,,.TTTTTTTT",
-  "TTTTTTT.,,........TTTTTTTT",
-  "TTTT....,,.TTTTTTTTTTTTTTT",
-  "TTTT..T.,,.TTT\"\"TTTTTTTTTT",
-  "TTTT..T.,,.B....TTTTTTTTTT",
-  "TTTT..T.,,.B....TTTTTTTTTT",
-  "TTTT__T.,,.TTT..TTTTTTTTTT",
-  "TTTT..T.,,.TTTTTTTTTTTTTTT",
-  "TTTT..T\"\"\"\".TTTTTTTTTTTTTT",
-  "TTTT..T\"\"\"\".TTTTTTTTTTTTTT",
-  "TTTTF.T.,,.TTTTTTTTTTTTTTT",
-  "TTTT....,,.TTTTTTTTTTTTTTT",
-  "TTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT,,.TTTTTTTTTTTTTTT",
-  "TTTTTTTT,,.TTTTTTTTTTTTTTT",
-  "TTTTT...........F......TTT",
-  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTT.............\"\"\"\".TTT",
-  "TTTTTTTTTTTTTTTTTTTTT..TTT",
-  "TTTTTTTTTTTTTTTTTTTT...TTT",
-  "TTTTT...F\"\"\"......F....TTT",
-  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTT..F..\"\"\"\"\"........TTT",
-  "TTTTTT..TTTTTTTTTTTTTTTTTT",
-  "TTTTTT...TTTTTTTTTTTTTTTTT",
-  "TTTTT...F..............TTT",
-  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTT........\"\"\".......TTT",
-  "TTTTTTTTTTTTTTTTTTTTT..TTT",
-  "TTTTTTTTTTTTTTTTTTTT...TTT",
-  "TTTTT.\"\"\"\"....F.\"\"\"....TTT",
-  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTT..................TTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTTT..TTTT..,,......TTTTTTTTT",
+  "TTTTT.....B..,,...F..TTTTTTTTT",
+  "TTTTT.....B..,,,,,,..TTTTTTTTT",
+  "TTTTT..TTTT.F,,,,,,\"\"TTTTTTTTT",
+  "TTTTTTTTTTTH..\"\"\",,\"\"TTTTTTTTT",
+  "TTTTTTTTTTT...\"\".,,\".TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,.TTTTTTTTTT",
+  "TTT~~~~~~~~~~~~h.,,.TTTTTTTTTT",
+  "TTT~~~~~~~~~~~~h.,,.TTTTTTTTTT",
+  "TT~~~~~~~~~~~~~..,,.TTTTTTTTTT",
+  "TTT~~~~~~~~~~~~..,,.TTTTTTTTTT",
+  "TTT~~..~~~~~~~~h.,,.TTTTTTTTTT",
+  "TTT~~..~~~~~~~~h.,,.TTTTTTTTTT",
+  "TTT~~~~~~~~~~~~h.,,.TTTTTTTTTT",
+  "TTT~~~~~~~~~~~~h.,,FTTTTTTTTTT",
+  "TT~~~~~~~~~~~===.,,..TTTTTTTTT",
+  "TT~~~~~~~~~~~~~h.,,..TTTTTTTTT",
+  "TTT~~~~~~~~~~~~h.,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTF,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT.,,........TTT",
+  "TTTTTTTTTTTTTTTT.,,,,,,,,,.TTT",
+  "TTTTTTTTTTTTTTTT.,,,,,,,,,.TTT",
+  "TTTTTTTTTTTTTTTT........,,FTTT",
+  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT.FT.,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTT__T\"\"\"\"TTT",
+  "TTTTTTTTTTTTTTTTTTTT..T\"\"\"\".TT",
+  "TTTTTTTTTTTTTTTTTTTT..T.,,..TT",
+  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTT.,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTT.,,TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
+  "TTTTT....F.\"\"\".H.....F.....TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT..F....\"\"\"\"\"..........TTT",
+  "TTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT...TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT....F.................TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT..........\"\"\".........TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTT..TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT...TTT",
+  "TTTTT.\"\"\"\"......F.\"\"\"......TTT",
+  "TTTT.R\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTTTT......................TTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 15,
+   "y": 43
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 11,
+   "y": 7
+  }
  ],
  "season": "winter"
 }

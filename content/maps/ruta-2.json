@@ -15,12 +15,18 @@
   "B": "bush",
   "R": "rock",
   "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge",
+  "reef"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-2",
@@ -28,24 +34,24 @@
  "area": "map.ruta-2",
  "spawn": [
   {
-   "x": 22,
+   "x": 45,
    "y": 10
   },
   {
-   "x": 22,
+   "x": 45,
    "y": 11
   }
  ],
  "warps": [
   {
-   "x": 23,
+   "x": 46,
    "y": 10,
    "to": "map.ciudad-sobre",
    "tx": 1,
    "ty": 15
   },
   {
-   "x": 23,
+   "x": 46,
    "y": 11,
    "to": "map.ciudad-sobre",
    "tx": 1,
@@ -53,14 +59,14 @@
   },
   {
    "x": 0,
-   "y": 18,
+   "y": 14,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 19,
+   "y": 15,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 14
@@ -70,37 +76,37 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.sendero1",
-   "x": 17,
+   "x": 40,
    "y": 13,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t4",
-   "name": "Dama Luna",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-joven",
+   "name": "Chica Luna",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
    "reward": 860,
    "team": [
     {
-     "species": "wooloo",
+     "species": "volbeat",
      "level": 17
     }
    ]
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-2.1",
-   "x": 10,
-   "y": 7,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ciclista Nora",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "id": "trainer.ruta-2.bosque1",
+   "x": 19,
+   "y": 19,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t4",
+   "name": "Dama Celia",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
    "reward": 936,
    "team": [
     {
-     "species": "beautifly",
+     "species": "rattata",
      "level": 18
     }
    ]
@@ -108,19 +114,38 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.paso1",
-   "x": 13,
+   "x": 36,
    "y": 12,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t7",
-   "name": "Dragonero Lucas",
-   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
-   "defeat": "Ya veo... Mis dragones te respetan.",
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 956,
    "team": [
     {
-     "species": "trumbeak",
+     "species": "dewpider",
      "level": 17
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.paso2",
+   "x": 12,
+   "y": 16,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Cazabichos Samuel",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
+   "reward": 956,
+   "team": [
+    {
+     "species": "dwebble",
+     "level": 18
     }
    ]
   },
@@ -149,8 +174,31 @@
      "level": 17
     }
    ],
-   "x": 22,
+   "x": 45,
    "y": 9
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-2.1",
+   "x": 6,
+   "y": 6,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-joven",
+   "name": "Campista Mario",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "reward": 936,
+   "team": [
+    {
+     "species": "bibarel",
+     "level": 17
+    },
+    {
+     "species": "aipom",
+     "level": 18
+    }
+   ]
   },
   {
    "type": "npc",
@@ -161,7 +209,7 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 21,
+   "x": 44,
    "y": 10
   },
   {
@@ -173,68 +221,123 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 21,
+   "x": 44,
    "y": 11
   },
   {
    "type": "sign",
    "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo\nDificultad: ★☆☆",
-   "x": 22,
+   "x": 45,
    "y": 12
   },
   {
    "type": "item",
    "id": "item.ruta-2.1",
-   "item": "greatball",
-   "qty": 1,
-   "x": 11,
-   "y": 8
+   "item": "netball",
+   "qty": 2,
+   "x": 7,
+   "y": 6
   },
   {
    "type": "item",
    "id": "item.ruta-2.2",
-   "item": "greatball",
+   "item": "tm.firefang",
    "qty": 1,
-   "x": 8,
+   "x": 4,
    "y": 22
   },
   {
    "type": "item",
-   "id": "item.ruta-2.oculto1",
-   "item": "tinymushroom",
-   "qty": 1,
-   "hidden": true,
-   "x": 11,
+   "id": "item.ruta-2.3",
+   "item": "pokeball",
+   "qty": 5,
+   "x": 4,
    "y": 12
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.4",
+   "item": "paralyzeheal",
+   "qty": 1,
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nLos Pokémon de una ruta suben de nivel cuanto más lejos estás de casa.",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-2.oculto1",
+   "item": "repel",
+   "qty": 2,
+   "hidden": true,
+   "x": 39,
+   "y": 9
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-2.1",
+   "berry": "aspearberry",
+   "qty": 2,
+   "x": 3,
+   "y": 19
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
+   "x": 9,
+   "y": 22
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTT.....\"\"\".TTT..\"\"\".T.T",
-  "TTT..F.,,,,,,,,,,\"\"\",,,,",
-  "TTT....,,,,,,,,,,\"\"\",,,,",
-  "TTT....,,\"\".T.T..\"\"\".T.T",
-  "TTT.TT.,,\"\".T.TTT.TTTTTT",
-  "TTT.TT.,,...TTTTT.TTTTTT",
-  "TTT.\"..,,...TTTTTTTTTTTT",
-  "TTT.\"..,,...TTTTTTTTTTTT",
-  "TTT.\"..,,.F.TTTTTTTTTTTT",
-  ",,,,,,,,,...TTTTTTTTTTTT",
-  ",,,,,,,,,...TTTTTTTTTTTT",
-  "TTT.\".......TTTTTTTTTTTT",
-  "TTTF\".......TTTTTTTTTTTT",
-  "TTT.........TTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..\"\"\".T.T",
+  "TTTTT..TTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,,,,,\"\"\",,,,",
+  "TTTTT..TTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,,,,,\"\"\",,,,",
+  "TTT.....\"\".TTTTTTTTTTTTTTTTT,,TTTTTT.T..\"\"\".T.T",
+  "TTT.....\"\"HTTTTTTTTTTTTTTTTT,,TTTTTT.TTT.TTTTTT",
+  ",,,,,,,,\"\".TTTTTTTTTTTTTTTTT,,TTTTTTTTTT.TTTTTT",
+  ",,,,,,,,\"\"FTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT...,,.\".T.TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT.F.,,,,,,,,,,,\"\"\",,,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT...,,,,,,,,,,,\"\"\",,,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT.....\"..TTTTTTTT.TT,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT.....\"..TTTTTTTT.TT,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTT.....\"..TTTTTTTTTTT,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTH....\"..TTTTTTTTTTT,,TTTT,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-boulder",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 3,
+   "y": 22
+  }
  ],
  "season": "spring"
 }
