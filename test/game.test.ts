@@ -66,7 +66,7 @@ test('los saltos de la Ruta 1 solo se cruzan hacia abajo', () => {
   assert.ok(canEnter(map, lx, ly, lx, ly + 1));
 });
 
-test('Ruta 1: hay entrenadores que no se pueden esquivar antes del gimnasio', () => {
+test('Ruta 1: sus cuatro entrenadores cierran el paso antes del gimnasio', () => {
   const { save, p } = solo();
   const map = MAPS['map.ruta-1'];
   p.map = map.id;
@@ -85,11 +85,16 @@ test('Ruta 1: hay entrenadores que no se pueden esquivar antes del gimnasio', ()
     }
     return seen.has('14,2');
   };
+  // Los cuatro cierran el paso, en orden: la entrada, el bordillo del sur, el del centro y el pasillo norte.
+  const order = ['trainer.ruta1.joven', 'trainer.ruta1.chica', 'trainer.ruta1.dominguera', 'trainer.ruta1.campista'];
   assert.equal(reach(), false, 'sin combatir no se llega al líder');
-  save.flags['trainer.ruta1.joven'] = true;
-  assert.equal(reach(), false, 'falta el Campista del pasillo norte');
-  save.flags['trainer.ruta1.campista'] = true;
-  assert.equal(reach(), true, 'con los dos obligatorios vencidos se llega');
+  for (const [i, id] of order.entries()) {
+    for (const other of order) if (other !== id) save.flags[other] = true;
+    save.flags[id] = false;
+    assert.equal(reach(), false, `sin vencer a ${id} no se llega`);
+    save.flags[id] = true;
+    if (i === order.length - 1) assert.equal(reach(), true, 'con los cuatro vencidos se llega');
+  }
 });
 
 test('la experiencia se para en el tope de nivel', () => {
