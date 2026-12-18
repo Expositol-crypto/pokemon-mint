@@ -42,7 +42,7 @@ test('rutas: casi todos los combates son obligatorios, ninguna se cruza sin pele
   const steps: number[] = [];
   const sizes: number[] = [];
   for (const map of Object.values(MAPS)) {
-    if (map.interior || !/^map\.(ruta-([2-9]|1\d|2\d)|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
+    if (map.interior || !/^map\.(ruta-\d+|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
     const { save, p } = solo(map.id);
     // Con todas las medallas y la historia al día (bloqueos y atajos de la historia, abiertos): lo más fácil para esquivar.
     Object.assign(save.flags, allMedals(), { 'story.calco': true, 'story.tabla': true });
