@@ -49,6 +49,8 @@ test('rutas: casi todos los combates son obligatorios, ninguna se cruza sin pele
     const trainers = (map.events ?? []).filter((e) => e.type === 'trainer') as Trainer[];
     const entryTo = map.warps![0].to;
     const exits = new Set((map.warps ?? []).filter((w) => w.to !== entryTo && !MAPS[w.to]?.interior).map((w) => `${w.x},${w.y}`)); // (las casas de descanso no son salidas)
+    // Las rutas sin salida (el Remolino del Comodín) acaban en su legendario: la meta es llegar a su lado.
+    if (!exits.size) for (const e of (map.events ?? []).filter((x) => x.type === 'legend')) for (const [dx, dy] of Object.values(DIRS)) exits.add(`${e.x + dx},${e.y + dy}`);
     /** Pasos hasta la salida desde la entrada sin que nos vea ninguno de los que quedan por vencer (-1: imposible). */
     const walk = (undefeated: Trainer[]) => {
       for (const t of trainers) save.flags[t.id] = !undefeated.includes(t);

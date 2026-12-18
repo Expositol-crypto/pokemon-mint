@@ -80,14 +80,14 @@
    "y": 11,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Óscar",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "sprite": "npc-t6",
+   "name": "Chica Julia",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
    "reward": 860,
    "team": [
     {
-     "species": "vivillon",
+     "species": "eevee",
      "level": 17
     }
    ]
@@ -99,18 +99,18 @@
    "y": 12,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-nino",
-   "name": "Cazabichos Lucas",
-   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
-   "defeat": "Volveré a buscar bichos.",
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 936,
    "team": [
     {
-     "species": "cutiefly",
+     "species": "beedrill",
      "level": 17
     },
     {
-     "species": "burmy",
+     "species": "shelmet",
      "level": 18
     }
    ]
@@ -123,13 +123,13 @@
    "dir": "up",
    "sight": 2,
    "sprite": "npc-nino",
-   "name": "Joven Álex",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "name": "Cazabichos Hugo",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
    "reward": 956,
    "team": [
     {
-     "species": "litleo",
+     "species": "volbeat",
      "level": 17
     }
    ]
@@ -142,17 +142,17 @@
    "dir": "up",
    "sight": 2,
    "sprite": "npc-t1",
-   "name": "Chica Nora",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
+   "name": "Campista Lucía",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 956,
    "team": [
     {
-     "species": "ledian",
-     "level": 16
+     "species": "taillow",
+     "level": 17
     },
     {
-     "species": "cutiefly",
+     "species": "aipom",
      "level": 18
     }
    ]
@@ -272,12 +272,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.gafas",
+   "item": "gafas-lupas",
+   "qty": 1,
+   "if": {
+    "flag": "quest.sobre.gafas.start"
+   },
+   "x": 11,
+   "y": 26
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
-   "x": 11,
-   "y": 26
+   "x": 7,
+   "y": 11
   }
  ],
  "rows": [

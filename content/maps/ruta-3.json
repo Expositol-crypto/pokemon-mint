@@ -80,18 +80,14 @@
    "y": 66,
    "dir": "left",
    "sight": 4,
-   "sprite": "npc-senora",
-   "name": "Dama Luna",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
+   "sprite": "npc-t8",
+   "name": "Explorador Luna",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 1100,
    "team": [
     {
-     "species": "azurill",
-     "level": 21
-    },
-    {
-     "species": "raticate",
+     "species": "bramblin",
      "level": 23
     }
    ]
@@ -103,18 +99,14 @@
    "y": 49,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Clara",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "sprite": "npc-t2",
+   "name": "Joven Lucas",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 1100,
    "team": [
     {
-     "species": "skiddo",
-     "level": 21
-    },
-    {
-     "species": "spinarak",
+     "species": "furret",
      "level": 23
     }
    ]
@@ -126,18 +118,14 @@
    "y": 43,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t6",
+   "sprite": "npc-t1",
    "name": "Chica Celia",
-   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
-   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
    "reward": 1100,
    "team": [
     {
-     "species": "skiploom",
-     "level": 22
-    },
-    {
-     "species": "stufful",
+     "species": "applin",
      "level": 23
     }
    ]
@@ -149,18 +137,14 @@
    "y": 51,
    "dir": "left",
    "sight": 3,
-   "sprite": "npc-t2",
-   "name": "Cazabichos Iván",
-   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
-   "defeat": "Volveré a buscar bichos.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Óscar",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 1100,
    "team": [
     {
-     "species": "bramblin",
-     "level": 21
-    },
-    {
-     "species": "poltchageist",
+     "species": "gumshoos",
      "level": 23
     }
    ]
@@ -172,18 +156,18 @@
    "y": 31,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-t1",
-   "name": "Campista Vera",
-   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
-   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "sprite": "npc-t8",
+   "name": "Campista Lucía",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 1200,
    "team": [
     {
-     "species": "thwackey",
+     "species": "watchog",
      "level": 22
     },
     {
-     "species": "kecleon",
+     "species": "gumshoos",
      "level": 24
     }
    ]
@@ -195,18 +179,18 @@
    "y": 9,
    "dir": "left",
    "sight": 4,
-   "sprite": "npc-t3",
-   "name": "Ciclista Diego",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "sprite": "npc-t2",
+   "name": "Cazabichos Gael",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
    "reward": 1200,
    "team": [
     {
-     "species": "rattata",
-     "level": 23
+     "species": "wormadam",
+     "level": 22
     },
     {
-     "species": "furfrou",
+     "species": "charjabug",
      "level": 24
     }
    ]
@@ -219,17 +203,13 @@
    "dir": "right",
    "sight": 2,
    "sprite": "npc-chico",
-   "name": "Coleccionista Lucas",
+   "name": "Coleccionista Adrián",
    "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
    "defeat": "Al menos mis cartas siguen intactas.",
    "reward": 1220,
    "team": [
     {
-     "species": "yungoos",
-     "level": 22
-    },
-    {
-     "species": "stufful",
+     "species": "farfetchd",
      "level": 23
     }
    ]
@@ -241,18 +221,14 @@
    "y": 35,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Joven Óscar",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
+   "sprite": "npc-t4",
+   "name": "Dama Nerea",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
    "reward": 1220,
    "team": [
     {
-     "species": "rattata",
-     "level": 22
-    },
-    {
-     "species": "venonat",
+     "species": "squawkabilly",
      "level": 23
     }
    ]
@@ -264,22 +240,22 @@
    "y": 17,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Lucía",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-t6",
+   "name": "Chica Vera",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
    "reward": 1220,
    "team": [
     {
-     "species": "smeargle",
+     "species": "eevee",
+     "level": 21
+    },
+    {
+     "species": "furret",
      "level": 22
     },
     {
-     "species": "minccino",
-     "level": 22
-    },
-    {
-     "species": "bouffalant",
+     "species": "teddiursa",
      "level": 24
     }
    ]
@@ -382,7 +358,7 @@
   {
    "type": "item",
    "id": "item.ruta-3.oculto2",
-   "item": "pearl",
+   "item": "ether",
    "qty": 1,
    "hidden": true,
    "x": 13,
@@ -414,11 +390,24 @@
    "y": 38
   },
   {
-   "type": "npc",
-   "sprite": "npc-abuelo",
-   "name": "Pescador",
-   "text": "Shhh... Que se espantan.\nCon la Montura de surf podrías llegar al islote del lago. Dicen que hay algo valioso.",
+   "type": "quest",
+   "id": "quest.ruta3.cebo",
    "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Pescador del lago",
+   "title": "El cebo del pescador",
+   "text": "Aquí no pican ni los Magikarp. Me he quedado sin cebo...\nCon 2 Bayas Aranja bastaría. ¿Me las traes? Los árboles de bayas están por las rutas.",
+   "hint": "Trae 2 Bayas Aranja al pescador del muelle del lago de la Ruta 3.",
+   "done": "¡Ya pican! ¡Mira, mira! Toma, unas Poké Balls para los Pokémon de agua. Funcionan mejor con ellos.",
+   "after": "Con buen cebo, hasta los Goldeen se dejan pescar.",
+   "want": {
+    "item": "oranberry",
+    "qty": 2
+   },
+   "reward": {
+    "item": "netball",
+    "qty": 5
+   },
    "x": 14,
    "y": 23
   }

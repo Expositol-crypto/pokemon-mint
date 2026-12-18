@@ -53,13 +53,26 @@
    "text": "¡Bienvenido a la casa de descanso! Se nota que vienes de lejos.\nDeja que tus Pokémon se echen una siesta aquí un ratito..."
   },
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.ruta19.fantasma",
    "x": 3,
    "y": 5,
    "dir": "right",
-   "sprite": "npc-montanero",
-   "name": "Excursionista",
-   "text": "Una vez me quedé dormido en ese sillón y me desperté al día siguiente. ¡Qué bien se está aquí!"
+   "sprite": "npc-abuela",
+   "name": "Señora de la casa",
+   "title": "El fantasma de la casa",
+   "text": "Por las noches algo hace ruido en el desván. Mi marido dice que es el viento... pero el viento no se ríe.\nSi tienes un Pokémon de tipo Fantasma, ¿podría hablar con él? Entre fantasmas se entienden.",
+   "hint": "Trae un Pokémon de tipo Fantasma en el equipo a la casa de descanso de la Ruta 19.",
+   "done": "...¿Era un Gastly jugando al escondite? ¡Qué susto! Ya se ha ido a dormir. Toma, una etiqueta que dejó en el desván.",
+   "after": "Ya no hay ruidos. Bueno, mi marido ronca, pero eso no cuenta.",
+   "want": {
+    "type": "Ghost"
+   },
+   "reward": {
+    "item": "spelltag",
+    "qty": 1,
+    "money": 5000
+   }
   }
  ],
  "rows": [

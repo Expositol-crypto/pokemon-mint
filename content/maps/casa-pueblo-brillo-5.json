@@ -1,6 +1,6 @@
 {
  "id": "map.casa-pueblo-brillo-5",
- "name": "Pueblo Brillo",
+ "name": "Casa de Violeta",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,30 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.brillo.carta",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-nino",
-   "name": "Niño",
-   "text": "Por cada diez Poké Balls que compras te regalan una Honor Ball. ¡Es blanca y brilla mucho!"
+   "sprite": "npc-joven",
+   "name": "Violeta",
+   "title": "Carta para Folio",
+   "text": "¿Vas hacia Ciudad Folio? Tengo una carta para Bruno el papelero... No, no ese Bruno: otro Bruno.\nVive en el barrio nuevo de Folio. ¿Se la llevas? Me da vergüenza dársela yo.",
+   "hint": "Lleva la carta a Bruno, en el barrio nuevo de Ciudad Folio. Cuando se la des, vuelve a contarme qué ha dicho.",
+   "done": "¿Le ha gustado? ¿De verdad? ¡Ay! Gracias, gracias. Toma, para que no te falten Poké Balls.",
+   "after": "Bruno me ha contestado. ¡Me escribe en papel de lino! Qué romántico...",
+   "want": {
+    "flag": "quest.brillo.carta.entregada"
+   },
+   "reward": {
+    "item": "quickball",
+    "qty": 3,
+    "money": 1500
+   },
+   "give": {
+    "item": "carta-brillo",
+    "qty": 1
+   }
   }
  ],
  "rows": [

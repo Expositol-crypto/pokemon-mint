@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-voltio-5",
- "name": "Ciudad Voltio",
+ "name": "Casa de la ingeniera",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,38 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "questStep",
+   "quest": "quest.sello.carta",
+   "step": "voltio",
    "x": 9,
    "y": 6,
    "dir": "down",
    "sprite": "npc-joven",
-   "name": "Joven",
-   "text": "Las bayas que se equipan se comen solas en combate cuando hacen falta. Después hay que ponerle otra."
+   "name": "Ingeniera Ohm",
+   "text": "¿Correo urgente de Altos de Sello? ¡Por fin! Son los planos del nuevo generador.\nGracias. Dile a Pía que ha llegado a tiempo.",
+   "after": "Con estos planos, Ciudad Voltio tendrá luz para cien años.",
+   "take": {
+    "item": "carta-urgente",
+    "qty": 1
+   },
+   "need": "¿Una carta para mí? No veo ninguna..."
+  },
+  {
+   "type": "questStep",
+   "quest": "quest.isla.faro",
+   "step": "bombilla",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Electricista",
+   "text": "¿Para el faro de Isla Comodín? ¡Claro! Tengo una bombilla de las gordas.\nTen cuidado, que pesa. Y no la mires encendida.",
+   "after": "Esa bombilla se verá desde Puerto Mazo. ¡Ya lo verás!",
+   "give": {
+    "item": "bombilla",
+    "qty": 1
+   },
+   "before": "Soy electricista. Arreglo de todo: bombillas, cables, Magnemites..."
   }
  ],
  "rows": [

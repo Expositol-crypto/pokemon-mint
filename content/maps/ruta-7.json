@@ -58,7 +58,7 @@
    "ty": 21
   },
   {
-   "x": 50,
+   "x": 51,
    "y": 21,
    "to": "map.descanso-ruta-7",
    "tx": 3,
@@ -87,10 +87,10 @@
    "y": 10,
    "dir": "down",
    "sight": 4,
-   "sprite": "npc-montanero",
-   "name": "Montañero Lucas",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t5",
+   "name": "Montañero Gael",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 2060,
    "team": [
     {
@@ -104,23 +104,13 @@
      ]
     },
     {
-     "species": "orthworm",
-     "level": 46,
-     "moves": [
-      "ironhead",
-      "irontail",
-      "takedown",
-      "bulldoze"
-     ]
-    },
-    {
-     "species": "klefki",
+     "species": "ironcrown",
      "level": 47,
      "moves": [
-      "playrough",
       "flashcannon",
-      "foulplay",
-      "drainingkiss"
+      "psyshock",
+      "slash",
+      "psychocut"
      ]
     }
    ]
@@ -132,30 +122,30 @@
    "y": 20,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Dragonero Álex",
-   "intro": "¡Siente el rugido de mis dragones!",
-   "defeat": "Rugían un poco bajito, ¿no?",
+   "sprite": "npc-t3",
+   "name": "Ciclista Rubén",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 2060,
    "team": [
     {
-     "species": "swanna",
-     "level": 45,
+     "species": "gliscor",
+     "level": 46,
      "moves": [
-      "airslash",
-      "bubblebeam",
-      "roost",
-      "aerialace"
+      "acrobatics",
+      "crabhammer",
+      "poisonjab",
+      "swordsdance"
      ]
     },
     {
-     "species": "pelipper",
+     "species": "boltund",
      "level": 47,
      "moves": [
-      "hydropump",
-      "hurricane",
-      "fling",
-      "protect"
+      "spark",
+      "nuzzle",
+      "crunch",
+      "bite"
      ]
     }
    ]
@@ -167,30 +157,40 @@
    "y": 22,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-nino",
-   "name": "Joven Rubén",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "sprite": "npc-chico",
+   "name": "Joven Mario",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 2060,
    "team": [
     {
-     "species": "aerodactyl",
+     "species": "crobat",
      "level": 45,
      "moves": [
-      "stoneedge",
+      "crosspoison",
       "wingattack",
-      "crunch",
-      "rockslide"
+      "leechlife",
+      "toxic"
      ]
     },
     {
-     "species": "vespiquen",
+     "species": "charizard",
+     "level": 45,
+     "moves": [
+      "flareblitz",
+      "airslash",
+      "dragonclaw",
+      "flamethrower"
+     ]
+    },
+    {
+     "species": "kilowattrel",
      "level": 47,
      "moves": [
-      "attackorder",
-      "airslash",
-      "powergem",
-      "toxic"
+      "dualwingbeat",
+      "voltswitch",
+      "uproar",
+      "roost"
      ]
     }
    ]
@@ -202,40 +202,30 @@
    "y": 20,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Elena",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
+   "sprite": "npc-t9",
+   "name": "Científica Nerea",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
    "reward": 2060,
    "team": [
     {
-     "species": "talonflame",
-     "level": 44,
-     "moves": [
-      "bravebird",
-      "flareblitz",
-      "flail",
-      "roost"
-     ]
-    },
-    {
-     "species": "skarmory",
+     "species": "mawile",
      "level": 45,
      "moves": [
-      "drillpeck",
-      "steelwing",
-      "nightslash",
-      "airslash"
+      "playrough",
+      "ironhead",
+      "crunch",
+      "suckerpunch"
      ]
     },
     {
-     "species": "vullaby",
+     "species": "eelektross",
      "level": 47,
      "moves": [
-      "darkpulse",
-      "airslash",
-      "furyattack",
-      "nastyplot"
+      "wildcharge",
+      "thrash",
+      "crunch",
+      "discharge"
      ]
     }
    ]
@@ -247,15 +237,25 @@
    "y": 24,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-t9",
-   "name": "Científica Irene",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-t10",
+   "name": "Científico Samuel",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 2060,
    "team": [
     {
-     "species": "vikavolt",
+     "species": "empoleon",
      "level": 44,
+     "moves": [
+      "brine",
+      "metalclaw",
+      "tackle",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "vikavolt",
+     "level": 45,
      "moves": [
       "bugbuzz",
       "thunderbolt",
@@ -265,22 +265,12 @@
     },
     {
      "species": "bellibolt",
-     "level": 45,
+     "level": 47,
      "moves": [
       "discharge",
       "suckerpunch",
       "flail",
       "spark"
-     ]
-    },
-    {
-     "species": "empoleon",
-     "level": 47,
-     "moves": [
-      "brine",
-      "metalclaw",
-      "tackle",
-      "swordsdance"
      ]
     }
    ]
@@ -292,40 +282,40 @@
    "y": 23,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Pablo",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-t8",
+   "name": "Dragonero Adrián",
+   "intro": "¡Siente el rugido de mis dragones!",
+   "defeat": "Rugían un poco bajito, ¿no?",
    "reward": 2256,
    "team": [
     {
-     "species": "pawniard",
+     "species": "kilowattrel",
      "level": 45,
      "moves": [
-      "nightslash",
-      "metalclaw",
-      "slash",
-      "assurance"
+      "dualwingbeat",
+      "voltswitch",
+      "uproar",
+      "roost"
      ]
     },
     {
-     "species": "durant",
+     "species": "noibat",
      "level": 46,
      "moves": [
-      "ironhead",
-      "xscissor",
-      "crunch",
-      "bugbite"
+      "airslash",
+      "leechlife",
+      "bite",
+      "roost"
      ]
     },
     {
-     "species": "archaludon",
+     "species": "oricorio",
      "level": 48,
      "moves": [
-      "dragonclaw",
-      "metalclaw",
-      "rocksmash",
-      "breakingswipe"
+      "hurricane",
+      "revelationdance",
+      "roost",
+      "airslash"
      ]
     }
    ]
@@ -337,40 +327,40 @@
    "y": 7,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t7",
-   "name": "Dragonero Samuel",
-   "intro": "¡Siente el rugido de mis dragones!",
-   "defeat": "Rugían un poco bajito, ¿no?",
+   "sprite": "npc-t3",
+   "name": "Ciclista Julia",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 2256,
    "team": [
     {
-     "species": "mothim",
+     "species": "arctozolt",
      "level": 46,
      "moves": [
-      "airslash",
-      "bugbite",
-      "psychic",
-      "protect"
+      "freezedry",
+      "thundershock",
+      "ancientpower",
+      "avalanche"
+     ]
+    },
+    {
+     "species": "morpeko",
+     "level": 46,
+     "moves": [
+      "spark",
+      "bite",
+      "bulletseed",
+      "thundershock"
      ]
     },
     {
      "species": "fearow",
-     "level": 46,
+     "level": 48,
      "moves": [
       "drillpeck",
       "furyattack",
       "drillrun",
       "roost"
-     ]
-    },
-    {
-     "species": "minior",
-     "level": 48,
-     "moves": [
-      "powergem",
-      "doubleedge",
-      "shellsmash",
-      "ancientpower"
      ]
     }
    ]
@@ -382,40 +372,40 @@
    "y": 23,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Iván",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-nino",
+   "name": "Joven Pablo",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 2276,
    "team": [
     {
-     "species": "ironcrown",
+     "species": "vivillon",
      "level": 45,
      "moves": [
-      "flashcannon",
-      "psyshock",
-      "slash",
-      "psychocut"
+      "bugbuzz",
+      "gust",
+      "psybeam",
+      "quiverdance"
      ]
     },
     {
-     "species": "rotom",
-     "level": 45,
+     "species": "swoobat",
+     "level": 46,
      "moves": [
-      "discharge",
-      "hex",
-      "uproar",
-      "thunderwave"
+      "psychic",
+      "airslash",
+      "assurance",
+      "calmmind"
      ]
     },
     {
-     "species": "lanturn",
+     "species": "flamigo",
      "level": 47,
      "moves": [
-      "discharge",
-      "bubblebeam",
-      "takedown",
-      "thunderwave"
+      "airslash",
+      "doublekick",
+      "megakick",
+      "roost"
      ]
     }
    ]
@@ -428,29 +418,39 @@
    "dir": "down",
    "sight": 2,
    "sprite": "npc-t9",
-   "name": "Científica Sara",
+   "name": "Científica Vera",
    "intro": "¡Datos! ¡Necesito datos de combate!",
    "defeat": "Datos interesantes. Muy interesantes.",
    "reward": 2276,
    "team": [
     {
-     "species": "minun",
-     "level": 46,
+     "species": "copperajah",
+     "level": 44,
      "moves": [
-      "discharge",
-      "swift",
-      "nastyplot",
-      "thunder"
+      "ironhead",
+      "heavyslam",
+      "strength",
+      "stomp"
      ]
     },
     {
-     "species": "togedemaru",
-     "level": 47,
+     "species": "manectric",
+     "level": 45,
      "moves": [
       "wildcharge",
-      "fellstinger",
-      "tackle",
-      "discharge"
+      "firefang",
+      "bite",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "revavroom",
+     "level": 47,
+     "moves": [
+      "ironhead",
+      "poisonjab",
+      "uproar",
+      "sludge"
      ]
     }
    ]
@@ -462,50 +462,50 @@
    "y": 14,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-chica",
-   "name": "Gemelas Vera y Nora",
+   "sprite": "npc-t8",
+   "name": "Gemelas Sara y Paula",
    "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
    "defeat": "¡Nos has ganado a las dos a la vez!",
    "reward": 2276,
    "team": [
     {
-     "species": "skeledirge",
+     "species": "florges",
+     "level": 47,
+     "moves": [
+      "moonblast",
+      "disarmingvoice",
+      "petaldance",
+      "petalblizzard"
+     ]
+    },
+    {
+     "species": "jynx",
      "level": 48,
      "moves": [
-      "flamethrower",
-      "shadowball",
-      "hypervoice",
-      "willowisp"
+      "psychic",
+      "icepunch",
+      "bodyslam",
+      "avalanche"
      ]
     },
     {
-     "species": "heatmor",
-     "level": 46,
+     "species": "slowking",
+     "level": 47,
      "moves": [
-      "firelash",
-      "slash",
-      "bugbite",
-      "incinerate"
+      "psychic",
+      "surf",
+      "powergem",
+      "nastyplot"
      ]
     },
     {
-     "species": "plusle",
+     "species": "malamar",
      "level": 46,
      "moves": [
-      "discharge",
-      "swift",
-      "nastyplot",
-      "thunder"
-     ]
-    },
-    {
-     "species": "zebstrika",
-     "level": 46,
-     "moves": [
-      "discharge",
-      "stomp",
-      "flamecharge",
-      "thunderwave"
+      "foulplay",
+      "psychocut",
+      "superpower",
+      "nightslash"
      ]
     }
    ],
@@ -519,55 +519,15 @@
    "y": 14,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t6",
-   "name": "Entrenadora Guay Nora",
-   "intro": "Nadie cruza esta ruta sin pasar por mí. ¡Prepárate!",
-   "defeat": "Vaya... Me has ganado limpiamente. Adelante.",
+   "sprite": "npc-t7",
+   "name": "Entrenador Guay Diego",
+   "intro": "Soy lo último que te separa del final del camino. ¡Demuestra lo que vales!",
+   "defeat": "Te has ganado el paso. Y mi respeto.",
    "reward": 4220,
    "team": [
     {
-     "species": "vikavolt",
-     "level": 44,
-     "moves": [
-      "supercellslam",
-      "bugbuzz",
-      "energyball",
-      "protect"
-     ]
-    },
-    {
-     "species": "crobat",
-     "level": 44,
-     "moves": [
-      "bravebird",
-      "sludgebomb",
-      "uproar",
-      "protect"
-     ]
-    },
-    {
-     "species": "excadrill",
-     "level": 45,
-     "moves": [
-      "earthquake",
-      "ironhead",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "gliscor",
-     "level": 47,
-     "moves": [
-      "earthquake",
-      "dualwingbeat",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
      "species": "beautifly",
-     "level": 47,
+     "level": 44,
      "moves": [
       "bugbuzz",
       "aerialace",
@@ -577,11 +537,41 @@
     },
     {
      "species": "mawile",
-     "level": 49,
+     "level": 46,
      "moves": [
       "playrough",
       "flashcannon",
       "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "luxray",
+     "level": 46,
+     "moves": [
+      "supercellslam",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "crobat",
+     "level": 48,
+     "moves": [
+      "bravebird",
+      "sludgebomb",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "forretress",
+     "level": 49,
+     "moves": [
+      "bugbuzz",
+      "flashcannon",
+      "doubleedge",
       "protect"
      ]
     }
@@ -658,7 +648,7 @@
   {
    "type": "item",
    "id": "item.ruta-7.escondido2",
-   "item": "tm.aquatail",
+   "item": "tm.gigadrain",
    "qty": 1,
    "x": 38,
    "y": 5
@@ -729,12 +719,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.pila1",
+   "item": "pila",
+   "qty": 1,
+   "if": {
+    "flag": "quest.voltio.pila.start"
+   },
+   "x": 64,
+   "y": 21
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-joven",
    "name": "Observadora",
    "text": "Estoy apuntando qué Pokémon salen en la hierba alta. Cada ruta tiene los suyos... ¡y algunos solo de noche!",
-   "x": 64,
-   "y": 21
+   "x": 67,
+   "y": 18
   }
  ],
  "rows": [
@@ -756,10 +758,10 @@
   "TTTTTTTTTBBT.,,.TTTTTT~~~~~~~~~~TTTTT..,,\".TT.T........F|.|||T.T\"\"..TT.\"..TT..\".TTT",
   "TTTTTTTTT..T.,,.TTTTTT~~~~~~~~~~TTTTT..,,\".TTTT.........|...|TTT\"\"..TT.\"..TTH.\".TTT",
   "TTTTTTTTT..TF,,.TTTTTT~~~~~~~~~~TTTTT.F,,..TTTT.........|...|TTT.\"..TT.\"..TT..\".TTT",
-  "TTTTTTTTT..T.,,.TTTTTT~~~~~~~~~~TTTTT..,,F.TTTT..HHHHH..|...|TTT.\"..TT.\"..TT..\".TTT",
+  "TTTTTTTTT..T.,,.TTTTTT~~~~~~~~~~TTTTT..,,F.TTTT.........|...|TTT.\"..TT.\"..TT..\".TTT",
   "TTTTTTTTT..T.,,.TTTTTT~~~~~~~~~~TTT.T..,,..TTTT..HHHHH..|...|TTT.\"\"\"TT.\"..TT..\".TTT",
   "TTTTTTTT...\".,,.TTTT,,==========,,,,,,,,,..TTTTH.HHHHH..|...|TTT.\"\"\"TT.\"..TT..\".TTT",
-  "TTTTTTTT...\".,,,,,,,,,==========,,,,,,,,,..TTTT..HDHHH..|||||TTT.\"\"\"TT.\"..TT..\".,,,",
+  "TTTTTTTT...\".,,,,,,,,,==========,,,,,,,,,..TTTT..HHDHH..|||||TTT.\"\"\"TT.\"..TT..\".,,,",
   "TTTTTTTTTTTT.,,,,,,,,,==========,,TTTF.....TTTT..............TTT.\"\"\"TT.\"..TT..\".,,,",
   "TTTTTTTTTTTT....TT.TTT~~~~~~~~~~TTTTT......TTTT..............TTT.\"\"\".T.\"..TTF.\".TTT",
   "TTTTTTTTTTTTTTTTTT.TTT~~~~~~~~~~TTTTT.H...HTTTT..............TTT.\".....\"..TT..\".TTT",
@@ -796,9 +798,9 @@
    "y": 16
   },
   {
-   "sprite": "house-small",
+   "sprite": "bld-house-small2",
    "x": 49,
-   "y": 16
+   "y": 17
   }
  ],
  "season": "autumn"

@@ -1,6 +1,8 @@
 // La historia de Naipa como datos: ciudades, rutas, gimnasios, la Liga y lo que dice cada persona.
 // Lo usa scripts/world/build.ts. Los ids (mapas, entrenadores, marcas) no deben cambiar nunca:
 // las partidas guardadas los recuerdan. Los textos y nombres visibles sí se pueden cambiar.
+import { BARRIO, HOUSE_QUESTS, ISLA_HOUSES, ROUTE_FOLK as QUEST_FOLK, ROUTE_PIER, ROUTE_REST } from './quests';
+
 type Side = 'N' | 'S' | 'E' | 'W';
 export type RouteKind = 'sendero' | 'claro' | 'puente' | 'pradera' | 'canal' | 'lago' | 'bosque' | 'descanso' | 'mar' | 'isla';
 interface Ev { [k: string]: unknown; type: string; x: number; y: number }
@@ -166,7 +168,7 @@ const cities: CityStory[] = [
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra Planta: Fuego, Hielo, Volador, Veneno y Bicho.' }],
   },
   {
-    slug: 'puerto-mazo', name: 'Puerto Mazo', motto: 'Puerto y aduana de Naipa.', exits: ['W', 'E'],
+    slug: 'puerto-mazo', name: 'Puerto Mazo', motto: 'Puerto y aduana de Naipa.', exits: ['W', 'E', 'S'],
     gym: {
       medal: 4, leader: 'Bruno', sprite: 'npc-l4', type: 'Water', typeEs: 'Agua', tm: 'scald',
       intro: 'Soy el jefe de aduanas. Por mi puerto pasa todo... y el Sindicato me obliga a mirar hacia otro lado.\nSi de verdad puedes con ellos, demuéstramelo.',
@@ -427,6 +429,18 @@ const cities: CityStory[] = [
     ],
     centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Contra el Alto Mando: Acero, Fantasma, Siniestro y Dragón. ¡Y luego la Campeona y el presidente!' }],
   },
+  // Isla Comodín (desde la versión 9): al sur de Puerto Mazo, solo se llega nadando (medalla de Bruno). Sin gimnasio:
+  // un Centro Pokémon, el faro y gente con encargos.
+  {
+    slug: 'isla-comodin', name: 'Isla Comodín', motto: 'La isla que vale por cualquier carta.', exits: ['N', 'W'], tallgrass: true,
+    houses: ISLA_HOUSES,
+    npcs: [
+      npc(12, 6, 'npc-montanero', 'Pescador', 'En la arena de los islotes a veces brilla algo. ¡Son perlas enterradas! Acércate y mira.'),
+      npc(19, 8, 'npc-joven', 'Turista', 'He venido nadando desde Puerto Mazo con mi Wailmer. ¡La próxima vez vengo en barco!'),
+      npc(14, 9, 'npc-abuelo', 'Isleño', 'Al oeste está el Remolino del Comodín. Mi abuelo decía que ahí duerme el guardián del mar.\nSolo despierta ante quien ha ganado ocho medallas.'),
+    ],
+    centerNpcs: [{ sprite: 'npc-chica', name: 'Chica', text: 'Nadando por el mar salen Pokémon de tipo Agua. ¡Lleva Pokémon Eléctrico o Planta!' }],
+  },
 ];
 
 const routes: RouteStory[] = [
@@ -494,6 +508,18 @@ const routes: RouteStory[] = [
   { slug: 'ruta-23', name: 'Ruta 23', from: 'cienaga-toner', to: 'cantera-relieve', side: 'E', plan: ['puente', 'sendero', 'lago', 'pradera'], tier: 3, level: CAPS[11] - 1, pockets: ['water'], trainerTypes: ['Poison', 'Rock', 'Ground'], flavor: 'Senda de la Tinta · Ciénaga Tóner y Cantera Relieve',
     story: shortcut(m(11), ['npc-holo', 'Recluta Holo'], 'Esta senda está inundada de tinta: la usamos para las falsificaciones.\nY Olga, la líder de la ciénaga, nunca cerrará el grifo. ¡Ja!'),
     storyEnd: shortcut(m(11), ['npc-guardia', 'Guardia'], 'La senda está inundada de tinta de Ciénaga Tóner. No se puede pasar.\nHasta que Olga, la líder de la ciénaga, no cierre el grifo, nada.') },
+  // Rutas del mar (desde la versión 9): se recorren nadando, así que se abren con la medalla de Bruno. Islotes con
+  // objetos y perlas, arrecifes con un hueco vigilado por nadadores, islas con casa de descanso y, al final de la
+  // Ruta 25, el Remolino del Comodín: ahí espera Lugia (con 8 medallas).
+  { slug: 'ruta-24', name: 'Ruta 24', from: 'puerto-mazo', to: 'isla-comodin', side: 'S', plan: ['mar', 'mar', 'isla', 'mar'], tier: 2, level: CAPS[4] - 1, sea: true,
+    trainerTypes: ['Water', 'Flying'], flavor: 'Mar del Comodín · Puerto Mazo e Isla Comodín' },
+  { slug: 'ruta-25', name: 'Ruta 25', from: 'isla-comodin', to: '', side: 'W', plan: ['mar', 'isla', 'mar', 'mar', 'isla'], tier: 3, level: CAPS[6], sea: true, deadEnd: true,
+    trainerTypes: ['Water', 'Ice', 'Psychic'], flavor: 'Remolino del Comodín',
+    end: [
+      { type: 'legend', id: 'legend.lugia', species: 'lugia', level: 60, if: { flag: m(8) },
+        text: 'El agua del remolino se abre de golpe...\n¡Lugia, el guardián del mar, ha salido del fondo!' },
+      { type: 'sign', text: 'REMOLINO DEL COMODÍN\nAquí duerme el guardián del mar.\nDicen que despierta ante quien tiene ocho medallas.' },
+    ] },
 ];
 
 const league: Boss[] = [
@@ -540,7 +566,7 @@ const TOWN_AT: [string, string, number, number, ('v' | 'h')?][] = [
   ['ciudad-escarcha', 'Ciudad Escarcha', 300, 220], ['ciudad-gradua', 'Ciudad Gradua', 300, 140], ['ciudad-ilustre', 'Ciudad Ilustre', 200, 140],
   ['meseta-baraja', 'Meseta Baraja', 200, 206],
 ];
-const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[], roads: [] as [number, number][], lines: [] as [number, number][][] };
+const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[], roads: [] as [number, number][], lines: [] as [number, number][][], seaLines: [] as [number, number][][] };
 {
   // Caminos en ángulo recto (como en los mapas de los juegos): de cada ciudad a la siguiente, primero en la
   // dirección más larga y luego en la otra. Las rutas del tramo se reparten a lo largo del camino.
@@ -586,6 +612,24 @@ const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[
     const [px, py] = along(path, 0.5);
     region.nodes.push(node(px, py, name, `map.${slug}`, false));
   }
+  // Rutas del mar: un golfo al sur de Puerto Mazo con Isla Comodín en medio y el Remolino al oeste.
+  const mazo = at('puerto-mazo');
+  const isla: [number, number] = [mazo[2], mazo[3] + 44];
+  region.seaLines.push([[mazo[2], mazo[3] + 10], isla], [isla, [isla[0] - 40, isla[1]]]);
+  region.nodes.push(node(mazo[2], mazo[3] + 22, 'Ruta 24', 'map.ruta-24', false));
+  region.nodes.push(node(isla[0], isla[1], 'Isla Comodín', 'map.isla-comodin'));
+  region.nodes.push(node(isla[0] - 34, isla[1], 'Ruta 25', 'map.ruta-25', false));
+}
+
+// Misiones secundarias (scripts/world/quests.ts): a las casas del barrio nuevo, a las rutas y a los muelles.
+for (const c of cities) {
+  if (BARRIO[c.slug]) c.barrio = BARRIO[c.slug];
+  for (const h of HOUSE_QUESTS[c.slug] ?? []) c.houses[h.house].events.push(...h.events);
+}
+for (const r of routes) {
+  if (QUEST_FOLK[r.slug]) r.folk = [...(r.folk ?? []), ...QUEST_FOLK[r.slug]];
+  if (ROUTE_PIER[r.slug]) r.pier = ROUTE_PIER[r.slug];
+  if (ROUTE_REST[r.slug]) r.rest = ROUTE_REST[r.slug];
 }
 
 export const STORY = {

@@ -1,6 +1,6 @@
 {
  "id": "map.casa-cienaga-toner-4",
- "name": "Ciénaga Tóner",
+ "name": "Casa de la familia de Tito",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,38 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.toner.nino",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-joven",
-   "name": "Joven",
-   "text": "Las bayas que se equipan se comen solas en combate cuando hacen falta. Después hay que ponerle otra."
+   "sprite": "npc-senora",
+   "name": "Madre de Tito",
+   "title": "El niño perdido",
+   "text": "¿Has visto a mi hijo Tito? Salió a buscar Pokémon Veneno por la Ruta 21 y no ha vuelto.\n¡Por favor, encuéntralo y dile que vuelva a casa!",
+   "hint": "Busca a Tito en la Ruta 21, al sur de la ciénaga, y dile que vuelva.",
+   "done": "¡Tito ha vuelto! Estaba lleno de barro, pero entero. Gracias, de verdad. Toma, era de mi padre.",
+   "after": "Tito está castigado sin salir. Pero ya está planeando otra excursión.",
+   "want": {
+    "flag": "quest.toner.nino.encontrado"
+   },
+   "reward": {
+    "item": "abilitycapsule",
+    "qty": 1,
+    "money": 3000
+   }
+  },
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Tito",
+   "text": "¡Ya estoy en casa! Mamá dice que no salga hasta tener 18 medallas.",
+   "if": {
+    "flag": "quest.toner.nino.encontrado"
+   }
   }
  ],
  "rows": [

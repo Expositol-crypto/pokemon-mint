@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-ilustre-4",
- "name": "Ciudad Ilustre",
+ "name": "Casa de la pintora",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.ilustre.retrato",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-abuela",
-   "name": "Abuela",
-   "text": "Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!"
+   "sprite": "npc-joven",
+   "name": "Pintora Acuarela",
+   "title": "El retrato",
+   "text": "Quiero pintar el retrato de un Pokémon de tipo Hada para la exposición. Los de aquí ya los he pintado todos.\n¿Me dejas pintar al tuyo?",
+   "hint": "Trae un Pokémon de tipo Hada en el equipo.",
+   "done": "¡Quieto, quieto...! ¡Listo! Es mi mejor cuadro. Toma, una pluma mágica, como pago.",
+   "after": "Tu Pokémon está colgado en el museo. ¡Le han puesto un marco de oro!",
+   "want": {
+    "type": "Fairy"
+   },
+   "reward": {
+    "item": "fairyfeather",
+    "qty": 1,
+    "money": 6000
+   }
   }
  ],
  "rows": [

@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-sobre-6",
- "name": "Ciudad Sobre",
+ "name": "Casa de Cata",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.sobre.oran",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-chico",
-   "name": "Chico",
-   "text": "Los Repelentes alejan a los Pokémon salvajes más débiles que el primero de tu equipo. Para viajar tranquilo, genial."
+   "sprite": "npc-nino",
+   "name": "Cata",
+   "title": "Bayas para la merienda",
+   "text": "¡Hola! Quiero hacer tarta de bayas para mi Lillipup, pero no me dejan salir sola de la ciudad.\n¿Me traes 3 Bayas Aranja? Salen en los árboles de bayas de las rutas... ¡y del barrio, una vez al día!",
+   "hint": "Necesito 3 Bayas Aranja para la tarta. Los árboles de bayas dan fruto todos los días.",
+   "done": "¡Bien! ¡Tarta de Aranja! Toma, mi abuelo dice que esto lo hacía su Snorlax. ¡Te lo regalo!",
+   "after": "Mi Lillipup se ha comido la tarta entera. Ahora duerme como un tronco.",
+   "want": {
+    "item": "oranberry",
+    "qty": 3
+   },
+   "reward": {
+    "item": "leftovers",
+    "qty": 1
+   }
   }
  ],
  "rows": [

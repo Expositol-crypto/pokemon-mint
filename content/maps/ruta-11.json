@@ -80,29 +80,39 @@
    "y": 48,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-joven",
-   "name": "Campista Celia",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "sprite": "npc-t8",
+   "name": "Explorador Iván",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3020,
    "team": [
     {
-     "species": "flygon",
+     "species": "stunfisk",
      "level": 69,
      "moves": [
-      "outrage",
       "earthquake",
-      "boomburst",
+      "thunderbolt",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "gastrodon",
+     "species": "mudsdale",
+     "level": 70,
+     "moves": [
+      "earthquake",
+      "closecombat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gliscor",
      "level": 71,
      "moves": [
       "earthquake",
-      "surf",
-      "sludgewave",
+      "dualwingbeat",
+      "doubleedge",
       "protect"
      ]
     }
@@ -116,38 +126,28 @@
    "dir": "right",
    "sight": 3,
    "sprite": "npc-t9",
-   "name": "Científica Nora",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "name": "Científica Vera",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
    "reward": 3020,
    "team": [
     {
-     "species": "dragalge",
-     "level": 68,
-     "moves": [
-      "outrage",
-      "gunkshot",
-      "surf",
-      "protect"
-     ]
-    },
-    {
-     "species": "drapion",
-     "level": 70,
-     "moves": [
-      "sludgebomb",
-      "crunch",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "roserade",
-     "level": 71,
+     "species": "venusaur",
+     "level": 69,
      "moves": [
       "petaldance",
       "sludgebomb",
-      "uproar",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "gengar",
+     "level": 71,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
       "protect"
      ]
     }
@@ -161,9 +161,9 @@
    "dir": "left",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Samuel",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "name": "Campista Clara",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 3312,
    "team": [
     {
@@ -187,22 +187,12 @@
      ]
     },
     {
-     "species": "donphan",
-     "level": 71,
-     "moves": [
-      "earthquake",
-      "doubleedge",
-      "gunkshot",
-      "protect"
-     ]
-    },
-    {
-     "species": "stunfisk",
+     "species": "claydol",
      "level": 72,
      "moves": [
       "earthquake",
-      "thunderbolt",
-      "foulplay",
+      "psychic",
+      "icebeam",
       "protect"
      ]
     }
@@ -215,49 +205,39 @@
    "y": 9,
    "dir": "left",
    "sight": 4,
-   "sprite": "npc-t10",
-   "name": "Científico Lucas",
-   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
-   "defeat": "Hipótesis refutada.",
+   "sprite": "npc-t5",
+   "name": "Montañero Mario",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 3312,
    "team": [
     {
-     "species": "gengar",
-     "level": 68,
-     "moves": [
-      "poltergeist",
-      "gunkshot",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "tentacruel",
+     "species": "bastiodon",
      "level": 69,
      "moves": [
-      "gunkshot",
-      "surf",
-      "icebeam",
+      "flashcannon",
+      "powergem",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "overqwil",
+     "species": "swampert",
      "level": 71,
      "moves": [
-      "gunkshot",
-      "crunch",
+      "earthquake",
+      "surf",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "clodsire",
+     "species": "armaldo",
      "level": 72,
      "moves": [
-      "earthquake",
-      "gunkshot",
-      "doubleedge",
+      "stoneedge",
+      "xscissor",
+      "superpower",
       "protect"
      ]
     }
@@ -270,29 +250,39 @@
    "y": 43,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Gael",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t10",
+   "name": "Científico Óscar",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 3332,
    "team": [
     {
-     "species": "aerodactyl",
-     "level": 69,
+     "species": "salazzle",
+     "level": 68,
      "moves": [
-      "stoneedge",
-      "hurricane",
-      "earthquake",
+      "flareblitz",
+      "gunkshot",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "torterra",
+     "species": "ariados",
+     "level": 70,
+     "moves": [
+      "sludgewave",
+      "bugbuzz",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "garbodor",
      "level": 71,
      "moves": [
-      "headlongrush",
-      "woodhammer",
-      "doubleedge",
+      "gunkshot",
+      "psychic",
+      "thunderbolt",
       "protect"
      ]
     }
@@ -305,39 +295,39 @@
    "y": 13,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Campista Irene",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "sprite": "npc-t9",
+   "name": "Científica Julia",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
    "reward": 3332,
    "team": [
     {
-     "species": "torterra",
-     "level": 69,
+     "species": "overqwil",
+     "level": 70,
      "moves": [
-      "headlongrush",
-      "woodhammer",
+      "gunkshot",
+      "crunch",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "donphan",
+     "species": "toxtricity",
      "level": 71,
      "moves": [
-      "earthquake",
-      "doubleedge",
       "gunkshot",
+      "thunderbolt",
+      "boomburst",
       "protect"
      ]
     },
     {
-     "species": "whiscash",
+     "species": "toxapex",
      "level": 72,
      "moves": [
-      "earthquake",
+      "gunkshot",
       "surf",
-      "doubleedge",
+      "icebeam",
       "protect"
      ]
     }
@@ -402,7 +392,7 @@
   {
    "type": "item",
    "id": "item.ruta-11.escondido1",
-   "item": "tm.drainpunch",
+   "item": "tm.icywind",
    "qty": 1,
    "x": 26,
    "y": 38
@@ -465,7 +455,7 @@
   {
    "type": "item",
    "id": "item.ruta-11.oculto2",
-   "item": "bigpearl",
+   "item": "balmmushroom",
    "qty": 3,
    "hidden": true,
    "x": 21,
@@ -481,12 +471,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.vasija1",
+   "item": "fragmento-vasija",
+   "qty": 1,
+   "if": {
+    "flag": "quest.arcilla.vasija.start"
+   },
+   "x": 3,
+   "y": 40
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-senora",
    "name": "Paseante",
    "text": "Me encanta pasear por la Ruta 11. Eso sí, los entrenadores de los pasos estrechos no te dejan pasar sin luchar.",
-   "x": 3,
-   "y": 40
+   "x": 20,
+   "y": 39
   }
  ],
  "rows": [

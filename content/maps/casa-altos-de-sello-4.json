@@ -1,6 +1,6 @@
 {
  "id": "map.casa-altos-de-sello-4",
- "name": "Altos de Sello",
+ "name": "Casa de la cartera",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,30 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.sello.carta",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-abuela",
-   "name": "Abuela",
-   "text": "Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!"
+   "sprite": "npc-chica",
+   "name": "Cartera Pía",
+   "title": "Correo urgente",
+   "text": "¡Es urgente! Esta carta tiene que llegar a Ciudad Voltio hoy mismo y mi Pidgeot está resfriado.\nEs para la ingeniera del barrio nuevo. ¿Me haces el favor?",
+   "hint": "Lleva la carta urgente a la ingeniera del barrio nuevo de Ciudad Voltio. Luego vuelve.",
+   "done": "¡Entregada a tiempo! Eres más rápido que el correo aéreo. Toma, para tu Pokémon volador.",
+   "after": "Mi Pidgeot ya está mejor. Mañana volvemos a volar.",
+   "want": {
+    "flag": "quest.sello.carta.voltio"
+   },
+   "reward": {
+    "item": "sharpbeak",
+    "qty": 1,
+    "money": 4000
+   },
+   "give": {
+    "item": "carta-urgente",
+    "qty": 1
+   }
   }
  ],
  "rows": [

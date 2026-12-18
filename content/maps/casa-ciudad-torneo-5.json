@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-torneo-5",
- "name": "Ciudad Torneo",
+ "name": "Casa del entrenador retirado",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,29 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.torneo.racha",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!"
+   "sprite": "npc-abuelo",
+   "name": "Campeón retirado",
+   "title": "Racha de victorias",
+   "text": "Fui campeón del torneo hace cuarenta años. Hoy los entrenadores no saben ganar seguido.\nDemuéstrame que tú sí: gana a los Entrenadores Guay de las rutas 7 y 17.",
+   "hint": "Gana a los Entrenadores Guay de las rutas 7 y 17 (al final de cada ruta).",
+   "done": "¡Eso es una racha! Me recuerdas a mí de joven. Toma mi cinturón de la suerte.",
+   "after": "Si algún día entras en el torneo, iré a verte.",
+   "want": {
+    "flag": [
+     "trainer.ruta-7.jefe",
+     "trainer.ruta-17.jefe"
+    ]
+   },
+   "reward": {
+    "item": "expertbelt",
+    "qty": 1,
+    "money": 5000
+   }
   }
  ],
  "rows": [

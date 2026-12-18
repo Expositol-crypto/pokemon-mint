@@ -1,6 +1,6 @@
 {
  "id": "map.casa-villa-arcilla-4",
- "name": "Villa Arcilla",
+ "name": "Casa de la arqueóloga",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.arcilla.vasija",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-abuela",
-   "name": "Abuela",
-   "text": "Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!"
+   "sprite": "npc-senora",
+   "name": "Arqueóloga Ánfora",
+   "title": "La vasija rota",
+   "text": "Encontré una vasija antiquísima... rota en mil pedazos. Me faltan 3 fragmentos.\nUn Diglett los esparció por las rutas de alrededor: la 11, la 17 y la 22. ¿Me ayudas?",
+   "hint": "Busca 3 fragmentos de vasija en las rutas 11, 17 y 22.",
+   "done": "¡Ya está entera! Y dentro había... ¡un fósil vivo! Bueno, ahora vivo. Cuídalo tú: aquí no hay sitio para volar.",
+   "after": "La vasija está en el museo de Ciudad Ilustre. Pone tu nombre debajo.",
+   "want": {
+    "item": "fragmento-vasija",
+    "qty": 3
+   },
+   "reward": {
+    "species": "aerodactyl",
+    "level": 50
+   }
   }
  ],
  "rows": [

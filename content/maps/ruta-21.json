@@ -80,354 +80,19 @@
    "y": 50,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Lucas",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
-   "reward": 3060,
-   "team": [
-    {
-     "species": "escavalier",
-     "level": 70,
-     "moves": [
-      "megahorn",
-      "ironhead",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "accelgor",
-     "level": 72,
-     "moves": [
-      "bugbuzz",
-      "energyball",
-      "sludgebomb",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.seto2",
-   "x": 10,
-   "y": 45,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Vera",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
-   "reward": 3060,
-   "team": [
-    {
-     "species": "toxtricity",
-     "level": 71,
-     "moves": [
-      "gunkshot",
-      "thunderbolt",
-      "boomburst",
-      "protect"
-     ]
-    },
-    {
-     "species": "muk",
-     "level": 72,
-     "moves": [
-      "gunkshot",
-      "fireblast",
-      "thunderbolt",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.seto3",
-   "x": 23,
-   "y": 40,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Chica Lucía",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
-   "reward": 3060,
-   "team": [
-    {
-     "species": "scovillain",
-     "level": 71,
-     "moves": [
-      "leafstorm",
-      "overheat",
-      "crunch",
-      "protect"
-     ]
-    },
-    {
-     "species": "ninjask",
-     "level": 72,
-     "moves": [
-      "bugbuzz",
-      "airslash",
-      "uproar",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.bosque1",
-   "x": 21,
-   "y": 24,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Cazabichos Óscar",
-   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
-   "defeat": "¡Se me ha escapado el combate por la red!",
-   "reward": 3356,
-   "team": [
-    {
-     "species": "yanmega",
-     "level": 69,
-     "moves": [
-      "bugbuzz",
-      "dualwingbeat",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "leafeon",
-     "level": 70,
-     "moves": [
-      "leafstorm",
-      "doubleedge",
-      "alluringvoice",
-      "protect"
-     ]
-    },
-    {
-     "species": "leavanny",
-     "level": 72,
-     "moves": [
-      "leafstorm",
-      "bugbuzz",
-      "poisonjab",
-      "protect"
-     ]
-    },
-    {
-     "species": "volcarona",
-     "level": 73,
-     "moves": [
-      "flareblitz",
-      "bugbuzz",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.puente1",
-   "x": 21,
-   "y": 12,
-   "dir": "right",
-   "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Luna",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 3356,
+   "name": "Explorador Vera",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 3060,
    "team": [
     {
-     "species": "tropius",
+     "species": "tangrowth",
      "level": 70,
      "moves": [
       "leafstorm",
-      "hurricane",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "simisage",
-     "level": 70,
-     "moves": [
-      "energyball",
-      "focusblast",
-      "facade",
-      "protect"
-     ]
-    },
-    {
-     "species": "crustle",
-     "level": 72,
-     "moves": [
-      "stoneedge",
-      "xscissor",
       "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "rillaboom",
-     "level": 73,
-     "moves": [
-      "woodhammer",
-      "boomburst",
-      "superpower",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.puente2",
-   "x": 23,
-   "y": 9,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Dama Nora",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
-   "reward": 3356,
-   "team": [
-    {
-     "species": "torterra",
-     "level": 70,
-     "moves": [
-      "headlongrush",
-      "woodhammer",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "leafeon",
-     "level": 71,
-     "moves": [
-      "leafstorm",
-      "doubleedge",
-      "alluringvoice",
-      "protect"
-     ]
-    },
-    {
-     "species": "brambleghast",
-     "level": 71,
-     "moves": [
-      "leafstorm",
-      "poltergeist",
-      "terablast",
-      "protect"
-     ]
-    },
-    {
-     "species": "venusaur",
-     "level": 73,
-     "moves": [
-      "petaldance",
       "sludgebomb",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.puente3",
-   "x": 21,
-   "y": 7,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Adrián",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
-   "reward": 3356,
-   "team": [
-    {
-     "species": "gengar",
-     "level": 70,
-     "moves": [
-      "poltergeist",
-      "gunkshot",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "scolipede",
-     "level": 70,
-     "moves": [
-      "megahorn",
-      "sludgebomb",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "nidoqueen",
-     "level": 71,
-     "moves": [
-      "earthquake",
-      "sludgewave",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "overqwil",
-     "level": 73,
-     "moves": [
-      "gunkshot",
-      "crunch",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-21.paso1",
-   "x": 7,
-   "y": 34,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Campista Clara",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
-   "reward": 3376,
-   "team": [
-    {
-     "species": "sinistcha",
-     "level": 69,
-     "moves": [
-      "leafstorm",
-      "poltergeist",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "vileplume",
-     "level": 71,
-     "moves": [
-      "petaldance",
-      "sludgewave",
-      "moonblast",
       "protect"
      ]
     },
@@ -445,54 +110,339 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.ruta-21.paso2",
-   "x": 21,
-   "y": 18,
-   "dir": "right",
+   "id": "trainer.ruta-21.seto2",
+   "x": 10,
+   "y": 45,
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Joven Rubén",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
-   "reward": 3376,
+   "sprite": "npc-t4",
+   "name": "Dama Irene",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 3060,
    "team": [
     {
-     "species": "shuckle",
-     "level": 69,
+     "species": "tsareena",
+     "level": 71,
      "moves": [
-      "stoneedge",
-      "bugbite",
-      "earthquake",
+      "leafstorm",
+      "highjumpkick",
+      "megakick",
       "protect"
      ]
     },
     {
-     "species": "kleavor",
+     "species": "abomasnow",
+     "level": 72,
+     "moves": [
+      "woodhammer",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.seto3",
+   "x": 23,
+   "y": 40,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Chica Lucía",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 3060,
+   "team": [
+    {
+     "species": "kricketune",
      "level": 70,
      "moves": [
       "bugbuzz",
-      "stoneedge",
-      "closecombat",
+      "hypervoice",
+      "throatchop",
       "protect"
      ]
     },
     {
-     "species": "venomoth",
+     "species": "pinsir",
      "level": 72,
      "moves": [
-      "sludgewave",
+      "xscissor",
+      "closecombat",
+      "thrash",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.bosque1",
+   "x": 21,
+   "y": 24,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Cazabichos Diego",
+   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
+   "defeat": "Volveré a buscar bichos.",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "yanmega",
+     "level": 71,
+     "moves": [
+      "bugbuzz",
+      "dualwingbeat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "volcarona",
+     "level": 71,
+     "moves": [
+      "flareblitz",
       "bugbuzz",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "escavalier",
+     "species": "armaldo",
      "level": 73,
      "moves": [
-      "megahorn",
-      "ironhead",
+      "stoneedge",
+      "xscissor",
+      "superpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.puente1",
+   "x": 21,
+   "y": 12,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Joven Mario",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "shedinja",
+     "level": 70,
+     "moves": [
+      "bugbuzz",
+      "shadowball",
+      "gigadrain",
+      "protect"
+     ]
+    },
+    {
+     "species": "vespiquen",
+     "level": 72,
+     "moves": [
+      "attackorder",
+      "hurricane",
+      "sludgebomb",
+      "protect"
+     ]
+    },
+    {
+     "species": "leavanny",
+     "level": 73,
+     "moves": [
+      "leafstorm",
+      "bugbuzz",
+      "poisonjab",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.puente2",
+   "x": 23,
+   "y": 9,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Campista Luna",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "arboliva",
+     "level": 71,
+     "moves": [
+      "petaldance",
+      "hypervoice",
+      "earthpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "torterra",
+     "level": 72,
+     "moves": [
+      "headlongrush",
+      "woodhammer",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "leafeon",
+     "level": 73,
+     "moves": [
+      "leafstorm",
+      "doubleedge",
+      "alluringvoice",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.puente3",
+   "x": 21,
+   "y": 7,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Gael",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
+   "reward": 3356,
+   "team": [
+    {
+     "species": "tentacruel",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "surf",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "grafaiai",
+     "level": 70,
+     "moves": [
+      "doubleedge",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "sneasler",
+     "level": 72,
+     "moves": [
       "closecombat",
+      "gunkshot",
+      "shadowball",
+      "protect"
+     ]
+    },
+    {
+     "species": "gengar",
+     "level": 73,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.paso1",
+   "x": 7,
+   "y": 34,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Nerea",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3376,
+   "team": [
+    {
+     "species": "gengar",
+     "level": 71,
+     "moves": [
+      "poltergeist",
+      "gunkshot",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "garbodor",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "psychic",
+      "thunderbolt",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-21.paso2",
+   "x": 21,
+   "y": 18,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Científico Lucas",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 3376,
+   "team": [
+    {
+     "species": "garbodor",
+     "level": 70,
+     "moves": [
+      "gunkshot",
+      "psychic",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "weezing",
+     "level": 72,
+     "moves": [
+      "gunkshot",
+      "fireblast",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "seviper",
+     "level": 73,
+     "moves": [
+      "gunkshot",
+      "doubleedge",
+      "earthquake",
       "protect"
      ]
     }
@@ -507,7 +457,7 @@
   {
    "type": "item",
    "id": "item.ruta-21.escondido1",
-   "item": "tm.rockslide",
+   "item": "tm.flipturn",
    "qty": 1,
    "x": 13,
    "y": 30
@@ -539,7 +489,7 @@
   {
    "type": "item",
    "id": "item.ruta-21.oculto1",
-   "item": "balmmushroom",
+   "item": "cometshard",
    "qty": 1,
    "hidden": true,
    "x": 19,
@@ -563,12 +513,28 @@
   },
   {
    "dir": "down",
+   "type": "questStep",
+   "quest": "quest.toner.nino",
+   "step": "encontrado",
+   "sprite": "npc-nino",
+   "name": "Tito",
+   "text": "¿Mi madre me busca? ¡Uy! Es que he visto un Grimer gigante y lo he seguido...\nVale, vale, ya vuelvo a casa. ¡Gracias por venir a buscarme!",
+   "after": "...",
+   "if": {
+    "flag": "quest.toner.nino.start",
+    "not": "quest.toner.nino.encontrado"
+   },
+   "x": 18,
+   "y": 46
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "¡He encontrado una Super Ball en la hierba! Las Balls del suelo se ven del color de lo que llevan dentro.",
-   "x": 18,
-   "y": 46
+   "x": 6,
+   "y": 48
   }
  ],
  "rows": [

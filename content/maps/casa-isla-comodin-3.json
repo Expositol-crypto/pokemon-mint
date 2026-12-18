@@ -1,0 +1,81 @@
+{
+ "id": "map.casa-isla-comodin-3",
+ "name": "Cabaña del náufrago",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.isla-comodin",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 28,
+   "ty": 20
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 28,
+   "ty": 20
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.isla.botella",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Náufrago Simón",
+   "title": "Mensaje en una botella",
+   "text": "Llegué a esta isla hace veinte años, en una balsa. Escribí un mensaje para mi familia y lo tiré al mar.\nDicen que las corrientes lo llevan hacia el Remolino, al oeste. ¿Lo buscarías? Necesito saber si llegó.",
+   "hint": "Busca la botella con mensaje en la Ruta 25, en algún islote del mar, al oeste de la isla.",
+   "done": "...Es mi botella. Nunca llegó. Pero, mira: alguien escribió debajo. «Te esperamos. Siempre.»\nVolveré a casa. Toma: este Pokémon me trajo hasta aquí. Ahora te llevará a ti.",
+   "after": "Mañana sale mi barco a casa. ¡Gracias, de verdad!",
+   "want": {
+    "item": "botella-mensaje"
+   },
+   "reward": {
+    "species": "lapras",
+    "level": 45
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

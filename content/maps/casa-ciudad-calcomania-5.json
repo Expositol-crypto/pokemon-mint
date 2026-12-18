@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-calcomania-5",
- "name": "Ciudad Calcomanía",
+ "name": "Casa del impresor",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.calco.tinta",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!"
+   "sprite": "npc-ejecutivo",
+   "name": "Impresor Tipo",
+   "title": "Tinta para la imprenta",
+   "text": "Desde que cerraron la imprenta del Sindicato no queda tinta buena en la ciudad.\nSe me cayó un bote por la Ruta 6, huyendo de un Fearow. ¿Me lo traes?",
+   "hint": "Busca el bote de tinta en la Ruta 6, al norte de la ciudad.",
+   "done": "¡Mi tinta! Con esto imprimo carteles para todo un año. Toma, es lo que usamos para secar la tinta.",
+   "after": "Ahora imprimo carteles de los gimnasios. El tuyo saldrá pronto, ya verás.",
+   "want": {
+    "item": "bote-tinta"
+   },
+   "reward": {
+    "item": "charcoal",
+    "qty": 1,
+    "money": 3000
+   }
   }
  ],
  "rows": [

@@ -210,6 +210,8 @@ export interface ItemDef {
   hold?: boolean;
   /** Descripción para la Mochila y la tienda. */
   desc?: string;
+  /** Nombre propio (los objetos de misión, que no existen en los juegos). */
+  name?: string;
   /** MT: movimiento que enseña y su número. */
   move?: string; num?: number;
   /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
@@ -221,7 +223,7 @@ export const GAME = game;
 export const MAPS: Record<string, MapData> = Object.fromEntries((MAP_FILES as MapData[]).map((m) => [m.id, m]));
 export const ENCOUNTERS: Record<string, EncounterTable> = Object.fromEntries((ENCOUNTER_FILES as EncounterTable[]).map((e) => [e.id, e]));
 /** Mapa de la región para el menú: lugares (con su posición en pantalla) y caminos. */
-export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][] };
+export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][]; seaLines?: [number, number][][] };
 /** El lugar del mapa de la región al que pertenece un mapa (las casas y Centros, a su ciudad). */
 export function areaOf(mapId: string): string {
   const m = MAPS[mapId];
@@ -477,7 +479,7 @@ export const moveName = (id: string) => NAMES.moves[id] ?? id;
 export const itemName = (id: string) => {
   const d = ITEMS[id];
   if (d?.kind === 'tm' && d.move) return `MT${String(d.num ?? 0).padStart(2, '0')} ${moveName(d.move)}`;
-  return NAMES.items[id] ?? id;
+  return d?.name ?? NAMES.items[id] ?? id;
 };
 export const typeName = (t: string) => NAMES.types[t] ?? t;
 export const natureName = (n: string) => NAMES.natures[n] ?? n;

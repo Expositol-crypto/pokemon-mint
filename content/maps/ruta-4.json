@@ -87,30 +87,29 @@
    "y": 8,
    "dir": "down",
    "sight": 4,
-   "sprite": "npc-joven",
-   "name": "Campista Samuel",
-   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
-   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Mario",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 1340,
    "team": [
     {
-     "species": "lileep",
-     "level": 27,
+     "species": "chatot",
+     "level": 28,
      "moves": [
-      "gigadrain",
-      "ancientpower",
-      "brine",
-      "megadrain"
+      "hypervoice",
+      "peck",
+      "furyattack"
      ]
     },
     {
-     "species": "jumpluff",
+     "species": "noctowl",
      "level": 29,
      "moves": [
-      "bulletseed",
-      "fairywind",
-      "tackle",
-      "leechseed"
+      "uproar",
+      "airslash",
+      "extrasensory",
+      "takedown"
      ]
     }
    ]
@@ -122,30 +121,30 @@
    "y": 22,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Cazabichos Óscar",
-   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
-   "defeat": "¡Se me ha escapado el combate por la red!",
+   "sprite": "npc-t1",
+   "name": "Esquiadora Sara",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
    "reward": 1340,
    "team": [
     {
-     "species": "servine",
-     "level": 27,
+     "species": "krabby",
+     "level": 28,
      "moves": [
-      "magicalleaf",
-      "tackle",
-      "leechseed",
-      "vinewhip"
+      "bubblebeam",
+      "watergun",
+      "stomp",
+      "protect"
      ]
     },
     {
-     "species": "smoliv",
+     "species": "bibarel",
      "level": 29,
      "moves": [
-      "seedbomb",
-      "flail",
-      "razorleaf",
-      "megadrain"
+      "headbutt",
+      "aquajet",
+      "crunch",
+      "tackle"
      ]
     }
    ]
@@ -157,30 +156,30 @@
    "y": 2,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-t1",
-   "name": "Chica Sara",
-   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
-   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "sprite": "npc-joven",
+   "name": "Chica Paula",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
    "reward": 1340,
    "team": [
     {
-     "species": "foongus",
-     "level": 27,
+     "species": "petilil",
+     "level": 28,
      "moves": [
-      "clearsmog",
-      "megadrain",
-      "astonish",
-      "absorb"
+      "gigadrain",
+      "leechseed",
+      "magicalleaf",
+      "megadrain"
      ]
     },
     {
-     "species": "paras",
+     "species": "cacnea",
      "level": 29,
      "moves": [
-      "leechlife",
+      "bulletseed",
       "absorb",
-      "slash",
-      "spore"
+      "payback",
+      "leechseed"
      ]
     }
    ]
@@ -192,51 +191,6 @@
    "y": 5,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Clara",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
-   "reward": 1464,
-   "team": [
-    {
-     "species": "ninjask",
-     "level": 27,
-     "moves": [
-      "leechlife",
-      "aerialace",
-      "slash",
-      "swordsdance"
-     ]
-    },
-    {
-     "species": "corvisquire",
-     "level": 29,
-     "moves": [
-      "pluck",
-      "peck",
-      "furyattack",
-      "powertrip"
-     ]
-    },
-    {
-     "species": "hawlucha",
-     "level": 30,
-     "moves": [
-      "flyingpress",
-      "aerialace",
-      "fling",
-      "roost"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.puente2",
-   "x": 52,
-   "y": 3,
-   "dir": "down",
-   "sight": 2,
    "sprite": "npc-nino",
    "name": "Joven Adrián",
    "intro": "¡Mis Pokémon son los más chulos del barrio!",
@@ -244,255 +198,23 @@
    "reward": 1464,
    "team": [
     {
-     "species": "natu",
-     "level": 28,
-     "moves": [
-      "peck",
-      "storedpower",
-      "nightshade"
-     ]
-    },
-    {
-     "species": "noibat",
-     "level": 28,
-     "moves": [
-      "wingattack",
-      "leechlife",
-      "bite",
-      "roost"
-     ]
-    },
-    {
      "species": "wattrel",
-     "level": 30,
+     "level": 27,
      "moves": [
       "dualwingbeat",
       "spark",
       "uproar",
       "roost"
      ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.sendero2",
-   "x": 82,
-   "y": 7,
-   "dir": "up",
-   "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Álex",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 1464,
-   "team": [
-    {
-     "species": "araquanid",
-     "level": 26,
-     "moves": [
-      "bubblebeam",
-      "bugbite",
-      "crunch",
-      "headbutt"
-     ]
     },
     {
-     "species": "omanyte",
-     "level": 28,
-     "moves": [
-      "brine",
-      "rollout",
-      "bite",
-      "watergun"
-     ]
-    },
-    {
-     "species": "pansage",
-     "level": 29,
-     "moves": [
-      "seedbomb",
-      "vinewhip",
-      "bite",
-      "leechseed"
-     ]
-    },
-    {
-     "species": "servine",
-     "level": 30,
-     "moves": [
-      "magicalleaf",
-      "slam",
-      "leechseed",
-      "vinewhip"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.paso1",
-   "x": 14,
-   "y": 22,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-senora",
-   "name": "Dama Vera",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
-   "reward": 1484,
-   "team": [
-    {
-     "species": "budew",
+     "species": "xatu",
      "level": 27,
      "moves": [
-      "megadrain",
-      "absorb"
-     ]
-    },
-    {
-     "species": "weepinbell",
-     "level": 28,
-     "moves": [
-      "vinewhip",
-      "acid",
-      "knockoff",
-      "sleeppowder"
-     ]
-    },
-    {
-     "species": "lilligant",
-     "level": 29,
-     "moves": [
-      "petaldance",
-      "quiverdance",
-      "leafstorm",
-      "energyball"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.pareja",
-   "x": 33,
-   "y": 19,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Gemelas Elena y Clara",
-   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
-   "defeat": "¡Nos has ganado a las dos a la vez!",
-   "reward": 1484,
-   "team": [
-    {
-     "species": "litleo",
-     "level": 30,
-     "moves": [
-      "takedown",
-      "firefang",
-      "headbutt",
-      "endeavor"
-     ]
-    },
-    {
-     "species": "yamper",
-     "level": 30,
-     "moves": [
-      "spark",
-      "nuzzle",
-      "crunch",
-      "bite"
-     ]
-    },
-    {
-     "species": "joltik",
-     "level": 28,
-     "moves": [
-      "leechlife",
-      "electroball",
-      "slash",
-      "thunderwave"
-     ]
-    },
-    {
-     "species": "magmar",
-     "level": 28,
-     "moves": [
-      "firepunch",
-      "clearsmog",
-      "flamewheel",
-      "ember"
-     ]
-    }
-   ],
-   "doubles": true,
-   "casual": true
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.paso3",
-   "x": 44,
-   "y": 6,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Esquiadora Elena",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
-   "reward": 1484,
-   "team": [
-    {
-     "species": "feebas",
-     "level": 27,
-     "moves": [
-      "flail",
-      "tackle"
-     ]
-    },
-    {
-     "species": "wugtrio",
-     "level": 27,
-     "moves": [
-      "waterpulse",
-      "headbutt",
-      "mudslap",
-      "aquajet"
-     ]
-    },
-    {
-     "species": "finneon",
-     "level": 29,
-     "moves": [
-      "waterpulse",
-      "watergun",
-      "gust",
-      "pound"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-4.paso4",
-   "x": 58,
-   "y": 3,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Dragonero Rubén",
-   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
-   "defeat": "Ya veo... Mis dragones te respetan.",
-   "reward": 1484,
-   "team": [
-    {
-     "species": "farfetchd",
-     "level": 27,
-     "moves": [
-      "bravebird",
-      "slash",
-      "poisonjab",
-      "swordsdance"
+      "airslash",
+      "storedpower",
+      "nightshade",
+      "tailwind"
      ]
     },
     {
@@ -506,13 +228,293 @@
      ]
     },
     {
-     "species": "corvisquire",
+     "species": "trumbeak",
      "level": 30,
      "moves": [
       "pluck",
-      "peck",
-      "furyattack",
-      "powertrip"
+      "echoedvoice",
+      "rockblast",
+      "roost"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.puente2",
+   "x": 52,
+   "y": 3,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Campista Iván",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "reward": 1464,
+   "team": [
+    {
+     "species": "lileep",
+     "level": 26,
+     "moves": [
+      "gigadrain",
+      "ancientpower",
+      "brine",
+      "megadrain"
+     ]
+    },
+    {
+     "species": "parasect",
+     "level": 27,
+     "moves": [
+      "leechlife",
+      "absorb",
+      "crosspoison",
+      "spore"
+     ]
+    },
+    {
+     "species": "cacnea",
+     "level": 28,
+     "moves": [
+      "bulletseed",
+      "absorb",
+      "payback",
+      "leechseed"
+     ]
+    },
+    {
+     "species": "tropius",
+     "level": 30,
+     "moves": [
+      "leafstorm",
+      "gust",
+      "stomp",
+      "magicalleaf"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.sendero2",
+   "x": 82,
+   "y": 7,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t8",
+   "name": "Explorador Celia",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 1464,
+   "team": [
+    {
+     "species": "feebas",
+     "level": 28,
+     "moves": [
+      "flail",
+      "tackle"
+     ]
+    },
+    {
+     "species": "cramorant",
+     "level": 29,
+     "moves": [
+      "pluck",
+      "watergun",
+      "spitup",
+      "peck"
+     ]
+    },
+    {
+     "species": "clauncher",
+     "level": 30,
+     "moves": [
+      "crabhammer",
+      "flail",
+      "smackdown",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.paso1",
+   "x": 14,
+   "y": 22,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Dragonero Diego",
+   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
+   "defeat": "Ya veo... Mis dragones te respetan.",
+   "reward": 1484,
+   "team": [
+    {
+     "species": "noibat",
+     "level": 27,
+     "moves": [
+      "wingattack",
+      "leechlife",
+      "bite",
+      "roost"
+     ]
+    },
+    {
+     "species": "staravia",
+     "level": 28,
+     "moves": [
+      "aerialace",
+      "endeavor",
+      "wingattack",
+      "quickattack"
+     ]
+    },
+    {
+     "species": "mantyke",
+     "level": 29,
+     "moves": [
+      "bubblebeam",
+      "wingattack",
+      "takedown",
+      "waterpulse"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.pareja",
+   "x": 33,
+   "y": 19,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Gemelas Lucía y Elena",
+   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 1484,
+   "team": [
+    {
+     "species": "kirlia",
+     "level": 28,
+     "moves": [
+      "psychic",
+      "drainingkiss",
+      "magicalleaf",
+      "calmmind"
+     ]
+    },
+    {
+     "species": "noctowl",
+     "level": 28,
+     "moves": [
+      "uproar",
+      "airslash",
+      "extrasensory",
+      "takedown"
+     ]
+    },
+    {
+     "species": "toucannon",
+     "level": 29,
+     "moves": [
+      "beakblast",
+      "echoedvoice",
+      "rockblast",
+      "roost"
+     ]
+    },
+    {
+     "species": "staravia",
+     "level": 30,
+     "moves": [
+      "aerialace",
+      "endeavor",
+      "wingattack",
+      "quickattack"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.paso3",
+   "x": 44,
+   "y": 6,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-senora",
+   "name": "Dama Nora",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
+   "reward": 1484,
+   "team": [
+    {
+     "species": "lileep",
+     "level": 27,
+     "moves": [
+      "gigadrain",
+      "ancientpower",
+      "brine",
+      "megadrain"
+     ]
+    },
+    {
+     "species": "snover",
+     "level": 29,
+     "moves": [
+      "icywind",
+      "razorleaf",
+      "iceshard",
+      "leafage"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-4.paso4",
+   "x": 58,
+   "y": 3,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Cazabichos Lucas",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
+   "reward": 1484,
+   "team": [
+    {
+     "species": "snover",
+     "level": 27,
+     "moves": [
+      "icywind",
+      "razorleaf",
+      "iceshard",
+      "leafage"
+     ]
+    },
+    {
+     "species": "whimsicott",
+     "level": 28,
+     "moves": [
+      "moonblast",
+      "energyball",
+      "hurricane",
+      "tailwind"
+     ]
+    },
+    {
+     "species": "cherubi",
+     "level": 30,
+     "moves": [
+      "magicalleaf",
+      "leafage",
+      "takedown",
+      "leechseed"
      ]
     }
    ]
@@ -525,44 +527,24 @@
    "dir": "down",
    "sight": 2,
    "sprite": "npc-t7",
-   "name": "Entrenador Guay Lucas",
-   "intro": "Soy lo último que te separa del final del camino. ¡Demuestra lo que vales!",
-   "defeat": "Te has ganado el paso. Y mi respeto.",
+   "name": "Entrenador Guay Óscar",
+   "intro": "Llevo años entrenando en esta ruta. Si quieres pasar, tendrás que superarme.",
+   "defeat": "Increíble... Hacía mucho que nadie me ganaba.",
    "reward": 2780,
    "team": [
     {
-     "species": "mareanie",
-     "level": 25,
-     "moves": [
-      "venoshock",
-      "poisonsting",
-      "bite",
-      "toxic"
-     ]
-    },
-    {
-     "species": "corvisquire",
-     "level": 26,
-     "moves": [
-      "pluck",
-      "peck",
-      "furyattack",
-      "powertrip"
-     ]
-    },
-    {
      "species": "pelipper",
-     "level": 28,
+     "level": 27,
      "moves": [
       "hydropump",
       "hurricane",
-      "fling",
+      "payback",
       "protect"
      ]
     },
     {
      "species": "ivysaur",
-     "level": 29,
+     "level": 28,
      "moves": [
       "seedbomb",
       "takedown",
@@ -572,7 +554,7 @@
     },
     {
      "species": "toucannon",
-     "level": 30,
+     "level": 28,
      "moves": [
       "beakblast",
       "echoedvoice",
@@ -582,12 +564,22 @@
     },
     {
      "species": "chinchou",
-     "level": 31,
+     "level": 29,
      "moves": [
       "discharge",
       "bubblebeam",
       "takedown",
       "thunderwave"
+     ]
+    },
+    {
+     "species": "murkrow",
+     "level": 31,
+     "moves": [
+      "assurance",
+      "wingattack",
+      "nightshade",
+      "gust"
      ]
     }
    ]
@@ -631,10 +623,10 @@
    "y": 25,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ciclista Paula",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "sprite": "npc-nino",
+   "name": "Joven Álex",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 1340,
    "team": [
     {
@@ -666,40 +658,40 @@
    "y": 12,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-joven",
-   "name": "Chica Luna",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Vera",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 1464,
    "team": [
     {
-     "species": "ferroseed",
-     "level": 27,
+     "species": "fletchinder",
+     "level": 28,
      "moves": [
-      "flashcannon",
-      "pinmissile",
-      "tackle",
-      "ironhead"
+      "acrobatics",
+      "flamecharge",
+      "flail",
+      "roost"
      ]
     },
     {
-     "species": "shiinotic",
-     "level": 29,
+     "species": "tropius",
+     "level": 28,
      "moves": [
-      "megadrain",
-      "absorb",
-      "astonish",
-      "sleeppowder"
+      "leafstorm",
+      "gust",
+      "stomp",
+      "magicalleaf"
      ]
     },
     {
-     "species": "swadloon",
+     "species": "masquerain",
      "level": 30,
      "moves": [
-      "bugbite",
-      "razorleaf",
-      "tackle",
-      "protect"
+      "bugbuzz",
+      "aircutter",
+      "quickattack",
+      "quiverdance"
      ]
     }
    ]
@@ -854,12 +846,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.papel",
+   "item": "papel-lino",
+   "qty": 1,
+   "if": {
+    "flag": "quest.folio.papel.start"
+   },
+   "x": 60,
+   "y": 10
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-montanero",
    "name": "Montañero",
    "text": "Las rocas grandes de las rutas no se pueden romper. Las pequeñas y agrietadas, con el Mazo, sí.",
    "x": 60,
-   "y": 10
+   "y": 25
   }
  ],
  "rows": [

@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-voltio-7",
- "name": "Ciudad Voltio",
+ "name": "Casa del streamer",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,25 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.voltio.streamer",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-abuelo",
-   "name": "Abuelo",
-   "text": "Cuando yo era joven, las cartas se cambiaban en el patio del colegio. Nadie las vendía a precio de oro."
+   "sprite": "npc-chico",
+   "name": "Streamer Chispa",
+   "title": "El reto del streamer",
+   "text": "¡Hola, chat! Tenemos invitado. Reto: ganar al Entrenador Guay de la Ruta 7 sin rendirse.\nSi lo consigues, te doy algo de mi colección. ¿Aceptas? ¡Claro que aceptas!",
+   "hint": "Gana al Entrenador Guay del final de la Ruta 7 y vuelve.",
+   "done": "¡LO HA HECHO! ¡Chat, lo ha hecho! Toma, te lo has ganado: un pañuelo para ser el más rápido.",
+   "after": "Tu combate tiene ya un millón de visitas. ¡Bueno, mil!",
+   "want": {
+    "flag": "trainer.ruta-7.jefe"
+   },
+   "reward": {
+    "item": "choicescarf",
+    "qty": 1
+   }
   }
  ],
  "rows": [

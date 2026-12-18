@@ -1,6 +1,6 @@
 {
  "id": "map.casa-pueblo-brillo-4",
- "name": "Pueblo Brillo",
+ "name": "Casa del coleccionista",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.brillo.bicho",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-abuela",
-   "name": "Abuela",
-   "text": "Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!"
+   "sprite": "npc-chico",
+   "name": "Coleccionista Grillo",
+   "title": "El álbum de bichos",
+   "text": "¡Colecciono fotos de Pokémon Bicho! Me falta una de un Pokémon que haya viajado con alguien.\n¿Me enseñas un Pokémon de tipo Bicho de tu equipo?",
+   "hint": "Tráeme un Pokémon de tipo Bicho en el equipo y le hago la foto.",
+   "done": "¡Qué bonito! ¡Clic! Ya está en el álbum. Toma, es lo que les doy a los mejores bichos.",
+   "after": "Mi álbum ya tiene 151 fotos. Bueno, 150 y un dedo.",
+   "want": {
+    "type": "Bug"
+   },
+   "reward": {
+    "item": "silverpowder",
+    "qty": 1,
+    "money": 600
+   }
   }
  ],
  "rows": [

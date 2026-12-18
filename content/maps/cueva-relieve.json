@@ -81,28 +81,28 @@
    "dir": "right",
    "sight": 4,
    "sprite": "npc-t8",
-   "name": "Explorador Pablo",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "name": "Campista Vera",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
    "reward": 2300,
    "team": [
     {
-     "species": "krookodile",
+     "species": "nidoqueen",
      "level": 51,
      "moves": [
       "earthquake",
-      "foulplay",
-      "closecombat",
+      "sludgewave",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "ursaluna",
+     "species": "mudsdale",
      "level": 53,
      "moves": [
-      "doubleedge",
-      "headlongrush",
+      "earthquake",
       "closecombat",
+      "doubleedge",
       "protect"
      ]
     }
@@ -115,74 +115,29 @@
    "y": 21,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Álex",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Nora",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 2300,
    "team": [
     {
-     "species": "mawile",
-     "level": 51,
+     "species": "scizor",
+     "level": 50,
      "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "copperajah",
-     "level": 51,
-     "moves": [
-      "flashcannon",
-      "doubleedge",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "aegislash",
-     "level": 53,
-     "moves": [
-      "flashcannon",
-      "shadowball",
-      "closecombat",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.cueva-relieve.puente2",
-   "x": 18,
-   "y": 24,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Nerea",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
-   "reward": 2520,
-   "team": [
-    {
-     "species": "perrserker",
-     "level": 51,
-     "moves": [
+      "bugbuzz",
       "flashcannon",
       "closecombat",
-      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "excadrill",
+     "species": "klinklang",
      "level": 51,
      "moves": [
-      "earthquake",
-      "ironhead",
-      "doubleedge",
+      "flashcannon",
+      "thunderbolt",
+      "uproar",
       "protect"
      ]
     },
@@ -195,14 +150,49 @@
       "doubleedge",
       "protect"
      ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.puente2",
+   "x": 18,
+   "y": 24,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Explorador Álex",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 2520,
+   "team": [
+    {
+     "species": "sandaconda",
+     "level": 52,
+     "moves": [
+      "earthquake",
+      "outrage",
+      "bodyslam",
+      "protect"
+     ]
     },
     {
-     "species": "scizor",
+     "species": "mamoswine",
+     "level": 52,
+     "moves": [
+      "earthquake",
+      "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "seismitoad",
      "level": 54,
      "moves": [
-      "bugbuzz",
-      "flashcannon",
-      "closecombat",
+      "earthquake",
+      "surf",
+      "powerwhip",
       "protect"
      ]
     }
@@ -215,50 +205,48 @@
    "y": 15,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Gemelas Sara y Luna",
-   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
-   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "sprite": "npc-t8",
+   "name": "Gemelas Luna y Lucía",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Ni juntas hemos podido!",
    "reward": 2540,
    "team": [
     {
-     "species": "froslass",
+     "species": "mawile",
+     "level": 53,
+     "moves": [
+      "playrough",
+      "flashcannon",
+      "foulplay",
+      "protect"
+     ]
+    },
+    {
+     "species": "oranguru",
      "level": 52,
      "moves": [
-      "poltergeist",
-      "icebeam",
+      "hypervoice",
       "psychic",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "avalugg",
-     "level": 52,
-     "moves": [
-      "icebeam",
-      "doubleedge",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "azumarill",
+     "species": "hatterene",
      "level": 54,
      "moves": [
       "mistyexplosion",
-      "surf",
-      "doubleedge",
+      "psychic",
+      "powerwhip",
       "protect"
      ]
     },
     {
-     "species": "delibird",
+     "species": "wobbuffet",
      "level": 54,
      "moves": [
-      "bravebird",
-      "icebeam",
-      "gunkshot",
-      "protect"
+      "mirrorcoat",
+      "counter"
      ]
     }
    ],
@@ -272,39 +260,39 @@
    "y": 30,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Samuel",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t10",
+   "name": "Científico Iván",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 2540,
    "team": [
     {
-     "species": "pawniard",
-     "level": 52,
+     "species": "forretress",
+     "level": 51,
      "moves": [
-      "foulplay",
+      "bugbuzz",
       "flashcannon",
-      "poisonjab",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "runerigus",
-     "level": 52,
+     "species": "klinklang",
+     "level": 53,
      "moves": [
-      "earthquake",
-      "shadowball",
-      "energyball",
+      "flashcannon",
+      "thunderbolt",
+      "uproar",
       "protect"
      ]
     },
     {
-     "species": "aurorus",
+     "species": "magnezone",
      "level": 54,
      "moves": [
-      "icebeam",
-      "stoneedge",
-      "outrage",
+      "supercellslam",
+      "flashcannon",
+      "doubleedge",
       "protect"
      ]
     }
@@ -398,6 +386,18 @@
    "hidden": true,
    "x": 9,
    "y": 9
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.martillo",
+   "item": "martillo-minero",
+   "qty": 1,
+   "if": {
+    "flag": "quest.relieve.martillo.start"
+   },
+   "x": 23,
+   "y": 33
   }
  ],
  "rows": [

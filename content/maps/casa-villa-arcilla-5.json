@@ -1,6 +1,6 @@
 {
  "id": "map.casa-villa-arcilla-5",
- "name": "Villa Arcilla",
+ "name": "Casa del agricultor",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.arcilla.tierra",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-nino",
-   "name": "Niño",
-   "text": "Por cada diez Poké Balls que compras te regalan una Honor Ball. ¡Es blanca y brilla mucho!"
+   "sprite": "npc-montanero",
+   "name": "Agricultor",
+   "title": "Tierra fértil",
+   "text": "La tierra de la villa es dura como el ladrillo. Un Pokémon de tipo Tierra la removería en un momento.\n¿Tienes uno?",
+   "hint": "Trae un Pokémon de tipo Tierra en el equipo.",
+   "done": "¡Mira qué surcos! Esto ya es otra cosa. Toma, arena del río: a tu Pokémon le sentará bien.",
+   "after": "Este año la cosecha será la mejor de Naipa.",
+   "want": {
+    "type": "Ground"
+   },
+   "reward": {
+    "item": "softsand",
+    "qty": 1,
+    "money": 4000
+   }
   }
  ],
  "rows": [

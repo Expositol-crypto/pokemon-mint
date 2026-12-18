@@ -283,6 +283,15 @@ export class WorldScene extends Phaser.Scene {
         const at = eventPos(e);
         const s = this.add.sprite(px(at.x), py(at.y), tex, DIR_ROW[at.dir ?? dir] * 4).setOrigin(0.5, 1).setScale(S).setDepth(py(at.y) + 0.1);
         this.eventObjs.set(e, s);
+        // Quien está en el agua (los nadadores de las rutas del mar) va nadando: solo se le ve de cintura para arriba,
+        // con una onda alrededor.
+        if (tileAt(this.map, at.x, at.y) === 'water') {
+          s.setCrop(0, 0, s.frame.width, s.frame.height - 13).setY(s.y + 7 * S);
+          const ripple = this.add.graphics().setDepth(py(at.y) + 0.15);
+          ripple.lineStyle(S, 0xf0f8ff, 0.9); ripple.strokeEllipse(px(at.x), py(at.y) - 3 * S, 18 * S, 6 * S);
+          ripple.lineStyle(S, 0x9fd0f0, 0.7); ripple.strokeEllipse(px(at.x), py(at.y) - 3 * S, 24 * S, 9 * S);
+          this.tweens.add({ targets: ripple, alpha: 0.4, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.inOut' });
+        }
         if (e.type === 'npc' || e.type === 'gift' || e.type === 'quest' || e.type === 'questStep') this.people.set(e, { x: at.x, y: at.y, nextLook: 0 });
         // Quien encarga una misión lleva un bocadillo encima: «!» si aún no te la ha dado, «?» mientras está en curso.
         if (e.type === 'quest') {

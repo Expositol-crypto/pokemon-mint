@@ -1,6 +1,6 @@
 {
  "id": "map.casa-cienaga-toner-5",
- "name": "Ciénaga Tóner",
+ "name": "Casa del alquimista",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.toner.veneno",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-senora",
-   "name": "Vecina",
-   "text": "Mi casa tiene dos pisos, pero el de arriba está lleno de cajas de cartas. ¡No cabe ni un sobre más!"
+   "sprite": "npc-ejecutivo",
+   "name": "Alquimista",
+   "title": "Muestras de veneno",
+   "text": "Estudio el veneno de los Pokémon de la ciénaga para hacer medicinas.\nSi me traes un Pokémon de tipo Veneno, le saco una muestra. Sin dolor, prometido.",
+   "hint": "Trae un Pokémon de tipo Veneno en el equipo.",
+   "done": "¡Una muestra perfecta! Toma, un lodo que cura a los Pokémon Veneno... y daña a los demás. Úsalo bien.",
+   "after": "Con tu muestra he hecho 50 Antídotos. ¡Gracias!",
+   "want": {
+    "type": "Poison"
+   },
+   "reward": {
+    "item": "blacksludge",
+    "qty": 1,
+    "money": 4000
+   }
   }
  ],
  "rows": [

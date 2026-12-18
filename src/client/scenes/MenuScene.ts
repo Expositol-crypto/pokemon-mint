@@ -1054,6 +1054,8 @@ export class MenuScene extends Phaser.Scene {
         width: W, height: 330, lines,
         towns: nodes.filter((n) => n.town).map((n) => [n.x, n.y]),
         mountains: nodes.filter((n) => mountainMaps.includes(n.map ?? '')).map((n) => [n.x, n.y]),
+        seaLines: REGION.seaLines,
+        isles: (REGION.seaLines ?? []).flatMap((l) => l).filter(([x, y]) => nodes.some((n) => n.town && n.x === x && n.y === y)),
       });
       this.textures.addCanvas('region-art', art);
     }
@@ -1076,6 +1078,18 @@ export class MenuScene extends Phaser.Scene {
         for (const [x, y] of pl) { roadsG.fillStyle(col, 1); roadsG.fillRect(x - w / 2, y - w / 2, w, w); }
       }
     });
+    // Rutas por el mar: una línea de puntos blancos sobre el agua.
+    for (const pl of REGION.seaLines ?? []) {
+      for (let i = 1; i < pl.length; i++) {
+        const [ax, ay] = pl[i - 1], [bx, by] = pl[i];
+        const len = Math.hypot(bx - ax, by - ay);
+        for (let d = 0; d <= len; d += 7) {
+          const x = ax + ((bx - ax) * d) / len, y = ay + ((by - ay) * d) / len;
+          roadsG.fillStyle(0x184878, 1); roadsG.fillRect(x - 3, y - 3, 6, 6);
+          roadsG.fillStyle(0xf0f8ff, 1); roadsG.fillRect(x - 2, y - 2, 4, 4);
+        }
+      }
+    }
     for (const n of nodes) {
       if (n.town) {
         roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 12);

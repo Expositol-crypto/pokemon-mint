@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-escarcha-6",
- "name": "Ciudad Escarcha",
+ "name": "Casa del escultor de hielo",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.escarcha.hielo",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-joven",
-   "name": "Joven",
-   "text": "Las tiendas de las ciudades traen género nuevo cada vez que alguien consigue una medalla. ¡Dicen que es por la demanda!"
+   "sprite": "npc-chico",
+   "name": "Escultor de hielo",
+   "title": "Escultura helada",
+   "text": "Hago esculturas de hielo, pero este año no hiela lo suficiente.\n¿Me enseñas un Pokémon de tipo Hielo? Con un Rayo Hielo bastaría.",
+   "hint": "Trae un Pokémon de tipo Hielo en el equipo.",
+   "done": "¡Perfecto! ¡Mira qué Lapras de hielo! Toma, una piedra helada: algunos Pokémon evolucionan con ella.",
+   "after": "Mi escultura ha ganado el concurso. ¡La mitad del premio es tuyo! ...Bueno, ya te di la piedra.",
+   "want": {
+    "type": "Ice"
+   },
+   "reward": {
+    "item": "icestone",
+    "qty": 1,
+    "money": 5000
+   }
   }
  ],
  "rows": [

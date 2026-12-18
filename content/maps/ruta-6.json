@@ -80,30 +80,30 @@
    "y": 50,
    "dir": "left",
    "sight": 4,
-   "sprite": "npc-chico",
-   "name": "Joven Álex",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
+   "sprite": "npc-nino",
+   "name": "Joven Hugo",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 1820,
    "team": [
     {
-     "species": "yanmega",
-     "level": 40,
+     "species": "skarmory",
+     "level": 39,
      "moves": [
-      "bugbuzz",
-      "airslash",
-      "uproar",
-      "bugbite"
+      "drillpeck",
+      "steelwing",
+      "slash",
+      "airslash"
      ]
     },
     {
-     "species": "togetic",
+     "species": "ninjask",
      "level": 41,
      "moves": [
-      "fairywind",
-      "doubleedge",
-      "ancientpower",
-      "magicalleaf"
+      "leechlife",
+      "aerialace",
+      "slash",
+      "swordsdance"
      ]
     }
    ]
@@ -116,29 +116,39 @@
    "dir": "right",
    "sight": 2,
    "sprite": "npc-t8",
-   "name": "Campista Vera",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "name": "Campista Álex",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
    "reward": 1820,
    "team": [
     {
-     "species": "infernape",
-     "level": 40,
+     "species": "blaziken",
+     "level": 38,
      "moves": [
-      "closecombat",
       "flareblitz",
-      "scratch",
-      "flamewheel"
+      "highjumpkick",
+      "bravebird",
+      "bulkup"
      ]
     },
     {
-     "species": "houndoom",
+     "species": "larvesta",
+     "level": 40,
+     "moves": [
+      "leechlife",
+      "flamewheel",
+      "takedown",
+      "bugbite"
+     ]
+    },
+    {
+     "species": "ceruledge",
      "level": 41,
      "moves": [
-      "firefang",
-      "beatup",
-      "thunderfang",
-      "nastyplot"
+      "lavaplume",
+      "shadowclaw",
+      "nightslash",
+      "swordsdance"
      ]
     }
    ]
@@ -150,15 +160,15 @@
    "y": 18,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Óscar",
-   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
-   "defeat": "¡Me has dejado más plano que un valle!",
+   "sprite": "npc-t5",
+   "name": "Montañero Adrián",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 1992,
    "team": [
     {
      "species": "lunatone",
-     "level": 39,
+     "level": 38,
      "moves": [
       "psychic",
       "powergem",
@@ -167,23 +177,33 @@
      ]
     },
     {
-     "species": "archen",
-     "level": 41,
+     "species": "crustle",
+     "level": 39,
      "moves": [
+      "xscissor",
       "rockslide",
-      "pluck",
-      "crunch",
-      "tailwind"
+      "slash",
+      "shellsmash"
      ]
     },
     {
-     "species": "klawf",
+     "species": "lairon",
+     "level": 40,
+     "moves": [
+      "ironhead",
+      "rockslide",
+      "takedown",
+      "protect"
+     ]
+    },
+    {
+     "species": "graveler",
      "level": 42,
      "moves": [
-      "rockslide",
-      "xscissor",
-      "flail",
-      "protect"
+      "earthquake",
+      "smackdown",
+      "tackle",
+      "stealthrock"
      ]
     }
    ]
@@ -195,68 +215,15 @@
    "y": 13,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t7",
-   "name": "Dragonero Hugo",
+   "sprite": "npc-t8",
+   "name": "Dragonero Iván",
    "intro": "¡Siente el rugido de mis dragones!",
    "defeat": "Rugían un poco bajito, ¿no?",
    "reward": 1992,
    "team": [
     {
-     "species": "chatot",
-     "level": 39,
-     "moves": [
-      "hypervoice",
-      "peck",
-      "roost",
-      "uproar"
-     ]
-    },
-    {
-     "species": "archeops",
-     "level": 40,
-     "moves": [
-      "rockslide",
-      "pluck",
-      "crunch",
-      "tailwind"
-     ]
-    },
-    {
-     "species": "skarmory",
-     "level": 42,
-     "moves": [
-      "drillpeck",
-      "steelwing",
-      "slash",
-      "airslash"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-6.seto3",
-   "x": 5,
-   "y": 8,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Luna",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
-   "reward": 1992,
-   "team": [
-    {
-     "species": "delibird",
-     "level": 38,
-     "moves": [
-      "drillpeck",
-      "present"
-     ]
-    },
-    {
      "species": "squawkabilly",
-     "level": 39,
+     "level": 40,
      "moves": [
       "uproar",
       "aerialace",
@@ -288,35 +255,90 @@
   },
   {
    "type": "trainer",
+   "id": "trainer.ruta-6.seto3",
+   "x": 5,
+   "y": 8,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t3",
+   "name": "Ciclista Óscar",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
+   "reward": 1992,
+   "team": [
+    {
+     "species": "oricorio",
+     "level": 39,
+     "moves": [
+      "airslash",
+      "pound",
+      "roost",
+      "aircutter"
+     ]
+    },
+    {
+     "species": "dodrio",
+     "level": 40,
+     "moves": [
+      "uproar",
+      "drillpeck",
+      "swordsdance",
+      "triattack"
+     ]
+    },
+    {
+     "species": "pelipper",
+     "level": 42,
+     "moves": [
+      "hydropump",
+      "hurricane",
+      "fling",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
    "id": "trainer.ruta-6.paso1",
    "x": 10,
    "y": 41,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Lucas",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t8",
+   "name": "Dragonero Gael",
+   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
+   "defeat": "Ya veo... Mis dragones te respetan.",
    "reward": 2012,
    "team": [
     {
-     "species": "stonjourner",
-     "level": 40,
+     "species": "chatot",
+     "level": 38,
      "moves": [
-      "rockslide",
-      "stomp",
-      "stealthrock",
-      "rocktomb"
+      "hypervoice",
+      "peck",
+      "roost",
+      "uproar"
      ]
     },
     {
-     "species": "lycanroc",
+     "species": "pidgeot",
+     "level": 39,
+     "moves": [
+      "hurricane",
+      "quickattack",
+      "twister",
+      "wingattack"
+     ]
+    },
+    {
+     "species": "mothim",
      "level": 41,
      "moves": [
-      "rockslide",
-      "crunch",
-      "quickattack",
-      "stealthrock"
+      "airslash",
+      "bugbite",
+      "psybeam",
+      "protect"
      ]
     }
    ]
@@ -328,50 +350,50 @@
    "y": 23,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Gemelas Sara y Irene",
-   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "sprite": "npc-t8",
+   "name": "Gemelas Lucía y Elena",
+   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
    "defeat": "¡Ni juntas hemos podido!",
    "reward": 2012,
    "team": [
     {
-     "species": "whimsicott",
+     "species": "ragingbolt",
      "level": 40,
      "moves": [
-      "moonblast",
-      "energyball",
-      "hurricane",
-      "tailwind"
+      "discharge",
+      "dragonbreath",
+      "stomp",
+      "shockwave"
      ]
     },
     {
-     "species": "weepinbell",
-     "level": 41,
+     "species": "pawmot",
+     "level": 42,
      "moves": [
-      "razorleaf",
-      "acid",
-      "knockoff",
-      "sleeppowder"
+      "wildcharge",
+      "armthrust",
+      "bite",
+      "thunderwave"
      ]
     },
     {
-     "species": "tangrowth",
-     "level": 41,
+     "species": "coalossal",
+     "level": 40,
      "moves": [
-      "gigadrain",
-      "knockoff",
       "ancientpower",
-      "sleeppowder"
+      "incinerate",
+      "rapidspin",
+      "stealthrock"
      ]
     },
     {
-     "species": "dipplin",
-     "level": 40,
+     "species": "talonflame",
+     "level": 42,
      "moves": [
-      "energyball",
-      "dragonpulse",
-      "doublehit",
-      "protect"
+      "bravebird",
+      "flareblitz",
+      "flail",
+      "roost"
      ]
     }
    ],
@@ -467,7 +489,7 @@
   {
    "type": "item",
    "id": "item.ruta-6.4",
-   "item": "tm.airslash",
+   "item": "tm.aquatail",
    "qty": 1,
    "x": 9,
    "y": 3
@@ -483,12 +505,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.tinta",
+   "item": "bote-tinta",
+   "qty": 1,
+   "if": {
+    "flag": "quest.calco.tinta.start"
+   },
+   "x": 4,
+   "y": 14
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-montanero",
    "name": "Excursionista",
    "text": "Llevo toda la mañana recorriendo la Ruta 6. ¡Hay rincones que solo se ven saliéndose del camino!",
-   "x": 4,
-   "y": 14
+   "x": 15,
+   "y": 21
   }
  ],
  "rows": [

@@ -620,7 +620,7 @@ const PREFER: Record<string, string[]> = {
   puente: ['Joven', 'Chica', 'Ciclista', 'Karateka', 'Coleccionista'],
   seto: ['Explorador', 'Chica', 'Joven', 'Dama', 'Montañero'],
 };
-type Role = 'paso' | 'sendero' | 'puente' | 'seto' | 'canal' | 'pareja' | 'jefe' | 'extra' | 'historia' | 'lago' | 'bosque' | 'mar';
+type Role = 'paso' | 'sendero' | 'puente' | 'seto' | 'canal' | 'pareja' | 'jefe' | 'extra' | 'historia' | 'lago' | 'bosque' | 'mar' | 'isla';
 interface BuiltRoute {
   id: string; map: MapOut;
   entry: { x: number; y: number }[]; entryIn: { x: number; y: number }[];
@@ -776,7 +776,13 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const offs: Off[] = [];
   const rivers: { bu: number; r0: number; r1: number }[] = [];
   let u = ri(7, 15), v = 0;
-  const neck = (len: number) => { necks.push({ v0: v, v1: v + len - 1, u }); box(u, v, u + 1, v + len - 1, sea ? '~' : ','); v += len; };
+  const neck = (len: number) => {
+    necks.push({ v0: v, v1: v + len - 1, u });
+    // En el mar, el paso es un canal de 2 entre arrecifes que van de lado a lado.
+    if (sea) for (let vv = v; vv < v + len; vv++) for (let uu = 1; uu <= Wc - 2; uu++) set(uu, vv, 'K');
+    box(u, v, u + 1, v + len - 1, sea ? '~' : ',');
+    v += len;
+  };
 
   /** Desvío sin salida desde la columna `edge` (borde de una zona) hacia `side`, entre las filas lo y hi. */
   const offshoot = (edge: number, side: -1 | 1, lo: number, hi: number, avoid: number[], small = false): boolean => {
@@ -1111,39 +1117,56 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     return true;
   };
   let gapLeft = rnd() < 0.5;
-  /**
-   * Mar abierto: una franja de agua con islotes (objetos, bayas, algo escondido) y rocas sueltas, cerrada por un
-   * arrecife de lado a lado con un hueco de 2. Al lado del hueco nada alguien que lo vigila: no se puede esquivar.
-   * Los huecos van en zigzag, como los setos de las praderas.
-   */
-  const mar = () => {
-    const len = ri(7, 10);
-    const v0 = v, v1 = v + len - 1;
-    areas.push({ kind: 'mar', u0: 1, u1: Wc - 2, v0, v1 });
-    for (let n = ri(1, 2), tries = 0; n > 0 && tries < 30; tries++) {
-      const w = ri(3, 5), h = ri(2, 3), iu = ri(2, Wc - 3 - w), iv = ri(v0 + 1, v1 - h);
-      if (!islet(iu, iv, w, h)) continue;
+  /** Un trozo de mar abierto: islotes (objetos, perlas escondidas, bayas), rocas sueltas y, a veces, alguien nadando. */
+  const openSea = (v0: number, v1: number) => {
+    for (let n = ri(1, 3), tries = 0; n > 0 && tries < 40; tries++) {
+      const w = ri(3, 6), h = ri(2, 3), iu = ri(2, Wc - 3 - w), iv = ri(v0 + 1, Math.max(v0 + 1, v1 - h));
+      if (iv + h - 1 > v1 || !islet(iu, iv, w, h)) continue;
       n--;
       const where = { u: iu + ri(0, w - 1), v: iv + ri(0, h - 1) };
-      if (rnd() < 0.35) seaIslets.push(where);
+      if (rnd() < 0.3) seaIslets.push(where);
       else if (rnd() < 0.5) item(where.u, where.v);
-      else addThing(where.u, where.v, { type: 'item', id: `item.${r.slug}.arena${++nSand}`, item: pick(['pearl', 'bigpearl', 'stardust', 'heartscale', 'shoalsalt', 'shoalshell'].filter((x) => itemsData.items[x as keyof typeof itemsData.items])), qty: 1, hidden: true });
+      else addThing(where.u, where.v, { type: 'item', id: `item.${r.slug}.arena${++nSand}`, item: pick(['pearl', 'pearl', 'bigpearl', 'stardust', 'heartscale', 'shoalsalt', 'shoalshell'].filter((x) => itemsData.items[x as keyof typeof itemsData.items])), qty: 1, hidden: true });
       if (w * h >= 9 && rnd() < 0.6) { const bu = iu + ri(1, w - 2), bv = iv + ri(1, h - 2); if (at(bu, bv) === '.' && free(bu, bv)) berry(bu, bv); }
+      // A veces alguien nada cerca del islote y lo vigila (combate opcional: guarda lo que hay en él).
+      if (rnd() < 0.35) {
+        const left = iu > Wc / 2, su = left ? iu - 3 : iu + w + 2, sv = iv + ri(0, h - 1);
+        if (su >= 1 && su <= Wc - 2 && at(su, sv) === '~' && free(su, sv)) addPerson({ u: su, v: sv, face: left ? 1 : -1, sight: 2, role: 'mar', tag: tag('nadador'), forced: false });
+      }
     }
     for (let k = ri(2, 4); k > 0; k--) {
       const ru = ri(2, Wc - 3), rv = ri(v0, v1);
       if (at(ru, rv) === '~' && free(ru, rv) && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([du, dv]) => at(ru + du, rv + dv) === '~')) { set(ru, rv, 'K'); taken.add(K(ru, rv)); }
     }
-    const rv = v1 + 1;
+  };
+  /**
+   * Mar abierto: dos trozos de mar con islotes, separados por un arrecife de lado a lado con un hueco de 2. Al lado
+   * del hueco nada alguien que lo vigila: no se puede esquivar. Los huecos van en zigzag, como en las praderas, y el
+   * arrecife no es recto del todo (rocas que sobresalen).
+   */
+  const mar = () => {
+    const lenA = ri(5, 7), lenB = ri(5, 7);
+    const v0 = v;
+    areas.push({ kind: 'mar', u0: 1, u1: Wc - 2, v0, v1: v0 + lenA + 1 + lenB });
+    openSea(v0, v0 + lenA - 2);
+    const rv = v0 + lenA;
+    const gu = gapLeft ? ri(3, 8) : ri(Wc - 10, Wc - 5);
     for (let uu = 1; uu <= Wc - 2; uu++) { set(uu, rv, 'K'); set(uu, rv + 1, 'K'); }
-    const gu = gapLeft ? ri(3, 7) : ri(Wc - 9, Wc - 5);
+    // Rocas que sobresalen del arrecife (lejos del hueco).
+    for (let uu = 2; uu <= Wc - 4; uu += 2) {
+      if (Math.abs(uu - gu) < 4 || rnd() > 0.35) continue;
+      const vv = rnd() < 0.5 ? rv - 1 : rv + 2;
+      if ([uu, uu + 1].every((x) => at(x, vv) === '~' && free(x, vv))) { set(uu, vv, 'K'); set(uu + 1, vv, 'K'); taken.add(K(uu, vv)); taken.add(K(uu + 1, vv)); }
+    }
     box(gu, rv, gu + 1, rv + 1, '~');
     const su = gapLeft ? gu + 2 : gu - 1;
     set(su, rv, '~');
-    addPerson({ u: su, v: rv, face: gapLeft ? -1 : 1, sight: 2, role: 'mar', tag: tag('nadador'), forced: true });
+    // A veces vigilan el hueco dos (combate doble, como las parejas de las rutas de tierra).
+    addPerson({ u: su, v: rv, face: gapLeft ? -1 : 1, sight: 2, role: rnd() < 0.3 ? 'pareja' : 'mar', tag: tag('nadador'), forced: true });
     gapLeft = !gapLeft;
-    v = rv + 2;
-    u = clampU(gu);
+    openSea(rv + 3, rv + 1 + lenB);
+    v = rv + 2 + lenB;
+    u = clampU(ri(UMIN, UMAX));
   };
   /**
    * Isla grande en medio del mar: playa alrededor y césped dentro, con una casa de descanso (curan al equipo), un
@@ -1151,24 +1174,43 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
    * la historia (un legendario...).
    */
   const isla = (last = false) => {
-    const len = last ? 16 : 15;
+    if (!last) {
+      // Isla que hay que cruzar a pie: de lado a lado (no se puede rodear nadando), con playa arriba y abajo y bosque a
+      // los lados. En medio, una hilera de árboles con un hueco que vigila alguien de la isla. Arriba, la casa de
+      // descanso (curan al equipo) y el huerto de bayas; abajo, flores, árboles y algún objeto.
+      const len = 21, v0 = v, v1 = v + len - 1;
+      box(1, v0 + 1, Wc - 2, v1 - 1, ',');
+      box(2, v0 + 2, Wc - 3, v1 - 2, '.');
+      for (let vv = v0 + 2; vv <= v1 - 2; vv++) {
+        set(1, vv, 'T'); set(Wc - 2, vv, 'T');
+        if (rnd() < 0.5) set(2, vv, 'T');
+        if (rnd() < 0.5) set(Wc - 3, vv, 'T');
+      }
+      const vm = v0 + 11;
+      for (let uu = 2; uu <= Wc - 3; uu++) { set(uu, vm, 'T'); set(uu, vm + 1, 'T'); }
+      const gu = ri(UMIN + 2, UMAX - 2);
+      box(gu, vm, gu + 1, vm + 1, ',');
+      const left = rnd() < 0.5;
+      addPerson({ u: left ? gu - 1 : gu + 2, v: vm, face: left ? 1 : -1, sight: 2, role: 'isla', tag: tag('isla'), forced: true });
+      areas.push({ kind: 'isla', u0: 4, u1: Wc - 5, v0: v0 + 2, v1: vm - 1 });
+      areas.push({ kind: 'isla', u0: 4, u1: Wc - 5, v0: vm + 2, v1: v1 - 2 });
+      const right = rnd() < 0.5;
+      const pu0 = right ? Wc - 12 : 4;
+      plots.push({ u0: pu0, v0: v0 + 3 });
+      for (let vv = v0 + 3; vv <= v0 + 10; vv++) for (let uu = pu0; uu <= pu0 + 7; uu++) taken.add(K(uu, vv));
+      const bu0 = right ? 5 : Wc - 10;
+      for (const du of [0, 2, 4]) berry(bu0 + du, v0 + 5);
+      for (let k = ri(4, 7); k > 0; k--) deco(ri(4, Wc - 5), ri(v0 + 2, v1 - 2), 'f');
+      for (let k = ri(2, 3); k > 0; k--) { const tu = ri(4, Wc - 6), tv = ri(vm + 3, v1 - 4); if (!taken.has(K(tu, tv)) && !taken.has(K(tu + 1, tv + 1)) && !watched.has(K(tu, tv))) deco(tu, tv, 't'); }
+      v = v1 + 1;
+      return;
+    }
+    const len = 16;
     const v0 = v, v1 = v + len - 1;
     const i0 = 4, i1 = Wc - 5;
     box(i0, v0 + 1, i1, v1 - 1, ',');
     box(i0 + 1, v0 + 2, i1 - 1, v1 - 2, '.');
     areas.push({ kind: 'isla', u0: i0 + 1, u1: i1 - 1, v0: v0 + 2, v1: v1 - 2 });
-    if (!last) {
-      const right = rnd() < 0.5;
-      const pu0 = right ? i1 - 9 : i0 + 2;
-      plots.push({ u0: pu0, v0: v0 + 3 });
-      for (let vv = v0 + 3; vv <= v0 + 10; vv++) for (let uu = pu0; uu <= pu0 + 7; uu++) taken.add(K(uu, vv));
-      const bu0 = right ? i0 + 3 : i1 - 6;
-      for (const du of [0, 2, 4]) berry(bu0 + du, v0 + 5);
-      for (let k = ri(4, 7); k > 0; k--) deco(ri(i0 + 1, i1 - 1), ri(v0 + 2, v1 - 2), 'f');
-      for (let k = ri(1, 2); k > 0; k--) { const tu = ri(i0 + 2, i1 - 3), tv = ri(v0 + 9, v1 - 4); if (!taken.has(K(tu, tv)) && !taken.has(K(tu + 1, tv + 1))) deco(tu, tv, 't'); }
-      v = v1 + 1;
-      return;
-    }
     // Final de una ruta sin salida: lo que ponga la historia, en el centro de la isla, con flores alrededor.
     const cu = Math.floor(Wc / 2) - 1, cv = v0 + Math.floor(len / 2);
     for (let k = 10; k > 0; k--) deco(ri(i0 + 1, i1 - 1), ri(v0 + 2, v1 - 2), 'f');
@@ -1197,7 +1239,13 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
 
   // ---- los pasos entre tramos: obstáculos y quien los vigila
   necks.slice(1, r.deadEnd ? undefined : -1).forEach((nk, i) => {
-    if (sea) return; // en el mar vigilan los huecos de los arrecifes
+    if (sea) {
+      // En el mar, alguien nada junto al canal entre los arrecifes y lo vigila.
+      const vv = nk.v0 + ri(0, nk.v1 - nk.v0), left = rnd() < 0.5, su = left ? nk.u - 1 : nk.u + 2;
+      set(su, vv, '~');
+      addPerson({ u: su, v: vv, face: left ? 1 : -1, sight: 2, role: 'mar', tag: tag('nadador'), forced: true });
+      return;
+    }
     const gate = gateAt[i];
     if (gate === 'climb') { box(nk.u, nk.v0, nk.u + 1, nk.v1, 'C'); return; }
     if (gate) box(nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, gate === 'bush' ? 'B' : 'R');
@@ -1265,10 +1313,10 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
 
   // ---- objetos sueltos en claros y praderas, junto a los árboles (nunca donde mira un entrenador)
   const roomy = areas.filter((a) => ['claro', 'pradera', 'lago', 'descanso'].includes(a.kind));
-  const spot = (a: Area, chs: string[], tries = 40): { u: number; v: number } | null => {
+  const spot = (a: Area, chs: string[], tries = 40, loose = false): { u: number; v: number } | null => {
     for (let t = 0; t < tries; t++) {
       const uu = ri(a.u0, a.u1), vv = ri(a.v0, a.v1);
-      if (!chs.includes(at(uu, vv)) || !free(uu, vv) || !nextTo(uu, vv, ['T']) || nextTo(uu, vv, [',', '=', '_'])) continue;
+      if (!chs.includes(at(uu, vv)) || !free(uu, vv) || (!loose && !nextTo(uu, vv, ['T'])) || nextTo(uu, vv, [',', '=', '_'])) continue;
       return { u: uu, v: vv };
     }
     return null;
@@ -1339,19 +1387,24 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     folk.push({ type: 'npc', dir: 'down', sprite: f[0], name: f[1], text: f[2].replace('{ruta}', r.name) });
   }
   for (const e of folk) {
-    for (let tries = 0; tries < 30; tries++) {
-      const a = pick(roomyAll.length ? roomyAll : areas);
-      const s = spot(a, ['.', 'F']);
+    let placed = false;
+    for (let tries = 0; tries < 60 && !placed; tries++) {
+      // Primero junto a un árbol, en una zona amplia; si no, en cualquier sitio libre (en las islas no hay árboles).
+      const a = pick(roomyAll.length && tries < 40 ? roomyAll : areas);
+      const s = spot(a, ['.', 'F'], 40, tries >= 20);
       if (!s) continue;
       set(s.u, s.v, '.');
       addThing(s.u, s.v, { dir: 'down', ...e });
-      break;
+      placed = true;
     }
+    // Lo de la historia y las misiones tiene que estar sí o sí (la gente de ambiente, si no cabe, no pasa nada).
+    if (!placed && (r.folk ?? []).includes(e)) return `no hay sitio para ${(e.id as string) ?? e.type}`;
   }
-  for (const pr of piers) {
-    const f = r.pier ?? { type: 'npc', sprite: 'npc-abuelo', name: 'Pescador', text: pick(PIER_LINES) };
+  piers.forEach((pr, i) => {
+    const f = (i === 0 && r.pier) || { type: 'npc', sprite: 'npc-abuelo', name: 'Pescador', text: pick(PIER_LINES) };
     addThing(pr.u, pr.v, { ...f, dir: vertical ? (pr.face > 0 ? 'right' : 'left') : (pr.face > 0 ? 'down' : 'up') });
-  }
+  });
+  if (r.pier && !piers.length) return 'falta el muelle para quien pesca';
 
   // ---- de (u, v) al mapa
   const W = vertical ? Wc : Lc, H = vertical ? Lc : Wc;
@@ -1365,6 +1418,19 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const g = grid(W, H);
   for (let vv = 0; vv < Lc; vv++) for (let uu = 0; uu < Wc; uu++) { const p = toXY(uu, vv); g[p.y][p.x] = c[vv][uu]; }
   const objects: { sprite: string; x: number; y: number }[] = rocks.map((k) => ({ sprite: 'deco-boulder', ...toXY(k.u, k.v) }));
+  // Arrecifes: rocas en el mar (de 2 x 2 donde caben; si no, sueltas). En el borde del mapa no se dibujan: es el límite.
+  {
+    const used = new Set<string>();
+    const isK = (x: number, y: number) => x > 0 && y > 0 && x < W - 1 && y < H - 1 && g[y][x] === 'K' && !used.has(`${x},${y}`);
+    let alt = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      if (!isK(x, y)) continue;
+      if (isK(x + 1, y) && isK(x, y + 1) && isK(x + 1, y + 1) && rnd() < 0.85) {
+        objects.push({ sprite: alt++ % 3 === 2 ? 'deco-searock2' : 'deco-searock', x, y });
+        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) used.add(`${x + dx},${y + dy}`);
+      } else { objects.push({ sprite: 'deco-searock-s', x, y }); used.add(`${x},${y}`); }
+    }
+  }
   // Casas de descanso: la parcela girada es un cuadrado de 8 x 8; la casa va arriba y su puerta da a la parcela.
   const restDoors: { x: number; y: number }[] = [];
   for (const pl of plots) {
@@ -1394,6 +1460,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const chooseClass = (role: Role): TClass => {
     if (role === 'canal') return CLASSES.find((k) => k.name === 'Pescador')!;
     if (role === 'mar') return pick(CLASSES.filter((k) => k.name === 'Nadador' || k.name === 'Nadadora'));
+    if (role === 'isla') return pick(CLASSES.filter((k) => k.name === 'Pescador' || k.name === 'Campista'));
     if (role === 'jefe') return pick(BOSSES);
     const all = CLASSES.filter((k) => !['Pescador', 'Nadador', 'Nadadora'].includes(k.name));
     const fit = all.filter((k) => k.types.some((t) => trainerTypes.includes(t)));
@@ -1419,10 +1486,10 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     if (p.role === 'pareja') {
       const a = pick(GIRLS), b = pick(GIRLS.filter((n) => n !== a));
       const n = Math.min(6, 2 + 2 * Math.min(1, stage) + (r.tier === 3 ? 2 : 0));
-      const tw = pick([['Normal', 'Fairy'], ['Bug', 'Grass'], ['Water', 'Ice'], ['Fire', 'Electric'], ['Psychic', 'Fairy']]);
+      const tw = sea ? pick([['Water', 'Ice'], ['Water', 'Flying'], ['Water', 'Electric']]) : pick([['Normal', 'Fairy'], ['Bug', 'Grass'], ['Water', 'Ice'], ['Fire', 'Electric'], ['Psychic', 'Fairy']]);
       return {
-        type: 'trainer', id: tid, x, y, dir, sight: p.sight, sprite: pick(['npc-chica', 'npc-t1', 'npc-t8']),
-        name: `Gemelas ${a} y ${b}`, intro: pick(['¡Somos dos y luchamos juntas! ¡Combate doble!', '¡Una, dos... y a por ti! ¡Combate doble!']),
+        type: 'trainer', id: tid, x, y, dir, sight: p.sight, sprite: sea ? pick(['npc-t1', 'npc-t6']) : pick(['npc-chica', 'npc-t1', 'npc-t8']),
+        name: `${sea ? 'Nadadoras' : 'Gemelas'} ${a} y ${b}`, intro: pick(['¡Somos dos y luchamos juntas! ¡Combate doble!', '¡Una, dos... y a por ti! ¡Combate doble!']),
         defeat: pick(['¡Ni juntas hemos podido!', '¡Nos has ganado a las dos a la vez!']), reward: 44 * lvl + 120,
         team: team(tw, Array.from({ length: n }, () => Math.max(2, lvl - ri(1, 3))), { smart: lvl >= 30, tms: lvl >= 55 }), doubles: true, casual: true,
       };
@@ -1684,7 +1751,7 @@ function main() {
   const R: Record<string, BuiltRoute> = {};
   const nameOf = (slug: string) => (slug === 'pueblo-barajas' ? 'Pueblo Barajas' : T[slug]?.name ?? STORY.routes.find((x) => x.slug === slug)!.name);
   for (const r of STORY.routes) {
-    R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: nameOf(r.to) } as RouteDef);
+    R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: r.deadEnd ? r.flavor ?? '' : nameOf(r.to) } as RouteDef);
   }
   // Estaciones por zona, como en los juegos: las rutas que llevan a una ciudad con estación la comparten
   // (primavera junto a Brillo e Ilustre, otoño en los altos de Sello y alrededor de Arcilla, nieve cerca de
@@ -1702,7 +1769,7 @@ function main() {
     if (!prev || prev.to !== r.slug) throw new Error(`${r.slug} empieza en ${r.from}, pero esa ruta no lleva a ${r.slug}`);
     linkRoutes(R[r.from], R[r.slug]);
   }
-  for (const r of STORY.routes) if (!T[r.to] && !R[r.to] && r.to !== 'pueblo-barajas') throw new Error(`${r.slug} lleva a ${r.to}, que no existe`);
+  for (const r of STORY.routes) if (!r.deadEnd && !T[r.to] && !R[r.to] && r.to !== 'pueblo-barajas') throw new Error(`${r.slug} lleva a ${r.to}, que no existe`);
   // Pueblo Barajas está hecho a mano: su salida del este (hacia el Paso Arcilla) se ajusta aquí.
   for (const r of STORY.routes.filter((x) => x.to === 'pueblo-barajas')) linkBarajas(R[r.slug]);
   reskinBarajas();

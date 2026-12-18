@@ -464,7 +464,7 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
   const water = img(scene, 'bw.water');
   const waterFrames = Math.floor(water.width / 48);
   // Bajo los puentes también hay agua (el río sigue por debajo).
-  const wet = ['water', 'bridge', 'pool', 'walk'];
+  const wet = ['water', 'bridge', 'pool', 'walk', 'reef'];
   const waterLayers = Array.from({ length: waterFrames }, (_, f) => layer(scene, `map.water.${f}`, map, (g) =>
     cells(wet, (x, y) => drawAutotile(g, water, f * 48, x * T, y * T, (dx, dy) => isAt(wet, x + dx, y + dy, true)))).setVisible(f === 0));
   const flowers = img(scene, 'bw.flowers');

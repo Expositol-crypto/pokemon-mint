@@ -80,30 +80,30 @@
    "y": 5,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-t5",
-   "name": "Montañero Álex",
+   "sprite": "npc-montanero",
+   "name": "Montañero Samuel",
    "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
    "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 2260,
    "team": [
     {
-     "species": "garganacl",
-     "level": 51,
+     "species": "archeops",
+     "level": 50,
      "moves": [
       "rockslide",
-      "earthquake",
-      "hammerarm",
-      "recover"
+      "pluck",
+      "thrash",
+      "tailwind"
      ]
     },
     {
-     "species": "gliscor",
+     "species": "rampardos",
      "level": 52,
      "moves": [
-      "acrobatics",
-      "crabhammer",
-      "poisonjab",
-      "swordsdance"
+      "headsmash",
+      "ancientpower",
+      "takedown",
+      "zenheadbutt"
      ]
     }
    ]
@@ -115,40 +115,40 @@
    "y": 20,
    "dir": "right",
    "sight": 4,
-   "sprite": "npc-t3",
-   "name": "Ciclista Adrián",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
+   "sprite": "npc-t8",
+   "name": "Explorador Julia",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 2260,
    "team": [
     {
-     "species": "ampharos",
-     "level": 49,
+     "species": "sandaconda",
+     "level": 50,
      "moves": [
-      "discharge",
-      "dragonpulse",
-      "powergem",
-      "thunderwave"
+      "bulldoze",
+      "headbutt",
+      "brutalswing",
+      "slam"
      ]
     },
     {
-     "species": "heliolisk",
+     "species": "dugtrio",
      "level": 51,
      "moves": [
-      "thunderbolt",
-      "pound",
-      "bulldoze",
-      "thunderwave"
+      "earthquake",
+      "triattack",
+      "nightslash",
+      "earthpower"
      ]
     },
     {
-     "species": "pincurchin",
+     "species": "rhyperior",
      "level": 52,
      "moves": [
-      "zingzap",
-      "poisonjab",
-      "bubblebeam",
-      "recover"
+      "earthquake",
+      "stoneedge",
+      "megahorn",
+      "drillrun"
      ]
     }
    ]
@@ -160,40 +160,50 @@
    "y": 36,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Campista Irene",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "sprite": "npc-t3",
+   "name": "Ciclista Clara",
+   "intro": "¿Una carrera? ¡No, mejor un combate!",
+   "defeat": "Tendré que pedalear más.",
    "reward": 2476,
    "team": [
     {
-     "species": "toedscruel",
-     "level": 51,
+     "species": "pachirisu",
+     "level": 50,
      "moves": [
-      "seedbomb",
-      "mudshot",
-      "hex",
-      "spore"
+      "discharge",
+      "swift",
+      "thunderwave",
+      "thunder"
      ]
     },
     {
-     "species": "steelix",
+     "species": "togedemaru",
+     "level": 50,
+     "moves": [
+      "wildcharge",
+      "fellstinger",
+      "tackle",
+      "discharge"
+     ]
+    },
+    {
+     "species": "dracozolt",
      "level": 52,
      "moves": [
-      "irontail",
-      "sandtomb",
-      "doubleedge",
-      "stealthrock"
+      "dragontail",
+      "thundershock",
+      "stomp",
+      "aerialace"
      ]
     },
     {
-     "species": "nidoking",
+     "species": "galvantula",
      "level": 53,
      "moves": [
-      "earthpower",
-      "poisonjab",
-      "thrash",
-      "toxic"
+      "discharge",
+      "leechlife",
+      "slash",
+      "thunderwave"
      ]
     }
    ]
@@ -206,39 +216,49 @@
    "dir": "left",
    "sight": 2,
    "sprite": "npc-t10",
-   "name": "Científico Mario",
+   "name": "Científico Adrián",
    "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
    "defeat": "Hipótesis refutada.",
    "reward": 2476,
    "team": [
     {
-     "species": "morpeko",
-     "level": 51,
+     "species": "lanturn",
+     "level": 50,
      "moves": [
-      "crunch",
-      "spark",
-      "bulletseed",
-      "bite"
+      "hydropump",
+      "discharge",
+      "takedown",
+      "thunderwave"
      ]
     },
     {
-     "species": "pawmot",
-     "level": 51,
+     "species": "heliolisk",
+     "level": 50,
      "moves": [
-      "closecombat",
-      "wildcharge",
+      "thunderbolt",
+      "pound",
+      "bulldoze",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "jolteon",
+     "level": 52,
+     "moves": [
+      "discharge",
+      "doubleedge",
       "bite",
       "thunderwave"
      ]
     },
     {
-     "species": "pincurchin",
+     "species": "emolga",
      "level": 53,
      "moves": [
-      "zingzap",
-      "poisonjab",
-      "bubblebeam",
-      "recover"
+      "discharge",
+      "acrobatics",
+      "quickattack",
+      "voltswitch"
      ]
     }
    ]
@@ -250,40 +270,50 @@
    "y": 41,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Nerea",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-t8",
+   "name": "Campista Lucas",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 2476,
    "team": [
     {
-     "species": "minun",
-     "level": 50,
+     "species": "runerigus",
+     "level": 49,
      "moves": [
-      "discharge",
-      "swift",
-      "nastyplot",
-      "thunder"
+      "shadowball",
+      "brutalswing",
+      "slam",
+      "protect"
      ]
     },
     {
-     "species": "galvantula",
+     "species": "claydol",
      "level": 51,
      "moves": [
-      "discharge",
-      "leechlife",
-      "slash",
-      "thunderwave"
+      "earthpower",
+      "extrasensory",
+      "ancientpower",
+      "psybeam"
      ]
     },
     {
-     "species": "luxray",
+     "species": "clodsire",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "sludgewave",
+      "megahorn",
+      "toxic"
+     ]
+    },
+    {
+     "species": "sandslash",
      "level": 53,
      "moves": [
-      "voltswitch",
-      "crunch",
-      "tackle",
-      "thunderwave"
+      "earthquake",
+      "crushclaw",
+      "gyroball",
+      "swordsdance"
      ]
     }
    ]
@@ -295,30 +325,30 @@
    "y": 15,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Nora",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "sprite": "npc-t9",
+   "name": "Científica Sara",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
    "reward": 2496,
    "team": [
     {
-     "species": "marowak",
-     "level": 51,
+     "species": "emolga",
+     "level": 50,
      "moves": [
-      "stompingtantrum",
-      "thrash",
-      "fling",
-      "headbutt"
+      "discharge",
+      "acrobatics",
+      "quickattack",
+      "voltswitch"
      ]
     },
     {
-     "species": "gastrodon",
+     "species": "stunfisk",
      "level": 52,
      "moves": [
-      "earthpower",
+      "thunderbolt",
+      "mudshot",
       "muddywater",
-      "bodyslam",
-      "recover"
+      "discharge"
      ]
     }
    ]
@@ -330,25 +360,15 @@
    "y": 30,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Gemelas Nora y Elena",
-   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
-   "defeat": "¡Ni juntas hemos podido!",
+   "sprite": "npc-t8",
+   "name": "Gemelas Lucía y Julia",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
    "reward": 2496,
    "team": [
     {
-     "species": "gallade",
-     "level": 53,
-     "moves": [
-      "closecombat",
-      "psychic",
-      "leafblade",
-      "protect"
-     ]
-    },
-    {
      "species": "mrrime",
-     "level": 51,
+     "level": 52,
      "moves": [
       "psychic",
       "freezedry",
@@ -357,23 +377,33 @@
      ]
     },
     {
-     "species": "whimsicott",
-     "level": 52,
+     "species": "swoobat",
+     "level": 53,
      "moves": [
-      "moonblast",
-      "energyball",
-      "hurricane",
-      "tailwind"
+      "psychic",
+      "airslash",
+      "assurance",
+      "calmmind"
      ]
     },
     {
-     "species": "clefable",
+     "species": "carbink",
      "level": 51,
      "moves": [
       "moonblast",
-      "disarmingvoice",
-      "meteormash",
-      "pound"
+      "powergem",
+      "flail",
+      "stealthrock"
+     ]
+    },
+    {
+     "species": "orbeetle",
+     "level": 51,
+     "moves": [
+      "bugbuzz",
+      "psychic",
+      "calmmind",
+      "psybeam"
      ]
     }
    ],
@@ -438,10 +468,31 @@
   {
    "type": "item",
    "id": "item.ruta-8.islote1",
-   "item": "tm.hex",
+   "item": "tm.crunch",
    "qty": 1,
    "x": 23,
    "y": 20
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.pila3",
+   "item": "pila",
+   "qty": 1,
+   "if": {
+    "flag": "quest.voltio.pila.start"
+   },
+   "x": 9,
+   "y": 13
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Vengo a coger bayas a los árboles de por aquí. Cada día vuelven a dar fruto, ¿lo sabías?",
+   "x": 16,
+   "y": 10
   },
   {
    "type": "npc",

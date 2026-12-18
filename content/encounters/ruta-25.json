@@ -1,0 +1,15 @@
+{
+ "id": "enc.ruta-25",
+ "name": "Encuentros de Ruta 25",
+ "count": 2,
+ "levels": [
+  45,
+  49
+ ],
+ "slots": [
+  {
+   "species": "rattata",
+   "weight": 1
+  }
+ ]
+}

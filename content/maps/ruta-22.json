@@ -80,81 +80,11 @@
    "y": 7,
    "dir": "down",
    "sight": 4,
-   "sprite": "npc-t6",
-   "name": "Chica Lucía",
-   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
-   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
-   "reward": 3020,
-   "team": [
-    {
-     "species": "drampa",
-     "level": 70,
-     "moves": [
-      "outrage",
-      "hypervoice",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "dubwool",
-     "level": 71,
-     "moves": [
-      "doubleedge",
-      "wildcharge",
-      "bodypress",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-22.bosque1",
-   "x": 33,
-   "y": 11,
-   "dir": "down",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Elena",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 3020,
-   "team": [
-    {
-     "species": "stunfisk",
-     "level": 69,
-     "moves": [
-      "earthquake",
-      "thunderbolt",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "whimsicott",
-     "level": 71,
-     "moves": [
-      "moonblast",
-      "energyball",
-      "psychic",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-22.sendero2",
-   "x": 9,
-   "y": 23,
-   "dir": "up",
-   "sight": 4,
    "sprite": "npc-t3",
-   "name": "Ciclista Adrián",
+   "name": "Ciclista Álex",
    "intro": "¿Una carrera? ¡No, mejor un combate!",
    "defeat": "Tendré que pedalear más.",
-   "reward": 3312,
+   "reward": 3020,
    "team": [
     {
      "species": "blissey",
@@ -167,32 +97,92 @@
      ]
     },
     {
-     "species": "furret",
-     "level": 69,
+     "species": "gumshoos",
+     "level": 71,
      "moves": [
       "doubleedge",
-      "flamethrower",
-      "icebeam",
+      "earthquake",
+      "wildcharge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.bosque1",
+   "x": 33,
+   "y": 11,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Cazabichos Diego",
+   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
+   "defeat": "Volveré a buscar bichos.",
+   "reward": 3020,
+   "team": [
+    {
+     "species": "victreebel",
+     "level": 69,
+     "moves": [
+      "leafstorm",
+      "sludgewave",
+      "bodyslam",
       "protect"
      ]
     },
     {
-     "species": "komala",
+     "species": "exeggutor",
+     "level": 71,
+     "moves": [
+      "woodhammer",
+      "psychic",
+      "doubleedge",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-22.sendero2",
+   "x": 9,
+   "y": 23,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-senora",
+   "name": "Dama Nerea",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "grafaiai",
      "level": 70,
      "moves": [
       "doubleedge",
-      "woodhammer",
-      "earthquake",
+      "gunkshot",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "squawkabilly",
+     "species": "jumpluff",
+     "level": 70,
+     "moves": [
+      "leafstorm",
+      "aerialace",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "ferrothorn",
      "level": 72,
      "moves": [
-      "bravebird",
-      "doubleedge",
-      "foulplay",
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
       "protect"
      ]
     }
@@ -205,39 +195,39 @@
    "y": 11,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Rubén",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
+   "sprite": "npc-t2",
+   "name": "Joven Lucas",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 3332,
    "team": [
     {
-     "species": "whiscash",
+     "species": "unfezant",
      "level": 69,
      "moves": [
-      "earthquake",
-      "surf",
-      "doubleedge",
+      "bravebird",
+      "uproar",
+      "heatwave",
       "protect"
      ]
     },
     {
-     "species": "camerupt",
+     "species": "porygonz",
      "level": 70,
      "moves": [
-      "eruption",
-      "earthquake",
       "doubleedge",
+      "foulplay",
+      "icebeam",
       "protect"
      ]
     },
     {
-     "species": "gliscor",
+     "species": "oranguru",
      "level": 71,
      "moves": [
+      "hypervoice",
+      "psychic",
       "earthquake",
-      "dualwingbeat",
-      "doubleedge",
       "protect"
      ]
     }
@@ -250,49 +240,49 @@
    "y": 14,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Hugo",
-   "intro": "¡Te cambio una carta rara por un combate!",
-   "defeat": "Me quedo con la carta, gracias.",
+   "sprite": "npc-t5",
+   "name": "Montañero Iván",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 3332,
    "team": [
     {
-     "species": "audino",
-     "level": 68,
+     "species": "excadrill",
+     "level": 69,
      "moves": [
+      "earthquake",
+      "ironhead",
       "doubleedge",
-      "fireblast",
-      "icebeam",
       "protect"
      ]
     },
     {
-     "species": "bouffalant",
+     "species": "gliscor",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "dualwingbeat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "swampert",
      "level": 70,
      "moves": [
-      "thrash",
-      "closecombat",
-      "outrage",
+      "earthquake",
+      "surf",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "unfezant",
-     "level": 70,
-     "moves": [
-      "bravebird",
-      "uproar",
-      "heatwave",
-      "protect"
-     ]
-    },
-    {
-     "species": "exploud",
+     "species": "krookodile",
      "level": 72,
      "moves": [
-      "boomburst",
-      "outrage",
-      "overheat",
+      "earthquake",
+      "foulplay",
+      "closecombat",
       "protect"
      ]
     }
@@ -305,39 +295,39 @@
    "y": 22,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Cazabichos Samuel",
-   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
-   "defeat": "¡Se me ha escapado el combate por la red!",
+   "sprite": "npc-t8",
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3332,
    "team": [
     {
+     "species": "ferrothorn",
+     "level": 69,
+     "moves": [
+      "powerwhip",
+      "flashcannon",
+      "thunderbolt",
+      "protect"
+     ]
+    },
+    {
+     "species": "camerupt",
+     "level": 71,
+     "moves": [
+      "eruption",
+      "earthquake",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
      "species": "appletun",
-     "level": 70,
+     "level": 72,
      "moves": [
       "outrage",
       "leafstorm",
       "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "meganium",
-     "level": 70,
-     "moves": [
-      "petaldance",
-      "doubleedge",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "gogoat",
-     "level": 72,
-     "moves": [
-      "leafstorm",
-      "doubleedge",
-      "earthquake",
       "protect"
      ]
     }
@@ -350,15 +340,35 @@
    "y": 3,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-t2",
-   "name": "Joven Lucas",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
+   "sprite": "npc-joven",
+   "name": "Campista Hugo",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 3312,
    "team": [
     {
-     "species": "obstagoon",
+     "species": "lopunny",
+     "level": 69,
+     "moves": [
+      "hypervoice",
+      "closecombat",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "shiinotic",
      "level": 70,
+     "moves": [
+      "moonblast",
+      "energyball",
+      "pollenpuff",
+      "protect"
+     ]
+    },
+    {
+     "species": "obstagoon",
+     "level": 71,
      "moves": [
       "doubleedge",
       "throatchop",
@@ -367,22 +377,12 @@
      ]
     },
     {
-     "species": "spinda",
-     "level": 71,
-     "moves": [
-      "doubleedge",
-      "psychic",
-      "wildcharge",
-      "protect"
-     ]
-    },
-    {
-     "species": "lopunny",
+     "species": "torterra",
      "level": 72,
      "moves": [
-      "hypervoice",
-      "closecombat",
-      "icebeam",
+      "headlongrush",
+      "woodhammer",
+      "doubleedge",
       "protect"
      ]
     }
@@ -395,39 +395,39 @@
    "y": 27,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-senora",
-   "name": "Dama Clara",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-chico",
+   "name": "Coleccionista Pablo",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
    "reward": 3312,
    "team": [
     {
-     "species": "whimsicott",
-     "level": 69,
+     "species": "farigiraf",
+     "level": 70,
      "moves": [
-      "moonblast",
-      "energyball",
+      "doubleedge",
       "psychic",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "flapple",
+     "species": "braviary",
      "level": 71,
      "moves": [
-      "outrage",
-      "leafstorm",
-      "terablast",
+      "bravebird",
+      "doubleedge",
+      "closecombat",
       "protect"
      ]
     },
     {
-     "species": "bibarel",
+     "species": "ambipom",
      "level": 72,
      "moves": [
-      "surf",
-      "strength",
-      "superpower",
+      "doubleedge",
+      "gunkshot",
+      "foulplay",
       "protect"
      ]
     }
@@ -490,7 +490,7 @@
   {
    "type": "item",
    "id": "item.ruta-22.escondido1",
-   "item": "tm.icywind",
+   "item": "tm.rockslide",
    "qty": 1,
    "x": 49,
    "y": 5
@@ -553,7 +553,7 @@
   {
    "type": "item",
    "id": "item.ruta-22.oculto2",
-   "item": "rarebone",
+   "item": "pearlstring",
    "qty": 1,
    "hidden": true,
    "x": 55,
@@ -569,12 +569,24 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.vasija3",
+   "item": "fragmento-vasija",
+   "qty": 1,
+   "if": {
+    "flag": "quest.arcilla.vasija.start"
+   },
+   "x": 18,
+   "y": 15
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
    "x": 18,
-   "y": 15
+   "y": 16
   }
  ],
  "rows": [

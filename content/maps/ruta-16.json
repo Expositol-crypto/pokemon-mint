@@ -80,30 +80,30 @@
    "y": 16,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Campista Luna",
+   "sprite": "npc-t1",
+   "name": "Campista Samuel",
    "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
    "defeat": "Pues sí olía a victoria... a la tuya.",
    "reward": 2100,
    "team": [
     {
-     "species": "chatot",
-     "level": 47,
+     "species": "drampa",
+     "level": 46,
      "moves": [
-      "hypervoice",
-      "peck",
-      "roost",
-      "uproar"
+      "dragonpulse",
+      "echoedvoice",
+      "extrasensory",
+      "protect"
      ]
     },
     {
-     "species": "gumshoos",
+     "species": "swellow",
      "level": 48,
      "moves": [
-      "thrash",
-      "crunch",
-      "mudslap",
-      "takedown"
+      "bravebird",
+      "endeavor",
+      "airslash",
+      "aerialace"
      ]
     }
    ]
@@ -115,40 +115,40 @@
    "y": 23,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-t9",
-   "name": "Científica Nerea",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-t10",
+   "name": "Científico Mario",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 2100,
    "team": [
     {
-     "species": "scizor",
-     "level": 46,
-     "moves": [
-      "ironhead",
-      "xscissor",
-      "airslash",
-      "swordsdance"
-     ]
-    },
-    {
-     "species": "empoleon",
-     "level": 47,
-     "moves": [
-      "brine",
-      "metalclaw",
-      "tackle",
-      "swordsdance"
-     ]
-    },
-    {
      "species": "gholdengo",
-     "level": 48,
+     "level": 46,
      "moves": [
       "shadowball",
       "tackle",
       "recover",
       "nightshade"
+     ]
+    },
+    {
+     "species": "klang",
+     "level": 46,
+     "moves": [
+      "discharge",
+      "visegrip",
+      "chargebeam",
+      "thundershock"
+     ]
+    },
+    {
+     "species": "lanturn",
+     "level": 48,
+     "moves": [
+      "discharge",
+      "bubblebeam",
+      "takedown",
+      "thunderwave"
      ]
     }
    ]
@@ -160,50 +160,50 @@
    "y": 8,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Elena",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-montanero",
+   "name": "Montañero Adrián",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 2300,
    "team": [
     {
-     "species": "porygonz",
+     "species": "aggron",
      "level": 46,
      "moves": [
-      "triattack",
-      "tackle",
-      "discharge",
-      "nastyplot"
+      "ironhead",
+      "rockslide",
+      "doubleedge",
+      "protect"
      ]
     },
     {
-     "species": "kecleon",
-     "level": 46,
+     "species": "perrserker",
+     "level": 47,
      "moves": [
+      "ironhead",
       "slash",
-      "shadowclaw",
-      "suckerpunch",
-      "psybeam"
+      "metalburst",
+      "metalclaw"
      ]
     },
     {
-     "species": "snorlax",
+     "species": "gholdengo",
      "level": 48,
      "moves": [
-      "bodyslam",
-      "highhorsepower",
-      "hammerarm",
-      "headbutt"
+      "shadowball",
+      "tackle",
+      "recover",
+      "nightshade"
      ]
     },
     {
-     "species": "bewear",
+     "species": "revavroom",
      "level": 49,
      "moves": [
-      "thrash",
-      "hammerarm",
-      "brutalswing",
-      "strength"
+      "ironhead",
+      "poisonjab",
+      "uproar",
+      "sludge"
      ]
     }
    ]
@@ -215,35 +215,15 @@
    "y": 9,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-senora",
-   "name": "Dama Julia",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-t2",
+   "name": "Joven Gael",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 2300,
    "team": [
     {
-     "species": "cyclizar",
-     "level": 46,
-     "moves": [
-      "dragonpulse",
-      "rapidspin",
-      "uturn",
-      "dragonclaw"
-     ]
-    },
-    {
-     "species": "slaking",
-     "level": 46,
-     "moves": [
-      "covet",
-      "hammerarm",
-      "throatchop",
-      "flail"
-     ]
-    },
-    {
      "species": "grafaiai",
-     "level": 48,
+     "level": 46,
      "moves": [
       "poisonjab",
       "slash",
@@ -253,12 +233,32 @@
     },
     {
      "species": "pidgeot",
-     "level": 49,
+     "level": 46,
      "moves": [
       "hurricane",
       "quickattack",
       "twister",
       "roost"
+     ]
+    },
+    {
+     "species": "farfetchd",
+     "level": 48,
+     "moves": [
+      "bravebird",
+      "slash",
+      "poisonjab",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "lopunny",
+     "level": 49,
+     "moves": [
+      "headbutt",
+      "doublekick",
+      "mirrorcoat",
+      "pound"
      ]
     }
    ]
@@ -270,30 +270,30 @@
    "y": 22,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-nino",
-   "name": "Joven Iván",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "sprite": "npc-t9",
+   "name": "Científica Paula",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
    "reward": 2320,
    "team": [
     {
-     "species": "farfetchd",
+     "species": "morpeko",
      "level": 47,
      "moves": [
-      "bravebird",
-      "slash",
-      "poisonjab",
-      "swordsdance"
+      "spark",
+      "bite",
+      "bulletseed",
+      "thundershock"
      ]
     },
     {
-     "species": "castform",
+     "species": "revavroom",
      "level": 48,
      "moves": [
-      "headbutt",
-      "fireblast",
-      "hydropump",
-      "blizzard"
+      "ironhead",
+      "poisonjab",
+      "uproar",
+      "sludge"
      ]
     }
    ]
@@ -305,50 +305,40 @@
    "y": 15,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Gael",
-   "intro": "Estoy probando un nuevo método de entrenamiento.",
-   "defeat": "El método necesita mejoras.",
+   "sprite": "npc-joven",
+   "name": "Chica Celia",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
    "reward": 2320,
    "team": [
     {
-     "species": "klinklang",
-     "level": 45,
-     "moves": [
-      "discharge",
-      "visegrip",
-      "zapcannon",
-      "chargebeam"
-     ]
-    },
-    {
-     "species": "klefki",
+     "species": "diggersby",
      "level": 47,
      "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "drainingkiss"
+      "takedown",
+      "bulldoze",
+      "hammerarm",
+      "swordsdance"
      ]
     },
     {
-     "species": "orthworm",
-     "level": 48,
+     "species": "arboliva",
+     "level": 47,
      "moves": [
-      "ironhead",
-      "irontail",
-      "earthquake",
-      "takedown"
+      "energyball",
+      "flail",
+      "mirrorcoat",
+      "leechseed"
      ]
     },
     {
-     "species": "vikavolt",
+     "species": "pyroar",
      "level": 49,
      "moves": [
-      "bugbuzz",
-      "thunderbolt",
+      "flamethrower",
+      "hypervoice",
       "crunch",
-      "discharge"
+      "takedown"
      ]
     }
    ]
@@ -360,40 +350,40 @@
    "y": 5,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Lucía",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
+   "sprite": "npc-t10",
+   "name": "Coleccionista Lucía",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
    "reward": 2320,
    "team": [
     {
-     "species": "cinccino",
+     "species": "porygonz",
      "level": 47,
      "moves": [
-      "hypervoice",
-      "bulletseed",
-      "rockblast",
-      "slam"
+      "triattack",
+      "tackle",
+      "discharge",
+      "nastyplot"
      ]
     },
     {
-     "species": "oinkologne",
+     "species": "wyrdeer",
      "level": 48,
      "moves": [
-      "doubleedge",
-      "earthpower",
-      "disarmingvoice",
-      "uproar"
+      "takedown",
+      "zenheadbutt",
+      "astonish",
+      "calmmind"
      ]
     },
     {
-     "species": "lopunny",
+     "species": "castform",
      "level": 49,
      "moves": [
       "headbutt",
-      "doublekick",
-      "mirrorcoat",
-      "pound"
+      "fireblast",
+      "hydropump",
+      "blizzard"
      ]
     }
    ]
@@ -478,11 +468,23 @@
   },
   {
    "dir": "down",
+   "type": "item",
+   "id": "item.mision.pila2",
+   "item": "pila",
+   "qty": 1,
+   "if": {
+    "flag": "quest.voltio.pila.start"
+   },
+   "x": 21,
+   "y": 23
+  },
+  {
+   "dir": "down",
    "type": "npc",
    "sprite": "npc-joven",
    "name": "Campista",
    "text": "Esta noche acampamos aquí. Con las bayas de los árboles hacemos una merienda estupenda.",
-   "x": 21,
+   "x": 25,
    "y": 23
   }
  ],

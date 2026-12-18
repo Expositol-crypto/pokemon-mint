@@ -1,0 +1,78 @@
+{
+ "id": "map.casa-isla-comodin-4",
+ "name": "Isla Comodín",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.isla-comodin",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 14,
+   "ty": 27
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 14,
+   "ty": 27
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Isleña",
+   "text": "En Isla Comodín vivimos del mar. Y de las perlas. Y de los turistas que llegan nadando, como tú."
+  },
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Niño isleño",
+   "text": "Al oeste está el Remolino del Comodín. Dicen que ahí vive un Pokémon gigante que duerme bajo el agua."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

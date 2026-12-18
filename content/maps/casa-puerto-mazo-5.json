@@ -1,6 +1,6 @@
 {
  "id": "map.casa-puerto-mazo-5",
- "name": "Puerto Mazo",
+ "name": "Casa del aduanero",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,30 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.mazo.paquete",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-nino",
-   "name": "Niño",
-   "text": "¡De mayor quiero ser Líder de Gimnasio! O vendedor de helados. Todavía no lo tengo claro."
+   "sprite": "npc-guardia",
+   "name": "Aduanero",
+   "title": "Un paquete para el faro",
+   "text": "Tú nadas, ¿no? Necesito que alguien lleve este paquete al faro de Isla Comodín, al sur, cruzando el mar.\nEl barco correo no sale hasta que se vaya el Sindicato. Dáselo a la mujer del farero.",
+   "hint": "Lleva el paquete a la casa del farero, en Isla Comodín (al sur de Puerto Mazo, nadando). Luego vuelve.",
+   "done": "¿Ya lo has entregado? ¡Qué rapidez! Toma, te lo has ganado.",
+   "after": "Gracias a ti, el faro tiene repuestos para todo el invierno.",
+   "want": {
+    "flag": "quest.mazo.paquete.faro"
+   },
+   "reward": {
+    "item": "mysticwater",
+    "qty": 1,
+    "money": 3000
+   },
+   "give": {
+    "item": "paquete-aduana",
+    "qty": 1
+   }
   }
  ],
  "rows": [

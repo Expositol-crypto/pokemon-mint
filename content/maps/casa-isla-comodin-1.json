@@ -1,0 +1,99 @@
+{
+ "id": "map.casa-isla-comodin-1",
+ "name": "Casa del farero",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.isla-comodin",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 23,
+   "ty": 12
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 23,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.isla.faro",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Farero Lucio",
+   "title": "La luz del faro",
+   "text": "El faro lleva un mes apagado: se fundió la bombilla y aquí no hay repuestos.\nEn Ciudad Voltio hay un electricista que las fabrica. ¿Me traes una? Los barcos se pierden de noche.",
+   "hint": "Consigue una bombilla del electricista del barrio nuevo de Ciudad Voltio y tráela al faro.",
+   "done": "¡Una bombilla de Voltio! ...¡Y se enciende! Mira cómo brilla el mar.\nToma, este Pokémon vive junto al faro y siempre busca la luz. Quiere ir contigo.",
+   "after": "Desde que el faro brilla, ningún barco se ha perdido. Gracias a ti.",
+   "want": {
+    "item": "bombilla"
+   },
+   "reward": {
+    "species": "chinchou",
+    "level": 35
+   }
+  },
+  {
+   "type": "questStep",
+   "quest": "quest.mazo.paquete",
+   "step": "faro",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Mujer del farero",
+   "text": "¿Un paquete de la aduana? ¡Por fin! Son las piezas del faro y los turrones de mi hermana.\nGracias, joven. Dile al aduanero que ha llegado bien.",
+   "after": "Mi hermana vive en Puerto Mazo. Le mando recuerdos con cada barco.",
+   "take": {
+    "item": "paquete-aduana",
+    "qty": 1
+   },
+   "need": "¿Un paquete? No me ha llegado nada todavía...",
+   "before": "Mi marido se pasa el día mirando el faro apagado. Me tiene preocupada."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

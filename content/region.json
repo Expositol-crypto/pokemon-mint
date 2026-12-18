@@ -328,6 +328,30 @@
    "map": "map.ruta-23",
    "town": false,
    "fly": false
+  },
+  {
+   "x": 170,
+   "y": 102,
+   "name": "Ruta 24",
+   "map": "map.ruta-24",
+   "town": false,
+   "fly": false
+  },
+  {
+   "x": 170,
+   "y": 124,
+   "name": "Isla Comodín",
+   "map": "map.isla-comodin",
+   "town": true,
+   "fly": true
+  },
+  {
+   "x": 136,
+   "y": 124,
+   "name": "Ruta 25",
+   "map": "map.ruta-25",
+   "town": false,
+   "fly": false
   }
  ],
  "roads": [
@@ -681,6 +705,28 @@
    [
     460,
     172
+   ]
+  ]
+ ],
+ "seaLines": [
+  [
+   [
+    170,
+    90
+   ],
+   [
+    170,
+    124
+   ]
+  ],
+  [
+   [
+    170,
+    124
+   ],
+   [
+    130,
+    124
    ]
   ]
  ]

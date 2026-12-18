@@ -80,39 +80,39 @@
    "y": 10,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Luna",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-joven",
+   "name": "Esquiadora Sara",
+   "intro": "¡La nieve es mi elemento!",
+   "defeat": "Me derrito de vergüenza...",
    "reward": 3300,
    "team": [
     {
-     "species": "skuntank",
+     "species": "primarina",
      "level": 75,
      "moves": [
-      "gunkshot",
-      "foulplay",
-      "doubleedge",
+      "mistyexplosion",
+      "sparklingaria",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "krookodile",
-     "level": 77,
+     "species": "arctovish",
+     "level": 76,
      "moves": [
-      "earthquake",
-      "foulplay",
-      "closecombat",
+      "icebeam",
+      "surf",
+      "bodyslam",
       "protect"
      ]
     },
     {
-     "species": "scrafty",
+     "species": "cryogonal",
      "level": 78,
      "moves": [
-      "closecombat",
-      "foulplay",
-      "doubleedge",
+      "icebeam",
+      "bodyslam",
+      "flashcannon",
       "protect"
      ]
     }
@@ -125,19 +125,19 @@
    "y": 9,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-montanero",
-   "name": "Pescador Gael",
-   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
-   "defeat": "Hoy no pican ni los combates.",
+   "sprite": "npc-abuelo",
+   "name": "Pescador Rubén",
+   "intro": "¡Shhh! Vas a espantar a los peces... ¡Ahora me toca luchar!",
+   "defeat": "Me vuelvo a la caña.",
    "reward": 3300,
    "team": [
     {
-     "species": "veluza",
+     "species": "politoed",
      "level": 74,
      "moves": [
-      "psychic",
       "surf",
       "doubleedge",
+      "earthquake",
       "protect"
      ]
     },
@@ -152,22 +152,22 @@
      ]
     },
     {
-     "species": "wailord",
-     "level": 77,
+     "species": "golduck",
+     "level": 76,
      "moves": [
-      "waterspout",
-      "earthquake",
-      "hypervoice",
+      "surf",
+      "doubleedge",
+      "icebeam",
       "protect"
      ]
     },
     {
-     "species": "basculin",
+     "species": "alomomola",
      "level": 78,
      "moves": [
-      "wavecrash",
-      "doubleedge",
-      "headsmash",
+      "surf",
+      "icebeam",
+      "psychic",
       "protect"
      ]
     }
@@ -181,48 +181,58 @@
    "dir": "down",
    "sight": 4,
    "sprite": "npc-t8",
-   "name": "Explorador Elena",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "name": "Explorador Gael",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 3620,
    "team": [
     {
-     "species": "gorebyss",
+     "species": "cloyster",
      "level": 75,
+     "moves": [
+      "icebeam",
+      "surf",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "huntail",
+     "level": 76,
      "moves": [
       "surf",
       "icebeam",
-      "psychic",
+      "crunch",
       "protect"
      ]
     },
     {
-     "species": "swanna",
-     "level": 77,
-     "moves": [
-      "bravebird",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "wugtrio",
+     "species": "omastar",
      "level": 77,
      "moves": [
       "surf",
-      "foulplay",
+      "stoneedge",
       "earthpower",
       "protect"
      ]
     },
     {
-     "species": "qwilfish",
+     "species": "floatzel",
+     "level": 77,
+     "moves": [
+      "wavecrash",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "quaquaval",
      "level": 79,
      "moves": [
-      "gunkshot",
-      "surf",
-      "doubleedge",
+      "closecombat",
+      "wavecrash",
+      "bravebird",
       "protect"
      ]
     }
@@ -235,49 +245,49 @@
    "y": 11,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Médium Nora",
-   "intro": "Uuuh... ¿Notas ese frío?",
-   "defeat": "Ya no noto nada...",
+   "sprite": "npc-chico",
+   "name": "Coleccionista Nora",
+   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
+   "defeat": "Al menos mis cartas siguen intactas.",
    "reward": 3620,
    "team": [
     {
-     "species": "mandibuzz",
-     "level": 76,
+     "species": "pangoro",
+     "level": 75,
      "moves": [
-      "bravebird",
+      "closecombat",
+      "foulplay",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "liepard",
+     "level": 77,
+     "moves": [
+      "foulplay",
+      "gunkshot",
+      "hypervoice",
+      "protect"
+     ]
+    },
+    {
+     "species": "skuntank",
+     "level": 77,
+     "moves": [
+      "gunkshot",
       "foulplay",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "krookodile",
-     "level": 76,
-     "moves": [
-      "earthquake",
-      "foulplay",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "cacturne",
-     "level": 77,
-     "moves": [
-      "leafstorm",
-      "foulplay",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "grimmsnarl",
+     "species": "zoroark",
      "level": 79,
      "moves": [
       "foulplay",
-      "playrough",
-      "superpower",
+      "flamethrower",
+      "hypervoice",
       "protect"
      ]
     }
@@ -290,49 +300,49 @@
    "y": 13,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Paula",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
+   "sprite": "npc-t9",
+   "name": "Médium Celia",
+   "intro": "Uuuh... ¿Notas ese frío?",
+   "defeat": "Ya no noto nada...",
    "reward": 3620,
    "team": [
     {
-     "species": "simipour",
+     "species": "greninja",
      "level": 75,
      "moves": [
       "surf",
-      "icebeam",
-      "focusblast",
+      "darkpulse",
+      "gunkshot",
       "protect"
      ]
     },
     {
-     "species": "ludicolo",
-     "level": 77,
+     "species": "skuntank",
+     "level": 76,
      "moves": [
-      "leafstorm",
-      "surf",
+      "gunkshot",
+      "foulplay",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "gorebyss",
+     "species": "mabosstiff",
      "level": 78,
      "moves": [
-      "surf",
-      "icebeam",
-      "psychic",
+      "crunch",
+      "doubleedge",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "arctozolt",
+     "species": "sharpedo",
      "level": 79,
      "moves": [
-      "icebeam",
-      "thunderbolt",
-      "hypervoice",
+      "surf",
+      "crunch",
+      "closecombat",
       "protect"
      ]
     }
@@ -345,39 +355,39 @@
    "y": 10,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Iván",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-joven",
+   "name": "Esquiadora Clara",
+   "intro": "¡La nieve es mi elemento!",
+   "defeat": "Me derrito de vergüenza...",
    "reward": 3640,
    "team": [
     {
-     "species": "absol",
+     "species": "cryogonal",
      "level": 76,
      "moves": [
-      "foulplay",
-      "closecombat",
-      "megahorn",
+      "icebeam",
+      "bodyslam",
+      "flashcannon",
       "protect"
      ]
     },
     {
-     "species": "mandibuzz",
-     "level": 77,
+     "species": "primarina",
+     "level": 76,
      "moves": [
-      "bravebird",
-      "foulplay",
-      "doubleedge",
+      "mistyexplosion",
+      "sparklingaria",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "pangoro",
+     "species": "omastar",
      "level": 78,
      "moves": [
-      "closecombat",
-      "foulplay",
-      "outrage",
+      "surf",
+      "stoneedge",
+      "earthpower",
       "protect"
      ]
     }
@@ -390,49 +400,49 @@
    "y": 13,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Nerea",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
+   "sprite": "npc-senora",
+   "name": "Médium Paula",
+   "intro": "Los espíritus me dijeron que vendrías...",
+   "defeat": "Los espíritus no dijeron que perdería.",
    "reward": 3640,
    "team": [
     {
-     "species": "carracosta",
-     "level": 75,
-     "moves": [
-      "surf",
-      "stoneedge",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "omastar",
+     "species": "shiftry",
      "level": 76,
      "moves": [
-      "surf",
-      "stoneedge",
-      "earthpower",
+      "leafstorm",
+      "foulplay",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "araquanid",
+     "species": "bombirdier",
      "level": 77,
      "moves": [
-      "bugbuzz",
-      "surf",
-      "icebeam",
+      "bravebird",
+      "foulplay",
+      "hypervoice",
       "protect"
      ]
     },
     {
-     "species": "luvdisc",
+     "species": "cacturne",
+     "level": 78,
+     "moves": [
+      "leafstorm",
+      "foulplay",
+      "bodyslam",
+      "protect"
+     ]
+    },
+    {
+     "species": "weavile",
      "level": 79,
      "moves": [
-      "surf",
+      "foulplay",
       "icebeam",
-      "terablast",
+      "megakick",
       "protect"
      ]
     }
@@ -445,49 +455,59 @@
    "y": 10,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Irene",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
+   "sprite": "npc-joven",
+   "name": "Esquiadora Vera",
+   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
+   "defeat": "¡Me he quedado helada!",
    "reward": 3640,
    "team": [
     {
-     "species": "crawdaunt",
-     "level": 76,
+     "species": "mamoswine",
+     "level": 74,
      "moves": [
-      "crabhammer",
-      "crunch",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "shiftry",
-     "level": 76,
-     "moves": [
-      "leafstorm",
-      "foulplay",
+      "earthquake",
+      "icebeam",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "zoroark",
+     "species": "milotic",
+     "level": 75,
+     "moves": [
+      "surf",
+      "doubleedge",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "cloyster",
      "level": 77,
      "moves": [
-      "foulplay",
-      "flamethrower",
-      "hypervoice",
+      "icebeam",
+      "surf",
+      "bodyslam",
       "protect"
      ]
     },
     {
-     "species": "lokix",
+     "species": "slowbro",
+     "level": 77,
+     "moves": [
+      "psychic",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "politoed",
      "level": 79,
      "moves": [
-      "bugbuzz",
-      "darkpulse",
+      "surf",
       "doubleedge",
+      "earthquake",
       "protect"
      ]
     }
@@ -518,7 +538,7 @@
   {
    "type": "item",
    "id": "item.ruta-18.oculto1",
-   "item": "cometshard",
+   "item": "fullrestore",
    "qty": 1,
    "hidden": true,
    "x": 55,
@@ -542,10 +562,31 @@
    "y": 18
   },
   {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.bufanda",
+   "item": "bufanda-lana",
+   "qty": 1,
+   "if": {
+    "flag": "quest.escarcha.bufanda.start"
+   },
+   "x": 54,
+   "y": 3
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-joven",
+   "name": "Observadora",
+   "text": "Estoy apuntando qué Pokémon salen en la hierba alta. Cada ruta tiene los suyos... ¡y algunos solo de noche!",
+   "x": 50,
+   "y": 13
+  },
+  {
    "type": "npc",
    "sprite": "npc-abuelo",
    "name": "Pescador",
-   "text": "Desde aquí se ve el islote. Alguien dejó allí una Ball y nadie ha ido a por ella.",
+   "text": "Shhh... Que se espantan.\nCon la Montura de surf podrías llegar al islote del lago. Dicen que hay algo valioso.",
    "dir": "down",
    "x": 23,
    "y": 17

@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-escarcha-5",
- "name": "Ciudad Escarcha",
+ "name": "Casa de la abuela Copo",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.escarcha.bufanda",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-nino",
-   "name": "Niño",
-   "text": "¡De mayor quiero ser Líder de Gimnasio! O vendedor de helados. Todavía no lo tengo claro."
+   "sprite": "npc-abuela",
+   "name": "Abuela Copo",
+   "title": "La bufanda de la abuela",
+   "text": "Tejí una bufanda larguísima para mi nieto y el viento se la llevó por la Ruta 18.\n¡Con el frío que hace! ¿Me la traes?",
+   "hint": "Busca la bufanda de lana en la Ruta 18.",
+   "done": "¡Mi bufanda! Toma, un hielo que nunca se derrite. Con el frío que hace aquí, ¡no se derrite nada!",
+   "after": "Mi nieto ya no pasa frío. Le llega la bufanda hasta los pies.",
+   "want": {
+    "item": "bufanda-lana"
+   },
+   "reward": {
+    "item": "nevermeltice",
+    "qty": 1,
+    "money": 5000
+   }
   }
  ],
  "rows": [

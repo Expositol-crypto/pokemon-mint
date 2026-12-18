@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-sobre-5",
- "name": "Ciudad Sobre",
+ "name": "Casa del abuelo Lupas",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,35 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.sobre.gafas",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!"
+   "sprite": "npc-abuelo",
+   "name": "Abuelo Lupas",
+   "title": "Las gafas del abuelo",
+   "text": "¡Ay, ay, ay! He perdido mis gafas. Ayer fui a la Ruta 2 a ver Pokémon pájaro y volví sin ellas.\nSin gafas no distingo un Pidove de una piedra... ¿Me las buscarías? Estarán por algún claro de la ruta.",
+   "hint": "Mis gafas tienen que estar en la Ruta 2, en algún sitio abierto donde me senté a mirar pájaros.",
+   "done": "¡Mis gafas! ¡Ya te veo! Eres más joven de lo que pensaba.\nToma, para tus viajes. Y algo de dinero para un refresco.",
+   "after": "Desde que tengo mis gafas he visto un Pidgey rarísimo... ¿o era un Pidove?",
+   "want": {
+    "item": "gafas-lupas"
+   },
+   "reward": {
+    "item": "greatball",
+    "qty": 5,
+    "money": 800
+   }
+  },
+  {
+   "type": "npc",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Abuela Lupas",
+   "text": "Mi marido pierde las gafas tres veces al día. Y las lleva colgadas del cuello..."
   }
  ],
  "rows": [

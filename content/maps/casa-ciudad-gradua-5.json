@@ -1,6 +1,6 @@
 {
  "id": "map.casa-ciudad-gradua-5",
- "name": "Ciudad Gradua",
+ "name": "Casa del tasador honrado",
  "tileSize": 16,
  "image": "int-casa",
  "interior": true,
@@ -44,13 +44,26 @@
  ],
  "events": [
   {
-   "type": "npc",
+   "type": "quest",
+   "id": "quest.gradua.falsa",
    "x": 9,
    "y": 6,
    "dir": "down",
-   "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!"
+   "sprite": "npc-tasador",
+   "name": "Tasador honrado",
+   "title": "La carta falsificada",
+   "text": "Trabajo en la Grading Company... pero no como los de arriba. Sé que alguien falsifica cartas en la Senda de la Tinta.\nTráeme una prueba: una carta falsa de la Ruta 23.",
+   "hint": "Busca una carta sospechosa en la Ruta 23 (la Senda de la Tinta).",
+   "done": "¡Lo sabía! El holograma está al revés. Con esto los denuncio. Toma, por ayudarme.",
+   "after": "Han cerrado el taller de falsificaciones. ¡Gracias a ti!",
+   "want": {
+    "item": "carta-falsa"
+   },
+   "reward": {
+    "item": "abilitypatch",
+    "qty": 1,
+    "money": 6000
+   }
   }
  ],
  "rows": [

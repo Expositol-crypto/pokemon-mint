@@ -367,7 +367,7 @@
   {
    "type": "item",
    "id": "item.ruta-15.oculto1",
-   "item": "stardust",
+   "item": "rarebone",
    "qty": 2,
    "hidden": true,
    "x": 21,
@@ -376,7 +376,7 @@
   {
    "type": "item",
    "id": "item.ruta-15.islote1",
-   "item": "tm.snarl",
+   "item": "tm.bulldoze",
    "qty": 1,
    "x": 16,
    "y": 4
