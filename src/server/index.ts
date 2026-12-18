@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, stranded, tileAt, warpAt } from '../shared/content';
+import { DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, forcedStep, isBlocked, stranded, switchOf, tileAt, warpAt } from '../shared/content';
 import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
@@ -288,7 +288,22 @@ export class Room extends DurableObject<Env> {
         if (!map || inBattle) return;
         if (Math.abs(msg.x - me.x) + Math.abs(msg.y - me.y) > 1) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
         if (!canEnter(map, me.x, me.y, msg.x, msg.y, save.flags)) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+        // Hielo y flechas de los gimnasios: mientras el suelo obliga, solo vale seguir hacia donde manda (ni girarse).
+        const forced = forcedStep(map, me.x, me.y, me.dir, save.flags);
+        if (forced) {
+          const [fx, fy] = DIRS[forced];
+          if (msg.x !== me.x + fx || msg.y !== me.y + fy) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+          msg.dir = forced;
+        }
+        const stepped = msg.x !== me.x || msg.y !== me.y;
         me.x = msg.x; me.y = msg.y; me.dir = msg.dir;
+        // Interruptores de los gimnasios: abren (o alternan) barreras para todos.
+        const sw = switchOf(tileAt(map, me.x, me.y));
+        if (sw && stepped && (sw.toggle || !save.flags[sw.flag])) {
+          save.flags[sw.flag] = sw.toggle ? !save.flags[sw.flag] : true;
+          this.broadcast({ t: 'world', world: worldView(save) });
+          if (!sw.toggle) this.dialog(ws, ['¡Clic! Se ha oído cómo se abría algo en la sala.']);
+        }
         const warp = warpAt(map, me.x, me.y);
         if (warp && MAPS[warp.to]) {
           me.map = warp.to; me.x = warp.tx; me.y = warp.ty;
