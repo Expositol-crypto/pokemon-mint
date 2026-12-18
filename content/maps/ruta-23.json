@@ -41,29 +41,29 @@
    "x": 0,
    "y": 10,
    "to": "map.cienaga-toner",
-   "tx": 30,
-   "ty": 12
+   "tx": 32,
+   "ty": 10
   },
   {
    "x": 0,
    "y": 11,
    "to": "map.cienaga-toner",
-   "tx": 30,
-   "ty": 13
+   "tx": 32,
+   "ty": 11
   },
   {
    "x": 60,
    "y": 16,
    "to": "map.cantera-relieve",
    "tx": 1,
-   "ty": 12
+   "ty": 14
   },
   {
    "x": 60,
    "y": 17,
    "to": "map.cantera-relieve",
    "tx": 1,
-   "ty": 13
+   "ty": 15
   }
  ],
  "events": [

@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-3",
@@ -28,113 +34,173 @@
  "area": "map.ciudad-folio",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 22,
+   "y": 26
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 23,
+   "y": 26
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
-  },
-  {
    "sprite": "bld-gym-a",
-   "x": 20,
-   "y": 3
+   "x": 12,
+   "y": 1
   },
   {
-   "sprite": "bld-apartment",
-   "x": 18,
-   "y": 14
+   "sprite": "bld-center",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "sprite": "bld-house-orange",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "sprite": "deco-container",
+   "x": 3,
+   "y": 24
   },
   {
    "sprite": "bld-shop-cafe",
-   "x": 2,
-   "y": 14
+   "x": 25,
+   "y": 4
   },
   {
-   "sprite": "house-small",
+   "sprite": "bld-house-blue",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 9,
+   "y": 22
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "sprite": "deco-tree",
    "x": 24,
+   "y": 16
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "sprite": "deco-board",
+   "x": 13,
    "y": 17
   },
   {
-   "sprite": "bld-house-dark2",
-   "x": 8,
-   "y": 15
+   "sprite": "deco-bench",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 17
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 22,
+   "y": 25,
    "to": "map.centro-ciudad-folio",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 16,
+   "y": 9,
    "to": "map.gimnasio-ciudad-folio",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 15
   },
   {
-   "x": 19,
-   "y": 22,
+   "x": 6,
+   "y": 18,
    "to": "map.casa-ciudad-folio-1",
    "tx": 7,
    "ty": 11
   },
   {
-   "x": 6,
-   "y": 22,
+   "x": 29,
+   "y": 12,
    "to": "map.casa-ciudad-folio-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 25,
-   "y": 22,
+   "x": 5,
+   "y": 8,
    "to": "map.casa-ciudad-folio-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 22,
+   "x": 11,
+   "y": 26,
    "to": "map.casa-ciudad-folio-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 15,
-   "y": 25,
+   "x": 16,
+   "y": 29,
    "to": "map.ruta-3",
    "tx": 4,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
+   "x": 17,
+   "y": 29,
    "to": "map.ruta-3",
    "tx": 5,
    "ty": 1
   },
   {
-   "x": 31,
-   "y": 12,
+   "x": 33,
+   "y": 14,
    "to": "map.ruta-4",
    "tx": 1,
    "ty": 10
   },
   {
-   "x": 31,
-   "y": 13,
+   "x": 33,
+   "y": 15,
    "to": "map.ruta-4",
    "tx": 1,
    "ty": 11
@@ -143,15 +209,15 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 15,
+   "y": 26,
    "text": "CIUDAD FOLIO\nAquí se fabrica el papel de todas las cartas."
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
+   "x": 14,
+   "y": 16,
+   "dir": "up",
    "sprite": "npc-abuelo",
    "name": "Anciano",
    "text": "Hortensia controla el papel con el que se imprimen las cartas. Si no le pagan, no imprime.",
@@ -159,69 +225,73 @@
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
-   "dir": "right",
+   "x": 20,
+   "y": 12,
+   "dir": "left",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "Al este, camino de Puerto Mazo, hay arbustos que cortan el paso. ¡Hace falta la medalla de Hortensia para cortarlos!",
-   "idle": "still"
-  },
-  {
-   "type": "npc",
-   "x": 13,
-   "y": 18,
-   "dir": "left",
-   "sprite": "npc-chica",
-   "name": "Chica",
-   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
    "idle": "look"
   },
   {
    "type": "npc",
-   "x": 22,
-   "y": 12,
+   "x": 27,
+   "y": 22,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Las MT no se gastan: enséñaselas a todos los Pokémon que quieras.",
+   "walk": "RR..LL.."
+  },
+  {
+   "type": "npc",
+   "x": 11,
+   "y": 14,
    "dir": "right",
    "sprite": "npc-nino",
    "name": "Niño",
    "text": "¡Corre, corre! Si te mira un Entrenador en la ruta, ya no te deja escapar.",
-   "idle": "look"
+   "walk": "RRRR..LLLL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 22,
+  "y": 26
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFF..TT.,,.TT..........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT..........F..,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TTHHHHH........,,.HHHHH...F...TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.......TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.......TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHD.HHDHH..,,.HDHHH.HDHHH.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.........TTTTTTTTTTTTT",
+  "TTT.......TT............TTTT....TT",
+  "TTT.......hhHHHHHHHHHhh.........TT",
+  "TTTHHHHH..hhHHHHHHHHHhh.........TT",
+  "TTTHHHHH..hhHHHHHHHHHhh.........TT",
+  "TT.HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
+  "TT.HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
+  "TT.HHDHH..hhHHHHHHHHHhh..HHHHH..TT",
+  "TT...,....hhHHHHDHHHHhh..HHHHH..TT",
+  "TT...,,,,,H;;;;;;;;;;;;H.HHHHH.TTT",
+  "TT........;;;;;;;;;;;;;;.HHHHH.TTT",
+  "TT........;;;;;;;;;;;;;;.HHHHD..TT",
+  "TTHHHHHHHH;;;;;;;;;;;;;;.....;..TT",
+  "TTHHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TTHHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TTHHHHHHHH;;;;;;;;;;;;;;.......TTT",
+  "TTHHHHHHHH;;;;;;;;;;;;;;.......TTT",
+  "TTHHHHDHHH;;;HH;;;;HHH;;HH..HH..TT",
+  "TT....,,,,H;;;;;;;;;HH;HHH..HH..TT",
+  "TTHHH...........;;..............TT",
+  "TTHHH.HHH.......;;..............TT",
+  "TT....HHH.......;;..............TT",
+  "TT..............;;.HHHHHHH......TT",
+  "TT.HHHHH.HHHHHH.;;.HHHHHHH......TT",
+  "TT.HHHHH.HHHHHH.;;.HHHDHHH......TT",
+  "TTTHHHHH.HHDHHH.;;;;;;;........TTT",
+  "TTTTTT..TT.,,,,,,;TTTTTT..TTTT.TTT",
+  "TTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 22,
+  "y": 26
  }
 }

@@ -31,14 +31,14 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-gradua",
-   "tx": 20,
+   "tx": 33,
    "ty": 23
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-gradua",
-   "tx": 20,
+   "tx": 33,
    "ty": 23
   }
  ],

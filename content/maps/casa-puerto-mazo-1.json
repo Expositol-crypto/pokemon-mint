@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.puerto-mazo",
-   "tx": 20,
-   "ty": 23
+   "tx": 3,
+   "ty": 17
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.puerto-mazo",
-   "tx": 20,
-   "ty": 23
+   "tx": 3,
+   "ty": 17
   }
  ],
  "events": [

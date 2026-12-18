@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-6",
@@ -28,101 +34,121 @@
  "area": "map.altos-de-sello",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 7,
+   "y": 20
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 8,
+   "y": 20
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
-   "sprite": "bld-gym-b",
-   "x": 3,
+   "sprite": "bld-gym-a",
+   "x": 4,
    "y": 2
   },
   {
-   "sprite": "house-small",
+   "sprite": "bld-house-blue",
    "x": 18,
-   "y": 17
+   "y": 1
   },
   {
-   "sprite": "bld-house-dark2",
-   "x": 2,
+   "sprite": "bld-center",
+   "x": 4,
    "y": 15
   },
   {
-   "sprite": "bld-apartment",
-   "x": 24,
+   "sprite": "house-small",
+   "x": 19,
    "y": 14
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "sprite": "deco-board",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 13,
+   "y": 17
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 7,
+   "y": 19,
    "to": "map.centro-altos-de-sello",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
-   "y": 11,
+   "x": 8,
+   "y": 10,
    "to": "map.gimnasio-altos-de-sello",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 19,
-   "y": 22,
+   "x": 20,
+   "y": 7,
    "to": "map.casa-altos-de-sello-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 4,
-   "y": 22,
+   "x": 20,
+   "y": 19,
    "to": "map.casa-altos-de-sello-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 25,
-   "y": 22,
+   "x": 10,
+   "y": 25,
    "to": "map.casa-altos-de-sello-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 15,
-   "y": 25,
+   "x": 14,
+   "y": 27,
    "to": "map.ruta-6",
    "tx": 7,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
+   "x": 15,
+   "y": 27,
    "to": "map.ruta-6",
    "tx": 8,
    "ty": 1
   },
   {
-   "x": 31,
-   "y": 12,
+   "x": 29,
+   "y": 8,
    "to": "map.ruta-7",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 31,
-   "y": 13,
+   "x": 29,
+   "y": 9,
    "to": "map.ruta-7",
    "tx": 1,
    "ty": 13
@@ -131,15 +157,15 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 16,
+   "y": 23,
    "text": "ALTOS DE SELLO\nCorreo aéreo de toda la región."
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
-   "dir": "down",
+   "x": 16,
+   "y": 10,
+   "dir": "left",
    "sprite": "npc-rival",
    "name": "Dani",
    "text": "Me han mandado vigilarte. Pero... ¿sabes qué he visto en la imprenta? Pokémon encerrados en jaulas, trabajando sin parar.\nNo sé si quiero seguir con esto.",
@@ -150,9 +176,9 @@
   },
   {
    "type": "npc",
-   "x": 26,
-   "y": 12,
-   "dir": "right",
+   "x": 23,
+   "y": 11,
+   "dir": "up",
    "sprite": "npc-montanero",
    "name": "Montañero",
    "text": "Desde aquí arriba se ve la Meseta Baraja, la sede de la Grading Company. Dicen que allí está la Liga.",
@@ -160,59 +186,62 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 3,
+   "y": 22,
+   "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
    "text": "Los objetos que brillan en el suelo de las rutas son para quien los recoja.",
-   "walk": "RRR...LLL..."
+   "walk": "RRR..LLL.."
   },
   {
    "type": "npc",
    "x": 24,
-   "y": 3,
-   "dir": "left",
+   "y": 16,
+   "dir": "down",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
-   "walk": "LLL...RRR..."
+   "walk": "DD..UU.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 7,
+  "y": 20
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TT..FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..........TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,........F..TTTT",
-  "TT.HHHHHHHHH...,,......F....TTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHHHHHH.F.,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,.............TT",
-  "TT.............,,.........F...TT",
-  "TT.............,,.......HHHHH.TT",
-  "TTHHHHH........,,.......HHHHH.TT",
-  "TTHHHHH........,,.......HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHDHH........,,.HDHHH.HDHHH.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.....TTTTTTT",
+  "TTTT............TT.....\"\"\"\"\"TT",
+  "TT................HHHHH\"\"\"\"\"TT",
+  "TT..HHHHHHHHH.....HHHHH\"\"\"\"\"TT",
+  "TT..HHHHHHHHH.....HHHHH\"\"\"\"\"TT",
+  "TT..HHHHHHHHH.....HHHHH\"\"\"\"\"TT",
+  "TT..HHHHHHHHH...H.HHDHH.....TT",
+  "TTT.HHHHHHHHH.;;;;;;;;;;;;;;;;",
+  "TTT.HHHHHHHHH.;;;;;;;;;;;;;;;;",
+  "TT..HHHHDHHHH.,,........HH.TTT",
+  "TT......,,,,,,,,FFFFFF.....TTT",
+  "TT............,,FFFFFF....HHTT",
+  "TT____________,,____________TT",
+  "TT............,,...........TTT",
+  "TT............,,...........TTT",
+  "TTT...........,,...HHHHH....TT",
+  "TTT.HHHHHHH...,,...HHHHH....TT",
+  "TTT.HHHHHHH...,,...HHHHH....TT",
+  "TTT.HHHDHHH..H,,...HDHHH....TT",
+  "TT.....,,,,,,,,,,,,,,.......TT",
+  "TT............,,......\"\"\"\"\"\"TT",
+  "TT............,,......\"\"\"\"\"\"TT",
+  "TT......HHHHH.,,......\"\"\"\"\"\"TT",
+  "TT......HHHHH.,,......\"\"\"\"\"\"TT",
+  "TT......HHDHH.,,......\"\"\"\"\"\"TT",
+  "TTTT......,,,,,,TT..TT....TTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT"
  ],
+ "season": "autumn",
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 7,
+  "y": 20
  }
 }

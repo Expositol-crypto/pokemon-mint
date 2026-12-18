@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.meseta-baraja",
-   "tx": 10,
-   "ty": 23
+   "tx": 3,
+   "ty": 26
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.meseta-baraja",
-   "tx": 10,
-   "ty": 23
+   "tx": 3,
+   "ty": 26
   }
  ],
  "events": [

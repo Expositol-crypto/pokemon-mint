@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-15",
@@ -28,113 +34,193 @@
  "area": "map.puerto-mazo",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 9,
+   "y": 9
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 10,
+   "y": 9
   }
  ],
  "objects": [
   {
+   "sprite": "bld-gym-a",
+   "x": 16,
+   "y": 0
+  },
+  {
    "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
-   "sprite": "bld-gym-b",
-   "x": 3,
-   "y": 2
-  },
-  {
-   "sprite": "bld-house-dark",
-   "x": 18,
-   "y": 15
-  },
-  {
-   "sprite": "bld-apartment",
-   "x": 2,
-   "y": 14
-  },
-  {
-   "sprite": "bld-shop-cafe",
-   "x": 24,
-   "y": 14
+   "x": 6,
+   "y": 4
   },
   {
    "sprite": "house-small",
-   "x": 8,
-   "y": 17
+   "x": 2,
+   "y": 11
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 33,
+   "y": 11
+  },
+  {
+   "sprite": "deco-lighthouse",
+   "x": 32,
+   "y": 18
+  },
+  {
+   "sprite": "deco-container",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "sprite": "deco-container",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "sprite": "deco-table",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 14,
+   "y": 13
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 9,
+   "y": 8,
    "to": "map.centro-puerto-mazo",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
-   "y": 11,
+   "x": 20,
+   "y": 8,
    "to": "map.gimnasio-puerto-mazo",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 15
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 3,
+   "y": 16,
    "to": "map.casa-puerto-mazo-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 11,
+   "y": 15,
    "to": "map.casa-puerto-mazo-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 28,
-   "y": 22,
+   "x": 32,
+   "y": 8,
    "to": "map.casa-puerto-mazo-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 9,
-   "y": 22,
+   "x": 35,
+   "y": 17,
    "to": "map.casa-puerto-mazo-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 31,
-   "y": 12,
+   "x": 39,
+   "y": 9,
    "to": "map.ruta-5",
    "tx": 1,
    "ty": 8
   },
   {
-   "x": 31,
-   "y": 13,
+   "x": 39,
+   "y": 10,
    "to": "map.ruta-5",
    "tx": 1,
    "ty": 9
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 9,
    "to": "map.ruta-15",
    "tx": 26,
    "ty": 4
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 10,
    "to": "map.ruta-15",
    "tx": 26,
    "ty": 5
@@ -143,24 +229,14 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 3,
+   "y": 8,
    "text": "PUERTO MAZO\nPuerto y aduana de Naipa."
   },
   {
    "type": "npc",
-   "x": 26,
-   "y": 12,
-   "dir": "right",
-   "sprite": "npc-montanero",
-   "name": "Pescador",
-   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
-   "idle": "still"
-  },
-  {
-   "type": "npc",
-   "x": 19,
-   "y": 8,
+   "x": 24,
+   "y": 20,
    "dir": "down",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -172,59 +248,73 @@
   },
   {
    "type": "npc",
-   "x": 24,
-   "y": 3,
-   "dir": "left",
+   "x": 13,
+   "y": 20,
+   "dir": "down",
    "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
-   "walk": "LLL...RRR..."
+   "name": "Pescador",
+   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
+   "idle": "still"
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
+   "x": 30,
+   "y": 12,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
+   "walk": "RR..LL.."
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 17,
    "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
    "text": "Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.",
-   "idle": "still"
+   "walk": "RRR..LLL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 9,
+  "y": 9
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TTF.FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..........TT",
-  "TT.HHHHHHHHH...,,........F.F..TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,....F......TTTT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,..F.HHHHHHHTTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,..F..........TT",
-  "TT.............,,.............TT",
-  "TTHHHHH........,,.......HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHDHHH.HDHHH..,,.HHDHH.HHHHD.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTT.........TTT.....TTTTTTT",
+  "TTTTTTTTTTTTTTTT.........TTT.....TTTTTTT",
+  "TTTT..........TTHHHHHHHHHT..HHHHHT..TTTT",
+  "TT..............HHHHHHHHH...HHHHH....TTT",
+  "TT..............HHHHHHHHH...HHHHH.....TT",
+  "TT..............HHHHHHHHH...HHHHH.....TT",
+  "TTT...HHHHHHH...HHHHHHHHH...HHHHH....TTT",
+  "TTT...HHHHHHH...HHHHHHHHH...HHHHH....TTT",
+  "TT..H.HHHDHHHH..HHHHDHHHH.H.HHHHD.HHH.TT",
+  "----------------------------------------",
+  "----------------------------------------",
+  "TT.....%%......%%%%%%%%%%%%%%%%%%.....TT",
+  "TT.....%%......%%%%%%%%%%%%%%%%%%.....TT",
+  "TTHHHHH%%HHHHHHH%%%%%%%%%%%%%%%%%HHHHHTT",
+  "TTHHHHH%%HHHHHH%%%%%%%%%%%%%%%%%%HHHHHTT",
+  "TTHHHHH%%HHDHHH%%%%%%%%%%%%%%%%%%HHHHHTT",
+  "TTHDHHH%%%%%%%%%HHHHHHHHHH%HHH%%%HHHHHTT",
+  "TT%%%%%%%%%%%%%%HHHHHHHHHH%HHH%%%HHDHHTT",
+  "TT%HHH%%%%%%%%%%HHHHHHHHHH%%%%%%%%%%%%TT",
+  "TT%HHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%TT",
+  "TT%%%H%%%%%H%%%%%H%%%%%H%%%%%H%%%%%%%%TT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~==~~~~HHHH~~~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~==~~%%HHHH%%~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~====%%HHHH%%~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~====%%HHHH%%~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~~~~~%%HHHH%%~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%%%%%%%%~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
  ],
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 9,
+  "y": 9
  }
 }

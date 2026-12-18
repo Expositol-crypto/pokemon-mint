@@ -90,3 +90,20 @@ test('rutas rediseñadas: quien ya cruzó una ruta no tiene que volver a pelear 
   adoptRedesignedRoutes(s);
   assert.deepEqual(s.flags, again, 'aplicarlo otra vez no cambia nada');
 });
+
+test('gimnasios rediseñados: si ya venció al líder, el gimnasio queda superado (entrenadores y barreras)', () => {
+  const v6 = fixtures.find((x) => x.data.saveVersion === CURRENT_SAVE_VERSION)!.data;
+  const s = migrate(structuredClone(v6));
+  const gymTrainers = (slug: string) => (MAPS[`map.gimnasio-${slug}`].events ?? []).filter((e) => e.type === 'trainer').map((e) => (e as { id: string }).id);
+  // Ganó el gimnasio de Pueblo Brillo con el diseño de antes (solo había dos entrenadores) y está a medias en el de Torneo.
+  s.flags = { ...s.flags, 'trainer.gym2.lider': true, 'trainer.gym2.a': true, 'trainer.gym9.a': true };
+  adoptRedesignedRoutes(s);
+  for (const id of gymTrainers('pueblo-brillo')) assert.equal(s.flags[id], true, `${id} cuenta como vencido`);
+  assert.equal(s.flags['gym2.flor1'], true, 'las barreras de flores quedan abiertas');
+  assert.equal(s.flags['gym2.flor2'], true);
+  assert.equal(gymTrainers('ciudad-torneo').filter((id) => s.flags[id]).length, 1, 'un gimnasio sin ganar no cambia');
+  assert.ok(!s.flags['gym9.ronda2']);
+  const again = structuredClone(s.flags);
+  adoptRedesignedRoutes(s);
+  assert.deepEqual(s.flags, again, 'aplicarlo otra vez no cambia nada');
+});

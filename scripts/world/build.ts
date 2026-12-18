@@ -11,6 +11,8 @@ import names from '../../content/data/names.json';
 import progression from '../../content/progression.json';
 import itemsData from '../../content/items.json';
 import { STORY, type CityStory, type RouteKind } from './story';
+import { GYM_LAYOUTS, GYM_SOLID, GYM_TILES } from './gyms';
+import { BUILDINGS, TB, TOWNS, TOWN_LEGEND, TOWN_SOLID } from './towns';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Side = 'N' | 'S' | 'E' | 'W';
@@ -18,7 +20,7 @@ interface Ev { [k: string]: unknown; type: string; x: number; y: number }
 interface Warp { x: number; y: number; to: string; tx: number; ty: number }
 interface MapOut {
   id: string; name: string; tileSize: 16; legend: Record<string, string>; solid: string[]; encounterTile: string; encounters: string;
-  encounterRate?: number; image?: string; interior?: boolean; theme?: 'cave'; area?: string; spawn: { x: number; y: number }[];
+  encounterRate?: number; image?: string; interior?: boolean; theme?: 'cave' | 'gym'; palette?: string; dark?: boolean; season?: string; area?: string; spawn: { x: number; y: number }[];
   objects?: { sprite: string; x: number; y: number }[]; warps: Warp[]; events: Ev[]; flyPoint?: { x: number; y: number };
   healPoint?: { x: number; y: number }; rows: string[];
 }
@@ -172,38 +174,8 @@ function interior(id: string, name: string, image: string, base: string[], area:
 
 // ------------------------------------------------------------------ ciudades
 interface Town { id: string; slug: string; name: string; map: MapOut; exits: Partial<Record<Side, { x: number; y: number }[]>> }
-const TW = 32, TH = 26;
-/** Las dos casillas de cada salida de una ciudad (en el borde). */
-function townExit(side: Side) {
-  if (side === 'N') return [{ x: 15, y: 0 }, { x: 16, y: 0 }];
-  if (side === 'S') return [{ x: 15, y: TH - 1 }, { x: 16, y: TH - 1 }];
-  if (side === 'W') return [{ x: 0, y: 12 }, { x: 0, y: 13 }];
-  return [{ x: TW - 1, y: 12 }, { x: TW - 1, y: 13 }];
-}
 const inward = (side: Side, p: { x: number; y: number }) =>
   side === 'N' ? { x: p.x, y: p.y + 1 } : side === 'S' ? { x: p.x, y: p.y - 1 } : side === 'W' ? { x: p.x + 1, y: p.y } : { x: p.x - 1, y: p.y };
-
-/**
- * Edificios de los pueblos (public/assets/bw): casillas que ocupan y puerta(s), contadas desde la izquierda.
- * Casas pequeñas, grandes, de dos y tres pisos; dos tiendas; gimnasios grandes; el Centro de tejado rojo.
- * Tiene que coincidir con OBJECT_SPRITES de src/shared/content.ts.
- */
-export const BUILDINGS: Record<string, { w: number; h: number; door: number[] }> = {
-  'obj-center': { w: 7, h: 9, door: [3] },
-  'obj-gym': { w: 7, h: 9, door: [3] },
-  'bld-center': { w: 7, h: 5, door: [3] },
-  'bld-gym-a': { w: 9, h: 9, door: [4] },
-  'bld-gym-b': { w: 9, h: 10, door: [4] },
-  'house-small': { w: 5, h: 6, door: [1] },
-  'bld-house-blue': { w: 5, h: 7, door: [2] },
-  'bld-house-orange': { w: 8, h: 8, door: [4] },
-  'bld-apartment': { w: 5, h: 9, door: [1] },
-  'bld-house-teal': { w: 6, h: 5, door: [2] },
-  'bld-house-dark': { w: 5, h: 8, door: [2] },
-  'bld-house-dark2': { w: 5, h: 8, door: [2] },
-  'bld-shop-flower': { w: 5, h: 7, door: [2] },
-  'bld-shop-cafe': { w: 5, h: 9, door: [4] },
-};
 
 function placeObject(g: string[][], m: MapOut, sprite: string, x: number, y: number) {
   const { w, h, door } = BUILDINGS[sprite];
@@ -308,72 +280,28 @@ function townEncounters(slug: string): string {
   return incoming ? `enc.${incoming.slug}` : 'enc.ruta-1';
 }
 
+/**
+ * Ciudad con plano propio (scripts/world/towns.ts): el plano pone calles, edificios y adornos; aquí se añaden los
+ * interiores (Centro, gimnasio y casas), las puertas, el cartel y la gente.
+ */
 function buildTown(st: CityStory, index: number): Town {
   const slug = st.slug, id = `map.${slug}`;
-  const g = grid(TW, TH);
-  rect(g, 2, 2, TW - 3, TH - 3, '.');
-  const m: MapOut = {
-    id, name: st.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? townEncounters(slug),
-    encounterRate: 0.09, area: id, spawn: [{ x: 15, y: 14 }, { x: 16, y: 14 }], objects: [], warps: [], events: [], flyPoint: { x: 15, y: 14 }, rows: [],
-  };
-  // Caminos: cruz central y calles de las puertas.
-  rect(g, 15, 2, 16, TH - 3, ',');
-  rect(g, 3, 12, TW - 4, 13, ',');
-  const flip = index % 2 === 1; // ciudades alternas, con el Centro y el gimnasio cambiados de lado
-  // Arriba: el Centro Pokémon (tejado rojo) y el gimnasio, grande e imponente. Abajo, la calle de las casas.
-  const gymSprite = st.gym ? (index % 2 ? 'bld-gym-b' : 'bld-gym-a') : st.league ? 'obj-gym' : null;
-  const gw = gymSprite ? BUILDINGS[gymSprite].w : 7;
-  const cx = flip ? 21 : 4, gx = flip ? 12 - gw : 20;
-  const centerDoor = placeObject(g, m, 'bld-center', cx, 12 - BUILDINGS['bld-center'].h);
-  const gymDoor = gymSprite ? placeObject(g, m, gymSprite, gx, 12 - BUILDINGS[gymSprite].h) : null;
-  if (!gymDoor) {
-    // Sin gimnasio: un parque con estanque.
-    const px = flip ? 4 : 21;
-    rect(g, px + 1, 4, px + 5, 8, '~'); rect(g, px, 9, px + 6, 10, 'F');
-  }
-  // Árboles a los lados del Centro (como en los juegos clásicos) y un parterre detrás.
-  if (flip) rect(g, 28, 7, 29, 10, 'T'); else rect(g, 2, 7, 3, 10, 'T');
-  rect(g, cx + 1, 3, cx + 5, 3, 'F');
-  // La calle de las casas: edificios de distintos tamaños, con la puerta a la calle de abajo (fila 23).
-  const STREET = 23;
+  const bp = TOWNS[slug];
   const plan = townBuildings(st, index);
-  // El más ancho va primero a la derecha (caben 12 casillas); el resto, alternando (a la izquierda caben 11).
-  let left = 2, right = 18;
-  const houseDoors: { x: number; y: number }[] = [];
-  const order = plan.map((_, i) => i).sort((i, j) => BUILDINGS[plan[j].sprite].w - BUILDINGS[plan[i].sprite].w || i - j);
-  for (const i of order) {
-    const b = plan[i];
-    const { w } = BUILDINGS[b.sprite];
-    const fitsL = left + w - 1 <= 12, fitsR = right + w - 1 <= TW - 3;
-    if (!fitsL && !fitsR) throw new Error(`${st.slug}: no caben los edificios de la calle`);
-    const goRight = fitsR && (!fitsL || right - 18 <= left - 2);
-    const x = goRight ? right : left;
-    if (goRight) right += w + 1; else left += w + 1;
-    houseDoors[i] = placeObject(g, m, b.sprite, x, STREET - BUILDINGS[b.sprite].h);
-  }
-  // Decoración: flores, hierba alta y algún árbol suelto (sin tapar caminos ni puertas).
-  for (let k = 0; k < 10; k++) {
-    const x = ri(3, TW - 5), y = ri(3, TH - 5);
-    if (g[y][x] === '.' && g[y][x + 1] === '.') { g[y][x] = 'F'; }
-  }
-  // La hierba alta, en el hueco que dejan las casas a la derecha.
-  if (st.tallgrass && right <= TW - 4) rect(g, right, 15, TW - 3, 21, '"');
-  // Arboledas entre los edificios y la calle de abajo.
-  rect(g, 12, 3, 13, 4, 'T'); rect(g, 18, 3, 19, 4, 'T');
-  rect(g, 2, STREET, TW - 3, STREET, ',');
-  if (!st.tallgrass && right <= TW - 4) rect(g, right, 15, TW - 3, 16, 'T');
+  const b = new TB(bp.w, bp.h);
+  bp.draw(b, { gymSprite: null, houses: plan.map((p) => p.house.sprite), tallgrass: !!st.tallgrass });
+  if (b.lots.length !== plan.length) throw new Error(`${slug}: el plano tiene ${b.lots.length} casas y el pueblo necesita ${plan.length}`);
+  b.lots.forEach((l, i) => {
+    const want = plan[i].house.sprite;
+    if (want && want !== l.sprite) throw new Error(`${slug}: la casa ${i + 1} tiene que ser ${want} (el plano pone ${l.sprite})`);
+  });
+  const m: MapOut = {
+    id, name: st.name, tileSize: 16, legend: { ...TOWN_LEGEND }, solid: [...TOWN_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? townEncounters(slug),
+    encounterRate: 0.09, area: id, spawn: [b.fly, { x: b.fly.x + 1, y: b.fly.y }], objects: b.objects, warps: [], events: [], flyPoint: b.fly, rows: [],
+    ...(b.season ? { season: b.season } : {}),
+  };
+  const centerDoor = b.center, gymDoor = b.gym;
   m.healPoint = { x: centerDoor.x, y: centerDoor.y + 1 };
-  // Salidas.
-  const exits: Town['exits'] = {};
-  for (const side of st.exits) {
-    const cells = townExit(side);
-    exits[side] = cells;
-    for (const c of cells) {
-      // Camino desde la salida hasta la cruz central.
-      if (side === 'N' || side === 'S') { const y0 = side === 'N' ? 0 : 13, y1 = side === 'N' ? 12 : TH - 1; rect(g, c.x, y0, c.x, y1, ','); }
-      else { const x0 = side === 'W' ? 0 : 16, x1 = side === 'W' ? 15 : TW - 1; rect(g, x0, c.y, x1, c.y, ','); }
-    }
-  }
   // Interiores: Centro, gimnasio y casas.
   const cid = `map.centro-${slug}`;
   m.warps.push({ ...centerDoor, to: cid, tx: 6, ty: 16 });
@@ -385,77 +313,49 @@ function buildTown(st: CityStory, index: number): Town {
   ], { healPoint: { x: 6, y: 11 } });
   if (st.gym && gymDoor) {
     const gid = `map.gimnasio-${slug}`;
-    m.warps.push({ ...gymDoor, to: gid, tx: 10, ty: 11 });
+    const inside = buildGym(st, gid, id, { x: gymDoor.x, y: gymDoor.y + 1 }, index);
+    m.warps.push({ ...gymDoor, to: gid, tx: inside.x, ty: inside.y });
     if (st.gymLock) m.events.push({ ...st.gymLock, x: gymDoor.x, y: gymDoor.y + 1 } as Ev);
-    buildGym(st, gid, id, { x: gymDoor.x, y: gymDoor.y + 1 }, index);
   }
-  plan.forEach(({ house: h, sprite }, i) => {
+  plan.forEach(({ house: h }, i) => {
     const hid = `map.casa-${slug}-${i + 1}`;
-    const d = houseDoors[i];
+    const d = b.lots[i].door;
     m.warps.push({ ...d, to: hid, tx: 3, ty: 9 });
-    const lab = h.lab;
     const events = h.shop ? [...h.events, ...shopEvents(h.shop, h.name ?? 'Tienda', h.clerk)] : h.events;
-    if (lab) interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, events, {});
-    else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, events);
-    if (lab) { const w = m.warps[m.warps.length - 1]; w.tx = 7; w.ty = 11; }
-    void sprite;
+    if (h.lab) {
+      interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, events, {});
+      const w = m.warps[m.warps.length - 1]; w.tx = 7; w.ty = 11;
+    } else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, events);
   });
-  // Cartel y gente del pueblo.
-  m.events.push({ type: 'sign', x: 14, y: 15, text: `${st.name.toUpperCase()}\n${st.motto}` });
-  // La gente del pueblo, en sitios con sentido: junto a las puertas, al lado del cartel, mirando las
-  // flores, delante de las casas... y alguno paseando. Los que dependen de la historia (con `if`) se quedan
-  // donde dice la historia, porque a veces se turnan en la misma casilla.
-  const roof = (x: number, y: number) => m.objects!.some((o) => x >= o.x && x < o.x + BUILDINGS[o.sprite].w && y >= o.y && y < o.y + BUILDINGS[o.sprite].h);
-  const taken = (x: number, y: number) => m.events.some((e) => e.x === x && e.y === y) || m.warps.some((w) => w.x === x && w.y === y) || roof(x, y);
-  const floor = (x: number, y: number) => ['.', ',', 'F'].includes(g[y]?.[x] ?? 'T');
-  // idle: 'still' no se mueve (charlando, leyendo...); 'look' mira a un lado y a otro; walk: pasea.
-  const slots: { x: number; y: number; dir: Dir; walk?: string; idle?: 'still' | 'look' }[] = [
-    { x: centerDoor.x + 2, y: centerDoor.y + 1, dir: flip ? 'right' : 'left', idle: 'still' }, // charlando junto al Centro
-    { x: 13, y: 15, dir: 'right', idle: 'still' },                                 // leyendo el cartel del pueblo
-    { x: 13, y: 18, dir: 'left', idle: 'look' },                                   // junto a la calle de las casas
-    { x: 19, y: 15, dir: 'down', walk: 'RRR...LLL...' },                          // paseando junto a la plaza
-    ...(gymDoor ? [{ x: gymDoor.x - 2, y: gymDoor.y + 1, dir: (flip ? 'left' : 'right') as Dir, idle: 'look' as const }] : []), // esperando en el gimnasio
-    // (nadie se queda quieto en la calle de abajo: es estrecha y taparía las puertas)
-    { x: 17, y: 20, dir: 'right', idle: 'look' }, { x: 14, y: 21, dir: 'down', idle: 'still' },
-    { x: 18, y: 18, dir: 'down', walk: 'DD..UU....' },
-    { x: 22, y: 17, dir: 'right', walk: 'RRRR....LLLL....' },                     // dando una vuelta por el césped
-    { x: 4, y: 16, dir: 'right', walk: 'RRR..D..LLL..U..' },
-    { x: 24, y: 3, dir: 'left', walk: 'LLL...RRR...' },
-    { x: 5, y: 3, dir: 'down', idle: 'look' },
-  ];
-  const walkOk = (s: { x: number; y: number; walk?: string }) => {
-    let x = s.x, y = s.y;
-    for (const c of s.walk ?? '') {
-      x += c === 'R' ? 1 : c === 'L' ? -1 : 0; y += c === 'D' ? 1 : c === 'U' ? -1 : 0;
-      if (!floor(x, y) || taken(x, y) || g[y][x] === ',') return false;
-    }
-    return true;
-  };
-  const free = slots.map(() => true);
-  const place = (e: Ev, walker: boolean) => {
-    // Los paseantes de ambiente buscan primero un hueco para pasear; los de la historia, el siguiente libre.
-    const order = slots.map((_, i) => i).sort((i, j) => (walker ? Number(!slots[i].walk) - Number(!slots[j].walk) : 0) || i - j);
-    for (const i of order) {
-      const s = slots[i];
-      if (!free[i] || !floor(s.x, s.y) || taken(s.x, s.y) || (s.walk && !walkOk(s))) continue;
-      free[i] = false;
-      m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir, ...(s.walk ? { walk: s.walk } : {}), ...(s.idle ? { idle: s.idle } : {}) } as Ev);
-      return;
-    }
-    if (!walker) m.events.push(e as Ev);
-  };
+  m.events.push({ type: 'sign', x: b.sign.x, y: b.sign.y, text: `${st.name.toUpperCase()}\n${st.motto}` });
+  // La gente de la historia que se turna en una casilla va a los sitios de historia del plano (por orden de
+  // casilla); el resto, a los sitios con sentido (fuente, bancos, puestos...), y dos paseantes de ambiente.
+  const storyAt = new Map<string, number>();
   for (const e of st.npcs) {
-    if (e.if) m.events.push(e as Ev);
-    else place(e, false);
+    if (!e.if) continue;
+    const k = `${e.x},${e.y}`;
+    if (!storyAt.has(k)) storyAt.set(k, storyAt.size);
+    const s = b.story[storyAt.get(k)!];
+    if (!s) throw new Error(`${slug}: faltan sitios de historia en el plano (${storyAt.size})`);
+    m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir } as Ev);
   }
-  // Gente de ambiente: paseantes que dan consejos (como en los juegos), dos por pueblo.
+  const free = b.spots.map(() => true);
+  const place = (e: Ev, walker: boolean) => {
+    const order = b.spots.map((_, i) => i).sort((i, j) => (walker ? Number(!b.spots[i].walk) - Number(!b.spots[j].walk) : Number(!!b.spots[i].walk) - Number(!!b.spots[j].walk)) || i - j);
+    const i = order.find((k) => free[k]);
+    if (i === undefined) throw new Error(`${slug}: faltan sitios para la gente en el plano`);
+    free[i] = false;
+    const s = b.spots[i];
+    m.events.push({ ...e, x: s.x, y: s.y, dir: s.dir, ...(s.walk ? { walk: s.walk } : {}), ...(s.idle ? { idle: s.idle } : {}) } as Ev);
+  };
+  for (const e of st.npcs) if (!e.if) place(e, false);
   for (let k = 0; k < 2; k++) {
     const a = AMBIENT[(index * 2 + k) % AMBIENT.length];
     place({ type: 'npc', x: 0, y: 0, dir: 'down', sprite: a[0], name: a[1], text: a[2].replace('{pueblo}', st.name) } as Ev, true);
   }
-  m.rows = rows(g);
+  m.rows = b.rows();
   maps.push(m);
-  return { id, slug, name: st.name, map: m, exits };
+  return { id, slug, name: st.name, map: m, exits: b.exits };
 }
 
 /** Carteles de consejo a mitad de ruta (como los «Consejos del Entrenador» de los juegos). */
@@ -490,8 +390,14 @@ const AMBIENT: [string, string, string][] = [
   ['npc-montanero', 'Montañero', 'Por detrás de algunas casas se puede pasar. ¡Hay rincones escondidos!'],
 ];
 
-function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y: number }, index: number) {
+/**
+ * Gimnasio: el plano de scripts/world/gyms.ts con su líder, su ayudante, sus entrenadores, el guía de la entrada
+ * y las estatuas (que dicen quién ha ganado al líder). Devuelve dónde aparece el jugador al entrar.
+ */
+function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y: number }, index: number): { x: number; y: number } {
   const gym = st.gym!;
+  const L = GYM_LAYOUTS[st.slug];
+  if (!L) throw new Error(`${st.slug}: falta el plano del gimnasio en scripts/world/gyms.ts`);
   const n = gym.medal; // 1..14
   const cap = CAPS[n - 1];
   const lead = cap - 1;
@@ -500,31 +406,79 @@ function buildGym(st: CityStory, gid: string, town: string, out: { x: number; y:
   const types = [gym.type];
   const leaderTeam = team(types, levels, { smart: true, tms: n >= 4, pseudo: n >= 12 });
   const trainerLvl = cap - 4;
+  // Plano: las marcas (líder, entrenadores, estatuas...) se cambian por el suelo que tienen debajo.
+  const legend: Record<string, string> = { ...GYM_TILES, ...(L.legend ?? {}) };
+  const W = L.rows[0].length;
+  let leader = { x: 0, y: 0 }, helper = { x: 0, y: 0 }, guide = { x: 0, y: 0 };
+  const trainers: { x: number; y: number }[] = [];
+  const objects: { sprite: string; x: number; y: number }[] = [];
+  const exits: { x: number; y: number }[] = [];
+  const statues: { x: number; y: number }[] = [];
+  const rowsOut = L.rows.map((r, y) => {
+    if (r.length !== W) throw new Error(`${st.slug}: la fila ${y} del gimnasio mide ${r.length} (deberían ser ${W})`);
+    return [...r].map((ch, x) => {
+      if (ch === '@') { leader = { x, y }; return 'S'; }
+      if (ch === 'K') { helper = { x, y }; return 'S'; }
+      if (ch === 'G') { guide = { x, y }; return '.'; }
+      if (ch >= '1' && ch <= '9') { const k = Number(ch) - 1; trainers[k] = { x, y }; return L.trainers[k]?.under ?? '.'; }
+      if (ch === 'O') { objects.push({ sprite: 'deco-statue', x, y }); statues.push({ x, y: y + 1 }); return 'H'; }
+      if (ch === 'P') { objects.push({ sprite: 'deco-pot', x, y }); return 'H'; }
+      if (ch === 'E') exits.push({ x, y });
+      if (!legend[ch]) throw new Error(`${st.slug}: no sé qué es «${ch}» en el plano del gimnasio`);
+      return ch;
+    }).join('');
+  });
+  if (trainers.length !== L.trainers.length || trainers.some((t) => !t)) throw new Error(`${st.slug}: entrenadores del plano y de la lista no coinciden`);
+  const used = new Set(rowsOut.join(''));
+  const spawnY = exits[0].y - 1;
+  const spawn = { x: exits[Math.floor(exits.length / 2)].x, y: spawnY };
+  const warps: Warp[] = exits.map((e) => ({ x: e.x, y: e.y, to: town, tx: out.x, ty: out.y }));
+  for (const [x1, y1, x2, y2] of L.pads ?? []) warps.push({ x: x1, y: y1, to: gid, tx: x2, ty: y2 }, { x: x2, y: y2, to: gid, tx: x1, ty: y1 });
+  // Agujeros: devuelven a la entrada.
+  rowsOut.forEach((r, y) => [...r].forEach((ch, x) => { if (legend[ch] === 'pit') warps.push({ x, y, to: gid, tx: spawn.x, ty: spawn.y }); }));
+  const crewName = (k: number) => {
+    const [cls, , g] = L.crew[k % L.crew.length];
+    const pool = g === 'f' ? GIRLS : BOYS;
+    return `${cls} ${pool[(n * 3 + k * 5) % pool.length]}`;
+  };
   const events: Ev[] = [
     {
-      type: 'trainer', id: `trainer.gym${n}.lider`, x: 10, y: 5, dir: 'down', sight: 0, sprite: gym.sprite, name: `Scalper ${gym.leader}`,
+      type: 'trainer', id: `trainer.gym${n}.lider`, x: leader.x, y: leader.y, dir: L.leaderDir ?? 'down', sight: 0, sprite: gym.sprite, name: `Scalper ${gym.leader}`,
       leader: true, medal: n - 1, doubles: true, intro: gym.intro, defeat: gym.defeat, reward: 600 + n * 400,
       prizes: [{ item: `tm.${gym.tm}`, qty: 1 }, { item: n % 3 === 0 ? 'goldbottlecap' : 'bottlecap', qty: n % 3 === 0 ? 1 : 2 }],
       team: leaderTeam,
     },
-    { type: 'npc', x: 12, y: 4, dir: 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { not: `trainer.gym${n}.lider` },
+    { type: 'npc', x: helper.x, y: helper.y, dir: L.leaderDir ?? 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { not: `trainer.gym${n}.lider` },
       text: `Combatimos juntos: ${gym.leader} y yo contra ti. ¡Los combates de gimnasio son dobles!` },
-    { type: 'npc', x: 12, y: 4, dir: 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { flag: `trainer.gym${n}.lider` },
+    { type: 'npc', x: helper.x, y: helper.y, dir: L.leaderDir ?? 'down', sprite: 'npc-ejecutivo', name: `Ayudante de ${gym.leader}`, if: { flag: `trainer.gym${n}.lider` },
       text: gym.after },
-    {
-      type: 'trainer', id: `trainer.gym${n}.a`, x: 5, y: 9, dir: 'right', sight: 10, sprite: pick(['npc-t1', 'npc-t3', 'npc-t5', 'npc-t9']), name: `Aprendiz ${pick(['Leo', 'Marta', 'Iker', 'Noa', 'Hugo', 'Alba'])}`,
-      intro: `¡Para llegar a ${gym.leader} tendrás que pasar por encima de mí!`, defeat: 'Uf... Ve, el líder te espera.', reward: 200 + n * 120,
-      team: team(types, [trainerLvl - 1, trainerLvl]),
-    },
-    {
-      type: 'trainer', id: `trainer.gym${n}.b`, x: 15, y: 6, dir: 'left', sight: 10, sprite: pick(['npc-t2', 'npc-t4', 'npc-t6', 'npc-t10']), name: `Aprendiz ${pick(['Sara', 'Pol', 'Vega', 'Unai', 'Lola', 'Bruno'])}`,
-      intro: `${gym.leader} nos enseñó que todo tiene un precio. ¡Hasta este combate!`, defeat: 'Hmpf. Ese precio lo has pagado tú.', reward: 220 + n * 120,
-      team: team(types, [trainerLvl, trainerLvl + 1]),
-    },
-    { type: 'sign', x: 9, y: 3, text: `GIMNASIO DE ${st.name.toUpperCase()}\nLíder: Scalper ${gym.leader} · Tipo ${gym.typeEs}.` },
+    ...trainers.map((p, k): Ev => {
+      const t = L.trainers[k];
+      const [intro, defeat] = L.quotes[k % L.quotes.length];
+      const last = k === trainers.length - 1;
+      const lv = trainerLvl - 1 + Math.min(k, 2);
+      return {
+        type: 'trainer', id: `trainer.gym${n}.${'abcde'[k]}`, x: p.x, y: p.y, dir: t.dir, sight: t.sight, sprite: L.crew[k % L.crew.length][1], name: crewName(k),
+        intro, defeat, reward: 200 + n * 120 + k * 30, ...(t.sets ? { sets: t.sets } : {}),
+        team: team(types, n >= 6 && last ? [lv, lv, lv + 1] : [lv, lv + 1]),
+      };
+    }),
+    { type: 'npc', x: guide.x, y: guide.y, dir: 'down', sprite: 'npc-chico', name: 'Guía del gimnasio', idle: 'still', text: L.guide, if: { not: `trainer.gym${n}.lider` } },
+    { type: 'npc', x: guide.x, y: guide.y, dir: 'down', sprite: 'npc-chico', name: 'Guía del gimnasio', idle: 'still', if: { flag: `trainer.gym${n}.lider` },
+      text: `¡Lo has conseguido! Has ganado a ${gym.leader}.\nTu nombre ya está en las estatuas de la entrada.` },
+    ...statues.flatMap((p): Ev[] => [
+      { type: 'sign', x: p.x, y: p.y, text: `GIMNASIO DE ${st.name.toUpperCase()}\nLíder: Scalper ${gym.leader} · Tipo ${gym.typeEs}.`, if: { not: `trainer.gym${n}.lider` } },
+      { type: 'sign', x: p.x, y: p.y, text: `GIMNASIO DE ${st.name.toUpperCase()}\nLíder: Scalper ${gym.leader} · Tipo ${gym.typeEs}.\nHan ganado al líder: ¡TÚ!`, if: { flag: `trainer.gym${n}.lider` } },
+    ]),
   ];
-  interior(gid, `Gimnasio de ${st.name}`, 'int-gym', GYM_ROWS, town, [9, 10, 11].map((x) => ({ x, y: 12 })), { to: town, tx: out.x, ty: out.y }, events);
+  const m: MapOut = {
+    id: gid, name: `Gimnasio de ${st.name}`, tileSize: 16, interior: true, theme: 'gym', palette: L.palette, ...(L.dark ? { dark: true } : {}), area: town,
+    legend: Object.fromEntries(Object.entries(legend).filter(([ch]) => used.has(ch))), solid: [...GYM_SOLID],
+    encounterTile: 'none', encounters: '', spawn: [spawn, { x: spawn.x + 1, y: spawn.y }], objects, warps, events, rows: rowsOut,
+  };
+  maps.push(m);
   void index;
+  return spawn;
 }
 
 // ------------------------------------------------------------------ rutas
@@ -1357,16 +1311,25 @@ function main() {
   const T = Object.fromEntries(towns.map((t) => [t.slug, t]));
   const ruta1 = JSON.parse(readFileSync('content/maps/ruta-1.json', 'utf8'));
   // Ruta 1 -> Ciudad Sobre (la salida norte de la Ruta 1 ya está en su archivo).
-  T['ciudad-sobre'].map.warps.push(
-    { x: 15, y: TH - 1, to: 'map.ruta-1', tx: 14, ty: 1 },
-    { x: 16, y: TH - 1, to: 'map.ruta-1', tx: 15, ty: 1 },
-  );
-  void ruta1;
+  T['ciudad-sobre'].exits.S!.forEach((p, i) => T['ciudad-sobre'].map.warps.push({ ...p, to: 'map.ruta-1', tx: 14 + i, ty: 1 }));
+  // Y la Ruta 1 (hecha a mano) llega a la entrada sur de la ciudad, esté donde esté en su plano.
+  const sobreIn = T['ciudad-sobre'].exits.S!.map((p) => inward('S', p));
+  ruta1.warps.filter((w: Warp) => w.to === 'map.ciudad-sobre').forEach((w: Warp, i: number) => { w.tx = sobreIn[i].x; w.ty = sobreIn[i].y; });
+  writeFileSync('content/maps/ruta-1.json', JSON.stringify(ruta1, null, 1) + '\n');
   const R: Record<string, BuiltRoute> = {};
   const nameOf = (slug: string) => (slug === 'pueblo-barajas' ? 'Pueblo Barajas' : T[slug]?.name ?? STORY.routes.find((x) => x.slug === slug)!.name);
   for (const r of STORY.routes) {
     R[r.slug] = buildRoute({ ...r, from: T[r.from] ?? null, to: T[r.to] ?? null, fromName: nameOf(r.from), toName: nameOf(r.to) } as RouteDef);
   }
+  // Estaciones por zona, como en los juegos: las rutas que llevan a una ciudad con estación la comparten
+  // (primavera junto a Brillo e Ilustre, otoño en los altos de Sello y alrededor de Arcilla, nieve cerca de
+  // Escarcha). Solo cambia el dibujo del suelo, los árboles y la hierba alta: el plano y los entrenadores, igual.
+  const ROUTE_SEASON: Record<string, 'winter' | 'autumn' | 'spring'> = {
+    'ruta-2': 'spring', 'ruta-3': 'spring', 'ruta-20': 'spring',
+    'ruta-6': 'autumn', 'ruta-7': 'autumn', 'ruta-11': 'autumn', 'ruta-17': 'autumn', 'ruta-22': 'autumn',
+    'ruta-13': 'winter', 'ruta-18': 'winter', 'ruta-19': 'winter',
+  };
+  for (const [slug, season] of Object.entries(ROUTE_SEASON)) R[slug].map.season = season;
   // Rutas seguidas: cada una que empieza en otra ruta se enlaza con ella.
   for (const r of STORY.routes) {
     if (T[r.from]) continue;

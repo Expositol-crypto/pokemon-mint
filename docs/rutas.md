@@ -94,6 +94,13 @@ Están en `canEnter` (`src/shared/content.ts`), que comparten el cliente y el se
   a ninguna salida del mapa (por ejemplo, en una isla sin surf después de que una ruta cambie), vuelve a la entrada
   (`stranded`, en `src/shared/content.ts`, que usa el servidor al entrar).
 
+## Estaciones
+
+Las rutas que llevan a una ciudad con estación la comparten: primavera junto a Pueblo Brillo y Ciudad Ilustre
+(rutas 2, 3 y 20), otoño en los altos de Sello y alrededor de Villa Arcilla (rutas 6, 7, 11, 17 y 22) y nieve
+cerca de Ciudad Escarcha (rutas 13, 18 y 19). Está en `ROUTE_SEASON` (`scripts/world/build.ts`) y solo cambia el
+dibujo del suelo, los árboles y la hierba alta: el plano y los entrenadores son los mismos.
+
 ## Comprobación automática
 
 Al acabar cada ruta, el generador la recorre con una búsqueda por todo el mapa, con todas las medallas y sin los

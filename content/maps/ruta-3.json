@@ -41,29 +41,29 @@
    "x": 10,
    "y": 46,
    "to": "map.pueblo-brillo",
-   "tx": 15,
+   "tx": 14,
    "ty": 1
   },
   {
    "x": 11,
    "y": 46,
    "to": "map.pueblo-brillo",
-   "tx": 16,
+   "tx": 15,
    "ty": 1
   },
   {
    "x": 4,
    "y": 0,
    "to": "map.ciudad-folio",
-   "tx": 15,
-   "ty": 24
+   "tx": 16,
+   "ty": 28
   },
   {
    "x": 5,
    "y": 0,
    "to": "map.ciudad-folio",
-   "tx": 16,
-   "ty": 24
+   "tx": 17,
+   "ty": 28
   }
  ],
  "events": [
@@ -305,5 +305,6 @@
   "TTTTTTTTTT,,TTTTTTTTTTTTTT",
   "TTTTTTTTTT,,.TTTTTTTTTTTTT",
   "TTTTTTTTTT,,TTTTTTTTTTTTTT"
- ]
+ ],
+ "season": "spring"
 }

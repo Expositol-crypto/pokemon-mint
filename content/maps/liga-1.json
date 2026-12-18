@@ -31,22 +31,22 @@
    "x": 9,
    "y": 12,
    "to": "map.meseta-baraja",
-   "tx": 23,
-   "ty": 12
+   "tx": 15,
+   "ty": 9
   },
   {
    "x": 10,
    "y": 12,
    "to": "map.meseta-baraja",
-   "tx": 23,
-   "ty": 12
+   "tx": 15,
+   "ty": 9
   },
   {
    "x": 11,
    "y": 12,
    "to": "map.meseta-baraja",
-   "tx": 23,
-   "ty": 12
+   "tx": 15,
+   "ty": 9
   },
   {
    "x": 10,

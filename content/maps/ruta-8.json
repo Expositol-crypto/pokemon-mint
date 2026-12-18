@@ -41,15 +41,15 @@
    "x": 10,
    "y": 0,
    "to": "map.ciudad-voltio",
-   "tx": 15,
-   "ty": 24
+   "tx": 18,
+   "ty": 28
   },
   {
    "x": 11,
    "y": 0,
    "to": "map.ciudad-voltio",
-   "tx": 16,
-   "ty": 24
+   "tx": 19,
+   "ty": 28
   },
   {
    "x": 17,

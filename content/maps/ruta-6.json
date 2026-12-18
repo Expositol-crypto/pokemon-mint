@@ -41,29 +41,29 @@
    "x": 10,
    "y": 36,
    "to": "map.ciudad-calcomania",
-   "tx": 15,
+   "tx": 22,
    "ty": 1
   },
   {
    "x": 11,
    "y": 36,
    "to": "map.ciudad-calcomania",
-   "tx": 16,
+   "tx": 23,
    "ty": 1
   },
   {
    "x": 7,
    "y": 0,
    "to": "map.altos-de-sello",
-   "tx": 15,
-   "ty": 24
+   "tx": 14,
+   "ty": 26
   },
   {
    "x": 8,
    "y": 0,
    "to": "map.altos-de-sello",
-   "tx": 16,
-   "ty": 24
+   "tx": 15,
+   "ty": 26
   }
  ],
  "events": [
@@ -476,5 +476,6 @@
   "TTTTTTTTTT,,TTTTTTTTTTTTTT",
   "TTTTTTTTT.,,.TTTTTTTTTTTTT",
   "TTTTTTTTTT,,TTTTTTTTTTTTTT"
- ]
+ ],
+ "season": "autumn"
 }

@@ -2,60 +2,87 @@
  "id": "map.gimnasio-cantera-relieve",
  "name": "Gimnasio de Cantera Relieve",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "relieve",
  "area": "map.cantera-relieve",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "R": "boulder",
+  "_": "ledge",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 15
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 14
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 16,
    "to": "map.cantera-relieve",
-   "tx": 7,
-   "ty": 12
+   "tx": 26,
+   "ty": 9
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "to": "map.cantera-relieve",
+   "tx": 26,
+   "ty": 9
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 16,
    "to": "map.cantera-relieve",
-   "tx": 7,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.cantera-relieve",
-   "tx": 7,
-   "ty": 12
+   "tx": 26,
+   "ty": 9
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym8.lider",
-   "x": 10,
-   "y": 5,
-   "dir": "down",
+   "x": 9,
+   "y": 10,
+   "dir": "up",
    "sight": 0,
    "sprite": "npc-l8",
    "name": "Scalper Gonzalo",
@@ -77,62 +104,62 @@
    ],
    "team": [
     {
-     "species": "solrock",
+     "species": "magcargo",
      "level": 53,
      "moves": [
-      "psychic",
-      "stoneedge",
       "flareblitz",
-      "protect"
-     ]
-    },
-    {
-     "species": "armaldo",
-     "level": 54,
-     "moves": [
-      "stoneedge",
-      "xscissor",
-      "superpower",
-      "protect"
-     ]
-    },
-    {
-     "species": "crustle",
-     "level": 55,
-     "moves": [
-      "stoneedge",
-      "xscissor",
+      "powergem",
       "earthquake",
       "protect"
      ]
     },
     {
-     "species": "golem",
+     "species": "aerodactyl",
+     "level": 54,
+     "moves": [
+      "stoneedge",
+      "hurricane",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "rampardos",
+     "level": 55,
+     "moves": [
+      "headsmash",
+      "doubleedge",
+      "outrage",
+      "protect"
+     ]
+    },
+    {
+     "species": "glimmora",
      "level": 53,
      "moves": [
-      "earthquake",
-      "stoneedge",
-      "doubleedge",
+      "gunkshot",
+      "powergem",
+      "earthpower",
       "protect"
      ]
     },
     {
-     "species": "garganacl",
+     "species": "aurorus",
      "level": 54,
      "moves": [
-      "powergem",
-      "doubleedge",
-      "earthquake",
+      "icebeam",
+      "stoneedge",
+      "outrage",
       "protect"
      ]
     },
     {
-     "species": "archeops",
+     "species": "sudowoodo",
      "level": 55,
      "moves": [
-      "stoneedge",
-      "airslash",
-      "outrage",
+      "headsmash",
+      "doubleedge",
+      "woodhammer",
       "protect"
      ]
     }
@@ -140,9 +167,9 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 4,
-   "dir": "down",
+   "x": 10,
+   "y": 10,
+   "dir": "up",
    "sprite": "npc-ejecutivo",
    "name": "Ayudante de Gonzalo",
    "if": {
@@ -152,9 +179,9 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 4,
-   "dir": "down",
+   "x": 10,
+   "y": 10,
+   "dir": "up",
    "sprite": "npc-ejecutivo",
    "name": "Ayudante de Gonzalo",
    "if": {
@@ -165,22 +192,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym8.a",
-   "x": 5,
-   "y": 9,
-   "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t1",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Gonzalo tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "x": 16,
+   "y": 8,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-montanero",
+   "name": "Cantero Lucas",
+   "intro": "¡Esta cantera es mía! Bueno, del jefe. ¡Combate!",
+   "defeat": "Me has dejado hecho polvo.",
    "reward": 1160,
    "team": [
     {
-     "species": "omastar",
+     "species": "glimmora",
      "level": 51
     },
     {
-     "species": "bastiodon",
+     "species": "klawf",
      "level": 52
     }
    ]
@@ -188,48 +215,133 @@
   {
    "type": "trainer",
    "id": "trainer.gym8.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t2",
-   "name": "Aprendiz Vega",
-   "intro": "Gonzalo nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1180,
+   "x": 12,
+   "y": 3,
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t5",
+   "name": "Montañero Diego",
+   "intro": "¡Duro como la piedra! Así son mis Pokémon.",
+   "defeat": "Bueno, como la piedra pómez...",
+   "reward": 1190,
    "team": [
     {
-     "species": "solrock",
+     "species": "carracosta",
      "level": 52
     },
     {
-     "species": "stonjourner",
+     "species": "aurorus",
      "level": 53
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym8.c",
+   "x": 6,
+   "y": 7,
+   "dir": "right",
+   "sight": 5,
+   "sprite": "npc-montanero",
+   "name": "Cantero Hugo",
+   "intro": "¡Has bajado al foso! Ya no hay vuelta atrás.",
+   "defeat": "Ni para mí, por lo visto.",
+   "reward": 1220,
+   "team": [
+    {
+     "species": "magcargo",
+     "level": 53
+    },
+    {
+     "species": "garganacl",
+     "level": 53
+    },
+    {
+     "species": "glimmora",
+     "level": 54
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "El foso de la cantera solo tiene una entrada: saltando desde arriba.\nSube por la derecha. Por la izquierda solo se baja.",
+   "if": {
+    "not": "trainer.gym8.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym8.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Gonzalo.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca."
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca.",
+   "if": {
+    "not": "trainer.gym8.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym8.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca.",
+   "if": {
+    "not": "trainer.gym8.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CANTERA RELIEVE\nLíder: Scalper Gonzalo · Tipo Roca.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym8.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##...............##",
+  "##...............##",
+  "##..........R....##",
+  "##..RRR_____RRR..##",
+  "##..RR.......RR..##",
+  "##..RR.......RR..##",
+  "##__RR.......RR..##",
+  "##..RR..SSSS.RR..##",
+  "##..RR..SSSS.RR..##",
+  "##..RRRRR_RRRRR..##",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

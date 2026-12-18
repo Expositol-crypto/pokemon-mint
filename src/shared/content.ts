@@ -74,15 +74,22 @@ export interface MapData {
   flyPoint?: { x: number; y: number };
   /** Delante del Centro Pokémon: aquí se vuelve al perder un combate. */
   healPoint?: { x: number; y: number };
-  /** Aspecto: 'cave' dibuja paredes de roca y suelo de cueva en vez de árboles y hierba. */
-  theme?: 'cave';
+  /** Aspecto: 'cave' dibuja paredes de roca y suelo de cueva; 'gym', un gimnasio por casillas (suelo, paredes y puzle). */
+  theme?: 'cave' | 'gym';
+  /** Estación del exterior: cambia el color de la hierba y de los árboles (sin estación, la de siempre). */
+  season?: Season;
+  /** Gimnasios: colores del suelo y de las paredes (los define el cliente, en GYM_PALETTES). */
+  palette?: string;
+  /** Sala a oscuras: solo se ve alrededor del jugador (como en los gimnasios con focos). */
+  dark?: boolean;
   /** Para el mapa de la región: el lugar al que pertenece (las casas y Centros, su ciudad). */
   area?: string;
   rows: string[];
 }
 
 /** Objetos de mapa que existen en public/assets/bw: casillas que ocupan y ajuste del dibujo en píxeles. */
-export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number }> = {
+/** `base`: en los adornos, cuántas filas de abajo no se pueden pisar (por las de arriba se pasa por detrás). */
+export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number; base?: number }> = {
   'house-small': { w: 5, h: 6, offsetX: -3 },
   'obj-center': { w: 7, h: 9, offsetX: 0 },
   'obj-gym': { w: 7, h: 9, offsetX: 0 },
@@ -98,7 +105,29 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   'bld-house-dark2': { w: 5, h: 8, offsetX: 0 },
   'bld-shop-flower': { w: 5, h: 7, offsetX: 0 },
   'bld-shop-cafe': { w: 5, h: 9, offsetX: 0 },
+  // Desde la versión 7 (scripts/assets/extract_decor.py): edificios y decoración de calles, plazas y puertos.
+  'bld-hall': { w: 7, h: 7, offsetX: 0 },
+  'bld-house-small2': { w: 5, h: 5, offsetX: 0 },
+  'deco-lamp': { w: 1, h: 3, offsetX: 0, base: 1 },
+  'deco-bench': { w: 2, h: 1, offsetX: 0, base: 1 },
+  'deco-crates': { w: 3, h: 2, offsetX: 0, base: 2 },
+  'deco-table': { w: 2, h: 3, offsetX: 0, base: 1 },
+  'deco-stall': { w: 4, h: 6, offsetX: 0, base: 4 },
+  'deco-tree': { w: 2, h: 4, offsetX: 0, base: 2 },
+  'deco-statue': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-fountain': { w: 4, h: 7, offsetX: 0, base: 5 },
+  'deco-board': { w: 2, h: 2, offsetX: 0, base: 1 },
+  'deco-bust': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-plant': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-pot': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-hydrant': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-monument': { w: 4, h: 6, offsetX: 0, base: 3 },
+  'deco-container': { w: 5, h: 3, offsetX: 0, base: 3 },
+  'deco-kiosk': { w: 3, h: 5, offsetX: 0, base: 3 },
+  'deco-lighthouse': { w: 4, h: 8, offsetX: 0, base: 5 },
 };
+
+export type Season = 'winter' | 'autumn' | 'spring';
 
 export interface EncounterSlot { species: string; weight: number; moves?: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
@@ -203,6 +232,40 @@ export const FIELD: Record<string, { medal: number; name: string; verb: string }
 };
 export const fieldOpen = (tile: string, flags: Flags) => !!FIELD[tile] && !!flags[medalFlag(FIELD[tile].medal)];
 
+/**
+ * Puzles de gimnasio. Las casillas con parámetro se escriben «tipo:marca» en la leyenda del mapa:
+ * - switch:M  interruptor: al pisarlo se pone la marca M (y se queda puesta).
+ * - toggle:M  interruptor que cambia: cada vez que se pisa, la marca M se pone o se quita.
+ * - gate:M / gateon:M  barrera que se abre con la marca M; gateoff:M  barrera abierta solo SIN la marca.
+ */
+export function gateOpen(tile: string, flags: Flags): boolean | null {
+  const i = tile.indexOf(':');
+  if (i < 0) return null;
+  const kind = tile.slice(0, i), flag = tile.slice(i + 1);
+  if (kind === 'gate' || kind === 'gateon') return !!flags[flag];
+  if (kind === 'gateoff') return !flags[flag];
+  return null;
+}
+export function switchOf(tile: string): { flag: string; toggle: boolean } | null {
+  if (tile.startsWith('switch:')) return { flag: tile.slice(7), toggle: false };
+  if (tile.startsWith('toggle:')) return { flag: tile.slice(7), toggle: true };
+  return null;
+}
+/** Hielo: se resbala hasta chocar. Flechas (cintas, viento): empujan hacia su lado. */
+export const ICE = 'ice';
+export const ARROWS: Record<string, Dir> = { 'arrow-up': 'up', 'arrow-down': 'down', 'arrow-left': 'left', 'arrow-right': 'right' };
+/**
+ * Si desde (x, y), llegando con la dirección `dir`, el suelo obliga a seguir: hacia dónde (null si se anda libre).
+ * En el hielo se sigue recto hasta chocar; en una flecha, hacia donde apunta (si se puede).
+ */
+export function forcedStep(map: MapData, x: number, y: number, dir: Dir, flags: Flags = {}): Dir | null {
+  const t = tileAt(map, x, y);
+  const want = t === ICE ? dir : ARROWS[t];
+  if (!want) return null;
+  const [dx, dy] = DIRS[want];
+  return canEnter(map, x, y, x + dx, y + dy, flags) ? want : null;
+}
+
 export type Flags = Record<string, boolean>;
 const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 export function condOk(c: Cond | undefined, flags: Flags): boolean {
@@ -238,6 +301,8 @@ export function isSolid(map: MapData, x: number, y: number, flags: Flags = {}): 
   if (y < 0 || y >= map.rows.length || x < 0 || x >= map.rows[0].length) return true; // fuera del mapa
   const t = tileAt(map, x, y);
   if (fieldOpen(t, flags)) return false;
+  const gate = gateOpen(t, flags);
+  if (gate !== null) return !gate;
   return map.solid.includes(t) || !!FIELD[t];
 }
 

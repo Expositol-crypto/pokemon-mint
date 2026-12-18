@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.cantera-relieve",
-   "tx": 9,
-   "ty": 23
+   "tx": 4,
+   "ty": 13
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.cantera-relieve",
-   "tx": 9,
-   "ty": 23
+   "tx": 4,
+   "ty": 13
   }
  ],
  "events": [

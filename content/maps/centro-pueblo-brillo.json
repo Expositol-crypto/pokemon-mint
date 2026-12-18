@@ -31,22 +31,22 @@
    "x": 5,
    "y": 17,
    "to": "map.pueblo-brillo",
-   "tx": 24,
-   "ty": 12
+   "tx": 20,
+   "ty": 11
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.pueblo-brillo",
-   "tx": 24,
-   "ty": 12
+   "tx": 20,
+   "ty": 11
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.pueblo-brillo",
-   "tx": 24,
-   "ty": 12
+   "tx": 20,
+   "ty": 11
   }
  ],
  "events": [

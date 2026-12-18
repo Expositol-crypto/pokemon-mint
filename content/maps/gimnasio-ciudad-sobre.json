@@ -2,59 +2,96 @@
  "id": "map.gimnasio-ciudad-sobre",
  "name": "Gimnasio de Ciudad Sobre",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "sobre",
  "area": "map.ciudad-sobre",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "k": "shelf",
+  "c": "counter",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-pot",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.ciudad-sobre",
-   "tx": 24,
-   "ty": 12
+   "tx": 18,
+   "ty": 10
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.ciudad-sobre",
+   "tx": 18,
+   "ty": 10
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.ciudad-sobre",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-sobre",
-   "tx": 24,
-   "ty": 12
+   "tx": 18,
+   "ty": 10
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym1.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l1",
@@ -77,37 +114,34 @@
    ],
    "team": [
     {
-     "species": "staravia",
+     "species": "happiny",
      "level": 12,
      "moves": [
-      "wingattack",
-      "quickattack",
-      "tackle"
+      "pound",
+      "disarmingvoice"
      ]
     },
     {
-     "species": "dunsparce",
+     "species": "buneary",
      "level": 13,
      "moves": [
-      "flail",
-      "rollout",
-      "mudslap"
+      "pound"
      ]
     },
     {
-     "species": "squawkabilly",
+     "species": "lillipup",
      "level": 14,
      "moves": [
-      "aerialace",
-      "quickattack",
-      "peck"
+      "retaliate",
+      "tackle",
+      "bite"
      ]
     }
    ]
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -119,7 +153,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -132,22 +166,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym1.a",
-   "x": 5,
-   "y": 9,
+   "x": 14,
+   "y": 13,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t9",
-   "name": "Aprendiz Leo",
-   "intro": "¡Para llegar a Tomás tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Reponedor Óscar",
+   "intro": "¡Alto! Este pasillo es solo para personal autorizado... ¡y para quien me gane!",
+   "defeat": "Vale, vale... Pasa, pero no toques los sobres.",
    "reward": 320,
    "team": [
     {
-     "species": "litleo",
+     "species": "whismur",
      "level": 10
     },
     {
-     "species": "bidoof",
+     "species": "meowth",
      "level": 11
     }
    ]
@@ -155,48 +189,130 @@
   {
    "type": "trainer",
    "id": "trainer.gym1.b",
-   "x": 15,
-   "y": 6,
+   "x": 4,
+   "y": 10,
    "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t4",
-   "name": "Aprendiz Lola",
-   "intro": "Tomás nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 340,
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Reponedora Vera",
+   "intro": "¿Vienes a por un sobre? ¡Primero, un combate!",
+   "defeat": "Me has dejado más vacío que un sobre abierto.",
+   "reward": 350,
    "team": [
     {
-     "species": "farfetchd",
+     "species": "slakoth",
      "level": 11
     },
     {
-     "species": "squawkabilly",
+     "species": "lickitung",
      "level": 12
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym1.c",
+   "x": 11,
+   "y": 7,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "npc-t2",
+   "name": "Reponedor Mario",
+   "intro": "El jefe dice que todo tiene un precio. ¡El de este pasillo es ganarme!",
+   "defeat": "Pagado... y con creces.",
+   "reward": 380,
+   "team": [
+    {
+     "species": "pidove",
+     "level": 12
+    },
+    {
+     "species": "sentret",
+     "level": 13
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "¡Eh, aspirante! Esto era el almacén de sobres de Tomás.\nLas estanterías hacen de pasillo: en cada hueco hay un reponedor vigilando. ¡No se puede pasar sin combatir!",
+   "if": {
+    "not": "trainer.gym1.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym1.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Tomás.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal.",
+   "if": {
+    "not": "trainer.gym1.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym1.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal.",
+   "if": {
+    "not": "trainer.gym1.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD SOBRE\nLíder: Scalper Tomás · Tipo Normal.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym1.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##H....SSSSS....H##",
+  "##H....SSSSS....H##",
+  "##......===......##",
+  "##.c..c.===.c..c.##",
+  "##kkkkkk===.kkkkk##",
+  "##...............##",
+  "##.c...........c.##",
+  "##...kkkkkkkkkkkk##",
+  "##...............##",
+  "##...............##",
+  "##kkkkkkkkkkkk...##",
+  "##.....=====.....##",
+  "##H....=====....H##",
+  "##H....=====....H##",
+  "########EEE########"
  ]
 }

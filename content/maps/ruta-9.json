@@ -41,28 +41,28 @@
    "x": 8,
    "y": 0,
    "to": "map.cantera-relieve",
-   "tx": 15,
-   "ty": 24
+   "tx": 16,
+   "ty": 28
   },
   {
    "x": 9,
    "y": 0,
    "to": "map.cantera-relieve",
-   "tx": 16,
-   "ty": 24
+   "tx": 17,
+   "ty": 28
   },
   {
    "x": 17,
    "y": 54,
    "to": "map.ciudad-torneo",
-   "tx": 15,
+   "tx": 18,
    "ty": 1
   },
   {
    "x": 18,
    "y": 54,
    "to": "map.ciudad-torneo",
-   "tx": 16,
+   "tx": 19,
    "ty": 1
   }
  ],

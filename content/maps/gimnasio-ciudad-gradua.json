@@ -2,59 +2,179 @@
  "id": "map.gimnasio-ciudad-gradua",
  "name": "Gimnasio de Ciudad Gradua",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "gradua",
  "area": "map.ciudad-gradua",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "p": "pad",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-pot",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.ciudad-gradua",
-   "tx": 24,
-   "ty": 12
+   "tx": 31,
+   "ty": 10
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.ciudad-gradua",
+   "tx": 31,
+   "ty": 10
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.ciudad-gradua",
-   "tx": 24,
+   "tx": 31,
+   "ty": 10
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 3,
    "ty": 12
   },
   {
-   "x": 11,
+   "x": 3,
    "y": 12,
-   "to": "map.ciudad-gradua",
-   "tx": 24,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 4,
+   "ty": 15
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 15,
    "ty": 12
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 14,
+   "ty": 15
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 15,
+   "ty": 8
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 5,
+   "ty": 11
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 3,
+   "ty": 8
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 13,
+   "ty": 11
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 9,
+   "ty": 8
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 5,
+   "ty": 7
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 9,
+   "ty": 12
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "to": "map.gimnasio-ciudad-gradua",
+   "tx": 13,
+   "ty": 7
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym13.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l13",
@@ -77,6 +197,36 @@
    ],
    "team": [
     {
+     "species": "slowbro",
+     "level": 83,
+     "moves": [
+      "psychic",
+      "surf",
+      "earthquake",
+      "protect"
+     ]
+    },
+    {
+     "species": "indeedee",
+     "level": 84,
+     "moves": [
+      "hypervoice",
+      "psychic",
+      "energyball",
+      "protect"
+     ]
+    },
+    {
+     "species": "ironboulder",
+     "level": 85,
+     "moves": [
+      "mightycleave",
+      "psychic",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
      "species": "gardevoir",
      "level": 83,
      "moves": [
@@ -87,51 +237,21 @@
      ]
     },
     {
-     "species": "mrmime",
+     "species": "espeon",
      "level": 84,
      "moves": [
       "psychic",
-      "dazzlinggleam",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "starmie",
-     "level": 85,
-     "moves": [
-      "psychic",
-      "surf",
-      "icebeam",
-      "protect"
-     ]
-    },
-    {
-     "species": "veluza",
-     "level": 83,
-     "moves": [
-      "psychic",
-      "surf",
       "doubleedge",
+      "alluringvoice",
       "protect"
      ]
     },
     {
-     "species": "slowbro",
-     "level": 84,
-     "moves": [
-      "psychic",
-      "surf",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "orbeetle",
+     "species": "reuniclus",
      "level": 85,
      "moves": [
-      "bugbuzz",
       "psychic",
+      "superpower",
       "energyball",
       "protect"
      ]
@@ -140,7 +260,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -152,7 +272,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -165,14 +285,14 @@
   {
    "type": "trainer",
    "id": "trainer.gym13.a",
-   "x": 5,
-   "y": 9,
-   "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t3",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Sabina tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "x": 16,
+   "y": 12,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-senora",
+   "name": "Médium Elena",
+   "intro": "Ya sabía que aparecerías justo aquí.",
+   "defeat": "Eso no lo había previsto.",
    "reward": 1760,
    "team": [
     {
@@ -180,7 +300,7 @@
      "level": 81
     },
     {
-     "species": "beheeyem",
+     "species": "hatterene",
      "level": 82
     }
    ]
@@ -188,48 +308,157 @@
   {
    "type": "trainer",
    "id": "trainer.gym13.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t4",
-   "name": "Aprendiz Vega",
-   "intro": "Sabina nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1780,
+   "x": 2,
+   "y": 8,
+   "dir": "right",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Tasador Samuel",
+   "intro": "Tu carta vale... ¡un combate!",
+   "defeat": "Tasación revisada: vales mucho.",
+   "reward": 1790,
    "team": [
     {
-     "species": "medicham",
+     "species": "unown",
      "level": 82
     },
     {
-     "species": "rabsca",
+     "species": "solrock",
      "level": 83
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym13.c",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-senora",
+   "name": "Médium Irene",
+   "intro": "Mis Pokémon leen tu mente. ¡Ya saben qué vas a hacer!",
+   "defeat": "Pues no lo sabían...",
+   "reward": 1820,
+   "team": [
+    {
+     "species": "hatterene",
+     "level": 83
+    },
+    {
+     "species": "beheeyem",
+     "level": 84
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.gym13.d",
+   "x": 10,
+   "y": 12,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Tasador Adrián",
+   "intro": "Has elegido la baldosa equivocada. ¿O no?",
+   "defeat": "Era la buena. Para ti.",
+   "reward": 1850,
+   "team": [
+    {
+     "species": "medicham",
+     "level": 83
+    },
+    {
+     "species": "chimecho",
+     "level": 83
+    },
+    {
+     "species": "orbeetle",
+     "level": 84
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Cada aula está cerrada: solo se sale por las baldosas que teletransportan.\nApunta adónde lleva cada una. Hay alguna que no lleva a ningún sitio...",
+   "if": {
+    "not": "trainer.gym13.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym13.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Sabina.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico.",
+   "if": {
+    "not": "trainer.gym13.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym13.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico.",
+   "if": {
+    "not": "trainer.gym13.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD GRADUA\nLíder: Scalper Sabina · Tipo Psíquico.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym13.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##H....SSSSS....H##",
+  "##H....SSSSS....H##",
+  "##.......=.......##",
+  "#########.#########",
+  "##...p#.....#p...##",
+  "##.p..#..p..#..p.##",
+  "##....#.....#....##",
+  "###################",
+  "##...p#.....#p...##",
+  "##.p..#..p..#..p.##",
+  "##....#.....#....##",
+  "###################",
+  "##H.p....=....p.H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }
