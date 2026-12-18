@@ -48,25 +48,25 @@
    "y": 8,
    "to": "map.puerto-mazo",
    "tx": 38,
-   "ty": 9
+   "ty": 21
   },
   {
    "x": 0,
    "y": 9,
    "to": "map.puerto-mazo",
    "tx": 38,
-   "ty": 10
+   "ty": 22
   },
   {
-   "x": 59,
-   "y": 24,
+   "x": 57,
+   "y": 23,
    "to": "map.ciudad-calcomania",
    "tx": 1,
    "ty": 16
   },
   {
-   "x": 59,
-   "y": 25,
+   "x": 57,
+   "y": 24,
    "to": "map.ciudad-calcomania",
    "tx": 1,
    "ty": 17
@@ -76,79 +76,34 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-5.pescador1",
-   "x": 5,
+   "x": 12,
    "y": 10,
    "dir": "up",
    "sight": 3,
-   "sprite": "npc-abuelo",
-   "name": "Pescador Rubén",
-   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
-   "defeat": "Hoy no pican ni los combates.",
-   "reward": 1580,
-   "team": [
-    {
-     "species": "horsea",
-     "level": 33,
-     "moves": [
-      "brine",
-      "dragonbreath",
-      "bubblebeam",
-      "watergun"
-     ]
-    },
-    {
-     "species": "huntail",
-     "level": 34,
-     "moves": [
-      "brine",
-      "crunch",
-      "icefang",
-      "waterpulse"
-     ]
-    },
-    {
-     "species": "gastrodon",
-     "level": 35,
-     "moves": [
-      "muddywater",
-      "mudslap",
-      "bodyslam",
-      "recover"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.pescador2",
-   "x": 13,
-   "y": 12,
-   "dir": "down",
-   "sight": 3,
    "sprite": "npc-montanero",
-   "name": "Pescador Mario",
+   "name": "Pescador Samuel",
    "intro": "¡Shhh! Vas a espantar a los peces... ¡Ahora me toca luchar!",
    "defeat": "Me vuelvo a la caña.",
    "reward": 1580,
    "team": [
     {
-     "species": "golisopod",
+     "species": "gyarados",
      "level": 34,
      "moves": [
-      "firstimpression",
-      "razorshell",
-      "slash",
-      "swordsdance"
+      "aquatail",
+      "thrash",
+      "crunch",
+      "waterfall"
      ]
     },
     {
-     "species": "palpitoad",
+     "species": "sealeo",
      "level": 35,
      "moves": [
-      "muddywater",
-      "mudshot",
-      "uproar",
-      "bubblebeam"
+      "aurorabeam",
+      "brine",
+      "bodyslam",
+      "powdersnow"
      ]
     }
    ]
@@ -156,18 +111,186 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-5.1",
-   "x": 25,
-   "y": 11,
+   "x": 20,
+   "y": 5,
    "dir": "down",
    "sight": 3,
-   "sprite": "npc-t8",
-   "name": "Dragonero Diego",
-   "intro": "¡Siente el rugido de mis dragones!",
-   "defeat": "Rugían un poco bajito, ¿no?",
+   "sprite": "npc-t7",
+   "name": "Dragonero Mario",
+   "intro": "Los dragones solo respetan a los fuertes. ¡Demuéstralo!",
+   "defeat": "Ya veo... Mis dragones te respetan.",
    "reward": 1580,
    "team": [
     {
-     "species": "doduo",
+     "species": "sigilyph",
+     "level": 34,
+     "moves": [
+      "psybeam",
+      "aircutter",
+      "tailwind",
+      "confusion"
+     ]
+    },
+    {
+     "species": "masquerain",
+     "level": 35,
+     "moves": [
+      "bugbuzz",
+      "airslash",
+      "quickattack",
+      "quiverdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.lago1",
+   "x": 33,
+   "y": 26,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "npc-t3",
+   "name": "Ciclista Gael",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
+   "reward": 1728,
+   "team": [
+    {
+     "species": "delibird",
+     "level": 34,
+     "moves": [
+      "drillpeck",
+      "present"
+     ]
+    },
+    {
+     "species": "emolga",
+     "level": 34,
+     "moves": [
+      "spark",
+      "acrobatics",
+      "quickattack",
+      "electroball"
+     ]
+    },
+    {
+     "species": "pidgeotto",
+     "level": 36,
+     "moves": [
+      "wingattack",
+      "quickattack",
+      "twister",
+      "gust"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.pescador2",
+   "x": 50,
+   "y": 21,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-abuelo",
+   "name": "Pescador Hugo",
+   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
+   "defeat": "Hoy no pican ni los combates.",
+   "reward": 1728,
+   "team": [
+    {
+     "species": "prinplup",
+     "level": 33,
+     "moves": [
+      "brine",
+      "metalclaw",
+      "tackle",
+      "bubblebeam"
+     ]
+    },
+    {
+     "species": "relicanth",
+     "level": 34,
+     "moves": [
+      "headsmash",
+      "hydropump",
+      "takedown",
+      "aquatail"
+     ]
+    },
+    {
+     "species": "gorebyss",
+     "level": 34,
+     "moves": [
+      "waterpulse",
+      "whirlpool",
+      "psychic",
+      "confusion"
+     ]
+    },
+    {
+     "species": "cramorant",
+     "level": 36,
+     "moves": [
+      "drillpeck",
+      "watergun",
+      "spitup",
+      "pluck"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.paso1",
+   "x": 16,
+   "y": 7,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-nino",
+   "name": "Joven Diego",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 1748,
+   "team": [
+    {
+     "species": "swoobat",
+     "level": 33,
+     "moves": [
+      "airslash",
+      "confusion",
+      "assurance",
+      "calmmind"
+     ]
+    },
+    {
+     "species": "aerodactyl",
+     "level": 35,
+     "moves": [
+      "rockslide",
+      "wingattack",
+      "crunch",
+      "ancientpower"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-5.pareja",
+   "x": 26,
+   "y": 25,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Gemelas Nora y Vera",
+   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 1748,
+   "team": [
+    {
+     "species": "dodrio",
      "level": 34,
      "moves": [
       "uproar",
@@ -177,201 +300,33 @@
      ]
     },
     {
-     "species": "flamigo",
+     "species": "staravia",
      "level": 35,
      "moves": [
-      "airslash",
-      "doublekick",
-      "payback",
-      "roost"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.lago1",
-   "x": 34,
-   "y": 27,
-   "dir": "up",
-   "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Iván",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
-   "reward": 1728,
-   "team": [
-    {
-     "species": "veluza",
-     "level": 33,
-     "moves": [
-      "aquacutter",
-      "slash",
-      "pluck",
-      "waterpulse"
+      "takedown",
+      "aerialace",
+      "endeavor",
+      "wingattack"
      ]
     },
     {
-     "species": "alomomola",
-     "level": 33,
-     "moves": [
-      "hydropump",
-      "pound",
-      "protect",
-      "waterpulse"
-     ]
-    },
-    {
-     "species": "lumineon",
+     "species": "rufflet",
      "level": 34,
      "moves": [
-      "waterpulse",
-      "watergun",
-      "gust",
-      "pound"
-     ]
-    },
-    {
-     "species": "binacle",
-     "level": 36,
-     "moves": [
-      "razorshell",
-      "ancientpower",
       "slash",
-      "shellsmash"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.pescador3",
-   "x": 48,
-   "y": 23,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-montanero",
-   "name": "Pescador Óscar",
-   "intro": "¡Ha picado algo! ¡Ah, no, eres tú! ¡Combate!",
-   "defeat": "Hoy no pican ni los combates.",
-   "reward": 1728,
-   "team": [
-    {
-     "species": "samurott",
-     "level": 33,
-     "moves": [
-      "razorshell",
-      "megahorn",
-      "slash",
-      "waterpulse"
+      "aerialace",
+      "tailwind",
+      "wingattack"
      ]
     },
     {
-     "species": "goldeen",
+     "species": "wyrdeer",
      "level": 35,
      "moves": [
-      "waterfall",
-      "waterpulse",
-      "hornattack",
-      "flail"
-     ]
-    },
-    {
-     "species": "blastoise",
-     "level": 36,
-     "moves": [
-      "aquatail",
-      "flashcannon",
-      "bite",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.paso1",
-   "x": 17,
-   "y": 15,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Esquiadora Julia",
-   "intro": "¡Brrr! ¡Un combate para entrar en calor!",
-   "defeat": "¡Me he quedado helada!",
-   "reward": 1748,
-   "team": [
-    {
-     "species": "bruxish",
-     "level": 33,
-     "moves": [
-      "aquatail",
-      "psyshock",
-      "crunch",
-      "confusion"
-     ]
-    },
-    {
-     "species": "tatsugiri",
-     "level": 35,
-     "moves": [
-      "waterpulse",
-      "watergun"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-5.pareja",
-   "x": 28,
-   "y": 26,
-   "dir": "up",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Gemelas Nerea y Julia",
-   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
-   "defeat": "¡Nos has ganado a las dos a la vez!",
-   "reward": 1748,
-   "team": [
-    {
-     "species": "shiinotic",
-     "level": 35,
-     "moves": [
-      "gigadrain",
-      "astonish",
-      "sleeppowder",
-      "megadrain"
-     ]
-    },
-    {
-     "species": "cyclizar",
-     "level": 36,
-     "moves": [
-      "dragonclaw",
-      "rapidspin",
-      "uturn",
-      "breakingswipe"
-     ]
-    },
-    {
-     "species": "impidimp",
-     "level": 35,
-     "moves": [
-      "darkpulse",
-      "fakeout",
-      "suckerpunch",
-      "assurance"
-     ]
-    },
-    {
-     "species": "deerling",
-     "level": 35,
-     "moves": [
-      "energyball",
       "takedown",
-      "zenheadbutt",
-      "leechseed"
+      "psyshieldbash",
+      "astonish",
+      "calmmind"
      ]
     }
    ],
@@ -381,44 +336,54 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-5.paso3",
-   "x": 44,
-   "y": 23,
-   "dir": "down",
+   "x": 42,
+   "y": 25,
+   "dir": "up",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Nadador Gael",
-   "intro": "¡Glup! ¡Te he visto pasar nadando! ¡Combate en el agua!",
-   "defeat": "¡Me he quedado sin aire!",
+   "sprite": "npc-t8",
+   "name": "Explorador Celia",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 1748,
    "team": [
     {
-     "species": "quaxwell",
+     "species": "gorebyss",
      "level": 33,
      "moves": [
-      "aquacutter",
-      "airslash",
-      "lowsweep",
-      "waterpulse"
+      "waterpulse",
+      "whirlpool",
+      "confusion",
+      "drainingkiss"
      ]
     },
     {
-     "species": "golisopod",
+     "species": "frillish",
+     "level": 33,
+     "moves": [
+      "shadowball",
+      "brine",
+      "absorb",
+      "recover"
+     ]
+    },
+    {
+     "species": "lanturn",
      "level": 35,
      "moves": [
-      "firstimpression",
-      "razorshell",
-      "slash",
-      "swordsdance"
+      "discharge",
+      "bubblebeam",
+      "takedown",
+      "thunderwave"
      ]
     },
     {
-     "species": "tirtouga",
+     "species": "barraskewda",
      "level": 36,
      "moves": [
-      "aquatail",
-      "rockslide",
-      "crunch",
-      "protect"
+      "aquajet",
+      "throatchop",
+      "peck",
+      "bite"
      ]
     }
    ]
@@ -458,18 +423,10 @@
   {
    "type": "item",
    "id": "item.ruta-5.1",
-   "item": "timerball",
-   "qty": 2,
-   "x": 11,
-   "y": 16
-  },
-  {
-   "type": "item",
-   "id": "item.ruta-5.2",
-   "item": "healball",
-   "qty": 3,
-   "x": 53,
-   "y": 27
+   "item": "fullheal",
+   "qty": 1,
+   "x": 8,
+   "y": 6
   },
   {
    "type": "npc",
@@ -503,67 +460,83 @@
   },
   {
    "type": "item",
-   "id": "item.ruta-5.escondido1",
-   "item": "leafstone",
+   "id": "item.ruta-5.2",
+   "item": "fullheal",
    "qty": 1,
-   "x": 22,
-   "y": 4
+   "x": 24,
+   "y": 6
   },
   {
    "type": "item",
    "id": "item.ruta-5.3",
-   "item": "quickball",
-   "qty": 2,
-   "x": 26,
-   "y": 27
+   "item": "fullheal",
+   "qty": 1,
+   "x": 24,
+   "y": 12
   },
   {
    "type": "item",
    "id": "item.ruta-5.4",
-   "item": "quickball",
+   "item": "ultraball",
    "qty": 2,
-   "x": 25,
-   "y": 27
+   "x": 24,
+   "y": 9
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-5.5",
+   "item": "greatball",
+   "qty": 3,
+   "x": 23,
+   "y": 5
   },
   {
    "type": "heal",
    "dir": "down",
    "sprite": "npc-senora",
    "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
-   "x": 19,
-   "y": 25
+   "x": 18,
+   "y": 22
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nSi un movimiento no afecta al rival, prueba con otro tipo de ataque.",
-   "x": 19,
-   "y": 12
+   "x": 18,
+   "y": 7
   },
   {
    "type": "item",
    "id": "item.ruta-5.oculto1",
-   "item": "rarebone",
+   "item": "nugget",
    "qty": 1,
    "hidden": true,
-   "x": 30,
-   "y": 23
+   "x": 24,
+   "y": 13
   },
   {
    "type": "item",
    "id": "item.ruta-5.oculto2",
-   "item": "thunderstone",
+   "item": "duskstone",
    "qty": 1,
    "hidden": true,
-   "x": 26,
-   "y": 19
+   "x": 29,
+   "y": 22
   },
   {
    "type": "item",
    "id": "item.ruta-5.islote1",
    "item": "tm.seedbomb",
    "qty": 1,
-   "x": 37,
-   "y": 19
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-5.1",
+   "berry": "occaberry",
+   "qty": 2,
+   "x": 21,
+   "y": 5
   },
   {
    "dir": "down",
@@ -571,8 +544,8 @@
    "sprite": "npc-joven",
    "name": "Campista",
    "text": "Esta noche acampamos aquí. Con las bayas de los árboles hacemos una merienda estupenda.",
-   "x": 26,
-   "y": 18
+   "x": 18,
+   "y": 17
   },
   {
    "type": "npc",
@@ -585,47 +558,42 @@
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~T~T~~TTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTT...\"TTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTT...\"TTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "T.T.~~~~~~~TTTTTTTTTTT..TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  ",,,.~~~~~~~TTTTTTTTTTT..TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  ",,,.~~~~~~~TTTTTTTTTTT..TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "T.TTT.TT~~~TTTTTTTTTTT~~TTTTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTT.TT~~~TTTTTTTT.....\"\".TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT~~~TT.TTTTT.....\"\"HTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT~~~~~~~.,,,,,,,,\"\"\"TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT~~~~~~~.,,,,,,,,.\"\"TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT~~~~~~~.T.T...,,..\"TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTT.TTTTT.T...,,..\"TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT...,,..FTTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTH..,,...TTTT~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"..,,...TTTT~~~=~~..~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"..,,...TTTT~~~=~~..~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"..,,...TTTT~~~=~~~~~~~TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"..,,...TTTThhh=hhhh..hTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT\"..,,...TTT.............T.TTT.TTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT...,,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.,,,",
-  "TTTTTTTTTTTTTTTTTTT...,,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.,,,",
-  "TTTTTTTTTTTTTTTTTTT........T.T.............TTT.~~~~~~~~~.TTT",
-  "TTTTTTTTTTTTTTTTTTT........T.TTTTT.TTTTTTTTTTTTTTTTTT.TTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~T~~TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.F.....TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.TTTTTTTTT..\"\"...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "T.T.~~~~~~~~~~.T.T..\"\"...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  ",,,.~~~~~~~~~~.,,,,,,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  ",,,.~~~~~~~~~~.,,,,,,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "T.TTTTTTTTTT.TTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.TTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~..~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~..~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~=~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTT~~~~=~~~~~TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,...TTTTThhhh=h..hhTTTTTTTTTT.TTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,\"..TTTT............TTT.~~~~~~~~~.TTT",
+  "TTTTTTTTTTTTTTTTTTH.,,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.,,,",
+  "TTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,,,,,,,,,.~~~~~~~~~.,,,",
+  "TTTTTTTTTTTTTTTTTT.......T.TT............T.TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.......T.TTTTTT.TTTTTTTT.TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
-   "x": 26,
-   "y": 12
-  },
-  {
-   "sprite": "deco-boulder",
-   "x": 19,
-   "y": 18
+   "x": 18,
+   "y": 23
   }
  ]
 }

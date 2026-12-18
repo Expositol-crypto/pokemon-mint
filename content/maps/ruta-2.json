@@ -34,39 +34,39 @@
  "area": "map.ruta-2",
  "spawn": [
   {
-   "x": 45,
-   "y": 10
+   "x": 44,
+   "y": 8
   },
   {
-   "x": 45,
-   "y": 11
+   "x": 44,
+   "y": 9
   }
  ],
  "warps": [
   {
-   "x": 46,
-   "y": 10,
+   "x": 45,
+   "y": 8,
    "to": "map.ciudad-sobre",
    "tx": 1,
-   "ty": 15
+   "ty": 27
   },
   {
-   "x": 46,
-   "y": 11,
+   "x": 45,
+   "y": 9,
    "to": "map.ciudad-sobre",
    "tx": 1,
-   "ty": 16
+   "ty": 28
   },
   {
    "x": 0,
-   "y": 14,
+   "y": 22,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 13
   },
   {
    "x": 0,
-   "y": 15,
+   "y": 23,
    "to": "map.pueblo-brillo",
    "tx": 28,
    "ty": 14
@@ -77,17 +77,17 @@
    "type": "trainer",
    "id": "trainer.ruta-2.sendero1",
    "x": 40,
-   "y": 13,
+   "y": 11,
    "dir": "up",
    "sight": 4,
-   "sprite": "npc-joven",
-   "name": "Chica Luna",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
+   "sprite": "npc-t8",
+   "name": "Explorador Óscar",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
    "reward": 860,
    "team": [
     {
-     "species": "volbeat",
+     "species": "vivillon",
      "level": 17
     }
    ]
@@ -95,18 +95,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.bosque1",
-   "x": 19,
-   "y": 19,
-   "dir": "up",
+   "x": 20,
+   "y": 12,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Dama Celia",
-   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
-   "defeat": "Oh, qué falta de elegancia por mi parte.",
+   "sprite": "npc-nino",
+   "name": "Cazabichos Lucas",
+   "intro": "¡Shhh! Hay un Pokémon bicho rarísimo por aquí... ¡Bah, mejor un combate!",
+   "defeat": "Volveré a buscar bichos.",
    "reward": 936,
    "team": [
     {
-     "species": "rattata",
+     "species": "cutiefly",
+     "level": 17
+    },
+    {
+     "species": "burmy",
      "level": 18
     }
    ]
@@ -114,18 +118,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.paso1",
-   "x": 36,
-   "y": 12,
+   "x": 31,
+   "y": 22,
    "dir": "up",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Gael",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "sprite": "npc-nino",
+   "name": "Joven Álex",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
    "reward": 956,
    "team": [
     {
-     "species": "dewpider",
+     "species": "litleo",
      "level": 17
     }
    ]
@@ -133,18 +137,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-2.paso2",
-   "x": 12,
-   "y": 16,
-   "dir": "down",
+   "x": 13,
+   "y": 15,
+   "dir": "up",
    "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Cazabichos Samuel",
-   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
-   "defeat": "¡Se me ha escapado el combate por la red!",
+   "sprite": "npc-t1",
+   "name": "Chica Nora",
+   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
+   "defeat": "Tendré que esperar a otro.",
    "reward": 956,
    "team": [
     {
-     "species": "dwebble",
+     "species": "ledian",
+     "level": 16
+    },
+    {
+     "species": "cutiefly",
      "level": 18
     }
    ]
@@ -174,31 +182,8 @@
      "level": 17
     }
    ],
-   "x": 45,
-   "y": 9
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-2.1",
-   "x": 6,
-   "y": 6,
-   "dir": "down",
-   "sight": 3,
-   "sprite": "npc-joven",
-   "name": "Campista Mario",
-   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
-   "defeat": "Pues sí olía a victoria... a la tuya.",
-   "reward": 936,
-   "team": [
-    {
-     "species": "bibarel",
-     "level": 17
-    },
-    {
-     "species": "aipom",
-     "level": 18
-    }
-   ]
+   "x": 44,
+   "y": 7
   },
   {
    "type": "npc",
@@ -209,8 +194,8 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 44,
-   "y": 10
+   "x": 43,
+   "y": 8
   },
   {
    "type": "npc",
@@ -221,69 +206,69 @@
    "if": {
     "not": "medal.1"
    },
-   "x": 44,
-   "y": 11
+   "x": 43,
+   "y": 9
   },
   {
    "type": "sign",
    "text": "RUTA 2\nCiudad Sobre · Pueblo Brillo\nDificultad: ★☆☆",
-   "x": 45,
-   "y": 12
+   "x": 44,
+   "y": 10
   },
   {
    "type": "item",
    "id": "item.ruta-2.1",
-   "item": "netball",
+   "item": "nestball",
    "qty": 2,
-   "x": 7,
-   "y": 6
+   "x": 10,
+   "y": 4
   },
   {
    "type": "item",
    "id": "item.ruta-2.2",
-   "item": "tm.firefang",
-   "qty": 1,
+   "item": "netball",
+   "qty": 2,
    "x": 4,
-   "y": 22
+   "y": 11
   },
   {
    "type": "item",
    "id": "item.ruta-2.3",
-   "item": "pokeball",
-   "qty": 5,
-   "x": 4,
-   "y": 12
+   "item": "tm.firefang",
+   "qty": 1,
+   "x": 3,
+   "y": 19
   },
   {
    "type": "item",
    "id": "item.ruta-2.4",
    "item": "paralyzeheal",
    "qty": 1,
-   "x": 10,
-   "y": 14
+   "x": 5,
+   "y": 19
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nLos Pokémon de una ruta suben de nivel cuanto más lejos estás de casa.",
-   "x": 10,
-   "y": 16
+   "x": 11,
+   "y": 12
   },
   {
    "type": "item",
    "id": "item.ruta-2.oculto1",
-   "item": "repel",
-   "qty": 2,
+   "item": "tinymushroom",
+   "qty": 1,
    "hidden": true,
-   "x": 39,
-   "y": 9
+   "x": 3,
+   "y": 26
   },
   {
    "type": "berry",
    "id": "berry.ruta-2.1",
-   "berry": "aspearberry",
+   "berry": "rawstberry",
    "qty": 2,
-   "x": 3,
-   "y": 19
+   "x": 8,
+   "y": 26
   },
   {
    "dir": "down",
@@ -291,52 +276,52 @@
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "Si ves a alguien con un bocadillo «!» encima, háblale: seguro que necesita ayuda con algo.",
-   "x": 9,
-   "y": 22
+   "x": 11,
+   "y": 26
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..\"\"\".T.T",
-  "TTTTT..TTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,,,,,\"\"\",,,,",
-  "TTTTT..TTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,,,,,\"\"\",,,,",
-  "TTT.....\"\".TTTTTTTTTTTTTTTTT,,TTTTTT.T..\"\"\".T.T",
-  "TTT.....\"\"HTTTTTTTTTTTTTTTTT,,TTTTTT.TTT.TTTTTT",
-  ",,,,,,,,\"\".TTTTTTTTTTTTTTTTT,,TTTTTTTTTT.TTTTTT",
-  ",,,,,,,,\"\"FTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT...,,.\".T.TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT.F.,,,,,,,,,,,\"\"\",,,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT...,,,,,,,,,,,\"\"\",,,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT.....\"..TTTTTTTT.TT,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT.....\"..TTTTTTTT.TT,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTT.....\"..TTTTTTTTTTT,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTH....\"..TTTTTTTTTTT,,TTTT,,TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT,,,\"\"\",,TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT......\"\"..T.T",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,,,,\"\",,,,,",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,,,,\"\",,,,,",
+  "TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT.,,...\"\"..T.T",
+  "TTT........HTTTTTTTTTTTTTTTTTTTTT.,,.TTT.TTTTT",
+  "TTT.........TTTTTTTT.TTTTTTTTTTTT.,,.TTT.TTTTT",
+  "TTT....,,,,,,,,,,,\"\"\",,,,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,,,,,,,,,,\"\"\",,,,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,...T.TTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.\"\"\",,F..T.TTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.TT\",,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT.TT.,,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,TTTTTTT.,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,\"\"\",,,,,,,.TTTTTTTTT",
+  "TTT....,,...TTTTTTTTTTTT,,\"\"\",,,,,,,.TTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTTTTTTTTT.T....TTTTTTTTT",
+  ",,,,,,,,,...TTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTT",
+  "TTT........HTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
-   "x": 10,
-   "y": 13
+   "x": 11,
+   "y": 24
   },
   {
    "sprite": "deco-boulder",
-   "x": 3,
-   "y": 22
+   "x": 11,
+   "y": 11
   }
  ],
  "season": "spring"

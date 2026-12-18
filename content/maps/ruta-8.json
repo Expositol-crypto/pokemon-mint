@@ -48,14 +48,14 @@
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 18,
-   "ty": 28
+   "ty": 40
   },
   {
    "x": 11,
    "y": 0,
    "to": "map.ciudad-voltio",
    "tx": 19,
-   "ty": 28
+   "ty": 40
   },
   {
    "x": 15,
@@ -112,7 +112,7 @@
    "type": "trainer",
    "id": "trainer.ruta-8.lago1",
    "x": 12,
-   "y": 21,
+   "y": 20,
    "dir": "right",
    "sight": 4,
    "sprite": "npc-t3",
@@ -292,7 +292,7 @@
    "type": "trainer",
    "id": "trainer.ruta-8.paso1",
    "x": 13,
-   "y": 16,
+   "y": 15,
    "dir": "right",
    "sight": 2,
    "sprite": "npc-t8",
@@ -386,7 +386,7 @@
    "berry": "sitrusberry",
    "qty": 2,
    "x": 24,
-   "y": 22
+   "y": 21
   },
   {
    "type": "npc",
@@ -423,7 +423,7 @@
    "id": "item.ruta-8.escondido1",
    "item": "dawnstone",
    "qty": 1,
-   "x": 4,
+   "x": 3,
    "y": 7
   },
   {
@@ -441,7 +441,7 @@
    "item": "tm.hex",
    "qty": 1,
    "x": 23,
-   "y": 21
+   "y": 20
   },
   {
    "type": "npc",
@@ -450,7 +450,7 @@
    "text": "Pescar es como coleccionar cartas: mucha paciencia y, de vez en cuando, una sorpresa brillante.",
    "dir": "right",
    "x": 20,
-   "y": 21
+   "y": 23
   }
  ],
  "rows": [
@@ -458,30 +458,30 @@
   "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTT",
   "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT",
   "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT\"\"\"\"TTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.\"\"\"\"TTTTTTTTTTTTTTTTT",
-  "TTTT..TT.\"\"\"\"TTTTTTTTTTTTTTTTT",
-  "TTTT....~.,,.TTTTTTTTTTTTTTTTT",
-  "TTTT....~.,,.TTTTTTTTTTTTTTTTT",
-  "TTTT..TTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
+  "TTTTTTTT..,,.TTTTTTTTTTTTTTTTT",
+  "TTT..TTT..,,.TTTTTTTTTTTTTTTTT",
+  "TTT.....~\"\"\"\"TTTTTTTTTTTTTTTTT",
+  "TTT.....~.,,.TTTTTTTTTTTTTTTTT",
+  "TTT..TTTT.,,.TTTTTTTTTTTTTTTTT",
   "TTTTTTTTT.,,.....TTTTTTTTTTTTT",
   "TTTTTTTTT.,,,,,,.TTTTTTTTTTTTT",
   "TTTTTTTTT.,,,,,,.TTTTTTTTTTTTT",
-  "TTTTTTTTT.....,,.TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTT..F..,,.TTTTTTTTTTTTT",
   "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT.,,.TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT.,,Fh~~~~~~~~~TTT",
-  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
-  "TTTTTTTTTTTT..,,.====~~..~~~TT",
-  "TTTTTTTTTTTT..,,.h~~~~~..~~TTT",
-  "TTTTTTTTTTTTT.,,.h~~~~~~~~~TTT",
-  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
-  "TTTTTTTTTTTTT.,,..~~~~~~~~~TTT",
-  "TTTTTTTTTTTTT.,,..~~~~~~~~~TTT",
   "TTTTTTTTTTTTT.,,.h~~~~~~~~TTTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
+  "TTTTTTTTTTTT..,,.h~~~~~..~~TTT",
+  "TTTTTTTTTTTT..,,.h~~~~~..~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~~TT",
+  "TTTTTTTTTTTTT.,,.====~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,..~~~~~~~~~~TT",
+  "TTTTTTTTTTTTT.,,..~~~~~~~~~TTT",
+  "TTTTTTTTTTTTT.,,.h~~~~~~~TTTTT",
   "TTTTTTTTTTTTT.,,.TTTTTTTTTTTTT",
   "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTT.,,TTTTTTTTTTTTTT",

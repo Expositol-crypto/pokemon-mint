@@ -58,15 +58,15 @@
    "ty": 47
   },
   {
-   "x": 13,
-   "y": 44,
+   "x": 14,
+   "y": 41,
    "to": "map.cantera-relieve",
    "tx": 16,
    "ty": 1
   },
   {
-   "x": 14,
-   "y": 44,
+   "x": 15,
+   "y": 41,
    "to": "map.cantera-relieve",
    "tx": 17,
    "ty": 1
@@ -77,9 +77,44 @@
    "type": "trainer",
    "id": "trainer.cueva-relieve.sendero1",
    "x": 5,
-   "y": 5,
+   "y": 6,
    "dir": "right",
    "sight": 4,
+   "sprite": "npc-t8",
+   "name": "Explorador Pablo",
+   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
+   "defeat": "Lo apuntaré en mi cuaderno.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "krookodile",
+     "level": 51,
+     "moves": [
+      "earthquake",
+      "foulplay",
+      "closecombat",
+      "protect"
+     ]
+    },
+    {
+     "species": "ursaluna",
+     "level": 53,
+     "moves": [
+      "doubleedge",
+      "headlongrush",
+      "closecombat",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.cueva-relieve.puente1",
+   "x": 20,
+   "y": 21,
+   "dir": "left",
+   "sight": 2,
    "sprite": "npc-t10",
    "name": "Científico Álex",
    "intro": "Estoy probando un nuevo método de entrenamiento.",
@@ -120,113 +155,23 @@
   },
   {
    "type": "trainer",
-   "id": "trainer.cueva-relieve.puente1",
-   "x": 19,
-   "y": 20,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Explorador Rubén",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
-   "reward": 2300,
-   "team": [
-    {
-     "species": "golurk",
-     "level": 50,
-     "moves": [
-      "earthquake",
-      "poltergeist",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "whiscash",
-     "level": 52,
-     "moves": [
-      "earthquake",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "steelix",
-     "level": 53,
-     "moves": [
-      "earthquake",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
    "id": "trainer.cueva-relieve.puente2",
-   "x": 17,
-   "y": 23,
+   "x": 18,
+   "y": 24,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t3",
-   "name": "Ciclista Lucía",
-   "intro": "¿Una carrera? ¡No, mejor un combate!",
-   "defeat": "Tendré que pedalear más.",
+   "sprite": "npc-t9",
+   "name": "Científica Nerea",
+   "intro": "¡Datos! ¡Necesito datos de combate!",
+   "defeat": "Datos interesantes. Muy interesantes.",
    "reward": 2520,
    "team": [
     {
-     "species": "aggron",
+     "species": "perrserker",
      "level": 51,
      "moves": [
       "flashcannon",
-      "stoneedge",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "mawile",
-     "level": 52,
-     "moves": [
-      "playrough",
-      "flashcannon",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "pawniard",
-     "level": 54,
-     "moves": [
-      "foulplay",
-      "flashcannon",
-      "poisonjab",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.cueva-relieve.puente3",
-   "x": 19,
-   "y": 25,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Campista Vera",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
-   "reward": 2520,
-   "team": [
-    {
-     "species": "clodsire",
-     "level": 51,
-     "moves": [
-      "earthquake",
-      "gunkshot",
+      "closecombat",
       "doubleedge",
       "protect"
      ]
@@ -242,21 +187,21 @@
      ]
     },
     {
-     "species": "mudsdale",
+     "species": "bastiodon",
      "level": 53,
      "moves": [
-      "earthquake",
-      "closecombat",
+      "flashcannon",
+      "powergem",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "krookodile",
+     "species": "scizor",
      "level": 54,
      "moves": [
-      "earthquake",
-      "foulplay",
+      "bugbuzz",
+      "flashcannon",
       "closecombat",
       "protect"
      ]
@@ -266,53 +211,53 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.pareja",
-   "x": 19,
-   "y": 14,
+   "x": 20,
+   "y": 15,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-chica",
-   "name": "Gemelas Elena y Paula",
+   "sprite": "npc-t1",
+   "name": "Gemelas Sara y Luna",
    "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
    "defeat": "¡Nos has ganado a las dos a la vez!",
    "reward": 2540,
    "team": [
     {
-     "species": "dondozo",
-     "level": 54,
+     "species": "froslass",
+     "level": 52,
      "moves": [
-      "surf",
-      "doubleedge",
-      "outrage",
-      "protect"
-     ]
-    },
-    {
-     "species": "jynx",
-     "level": 53,
-     "moves": [
+      "poltergeist",
       "icebeam",
       "psychic",
-      "energyball",
       "protect"
      ]
     },
     {
-     "species": "mantine",
-     "level": 53,
-     "moves": [
-      "surf",
-      "hurricane",
-      "earthquake",
-      "protect"
-     ]
-    },
-    {
-     "species": "aurorus",
-     "level": 54,
+     "species": "avalugg",
+     "level": 52,
      "moves": [
       "icebeam",
-      "stoneedge",
-      "outrage",
+      "doubleedge",
+      "superpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "azumarill",
+     "level": 54,
+     "moves": [
+      "mistyexplosion",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "delibird",
+     "level": 54,
+     "moves": [
+      "bravebird",
+      "icebeam",
+      "gunkshot",
       "protect"
      ]
     }
@@ -323,53 +268,43 @@
   {
    "type": "trainer",
    "id": "trainer.cueva-relieve.paso2",
-   "x": 20,
-   "y": 31,
+   "x": 21,
+   "y": 30,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Julia",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-montanero",
+   "name": "Montañero Samuel",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 2540,
    "team": [
     {
-     "species": "excadrill",
-     "level": 50,
+     "species": "pawniard",
+     "level": 52,
      "moves": [
-      "earthquake",
-      "ironhead",
-      "doubleedge",
+      "foulplay",
+      "flashcannon",
+      "poisonjab",
       "protect"
      ]
     },
     {
-     "species": "steelix",
+     "species": "runerigus",
      "level": 52,
      "moves": [
       "earthquake",
-      "flashcannon",
-      "doubleedge",
+      "shadowball",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "escavalier",
-     "level": 53,
-     "moves": [
-      "megahorn",
-      "ironhead",
-      "closecombat",
-      "protect"
-     ]
-    },
-    {
-     "species": "lucario",
+     "species": "aurorus",
      "level": 54,
      "moves": [
-      "closecombat",
-      "meteormash",
-      "earthquake",
+      "icebeam",
+      "stoneedge",
+      "outrage",
       "protect"
      ]
     }
@@ -412,51 +347,6 @@
    "y": 1
   },
   {
-   "type": "trainer",
-   "id": "trainer.cueva-relieve.1",
-   "x": 3,
-   "y": 39,
-   "dir": "right",
-   "sight": 3,
-   "sprite": "npc-montanero",
-   "name": "Montañero Lucas",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
-   "reward": 2520,
-   "team": [
-    {
-     "species": "relicanth",
-     "level": 52,
-     "moves": [
-      "headsmash",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "camerupt",
-     "level": 53,
-     "moves": [
-      "eruption",
-      "earthquake",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "shuckle",
-     "level": 54,
-     "moves": [
-      "stoneedge",
-      "bugbite",
-      "earthquake",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
    "type": "sign",
    "text": "CUEVA RELIEVE\nCiudad Voltio · Cantera Relieve\nDificultad: ★★☆",
    "x": 9,
@@ -465,49 +355,49 @@
   {
    "type": "item",
    "id": "item.cueva-relieve.1",
-   "item": "revive",
+   "item": "fullheal",
    "qty": 1,
-   "x": 3,
-   "y": 38
+   "x": 4,
+   "y": 36
   },
   {
    "type": "item",
    "id": "item.cueva-relieve.2",
-   "item": "hyperpotion",
+   "item": "revive",
    "qty": 1,
-   "x": 21,
-   "y": 33
-  },
-  {
-   "type": "item",
-   "id": "item.cueva-relieve.3",
-   "item": "fullheal",
-   "qty": 1,
-   "x": 18,
-   "y": 41
-  },
-  {
-   "type": "item",
-   "id": "item.cueva-relieve.4",
-   "item": "hyperpotion",
-   "qty": 1,
-   "x": 22,
-   "y": 41
-  },
-  {
-   "type": "sign",
-   "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!",
    "x": 17,
    "y": 33
   },
   {
    "type": "item",
+   "id": "item.cueva-relieve.3",
+   "item": "healball",
+   "qty": 3,
+   "x": 19,
+   "y": 38
+  },
+  {
+   "type": "item",
+   "id": "item.cueva-relieve.4",
+   "item": "fullheal",
+   "qty": 1,
+   "x": 18,
+   "y": 38
+  },
+  {
+   "type": "sign",
+   "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!",
+   "x": 18,
+   "y": 33
+  },
+  {
+   "type": "item",
    "id": "item.cueva-relieve.oculto1",
-   "item": "nugget",
+   "item": "maxrevive",
    "qty": 1,
    "hidden": true,
-   "x": 19,
-   "y": 11
+   "x": 9,
+   "y": 9
   }
  ],
  "rows": [
@@ -515,47 +405,44 @@
   "TTTTTT.,,.TTTTTTTTTTTTTTTTTTTT",
   "TTTTTT.,,TTTTTTTTTTTTTTTTTTTTT",
   "TTTTTT.,,.TTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT.,,.TTTTTTTTTTTTTTTTTTTT",
-  "TTTTT.\"\"\"\"TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"\"\"TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT\"\"\"\"TTTTTTTTTTTTTTTTTTTT",
+  "TTTTT..,,.TTTTTTTTTTTTTTTTTTTT",
   "TTTTT..,,.TTTTTTTTTTTTTTTTTTTT",
   "TTTTTT.,,.TTTTTTTTTTTTTTTTTTTT",
   "TTTTTT.,,.TTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT.,,...........TTTTTTTTTT",
-  "TTTTTT.,,,,,,,,,,,,.TTTTTTTTTT",
-  "TTTTTT.,,,,,,,,,,,,.TTTTTTTTTT",
-  "TTTTTT...........,,.TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,.TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTTTTTT",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "T~~~~~~~~~~~~~~~~===~~~~~~~~~T",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,,TTTTTTTTTT",
+  "TTTTTT.,,............TTTTTTTTT",
+  "TTTTTT.,,,,,,,,,,,,,.TTTTTTTTT",
+  "TTTTTT.,,,,,,,,,,,,,.TTTTTTTTT",
+  "TTTTTT............,,.TTTTTTTTT",
   "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTT,,.TTTTTTTTT",
   "TTTTTTTTTTTTTTTTTT,,.TTTTTTTTT",
-  "TTTTTTTTTT........,,....TTTTTT",
-  "TTTTTTTTTT........,,....TTTTTT",
-  "TTTTTTTTTT........,,....TTTTTT",
-  "TTTTTTTTTT...,,,,,,,....TTTTTT",
-  "TTTTTTTTTT...,,,,,,,....TTTTTT",
-  "TTT..TTTTT\"\"\",,.........TTTTTT",
-  "TTT.......\"\"\",,.........TTTTTT",
-  "TTT.......\"\".,,\"\"\"\".....TTTTTT",
-  "TTT..TTTTT...,,.........TTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTT,,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,,TTTTTTTTT",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "T~~~~~~~~~~~~~~~~~===~~~~~~~~T",
+  "TTTTTTTTTTTTTTTTTT,,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTT.........,,...TTTTTT",
+  "TTTTTTTTTT.........,,...TTTTTT",
+  "TTTT..TTTT....,,,,,,,...TTTTTT",
+  "TTTT..........,,,,,,,...TTTTTT",
+  "TTTT......\"\"\"\",,........TTTTTT",
+  "TTTT..TTTT\"\"\"\",,........TTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT"
  ],
  "theme": "cave"
 }

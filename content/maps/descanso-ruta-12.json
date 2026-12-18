@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ruta-12",
-   "tx": 42,
-   "ty": 21
+   "tx": 39,
+   "ty": 19
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ruta-12",
-   "tx": 42,
-   "ty": 21
+   "tx": 39,
+   "ty": 19
   }
  ],
  "events": [
@@ -59,7 +59,7 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Excursionista",
-   "text": "Los entrenadores de esta ruta son durillos. Descansa bien antes de seguir."
+   "text": "En el huerto de fuera crecen bayas. Puedes coger las que haya: mañana volverán a salir."
   }
  ],
  "rows": [

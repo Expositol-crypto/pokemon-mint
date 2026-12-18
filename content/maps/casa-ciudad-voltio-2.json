@@ -32,14 +32,14 @@
    "y": 10,
    "to": "map.ciudad-voltio",
    "tx": 31,
-   "ty": 12
+   "ty": 24
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-voltio",
    "tx": 31,
-   "ty": 12
+   "ty": 24
   }
  ],
  "events": [

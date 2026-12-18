@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ruta-17",
-   "tx": 38,
-   "ty": 18
+   "tx": 36,
+   "ty": 19
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ruta-17",
-   "tx": 38,
-   "ty": 18
+   "tx": 36,
+   "ty": 19
   }
  ],
  "events": [
@@ -59,7 +59,7 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Excursionista",
-   "text": "Una vez me quedé dormido en ese sillón y me desperté al día siguiente. ¡Qué bien se está aquí!"
+   "text": "En el huerto de fuera crecen bayas. Puedes coger las que haya: mañana volverán a salir."
   }
  ],
  "rows": [

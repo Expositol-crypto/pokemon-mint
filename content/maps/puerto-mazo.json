@@ -35,208 +35,264 @@
  "spawn": [
   {
    "x": 9,
-   "y": 9
+   "y": 21
   },
   {
    "x": 10,
-   "y": 9
+   "y": 21
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
    "x": 16,
-   "y": 0
+   "y": 12
   },
   {
    "sprite": "bld-center",
    "x": 6,
-   "y": 4
+   "y": 16
   },
   {
    "sprite": "house-small",
    "x": 2,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "bld-house-teal",
    "x": 9,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "bld-shop-cafe",
    "x": 28,
-   "y": 0
+   "y": 12
   },
   {
    "sprite": "bld-house-blue",
    "x": 33,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "deco-lighthouse",
    "x": 32,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-container",
    "x": 16,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-container",
    "x": 21,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-crates",
    "x": 3,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-crates",
    "x": 27,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-lamp",
    "x": 5,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 11,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 17,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 23,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 29,
-   "y": 18
+   "y": 30
   },
   {
    "sprite": "deco-lamp",
    "x": 4,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-lamp",
    "x": 13,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-lamp",
    "x": 26,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-lamp",
    "x": 36,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-table",
    "x": 34,
-   "y": 6
+   "y": 18
   },
   {
    "sprite": "deco-bench",
    "x": 14,
-   "y": 13
+   "y": 25
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 28,
+   "y": 3
   }
  ],
  "warps": [
   {
    "x": 9,
-   "y": 8,
+   "y": 20,
    "to": "map.centro-puerto-mazo",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 20,
-   "y": 8,
+   "y": 20,
    "to": "map.gimnasio-puerto-mazo",
    "tx": 9,
    "ty": 15
   },
   {
    "x": 3,
-   "y": 16,
+   "y": 28,
    "to": "map.casa-puerto-mazo-1",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 11,
-   "y": 15,
+   "y": 27,
    "to": "map.casa-puerto-mazo-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 32,
-   "y": 8,
+   "y": 20,
    "to": "map.casa-puerto-mazo-3",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 35,
-   "y": 17,
+   "y": 29,
    "to": "map.casa-puerto-mazo-4",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 29,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 39,
-   "y": 9,
+   "y": 21,
    "to": "map.ruta-5",
    "tx": 1,
    "ty": 8
   },
   {
    "x": 39,
-   "y": 10,
+   "y": 22,
    "to": "map.ruta-5",
    "tx": 1,
    "ty": 9
   },
   {
    "x": 0,
-   "y": 9,
+   "y": 21,
    "to": "map.ruta-15",
-   "tx": 42,
-   "ty": 17
+   "tx": 41,
+   "ty": 18
   },
   {
    "x": 0,
-   "y": 10,
+   "y": 22,
    "to": "map.ruta-15",
-   "tx": 42,
-   "ty": 18
+   "tx": 41,
+   "ty": 19
   }
  ],
  "events": [
   {
    "type": "sign",
    "x": 3,
-   "y": 8,
+   "y": 20,
    "text": "PUERTO MAZO\nPuerto y aduana de Naipa."
+  },
+  {
+   "type": "berry",
+   "id": "berry.puerto-mazo.1",
+   "x": 16,
+   "y": 7,
+   "berry": "pechaberry",
+   "qty": 2
   },
   {
    "type": "npc",
    "x": 24,
-   "y": 20,
+   "y": 32,
    "dir": "down",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -249,7 +305,7 @@
   {
    "type": "npc",
    "x": 13,
-   "y": 20,
+   "y": 32,
    "dir": "down",
    "sprite": "npc-montanero",
    "name": "Pescador",
@@ -259,7 +315,7 @@
   {
    "type": "npc",
    "x": 30,
-   "y": 12,
+   "y": 24,
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Montañero",
@@ -269,7 +325,7 @@
   {
    "type": "npc",
    "x": 7,
-   "y": 17,
+   "y": 29,
    "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
@@ -279,11 +335,23 @@
  ],
  "flyPoint": {
   "x": 9,
-  "y": 9
+  "y": 21
  },
  "rows": [
-  "TTTTTTTTTTTTTTTT.........TTT.....TTTTTTT",
-  "TTTTTTTTTTTTTTTT.........TTT.....TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT....TT..TTTT..........TTTTTT......TT",
+  "TT....................................TT",
+  "TTT...............HHHHH...............TT",
+  "TTT...............HHHHH.....HHHHH.....TT",
+  "TT.HHHHHH..HHHHH..HHHHH.....HHHHH.....TT",
+  "TT.HHHHHHFFHHHHH..HHHHHFF...HHHHHFF...TT",
+  "TT.HHDHHHFFHHDHHF.HHDHHFF...HDHHHFF...TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT.........T,,.....TTTTTTT",
+  "TTTTTTTTTTTTTTTT.........T,,.....TTTTTTT",
   "TTTT..........TTHHHHHHHHHT..HHHHHT..TTTT",
   "TT..............HHHHHHHHH...HHHHH....TTT",
   "TT..............HHHHHHHHH...HHHHH.....TT",
@@ -315,6 +383,6 @@
  ],
  "healPoint": {
   "x": 9,
-  "y": 9
+  "y": 21
  }
 }

@@ -97,6 +97,21 @@
    "sprite": "deco-lamp",
    "x": 19,
    "y": 11
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 18,
+   "y": 29
   }
  ],
  "warps": [
@@ -136,45 +151,66 @@
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 35,
+   "to": "map.casa-villa-arcilla-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 13,
+   "y": 35,
+   "to": "map.casa-villa-arcilla-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 35,
+   "to": "map.casa-villa-arcilla-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 17,
    "y": 0,
    "to": "map.ruta-11",
-   "tx": 9,
-   "ty": 57
+   "tx": 15,
+   "ty": 53
   },
   {
    "x": 18,
    "y": 0,
    "to": "map.ruta-11",
-   "tx": 10,
-   "ty": 57
+   "tx": 16,
+   "ty": 53
   },
   {
    "x": 31,
    "y": 12,
    "to": "map.ruta-17",
    "tx": 1,
-   "ty": 23
+   "ty": 11
   },
   {
    "x": 31,
    "y": 13,
    "to": "map.ruta-17",
    "tx": 1,
-   "ty": 24
+   "ty": 12
   },
   {
    "x": 0,
    "y": 12,
    "to": "map.ruta-22",
-   "tx": 56,
+   "tx": 62,
    "ty": 9
   },
   {
    "x": 0,
    "y": 13,
    "to": "map.ruta-22",
-   "tx": 56,
+   "tx": 62,
    "ty": 10
   }
  ],
@@ -184,6 +220,14 @@
    "x": 16,
    "y": 14,
    "text": "VILLA ARCILLA\nExcavaciones y ruinas antiguas."
+  },
+  {
+   "type": "berry",
+   "id": "berry.villa-arcilla.1",
+   "x": 9,
+   "y": 34,
+   "berry": "leppaberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -272,6 +316,19 @@
   "TT.||||||||||.,..HHDHH..,.\"\"\"\"TT",
   "TT............,,,,,,,,,,,.\"\"\"\"TT",
   "TTTTTTTT..................\"\"\"\"TT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTT....TT..,,......TT....TT",
+  "TT..............,,............TT",
+  "TT..............,,HHHHH......TTT",
+  "TT..............,,HHHHH......TTT",
+  "TT.HHHHHH..HHHHH,,HHHHH......TTT",
+  "TT.HHHHHH..HHHHH,,HHHHHFF....TTT",
+  "TTTHHDHHHF.HHDHH,,HHDHHFF.....TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

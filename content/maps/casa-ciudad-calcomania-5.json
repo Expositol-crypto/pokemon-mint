@@ -1,0 +1,69 @@
+{
+ "id": "map.casa-ciudad-calcomania-5",
+ "name": "Ciudad Calcomanía",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 5,
+   "ty": 38
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-calcomania",
+   "tx": 5,
+   "ty": 38
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Una Cuerda Huida te saca de cualquier cueva o ruta y te deja en el último Centro Pokémon. ¡Llevo siempre dos!"
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

@@ -69,21 +69,21 @@
    "y": 17,
    "to": "map.ciudad-sobre",
    "tx": 18,
-   "ty": 10
+   "ty": 22
   },
   {
    "x": 9,
    "y": 17,
    "to": "map.ciudad-sobre",
    "tx": 18,
-   "ty": 10
+   "ty": 22
   },
   {
    "x": 10,
    "y": 17,
    "to": "map.ciudad-sobre",
    "tx": 18,
-   "ty": 10
+   "ty": 22
   }
  ],
  "events": [

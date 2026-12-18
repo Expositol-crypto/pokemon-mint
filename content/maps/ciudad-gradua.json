@@ -35,159 +35,207 @@
  "spawn": [
   {
    "x": 6,
-   "y": 9
+   "y": 21
   },
   {
    "x": 7,
-   "y": 9
+   "y": 21
   }
  ],
  "objects": [
   {
    "sprite": "bld-hall",
    "x": 15,
-   "y": 3
+   "y": 15
   },
   {
    "sprite": "bld-gym-a",
    "x": 27,
-   "y": 1
+   "y": 13
   },
   {
    "sprite": "bld-center",
    "x": 3,
-   "y": 4
+   "y": 16
   },
   {
    "sprite": "bld-house-dark2",
    "x": 3,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "house-small",
    "x": 26,
-   "y": 17
+   "y": 29
   },
   {
    "sprite": "bld-house-blue",
    "x": 31,
-   "y": 16
+   "y": 28
   },
   {
    "sprite": "deco-bust",
    "x": 13,
-   "y": 17
+   "y": 29
   },
   {
    "sprite": "deco-bust",
    "x": 23,
-   "y": 17
+   "y": 29
   },
   {
    "sprite": "deco-statue",
    "x": 16,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "deco-statue",
    "x": 21,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "deco-fountain",
    "x": 17,
-   "y": 14
+   "y": 26
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 13
+   "y": 25
   },
   {
    "sprite": "deco-lamp",
    "x": 25,
-   "y": 13
+   "y": 25
   },
   {
    "sprite": "deco-lamp",
    "x": 10,
-   "y": 22
+   "y": 34
   },
   {
    "sprite": "deco-lamp",
    "x": 25,
-   "y": 22
+   "y": 34
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 29,
+   "y": 3
   }
  ],
  "warps": [
   {
    "x": 6,
-   "y": 8,
+   "y": 20,
    "to": "map.centro-ciudad-gradua",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 31,
-   "y": 9,
+   "y": 21,
    "to": "map.gimnasio-ciudad-gradua",
    "tx": 9,
    "ty": 16
   },
   {
    "x": 18,
-   "y": 9,
+   "y": 21,
    "to": "map.casa-ciudad-gradua-1",
    "tx": 7,
    "ty": 11
   },
   {
    "x": 5,
-   "y": 23,
+   "y": 35,
    "to": "map.casa-ciudad-gradua-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 27,
-   "y": 22,
+   "y": 34,
    "to": "map.casa-ciudad-gradua-3",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 33,
-   "y": 22,
+   "y": 34,
    "to": "map.casa-ciudad-gradua-4",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 0,
-   "y": 12,
+   "y": 24,
    "to": "map.ruta-14",
    "tx": 56,
    "ty": 11
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 25,
    "to": "map.ruta-14",
    "tx": 56,
    "ty": 12
   },
   {
    "x": 18,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-19",
-   "tx": 6,
+   "tx": 23,
    "ty": 1
   },
   {
    "x": 19,
-   "y": 29,
+   "y": 41,
    "to": "map.ruta-19",
-   "tx": 7,
+   "tx": 24,
    "ty": 1
   }
  ],
@@ -202,18 +250,26 @@
    },
    "text": "El gimnasio está cerrado durante la subasta del presidente Lacre.\nLa casa de subastas está en el centro de la ciudad.",
    "x": 31,
-   "y": 10
+   "y": 22
   },
   {
    "type": "sign",
    "x": 17,
-   "y": 26,
+   "y": 38,
    "text": "CIUDAD GRADUA\nSede de tasación de la Grading Company."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-gradua.1",
+   "x": 9,
+   "y": 7,
+   "berry": "lumberry",
+   "qty": 2
   },
   {
    "type": "npc",
    "x": 16,
-   "y": 11,
+   "y": 23,
    "dir": "down",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo",
@@ -225,7 +281,7 @@
   {
    "type": "npc",
    "x": 16,
-   "y": 11,
+   "y": 23,
    "dir": "down",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -237,7 +293,7 @@
   {
    "type": "npc",
    "x": 11,
-   "y": 23,
+   "y": 35,
    "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
@@ -247,7 +303,7 @@
   {
    "type": "npc",
    "x": 34,
-   "y": 14,
+   "y": 26,
    "dir": "down",
    "sprite": "npc-chico",
    "name": "Chico",
@@ -257,10 +313,22 @@
  ],
  "flyPoint": {
   "x": 6,
-  "y": 9
+  "y": 21
  },
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT........T...................TT",
+  "TT..................................TT",
+  "TT...............HHHHH.............TTT",
+  "TT...............HHHHH.......HHHHH.TTT",
+  "TTTHHHHHH..HHHHH.HHHHH.......HHHHH..TT",
+  "TTTHHHHHH..HHHHH.HHHHHFF.....HHHHH..TT",
+  "TT.HHDHHHF.HHDHH.HHDHHFF.....HDHHH..TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTT.........TT",
   "TTTT....TT..TT..TT..TT..TT..........TT",
   "TT.........................HHHHHHHHHTT",
@@ -293,6 +361,6 @@
  ],
  "healPoint": {
   "x": 6,
-  "y": 9
+  "y": 21
  }
 }

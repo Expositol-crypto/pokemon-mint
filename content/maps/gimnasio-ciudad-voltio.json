@@ -61,21 +61,21 @@
    "y": 17,
    "to": "map.ciudad-voltio",
    "tx": 18,
-   "ty": 12
+   "ty": 24
   },
   {
    "x": 9,
    "y": 17,
    "to": "map.ciudad-voltio",
    "tx": 18,
-   "ty": 12
+   "ty": 24
   },
   {
    "x": 10,
    "y": 17,
    "to": "map.ciudad-voltio",
    "tx": 18,
-   "ty": 12
+   "ty": 24
   }
  ],
  "events": [

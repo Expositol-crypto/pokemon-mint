@@ -1,0 +1,69 @@
+{
+ "id": "map.casa-villa-arcilla-4",
+ "name": "Villa Arcilla",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.villa-arcilla",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 5,
+   "ty": 36
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.villa-arcilla",
+   "tx": 5,
+   "ty": 36
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Mi nieto dice que el Huevo Suerte hace que los Pokémon aprendan más rápido. ¡Como los niños con la merienda!"
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

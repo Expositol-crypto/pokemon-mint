@@ -34,41 +34,41 @@
  "area": "map.ruta-10",
  "spawn": [
   {
-   "x": 44,
-   "y": 14
+   "x": 51,
+   "y": 7
   },
   {
-   "x": 44,
-   "y": 15
+   "x": 51,
+   "y": 8
   }
  ],
  "warps": [
   {
-   "x": 45,
-   "y": 14,
+   "x": 52,
+   "y": 7,
    "to": "map.ciudad-torneo",
    "tx": 1,
    "ty": 14
   },
   {
-   "x": 45,
-   "y": 15,
+   "x": 52,
+   "y": 8,
    "to": "map.ciudad-torneo",
    "tx": 1,
    "ty": 15
   },
   {
    "x": 0,
-   "y": 10,
+   "y": 19,
    "to": "map.ruta-17",
-   "tx": 81,
+   "tx": 75,
    "ty": 15
   },
   {
    "x": 0,
-   "y": 11,
+   "y": 20,
    "to": "map.ruta-17",
-   "tx": 81,
+   "tx": 75,
    "ty": 16
   }
  ],
@@ -76,32 +76,32 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.bosque1",
-   "x": 31,
-   "y": 23,
-   "dir": "down",
+   "x": 27,
+   "y": 19,
+   "dir": "up",
    "sight": 2,
-   "sprite": "npc-t8",
-   "name": "Campista Vera",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "sprite": "npc-joven",
+   "name": "Campista Paula",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
    "reward": 2780,
    "team": [
     {
-     "species": "ursaluna",
+     "species": "gastrodon",
      "level": 64,
      "moves": [
-      "doubleedge",
-      "headlongrush",
-      "closecombat",
+      "earthquake",
+      "surf",
+      "sludgewave",
       "protect"
      ]
     },
     {
-     "species": "camerupt",
+     "species": "gliscor",
      "level": 65,
      "moves": [
-      "eruption",
       "earthquake",
+      "dualwingbeat",
       "doubleedge",
       "protect"
      ]
@@ -111,42 +111,42 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.sendero1",
-   "x": 6,
-   "y": 8,
-   "dir": "down",
+   "x": 10,
+   "y": 15,
+   "dir": "up",
    "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Samuel",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "sprite": "npc-t5",
+   "name": "Montañero Adrián",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
    "reward": 3048,
    "team": [
     {
-     "species": "rhyperior",
+     "species": "sirfetchd",
      "level": 63,
      "moves": [
-      "earthquake",
-      "stoneedge",
-      "doubleedge",
+      "closecombat",
+      "bravebird",
+      "firstimpression",
       "protect"
      ]
     },
     {
-     "species": "stunfisk",
-     "level": 64,
+     "species": "medicham",
+     "level": 65,
      "moves": [
-      "earthquake",
-      "thunderbolt",
-      "foulplay",
+      "closecombat",
+      "psychic",
+      "energyball",
       "protect"
      ]
     },
     {
-     "species": "mudsdale",
+     "species": "emboar",
      "level": 66,
      "moves": [
-      "earthquake",
       "closecombat",
+      "flareblitz",
       "doubleedge",
       "protect"
      ]
@@ -156,32 +156,32 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.paso1",
-   "x": 35,
-   "y": 23,
+   "x": 38,
+   "y": 19,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t7",
-   "name": "Karateka Álex",
-   "intro": "¡Cien flexiones al día! ¡Y ahora, un combate!",
-   "defeat": "Mañana haré doscientas.",
+   "sprite": "npc-t8",
+   "name": "Explorador Luna",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 3068,
    "team": [
     {
-     "species": "crabominable",
+     "species": "toedscruel",
      "level": 63,
      "moves": [
-      "closecombat",
-      "icebeam",
-      "earthquake",
+      "leafstorm",
+      "earthpower",
+      "foulplay",
       "protect"
      ]
     },
     {
-     "species": "pawmot",
+     "species": "mamoswine",
      "level": 65,
      "moves": [
-      "closecombat",
-      "doubleshock",
+      "earthquake",
+      "icebeam",
       "doubleedge",
       "protect"
      ]
@@ -191,43 +191,53 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-10.paso2",
-   "x": 10,
-   "y": 12,
-   "dir": "up",
+   "x": 14,
+   "y": 11,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-t5",
-   "name": "Montañero Iván",
-   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
-   "defeat": "¡Me has dejado más plano que un valle!",
+   "sprite": "npc-t7",
+   "name": "Karateka Samuel",
+   "intro": "¡Cien flexiones al día! ¡Y ahora, un combate!",
+   "defeat": "Mañana haré doscientas.",
    "reward": 3068,
    "team": [
     {
-     "species": "sandaconda",
+     "species": "sneasler",
+     "level": 63,
+     "moves": [
+      "closecombat",
+      "gunkshot",
+      "shadowball",
+      "protect"
+     ]
+    },
+    {
+     "species": "infernape",
+     "level": 63,
+     "moves": [
+      "closecombat",
+      "flareblitz",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "hitmonlee",
      "level": 64,
      "moves": [
-      "earthquake",
-      "outrage",
-      "bodyslam",
-      "protect"
-     ]
-    },
-    {
-     "species": "donphan",
-     "level": 65,
-     "moves": [
-      "earthquake",
+      "closecombat",
       "doubleedge",
-      "gunkshot",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "gastrodon",
+     "species": "scrafty",
      "level": 66,
      "moves": [
-      "earthquake",
-      "surf",
-      "sludgewave",
+      "closecombat",
+      "foulplay",
+      "doubleedge",
       "protect"
      ]
     }
@@ -262,8 +272,53 @@
      "level": 65
     }
    ],
-   "x": 44,
-   "y": 13
+   "x": 51,
+   "y": 6
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-10.1",
+   "x": 20,
+   "y": 8,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t8",
+   "name": "Explorador Óscar",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 3048,
+   "team": [
+    {
+     "species": "steelix",
+     "level": 64,
+     "moves": [
+      "earthquake",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "claydol",
+     "level": 64,
+     "moves": [
+      "earthquake",
+      "psychic",
+      "icebeam",
+      "protect"
+     ]
+    },
+    {
+     "species": "seismitoad",
+     "level": 66,
+     "moves": [
+      "earthquake",
+      "surf",
+      "powerwhip",
+      "protect"
+     ]
+    }
+   ]
   },
   {
    "type": "npc",
@@ -274,8 +329,8 @@
    "if": {
     "not": "medal.9"
    },
-   "x": 43,
-   "y": 14
+   "x": 50,
+   "y": 7
   },
   {
    "type": "npc",
@@ -286,61 +341,61 @@
    "if": {
     "not": "medal.9"
    },
-   "x": 43,
-   "y": 15
+   "x": 50,
+   "y": 8
   },
   {
    "type": "sign",
    "text": "RUTA 10\nCiudad Torneo · Ruta 17\nDificultad: ★★☆",
-   "x": 44,
-   "y": 16
+   "x": 51,
+   "y": 9
   },
   {
    "type": "item",
    "id": "item.ruta-10.1",
    "item": "duskball",
    "qty": 3,
-   "x": 40,
-   "y": 3
+   "x": 35,
+   "y": 25
   },
   {
    "type": "item",
    "id": "item.ruta-10.2",
-   "item": "quickball",
-   "qty": 3,
-   "x": 24,
-   "y": 12
+   "item": "tm.zenheadbutt",
+   "qty": 1,
+   "x": 21,
+   "y": 8
   },
   {
    "type": "item",
    "id": "item.ruta-10.3",
-   "item": "tm.zenheadbutt",
+   "item": "maxpotion",
    "qty": 1,
-   "x": 17,
+   "x": 42,
    "y": 5
   },
   {
    "type": "item",
    "id": "item.ruta-10.4",
-   "item": "ultraball",
+   "item": "duskball",
    "qty": 3,
-   "x": 41,
-   "y": 10
+   "x": 49,
+   "y": 16
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nAlgunos objetos están escondidos. Si ves un destello en el suelo, ¡mira hacia allí y pulsa Z!",
-   "x": 42,
-   "y": 13
+   "x": 49,
+   "y": 6
   },
   {
    "type": "item",
    "id": "item.ruta-10.oculto1",
-   "item": "quickball",
-   "qty": 3,
+   "item": "leafstone",
+   "qty": 1,
    "hidden": true,
-   "x": 3,
-   "y": 9
+   "x": 6,
+   "y": 19
   },
   {
    "dir": "down",
@@ -348,47 +403,52 @@
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "¿Has visto una Ball dorada por el suelo? ¡Dentro siempre hay una MT!",
-   "x": 37,
-   "y": 12
+   "x": 41,
+   "y": 11
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
-  "TTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT..TTTTT",
-  "TTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT..TTTTT",
-  "TTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTT",
-  "TTTTTT.TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTT",
-  "TTT....\".TTTTTTT..TTTTTTTTTTTTTTTTTTTTT..TTTTT",
-  ",,,,,,,\",,,,,,\"\"\",,,,TTTTTTTTTTTTTTTT.....HTTT",
-  ",,,,,,,\",,,,,,\"\"\",,,,TTTTTTTTTTTTTTTT......TTT",
-  "TTT....\".T.TTTTTTTT,,T....TTTTTTTTTTT......TTT",
-  "TTTTTTTTTT.TTTTTTTT,,T....TTTTTTTTTTT.\"\"\"..T.T",
-  "TTTTTTTTTTTTTTTTTTT,,TT..TTTTTTTTTTTT\"\",,,,,,,",
-  "TTTTTTTTTTTTTTTTTTT,,TT..TTTTTTTTTTTT\"\",,,,,,,",
-  "TTTTTTTTTTTTTTTTTTT,,TT..TTTTTTTTTTTT..,,F.T.T",
-  "TTTTTTTTTTTTTTTTTTT,,,,,\"\",,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTT,,,,,\"\",,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTT..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTT.TTT.T..,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,\"\"\",,,,,,,,.FTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,\"\"\",,,,,,,,..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........T.T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....,,,,,,,,",
+  "TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTT....,,,,,,,,",
+  "TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTT....,,...T.T",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT....,,..FTTT",
+  "TTT.....\"\"...T.TTTT..TTTTTTTTTTTTTTTTTTTT....,,...TTT",
+  "TTT.,,,,\"\",,,,,,,,,\"\"\"\",,TTTTTTTTTTTTTTTT....,,...TTT",
+  "TTT.,,,,\"\",,,,,,,,,\"\"\"\",,TTTTTTTTTTTTTTTT....,,...TTT",
+  "TTT.,,..\"\"...TTTTTTTTTT,,TTTTTTTTTTTTTTTT....,,...TTT",
+  "TTT.,,.TTT.TTTTTTTTTTTT,,TTTTTTTTTTTTTTTT...\",,...TTT",
+  "TTTF,,.TTT.TTTTTTTTTTTT,,TTTTTTTTTTTTTTTT...\",,.F.TTT",
+  "TTT.,,.TTTTTTTTTTTTTTTT,,,\"\",,,TTTTTTTTTTH..\",,\"\".TTT",
+  "TTT.,,.TTTTTTTTTTTTTTTT,,,\"\",,,TTTTTTTTTT....,,\"\".TTT",
+  ",,,,,,.TTTTTTTTTTTTTTTTTTTT.T,,TTTTTTT.TT.\"\".,,\"\".TTT",
+  ",,,,,,.TTTTTTTTTTTTTTTTTTTT.T,,\"\"\"\",,,,,,,,,,,,\"\".TTT",
+  "TTT....TTTTTTTTTTTTTTTTTTTTTT,,\"\"\"\",,,,,,,,,,,,\"\".TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT...\".....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTT....H....TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
-   "x": 42,
-   "y": 10
+   "x": 45,
+   "y": 23
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 41,
+   "y": 17
   }
  ]
 }

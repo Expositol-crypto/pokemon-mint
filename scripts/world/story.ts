@@ -2,7 +2,7 @@
 // Lo usa scripts/world/build.ts. Los ids (mapas, entrenadores, marcas) no deben cambiar nunca:
 // las partidas guardadas los recuerdan. Los textos y nombres visibles sí se pueden cambiar.
 type Side = 'N' | 'S' | 'E' | 'W';
-export type RouteKind = 'sendero' | 'claro' | 'puente' | 'pradera' | 'canal' | 'lago' | 'bosque' | 'descanso';
+export type RouteKind = 'sendero' | 'claro' | 'puente' | 'pradera' | 'canal' | 'lago' | 'bosque' | 'descanso' | 'mar' | 'isla';
 interface Ev { [k: string]: unknown; type: string; x: number; y: number }
 type Cond = { flag?: string | string[]; not?: string | string[] };
 
@@ -13,6 +13,8 @@ export interface CityStory {
   gymLock?: Omit<Ev, 'x' | 'y'>;
   /** Casas: `sprite` elige el edificio (si no, uno variado); `shop`: es una tienda (ver content/items.json). */
   houses: { name?: string; lab?: boolean; sprite?: string; shop?: string; clerk?: string; events: Ev[] }[];
+  /** Casas del barrio nuevo (scripts/world/towns.ts, barrio): sus vecinos, con misiones. Si faltan, vecinos de ambiente. */
+  barrio?: { name?: string; events: Ev[] }[];
   npcs: Ev[];
   centerNpcs: { sprite: string; name: string; text: string }[];
 }
@@ -39,6 +41,11 @@ export interface RouteStory {
   pier?: Omit<Ev, 'x' | 'y'>;
   /** Gente de la casa de descanso (tramo 'descanso'), además de quien cura: en las casillas de una casa normal. */
   rest?: Ev[];
+  /** Ruta por el mar ('mar': agua con arrecifes y nadadores; 'isla': isla grande con casa de descanso). */
+  sea?: boolean;
+  /** Sin salida: el último tramo es una isla con lo que haya en `end` (un legendario, un cartel...). */
+  deadEnd?: boolean;
+  end?: Omit<Ev, 'x' | 'y'>[];
 }
 interface Boss { id: string; name: string; sprite: string; types: string[]; species?: string[]; intro: string; defeat: string; sign: string; room: string; extra?: Ev[] }
 

@@ -32,14 +32,14 @@
    "y": 10,
    "to": "map.altos-de-sello",
    "tx": 20,
-   "ty": 8
+   "ty": 20
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.altos-de-sello",
    "tx": 20,
-   "ty": 8
+   "ty": 20
   }
  ],
  "events": [

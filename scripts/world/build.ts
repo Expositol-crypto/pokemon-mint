@@ -12,7 +12,7 @@ import progression from '../../content/progression.json';
 import itemsData from '../../content/items.json';
 import { STORY, type CityStory, type RouteKind } from './story';
 import { GYM_LAYOUTS, GYM_SOLID, GYM_TILES } from './gyms';
-import { BUILDINGS, TB, TOWNS, TOWN_LEGEND, TOWN_SOLID } from './towns';
+import { BUILDINGS, TB, TOWNS, TOWN_LEGEND, TOWN_SOLID, barrio } from './towns';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Side = 'N' | 'S' | 'E' | 'W';
@@ -236,6 +236,10 @@ const NEIGHBOURS: [string, string, string][] = [
   ['npc-joven', 'Joven', 'Las bayas que se equipan se comen solas en combate cuando hacen falta. Después hay que ponerle otra.'],
 ];
 
+/** Pueblos que crecen con un barrio nuevo (los demás ya son grandes o no tienen un lado libre). */
+const TOWNS_WITH_BARRIO = new Set(['ciudad-sobre', 'pueblo-brillo', 'ciudad-folio', 'puerto-mazo', 'ciudad-calcomania', 'altos-de-sello', 'ciudad-voltio',
+  'ciudad-torneo', 'villa-arcilla', 'cienaga-toner', 'ciudad-escarcha', 'ciudad-gradua', 'ciudad-ilustre']);
+
 /** Elige los edificios del pueblo: la variedad depende del pueblo, para que no haya dos iguales. */
 function townBuildings(st: CityStory, index: number) {
   const POOL = ['bld-house-blue', 'bld-house-dark', 'bld-house-teal', 'bld-apartment', 'bld-house-orange', 'house-small', 'bld-house-dark2'];
@@ -299,6 +303,20 @@ function buildTown(st: CityStory, index: number): Town {
     const want = plan[i].house.sprite;
     if (want && want !== l.sprite) throw new Error(`${slug}: la casa ${i + 1} tiene que ser ${want} (el plano pone ${l.sprite})`);
   });
+  // Barrio nuevo (desde la versión 9): una calle más con casas en un lado del pueblo sin salida. Sus vecinos son los
+  // de `barrio` en la historia (con misiones) o, si faltan, vecinos con algo que contar.
+  const bside = st.league || !TOWNS_WITH_BARRIO.has(slug) ? null : !st.exits.includes('N') ? 'N' : !st.exits.includes('S') ? 'S' : null;
+  let barrioBerry: { x: number; y: number } | null = null;
+  if (bside) {
+    const want = Math.max(4, st.barrio?.length ?? 0);
+    const got = barrio(b, bside, want, 1000 + index * 37);
+    if (got.sprites.length < (st.barrio?.length ?? 0)) throw new Error(`${slug}: en el barrio caben ${got.sprites.length} casas y la historia pone ${st.barrio!.length}`);
+    got.sprites.forEach((sprite, i) => {
+      const n = NEIGHBOURS[(index * 3 + i + 5) % NEIGHBOURS.length];
+      plan.push({ sprite, extra: !st.barrio?.[i], house: st.barrio?.[i] ?? { events: [{ type: 'npc', x: 9, y: 6, dir: 'down', sprite: n[0], name: n[1], text: n[2] }] } });
+    });
+    barrioBerry = got.berry;
+  }
   const m: MapOut = {
     id, name: st.name, tileSize: 16, legend: { ...TOWN_LEGEND }, solid: [...TOWN_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? townEncounters(slug),
     encounterRate: 0.09, area: id, spawn: [b.fly, { x: b.fly.x + 1, y: b.fly.y }], objects: b.objects, warps: [], events: [], flyPoint: b.fly, rows: [],
@@ -332,6 +350,7 @@ function buildTown(st: CityStory, index: number): Town {
     } else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, events);
   });
   m.events.push({ type: 'sign', x: b.sign.x, y: b.sign.y, text: `${st.name.toUpperCase()}\n${st.motto}` });
+  if (barrioBerry) m.events.push({ type: 'berry', id: `berry.${slug}.1`, ...barrioBerry, berry: ['oranberry', 'pechaberry', 'sitrusberry', 'leppaberry', 'lumberry'][Math.min(4, Math.floor(index / 3))], qty: 2 });
   // La gente de la historia que se turna en una casilla va a los sitios de historia del plano (por orden de
   // casilla); el resto, a los sitios con sentido (fuente, bancos, puestos...), y dos paseantes de ambiente.
   const storyAt = new Map<string, number>();
@@ -534,6 +553,11 @@ interface RouteDef {
   pier?: Omit<Ev, 'x' | 'y'>;
   /** Gente de la casa de descanso (además de la señora que cura). */
   rest?: Ev[];
+  /** Ruta por el mar (se recorre nadando: hace falta la medalla del surf). */
+  sea?: boolean;
+  /** Ruta sin salida: acaba en una isla (con lo que ponga `end`: un legendario, un cartel...). */
+  deadEnd?: boolean;
+  end?: Ev[];
 }
 // Clases de entrenador como en los juegos: cada una con su aspecto, sus tipos de Pokémon y su manera de hablar.
 interface TClass { name: string; sprites: string[]; types: string[]; quotes: [string, string][]; boys?: boolean; girls?: boolean }
@@ -637,7 +661,10 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const cave = r.theme === 'cave';
   // (u, v) = (de lado a lado, distancia desde la entrada). Se dibuja en una rejilla larga y luego se recorta.
   const Wc = 30, MAXL = 400, UMIN = 4, UMAX = Wc - 6;
-  const c = grid(Wc, MAXL);
+  const sea = !!r.sea;
+  // En el mar, el fondo es agua y los bordes, rocas (arrecife); en tierra, árboles.
+  const c = grid(Wc, MAXL, sea ? '~' : 'T');
+  if (sea) for (const row of c) { row[0] = 'K'; row[Wc - 1] = 'K'; }
   const inside = (uu: number, vv: number) => uu >= 1 && uu <= Wc - 2 && vv >= 0 && vv < MAXL;
   const set = (uu: number, vv: number, ch: string) => { if (inside(uu, vv)) c[vv][uu] = ch; };
   const at = (uu: number, vv: number) => (inside(uu, vv) ? c[vv][uu] : 'T');
@@ -698,7 +725,9 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   // Lo escondido, como en los juegos: además de curas, objetos de valor para vender en las tiendas.
   const treasure = lvl < 30 ? ['tinymushroom', 'pearl', 'stardust', 'nugget'] : lvl < 60 ? ['bigmushroom', 'bigpearl', 'starpiece', 'nugget', 'rarebone'] : ['balmmushroom', 'pearlstring', 'cometshard', 'bignugget', 'starpiece'];
   const rare = ['goldbottlecap', 'bottlecap', 'maxrevive', 'ultraball', 'firestone', 'waterstone', 'thunderstone', 'leafstone', 'moonstone', 'sunstone', 'shinystone', 'duskstone', 'dawnstone', 'icestone', 'linkingcord'];
-  let nItem = 0, nExtra = 0, nPocket = 0;
+  let nItem = 0, nExtra = 0, nPocket = 0, nSand = 0;
+  /** Islotes del mar que guardan la MT de la ruta (o algo raro). */
+  const seaIslets: { u: number; v: number }[] = [];
   const count: Record<string, number> = {};
   const tag = (role: string) => `${role}${(count[role] = (count[role] ?? 0) + 1)}`;
   const item = (uu: number, vv: number, what = pick(goodies)) => {
@@ -747,7 +776,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const offs: Off[] = [];
   const rivers: { bu: number; r0: number; r1: number }[] = [];
   let u = ri(7, 15), v = 0;
-  const neck = (len: number) => { necks.push({ v0: v, v1: v + len - 1, u }); box(u, v, u + 1, v + len - 1, ','); v += len; };
+  const neck = (len: number) => { necks.push({ v0: v, v1: v + len - 1, u }); box(u, v, u + 1, v + len - 1, sea ? '~' : ','); v += len; };
 
   /** Desvío sin salida desde la columna `edge` (borde de una zona) hacia `side`, entre las filas lo y hi. */
   const offshoot = (edge: number, side: -1 | 1, lo: number, hi: number, avoid: number[], small = false): boolean => {
@@ -1074,18 +1103,101 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     v = v1 + 1;
   };
 
-  const SECTIONS: Record<RouteKind, () => void> = { sendero, claro, puente, pradera, canal, lago, bosque, descanso };
+  /** Islote de arena con hierba en medio (en el mar). Devuelve false si no cabe. */
+  const islet = (u0: number, v0: number, w: number, h: number) => {
+    for (let vv = v0 - 1; vv <= v0 + h; vv++) for (let uu = u0 - 1; uu <= u0 + w; uu++) if (at(uu, vv) !== '~' || taken.has(K(uu, vv)) || watched.has(K(uu, vv))) return false;
+    box(u0, v0, u0 + w - 1, v0 + h - 1, ',');
+    if (w >= 4 && h >= 3) box(u0 + 1, v0 + 1, u0 + w - 2, v0 + h - 2, '.');
+    return true;
+  };
+  let gapLeft = rnd() < 0.5;
+  /**
+   * Mar abierto: una franja de agua con islotes (objetos, bayas, algo escondido) y rocas sueltas, cerrada por un
+   * arrecife de lado a lado con un hueco de 2. Al lado del hueco nada alguien que lo vigila: no se puede esquivar.
+   * Los huecos van en zigzag, como los setos de las praderas.
+   */
+  const mar = () => {
+    const len = ri(7, 10);
+    const v0 = v, v1 = v + len - 1;
+    areas.push({ kind: 'mar', u0: 1, u1: Wc - 2, v0, v1 });
+    for (let n = ri(1, 2), tries = 0; n > 0 && tries < 30; tries++) {
+      const w = ri(3, 5), h = ri(2, 3), iu = ri(2, Wc - 3 - w), iv = ri(v0 + 1, v1 - h);
+      if (!islet(iu, iv, w, h)) continue;
+      n--;
+      const where = { u: iu + ri(0, w - 1), v: iv + ri(0, h - 1) };
+      if (rnd() < 0.35) seaIslets.push(where);
+      else if (rnd() < 0.5) item(where.u, where.v);
+      else addThing(where.u, where.v, { type: 'item', id: `item.${r.slug}.arena${++nSand}`, item: pick(['pearl', 'bigpearl', 'stardust', 'heartscale', 'shoalsalt', 'shoalshell'].filter((x) => itemsData.items[x as keyof typeof itemsData.items])), qty: 1, hidden: true });
+      if (w * h >= 9 && rnd() < 0.6) { const bu = iu + ri(1, w - 2), bv = iv + ri(1, h - 2); if (at(bu, bv) === '.' && free(bu, bv)) berry(bu, bv); }
+    }
+    for (let k = ri(2, 4); k > 0; k--) {
+      const ru = ri(2, Wc - 3), rv = ri(v0, v1);
+      if (at(ru, rv) === '~' && free(ru, rv) && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([du, dv]) => at(ru + du, rv + dv) === '~')) { set(ru, rv, 'K'); taken.add(K(ru, rv)); }
+    }
+    const rv = v1 + 1;
+    for (let uu = 1; uu <= Wc - 2; uu++) { set(uu, rv, 'K'); set(uu, rv + 1, 'K'); }
+    const gu = gapLeft ? ri(3, 7) : ri(Wc - 9, Wc - 5);
+    box(gu, rv, gu + 1, rv + 1, '~');
+    const su = gapLeft ? gu + 2 : gu - 1;
+    set(su, rv, '~');
+    addPerson({ u: su, v: rv, face: gapLeft ? -1 : 1, sight: 2, role: 'mar', tag: tag('nadador'), forced: true });
+    gapLeft = !gapLeft;
+    v = rv + 2;
+    u = clampU(gu);
+  };
+  /**
+   * Isla grande en medio del mar: playa alrededor y césped dentro, con una casa de descanso (curan al equipo), un
+   * huerto de bayas y gente. Se puede rodear nadando. En una ruta sin salida es el final: ahí espera lo que ponga
+   * la historia (un legendario...).
+   */
+  const isla = (last = false) => {
+    const len = last ? 16 : 15;
+    const v0 = v, v1 = v + len - 1;
+    const i0 = 4, i1 = Wc - 5;
+    box(i0, v0 + 1, i1, v1 - 1, ',');
+    box(i0 + 1, v0 + 2, i1 - 1, v1 - 2, '.');
+    areas.push({ kind: 'isla', u0: i0 + 1, u1: i1 - 1, v0: v0 + 2, v1: v1 - 2 });
+    if (!last) {
+      const right = rnd() < 0.5;
+      const pu0 = right ? i1 - 9 : i0 + 2;
+      plots.push({ u0: pu0, v0: v0 + 3 });
+      for (let vv = v0 + 3; vv <= v0 + 10; vv++) for (let uu = pu0; uu <= pu0 + 7; uu++) taken.add(K(uu, vv));
+      const bu0 = right ? i0 + 3 : i1 - 6;
+      for (const du of [0, 2, 4]) berry(bu0 + du, v0 + 5);
+      for (let k = ri(4, 7); k > 0; k--) deco(ri(i0 + 1, i1 - 1), ri(v0 + 2, v1 - 2), 'f');
+      for (let k = ri(1, 2); k > 0; k--) { const tu = ri(i0 + 2, i1 - 3), tv = ri(v0 + 9, v1 - 4); if (!taken.has(K(tu, tv)) && !taken.has(K(tu + 1, tv + 1))) deco(tu, tv, 't'); }
+      v = v1 + 1;
+      return;
+    }
+    // Final de una ruta sin salida: lo que ponga la historia, en el centro de la isla, con flores alrededor.
+    const cu = Math.floor(Wc / 2) - 1, cv = v0 + Math.floor(len / 2);
+    for (let k = 10; k > 0; k--) deco(ri(i0 + 1, i1 - 1), ri(v0 + 2, v1 - 2), 'f');
+    box(cu - 1, cv - 1, cu + 2, cv + 1, '.');
+    (r.end ?? []).forEach((e, i) => addThing(cu + i * 2, cv - (i ? 0 : 0), e));
+    v = v1 + 1;
+  };
+
+  const SECTIONS: Record<RouteKind, () => void> = { sendero, claro, puente, pradera, canal, lago, bosque, descanso, mar, isla: () => isla(false) };
   neck(3);
   plan.forEach((kind, i) => {
+    if (r.deadEnd && i === plan.length - 1) { isla(true); return; }
     SECTIONS[kind]();
-    if (i < inner) neck(gateAt[i] && gateAt[i] !== 'climb' ? 4 : ri(3, 4));
+    if (i < inner) neck(sea ? ri(2, 3) : gateAt[i] && gateAt[i] !== 'climb' ? 4 : ri(3, 4));
   });
-  neck(3);
+  if (!r.deadEnd) neck(3);
+  else box(1, v, Wc - 2, v, 'K');
+  if (r.deadEnd) v++;
   const Lc = v;
+  // En el mar, la primera y la última fila son arrecife salvo la entrada y la salida (agua).
+  if (sea) {
+    for (let uu = 1; uu <= Wc - 2; uu++) if (uu !== necks[0].u && uu !== necks[0].u + 1) set(uu, 0, 'K');
+    if (!r.deadEnd) { const nl0 = necks[necks.length - 1]; for (let uu = 1; uu <= Wc - 2; uu++) if (uu !== nl0.u && uu !== nl0.u + 1) set(uu, Lc - 1, 'K'); }
+  }
   const n0 = necks[0], nl = necks[necks.length - 1];
 
   // ---- los pasos entre tramos: obstáculos y quien los vigila
-  necks.slice(1, -1).forEach((nk, i) => {
+  necks.slice(1, r.deadEnd ? undefined : -1).forEach((nk, i) => {
+    if (sea) return; // en el mar vigilan los huecos de los arrecifes
     const gate = gateAt[i];
     if (gate === 'climb') { box(nk.u, nk.v0, nk.u + 1, nk.v1, 'C'); return; }
     if (gate) box(nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, gate === 'bush' ? 'B' : 'R');
@@ -1107,8 +1219,8 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     const { at: where, ...rest } = e as Ev & { at?: string };
     addThing(where === 'block1' ? nl.u + 1 : nl.u, Lc - 3, rest);
   }
-  // Cartel en la entrada.
-  addThing(n0.u + 2, 1, { type: 'sign', text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}\nDificultad: ${'★'.repeat(r.tier)}${'☆'.repeat(3 - r.tier)}` });
+  // Cartel en la entrada (en el mar no hay dónde clavarlo).
+  if (!sea) addThing(n0.u + 2, 1, { type: 'sign', text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}\nDificultad: ${'★'.repeat(r.tier)}${'☆'.repeat(3 - r.tier)}` });
 
   // ---- desvíos: los primeros guardan un objeto raro tras un obstáculo; los demás, un objeto (a veces vigilado)
   const pocketKinds = [...(r.pockets ?? [])];
@@ -1203,6 +1315,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   // ---- lo que da vida a la ruta: la MT, bayas, rocas y gente
   // La MT de la ruta (la elige main() según el nivel): en el islote del lago o, si no hay, en el primer rincón tras
   // un obstáculo o al fondo de un desvío. Los demás islotes guardan algo raro.
+  islets.push(...seaIslets);
   islets.forEach((isl, i) => addThing(isl.u, isl.v, { type: 'item', id: `item.${r.slug}.islote${i + 1}`, item: i ? pick(rare) : 'tm:auto', qty: 1 }));
   if (!islets.length && !cave) {
     const cand = things.filter((t) => t.ev.type === 'item' && !t.ev.hidden).sort((a, b) =>
@@ -1219,7 +1332,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     for (const o of offs) if (!things.some((t) => t.u === o.endU && Math.abs(t.v - o.ov) <= 1) && rnd() < 0.7) berry(o.endU, o.ov + 1);
   }
   // Gente de la ruta: quien pasea o descansa (con algo que contar) y lo que pone la historia (misiones, regalos).
-  const roomyAll = areas.filter((a) => ['claro', 'pradera', 'descanso', 'lago'].includes(a.kind));
+  const roomyAll = areas.filter((a) => ['claro', 'pradera', 'descanso', 'lago', 'isla'].includes(a.kind));
   const folk = [...(r.folk ?? [])];
   if (!cave && roomyAll.length) {
     const f = ROUTE_FOLK[[...r.slug].reduce((h, ch) => h * 31 + ch.charCodeAt(0), 7) % ROUTE_FOLK.length];
@@ -1269,7 +1382,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const id = `map.${r.slug}`;
   const encId = `enc.${r.slug}`;
   const m: MapOut = {
-    id, name: r.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: 'tallgrass', encounters: encId,
+    id, name: r.name, tileSize: 16, legend: { ...OUTDOOR_LEGEND }, solid: [...OUTDOOR_SOLID], encounterTile: sea ? 'water' : 'tallgrass', encounters: encId,
     encounterRate: cave ? 0.07 : 0.09, area: id, spawn: [], warps: [], events: [], rows: [], ...(r.theme ? { theme: r.theme } : {}),
   };
   if (objects.length) m.objects = objects;
@@ -1280,8 +1393,9 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const usedClasses: string[] = [], usedNames: string[] = [];
   const chooseClass = (role: Role): TClass => {
     if (role === 'canal') return CLASSES.find((k) => k.name === 'Pescador')!;
+    if (role === 'mar') return pick(CLASSES.filter((k) => k.name === 'Nadador' || k.name === 'Nadadora'));
     if (role === 'jefe') return pick(BOSSES);
-    const all = CLASSES.filter((k) => k.name !== 'Pescador');
+    const all = CLASSES.filter((k) => !['Pescador', 'Nadador', 'Nadadora'].includes(k.name));
     const fit = all.filter((k) => k.types.some((t) => trainerTypes.includes(t)));
     const base = fit.length >= 4 ? fit : [...fit, ...all.filter((k) => GENERIC.includes(k.name) && !fit.includes(k))];
     const fresh = base.filter((k) => !usedClasses.includes(k.name));
@@ -1345,9 +1459,9 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
 
   // Entrada (v = 0) y salida (v = Lc - 1).
   const entry = [toXY(n0.u, 0), toXY(n0.u + 1, 0)];
-  const exit = [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
+  const exit = r.deadEnd ? [] : [toXY(nl.u, Lc - 1), toXY(nl.u + 1, Lc - 1)];
   const entryIn = [toXY(n0.u, 1), toXY(n0.u + 1, 1)];
-  const exitIn = [toXY(nl.u, Lc - 2), toXY(nl.u + 1, Lc - 2)];
+  const exitIn = r.deadEnd ? [] : [toXY(nl.u, Lc - 2), toXY(nl.u + 1, Lc - 2)];
   m.spawn = entryIn;
 
   // Un salto que cae encima de alguien o de algo no sirve: ese trozo de bordillo pasa a ser un árbol.
@@ -1395,7 +1509,10 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     }
     return out;
   };
-  const goal = new Set(exit.map((p) => `${p.x},${p.y}`));
+  // Meta: la salida o, en una ruta sin salida, llegar a hablar con lo que hay al final.
+  const goal = new Set(r.deadEnd
+    ? m.events.filter((e) => (r.end ?? []).some((x) => x.type === e.type && (x.id ?? x.text) === (e.id ?? e.text))).flatMap((e) => DXY.map(([dx, dy]) => `${e.x + dx},${e.y + dy}`))
+    : exit.map((p) => `${p.x},${p.y}`));
   const everywhere = reach(entryIn, new Set());
   if (![...goal].some((k) => everywhere.has(k))) return 'no se llega a la salida';
   // Ningún sitio sin vuelta atrás (los bordillos solo se bajan).

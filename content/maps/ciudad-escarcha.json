@@ -102,6 +102,21 @@
    "sprite": "deco-lamp",
    "x": 24,
    "y": 19
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 20,
+   "y": 31
   }
  ],
  "warps": [
@@ -148,32 +163,53 @@
    "ty": 9
   },
   {
+   "x": 4,
+   "y": 35,
+   "to": "map.casa-ciudad-escarcha-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 35,
+   "to": "map.casa-ciudad-escarcha-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 22,
+   "y": 35,
+   "to": "map.casa-ciudad-escarcha-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 10,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 10,
-   "ty": 57
+   "ty": 60
   },
   {
    "x": 11,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 11,
-   "ty": 57
+   "ty": 60
   },
   {
    "x": 33,
    "y": 13,
    "to": "map.ruta-18",
    "tx": 1,
-   "ty": 15
+   "ty": 12
   },
   {
    "x": 33,
    "y": 14,
    "to": "map.ruta-18",
    "tx": 1,
-   "ty": 16
+   "ty": 13
   }
  ],
  "events": [
@@ -182,6 +218,14 @@
    "x": 29,
    "y": 15,
    "text": "CIUDAD ESCARCHA\nLa ciudad más fría de Naipa."
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-escarcha.1",
+   "x": 8,
+   "y": 34,
+   "berry": "leppaberry",
+   "qty": 2
   },
   {
    "type": "npc",
@@ -247,6 +291,19 @@
   "TTT.............................TT",
   "TTT.............................TT",
   "TTT.TT..TT......TT....TTTT..TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTT..TT....TTTT,,..........TTTT",
+  "TT................,,............TT",
+  "TTT...............,,............TT",
+  "TTTHHHHH..........,,............TT",
+  "TT.HHHHH..HHHHHH..,,HHHHH.......TT",
+  "TT.HHHHH..HHHHHHFF,,HHHHHFF.....TT",
+  "TTTHDHHHF.HHDHHHFF,,HHDHHFF....TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],

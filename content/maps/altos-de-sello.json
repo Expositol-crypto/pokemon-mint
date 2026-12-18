@@ -35,120 +35,156 @@
  "spawn": [
   {
    "x": 7,
-   "y": 20
+   "y": 32
   },
   {
    "x": 8,
-   "y": 20
+   "y": 32
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
    "x": 4,
-   "y": 2
+   "y": 14
   },
   {
    "sprite": "bld-house-blue",
    "x": 18,
-   "y": 1
+   "y": 13
   },
   {
    "sprite": "bld-center",
    "x": 4,
-   "y": 15
+   "y": 27
   },
   {
    "sprite": "house-small",
    "x": 19,
-   "y": 14
+   "y": 26
   },
   {
    "sprite": "bld-house-small2",
    "x": 8,
-   "y": 21
+   "y": 33
   },
   {
    "sprite": "deco-bench",
    "x": 24,
-   "y": 10
+   "y": 22
   },
   {
    "sprite": "deco-board",
    "x": 26,
-   "y": 11
+   "y": 23
   },
   {
    "sprite": "deco-lamp",
    "x": 16,
-   "y": 5
+   "y": 17
   },
   {
    "sprite": "deco-lamp",
    "x": 13,
-   "y": 17
+   "y": 29
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 20,
+   "y": 4
   }
  ],
  "warps": [
   {
    "x": 7,
-   "y": 19,
+   "y": 31,
    "to": "map.centro-altos-de-sello",
    "tx": 6,
    "ty": 16
   },
   {
    "x": 8,
-   "y": 10,
+   "y": 22,
    "to": "map.gimnasio-altos-de-sello",
    "tx": 9,
    "ty": 16
   },
   {
    "x": 20,
-   "y": 7,
+   "y": 19,
    "to": "map.casa-altos-de-sello-1",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 20,
-   "y": 19,
+   "y": 31,
    "to": "map.casa-altos-de-sello-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 10,
-   "y": 25,
+   "y": 37,
    "to": "map.casa-altos-de-sello-3",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 4,
+   "y": 8,
+   "to": "map.casa-altos-de-sello-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "to": "map.casa-altos-de-sello-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "to": "map.casa-altos-de-sello-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 14,
-   "y": 27,
+   "y": 39,
    "to": "map.ruta-6",
-   "tx": 23,
+   "tx": 21,
    "ty": 1
   },
   {
    "x": 15,
-   "y": 27,
+   "y": 39,
    "to": "map.ruta-6",
-   "tx": 24,
+   "tx": 22,
    "ty": 1
   },
   {
    "x": 29,
-   "y": 8,
+   "y": 20,
    "to": "map.ruta-7",
    "tx": 1,
    "ty": 12
   },
   {
    "x": 29,
-   "y": 9,
+   "y": 21,
    "to": "map.ruta-7",
    "tx": 1,
    "ty": 13
@@ -158,13 +194,21 @@
   {
    "type": "sign",
    "x": 16,
-   "y": 23,
+   "y": 35,
    "text": "ALTOS DE SELLO\nCorreo aéreo de toda la región."
+  },
+  {
+   "type": "berry",
+   "id": "berry.altos-de-sello.1",
+   "x": 8,
+   "y": 7,
+   "berry": "pechaberry",
+   "qty": 2
   },
   {
    "type": "npc",
    "x": 16,
-   "y": 10,
+   "y": 22,
    "dir": "left",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -177,7 +221,7 @@
   {
    "type": "npc",
    "x": 23,
-   "y": 11,
+   "y": 23,
    "dir": "up",
    "sprite": "npc-montanero",
    "name": "Montañero",
@@ -187,7 +231,7 @@
   {
    "type": "npc",
    "x": 3,
-   "y": 22,
+   "y": 34,
    "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
@@ -197,7 +241,7 @@
   {
    "type": "npc",
    "x": 24,
-   "y": 16,
+   "y": 28,
    "dir": "down",
    "sprite": "npc-chico",
    "name": "Chico",
@@ -207,10 +251,22 @@
  ],
  "flyPoint": {
   "x": 7,
-  "y": 20
+  "y": 32
  },
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TT..........TTTT......TT",
+  "TT..........................TT",
+  "TT..........................TT",
+  "TT.HHHHH....................TT",
+  "TT.HHHHH..HHHHHH....HHHHH..TTT",
+  "TT.HHHHH..HHHHHHFF..HHHHHFFTTT",
+  "TTTHDHHHF.HHDHHHFF..HHDHHFFTTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTT.....TTTTTTT",
   "TTTT............TT.....\"\"\"\"\"TT",
   "TT................HHHHH\"\"\"\"\"TT",
@@ -242,6 +298,6 @@
  "season": "autumn",
  "healPoint": {
   "x": 7,
-  "y": 20
+  "y": 32
  }
 }

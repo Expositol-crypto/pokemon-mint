@@ -59,14 +59,14 @@
   },
   {
    "x": 12,
-   "y": 68,
+   "y": 69,
    "to": "map.ciudad-torneo",
    "tx": 18,
    "ty": 1
   },
   {
    "x": 13,
-   "y": 68,
+   "y": 69,
    "to": "map.ciudad-torneo",
    "tx": 19,
    "ty": 1
@@ -76,9 +76,9 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-9.sendero1",
-   "x": 11,
-   "y": 6,
-   "dir": "left",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
    "sight": 4,
    "sprite": "npc-t4",
    "name": "Dama Paula",
@@ -122,7 +122,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.seto1",
    "x": 5,
-   "y": 23,
+   "y": 24,
    "dir": "left",
    "sight": 2,
    "sprite": "npc-joven",
@@ -174,7 +174,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.seto2",
    "x": 22,
-   "y": 28,
+   "y": 29,
    "dir": "right",
    "sight": 2,
    "sprite": "npc-joven",
@@ -229,7 +229,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.lago1",
    "x": 3,
-   "y": 42,
+   "y": 43,
    "dir": "right",
    "sight": 4,
    "sprite": "npc-t7",
@@ -294,7 +294,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.sendero2",
    "x": 3,
-   "y": 59,
+   "y": 60,
    "dir": "right",
    "sight": 4,
    "sprite": "npc-t5",
@@ -359,7 +359,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.pareja",
    "x": 18,
-   "y": 17,
+   "y": 18,
    "dir": "right",
    "sight": 2,
    "sprite": "npc-t1",
@@ -436,7 +436,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.paso2",
    "x": 4,
-   "y": 35,
+   "y": 36,
    "dir": "right",
    "sight": 2,
    "sprite": "npc-nino",
@@ -491,7 +491,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.paso3",
    "x": 7,
-   "y": 53,
+   "y": 54,
    "dir": "left",
    "sight": 2,
    "sprite": "npc-t10",
@@ -546,7 +546,7 @@
    "type": "trainer",
    "id": "trainer.ruta-9.1",
    "x": 14,
-   "y": 56,
+   "y": 57,
    "dir": "left",
    "sight": 3,
    "sprite": "npc-t3",
@@ -613,7 +613,7 @@
    "berry": "salacberry",
    "qty": 3,
    "x": 22,
-   "y": 41
+   "y": 42
   },
   {
    "type": "npc",
@@ -650,7 +650,7 @@
    "id": "item.ruta-9.escondido1",
    "item": "sunstone",
    "qty": 1,
-   "x": 15,
+   "x": 2,
    "y": 8
   },
   {
@@ -659,7 +659,7 @@
    "item": "maxpotion",
    "qty": 1,
    "x": 14,
-   "y": 55
+   "y": 56
   },
   {
    "type": "item",
@@ -667,7 +667,7 @@
    "item": "timerball",
    "qty": 3,
    "x": 26,
-   "y": 21
+   "y": 22
   },
   {
    "type": "item",
@@ -675,7 +675,7 @@
    "item": "quickball",
    "qty": 3,
    "x": 5,
-   "y": 19
+   "y": 20
   },
   {
    "type": "item",
@@ -683,7 +683,7 @@
    "item": "ultraball",
    "qty": 3,
    "x": 10,
-   "y": 22
+   "y": 23
   },
   {
    "type": "heal",
@@ -691,7 +691,7 @@
    "sprite": "npc-senora",
    "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
    "x": 22,
-   "y": 30
+   "y": 31
   },
   {
    "type": "item",
@@ -700,7 +700,7 @@
    "qty": 3,
    "hidden": true,
    "x": 17,
-   "y": 30
+   "y": 31
   },
   {
    "type": "item",
@@ -709,7 +709,7 @@
    "qty": 1,
    "hidden": true,
    "x": 13,
-   "y": 12
+   "y": 13
   },
   {
    "type": "item",
@@ -717,7 +717,7 @@
    "item": "tm.crunch",
    "qty": 1,
    "x": 21,
-   "y": 40
+   "y": 41
   },
   {
    "type": "berry",
@@ -725,7 +725,7 @@
    "berry": "salacberry",
    "qty": 2,
    "x": 11,
-   "y": 19
+   "y": 20
   },
   {
    "dir": "down",
@@ -734,7 +734,7 @@
    "name": "Chico",
    "text": "¿Has visto una Ball dorada por el suelo? ¡Dentro siempre hay una MT!",
    "x": 23,
-   "y": 22
+   "y": 23
   },
   {
    "type": "npc",
@@ -743,7 +743,7 @@
    "text": "Hoy no pica nada. Ayer saqué una bota vieja... y una Poké Ball dentro de la bota.",
    "dir": "right",
    "x": 11,
-   "y": 44
+   "y": 45
   }
  ],
  "rows": [
@@ -751,13 +751,14 @@
   "TTTTTTTT,,.TTTTTTTTTTTTTTTTTTT",
   "TTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
   "TTTTTTT.,,.TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT\"\"\"\"TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT\"\"\"\"TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTT.,,..TTTTTTTTTTTTTTTTTT",
-  "TTTTTTT.,,..TT..TTTTTTTTTTTTTT",
-  "TTTTTTT.,,.R....TTTTTTTTTTTTTT",
-  "TTTTTTT.,,.R....TTTTTTTTTTTTTT",
-  "TTTTTTT.,,.TTT..TTTTTTTTTTTTTT",
+  "TTTTTTT.,,.TTTTTTTTTTTTTTTTTTT",
+  "TTTTTT..,,.TTTTTTTTTTTTTTTTTTT",
+  "TTTTTT..,,.TTTTTTTTTTTTTTTTTTT",
+  "TT..TTT\"\"\"\"TTTTTTTTTTTTTTTTTTT",
+  "TT....R\"\"\"\"TTTTTTTTTTTTTTTTTTT",
+  "TT....R\"\"\"\"TTTTTTTTTTTTTTTTTTT",
+  "TT..TTT.,,.TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTT.,,.TTTTTTTTTTTTTTTTTTT",
   "TTTTTTT.,,.TTTTTTTTTTTTTTTTTTT",
   "TTTTTTT.,,............TTTTTTTT",
   "TTTTTTT.,,,,,,,,,,,,,.TTTTTTTT",
@@ -821,7 +822,7 @@
   {
    "sprite": "deco-boulder",
    "x": 24,
-   "y": 19
+   "y": 20
   }
  ]
 }
