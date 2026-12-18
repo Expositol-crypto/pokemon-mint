@@ -9,6 +9,7 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 - **Movimiento casilla a casilla** como en los juegos: un toque en otra dirección solo gira, mantener anda sin pararse y mantener X (o Mayús) corre.
 - Combates con el motor de Pokémon Showdown ([`@pkmn/sim`](https://npmjs.com/package/@pkmn/sim)): individuales en solitario y dobles en cooperativo (un Pokémon de cada jugador). Luchar, Mochila (Pociones, Poké Balls...), cambiar de Pokémon y huir.
 - Estilo Pokémon Añil: menú con Pokédex completa (1025), equipo y datos, Mochila, **Pokévial**, mapa con viaje rápido, Caja, Radar y Opciones; **tope de nivel por medallas**; Recordador de movimientos gratis; experiencia, subidas de nivel y evoluciones (por nivel, piedras y Cordón Unión); mentas y chapas.
+- **La región de Naipa**: 16 ciudades (con un barrio nuevo en 13 de ellas) y 14 gimnasios-puzle, 25 rutas con lagos, bosques, casas de descanso y dos **rutas por el mar** (con surf) hasta Isla Comodín, y **33 misiones secundarias** con su diario en *Menú > Misiones*. Por el suelo, Poké Balls de cada clase, MT doradas y **árboles de bayas** que dan fruto cada día.
 - Entrenadores con IA (normal, difícil o experta), recompensas en dinero y medallas.
 - Modo **Nuzlocke** opcional (un encuentro por zona con cláusula de duplicados, los caídos van al cementerio, Ceniza Sagrada), **Soul Link** en cooperativo y **encuentros aleatorios** sin legendarios, singulares ni pseudolegendarios.
 - Día y noche con la hora real, avance rápido (Q), teclas configurables y mando.
@@ -46,7 +47,7 @@ Para compilar la app en tu PC necesitas Rust: `npm run app:build`.
 | `src/server/` | Worker de Cloudflare y sus Durable Objects: `Room` (una partida: combates, puntos de guardado, migraciones), `Lobby` (códigos de 6 dígitos) y `PlayerIndex` (lista de partidas de cada jugador). |
 | `src/shared/` | Protocolo de mensajes y carga del contenido, compartidos por cliente y servidor. |
 | `src-tauri/` | App de escritorio (Tauri). Usa el servidor indicado en `.env.app`. |
-| `scripts/world/` | Generador del mundo: `story.ts` (ciudades, rutas, gimnasios, la historia), `towns.ts` (planos de las ciudades), `gyms.ts` (planos de los gimnasios) y `build.ts` (dibuja los mapas). Cómo se hacen las rutas y cómo cambiarlas: [`docs/rutas.md`](docs/rutas.md); las ciudades y los gimnasios: [`docs/ciudades-y-gimnasios.md`](docs/ciudades-y-gimnasios.md). |
+| `scripts/world/` | Generador del mundo: `story.ts` (ciudades, rutas, gimnasios, la historia), `towns.ts` (planos de las ciudades), `gyms.ts` (planos de los gimnasios), `quests.ts` (misiones secundarias) y `build.ts` (dibuja los mapas). Cómo se hacen las rutas y cómo cambiarlas: [`docs/rutas.md`](docs/rutas.md); las ciudades y los gimnasios: [`docs/ciudades-y-gimnasios.md`](docs/ciudades-y-gimnasios.md); las misiones: [`docs/misiones.md`](docs/misiones.md). |
 | `scripts/validate-content.ts` | Comprueba el contenido (especies y movimientos existen, mapas bien formados...). |
 | `test/` | Pruebas del combate (capturas, objetos, IA, experiencia), de las reglas (tope, evoluciones, Nuzlocke...) y de los guardados. |
 

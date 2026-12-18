@@ -31,6 +31,13 @@ Del mismo kit (tilesets `PkmnBlackWhiteSet.png`, `Outdoor.png`, `Outdoor_winter.
   (`tallgrass-winter/autumn/spring.png`) es `tallgrass.png` con el color cambiado por
   `scripts/assets/season_tallgrass.py`.
 
+### Objetos del suelo, bayas y rocas
+
+Del mismo kit, con `scripts/assets/extract_items.py`: las Poké Balls del suelo de cada clase (`item-balls.png`,
+con el personaje `Object ball` recoloreado para cada Ball, la MT dorada y la Ball de misión), los árboles de bayas
+(`berrytrees.png`, de los personajes `berrytree*`), la roca de los claros (`deco-boulder.png`, de `Object boulder`)
+y las rocas del mar (`deco-searock.png`, `deco-searock2.png` y `deco-searock-s.png`, recortadas de `Outdoor.png`).
+
 Los suelos, paredes, cintas, hielo y demás casillas de los gimnasios se dibujan con código
 (`src/client/textures.ts`), sin imágenes de otros juegos.
 

@@ -14,9 +14,9 @@ cambias, el test de rutas de `test/world.test.ts` también la comprueba.
 - **No se cruza sin pelear.** De la entrada a la salida siempre hay combates que no se pueden esquivar, ni
   siquiera con todas las medallas (surf, arbustos, rocas...) y con los atajos de la historia ya abiertos.
 - **Casi todos los combates son obligatorios.** Como mínimo 3 por ruta y el 75 % de los de cada ruta; en total,
-  al menos el 85 %. Ahora mismo son 146 de 162 (90 %), contando la Ruta 1.
+  al menos el 85 %. Ahora mismo son 202 de 225 (90 %), contando la Ruta 1.
 - **Hay pocos opcionales, y guardan algo:** un objeto al fondo de un desvío o en un claro.
-- **Cambian de largo y de dificultad:** de 30 a 126 pasos de punta a punta, y dificultad de ★ a ★★★ (sale en el
+- **Cambian de largo y de dificultad:** de 30 a 161 pasos de punta a punta, y dificultad de ★ a ★★★ (sale en el
   cartel de la entrada).
 
 `test/world.test.ts` lo comprueba todo con la misma regla de vista que usa el servidor (`spottedBy`): si una ruta
@@ -32,8 +32,8 @@ Una ruta es una cadena: **entrada → paso → tramo → paso → tramo → … 
 
 - Los **pasos** son cuellos de 2 casillas de ancho entre árboles, de 3 o 4 de largo. En cada paso entre dos tramos
   (salvo en las paredes de escalada) espera alguien a un lado que lo mira de lado a lado (vista 2): quien pasa,
-  pelea.
-- Los **tramos** son las zonas grandes. Cada ruta dice los suyos en `plan`, en orden. Hay cinco tipos:
+  pelea. En las rutas del mar, el paso es un canal de 2 entre arrecifes de lado a lado, y lo vigila un nadador.
+- Los **tramos** son las zonas grandes. Cada ruta dice los suyos en `plan`, en orden. Hay diez tipos:
 
 | Tramo | Cómo es | Por qué no se esquiva |
 | --- | --- | --- |
@@ -42,6 +42,11 @@ Una ruta es una cadena: **entrada → paso → tramo → paso → tramo → … 
 | `puente` | Un río de lado a lado y un puente de 3 de ancho. | 2 o 3 entrenadores en el puente, en lados alternos, cubren su anchura. |
 | `pradera` | Franjas de hierba (cada una con una fila de hierba alta de lado a lado) separadas por setos. Cada seto tiene un hueco de 2 en un extremo, en zigzag. | Al lado de cada hueco espera alguien que lo vigila. |
 | `canal` | Agua entre árboles que se cruza nadando (hace falta la Montura de surf). A veces dobla a mitad. | Pescadores en la orilla miran el canal de lado a lado. |
+| `lago` | Un lago rodeado de seto, con un embarcadero donde alguien pesca y un islote con la MT de la ruta (se llega nadando por un hueco del seto). | Un entrenador en la orilla mira el camino que lo rodea (vista 4). |
+| `bosque` | Camino estrecho y con curvas entre árboles, con hierba alta y desvíos. | Un entrenador vigila un recodo (vista 2). |
+| `descanso` | Una casa de descanso con su parcela: la señora de la casa cura al equipo, y en el huerto vallado hay 3 árboles de bayas. | Es un respiro: no hay combate. En las rutas con casa de descanso no hay excursionista que cure. |
+| `mar` | (Rutas del mar.) Mar abierto con islotes (objetos, perlas enterradas, bayas) y rocas sueltas, partido por un arrecife de lado a lado con un hueco de 2, en zigzag. | Al lado del hueco nada alguien que lo vigila; a veces son dos nadadoras (combate doble). |
+| `isla` | (Rutas del mar.) Isla que se cruza a pie, de lado a lado: playa, bosque a los lados, casa de descanso y huerto arriba, flores y árboles abajo. | Una hilera de árboles la parte en dos y su hueco lo vigila un pescador o una campista. |
 
 Algunos pasos tienen un papel especial:
 
@@ -54,6 +59,21 @@ Algunos pasos tienen un papel especial:
 - **Historia** (`story`, `storyEnd`): los combates de la historia (Dani, el Sindicato...) esperan al lado del camino
   de entrada, mirándolo, así que tampoco se esquivan. Los bloqueos con condición (`blockers`, `shortcut`) cortan
   el paso de entrada o de salida hasta el momento de la historia que toque.
+
+## Rutas del mar
+
+Desde la versión 9 hay dos rutas que se recorren nadando, así que solo se abren con la medalla de Bruno (Montura de
+surf, medalla 4): se sale de Puerto Mazo por el agua del puerto, hacia el sur.
+
+- **Ruta 24** (Puerto Mazo → Isla Comodín): `mar > mar > isla > mar`.
+- **Ruta 25** (Isla Comodín → Remolino del Comodín): `mar > isla > mar > mar > isla`. Es una ruta **sin salida**
+  (`deadEnd`): el último tramo es una isla con lo que diga `end`. Ahí espera **Lugia** (nivel 60), que solo
+  aparece con 8 medallas, y un cartel que lo cuenta.
+
+En el mar, los arrecifes son rocas (`K`, casilla `reef`: agua que no se cruza), dibujadas con las rocas del kit
+(grandes de 2 × 2 y pequeñas). Nadando salen Pokémon de tipo Agua (la lista al azar, solo los de agua). Los
+nadadores se ven nadando, de cintura para arriba y con una onda. En el mapa de la región, las rutas del mar van por
+un golfo al sur de Puerto Mazo, con una línea de puntos blancos.
 
 ## Dificultad y equipos
 
@@ -77,7 +97,16 @@ al nivel de la ruta.
   desvío libre: una islita en el río (se llega nadando desde un embarcadero) o un hueco en el borde de la pradera.
 - Además: objetos sueltos en claros y praderas, 1 o 2 objetos ocultos (se delatan con un destello), un cartel con
   un consejo en el primer claro de las rutas de 3 tramos o más, y una excursionista que cura al equipo en las de
-  4 tramos o más (fuera de las cuevas).
+  4 tramos o más (fuera de las cuevas y de las rutas con casa de descanso).
+- **Poké Balls del suelo**: cada objeto se ve en el suelo con la Ball de su clase, como en los juegos: Poké Ball
+  para lo normal, Super Ball, Ultra Ball, Malla, Nido, Ocaso... (las Balls que se cogen salen de 2 en 2 o de 3 en 3).
+  Las **MT** van en una Ball dorada: hay una por ruta, en el islote del lago o del mar (o escondida), y van de menos a
+  más potentes según el nivel de la ruta (`ROUTE_TMS`). Son MT que no se venden en ninguna tienda.
+- **Árboles de bayas** en claros, praderas, huertos de las casas de descanso, islotes y al fondo de algunos
+  desvíos. Dan fruto una vez al día (en cooperativo, para los dos). Las bayas mejoran con el nivel de la ruta.
+- **Rocas** sueltas en los claros, como adorno (no se rompen: solo estorban).
+- **Objetos de misión** (gafas, cartas, pilas, fragmentos de vasija...): solo se ven con su misión empezada. Ver
+  `docs/misiones.md`.
 
 ## Reglas de movimiento que usan las rutas
 

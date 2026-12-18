@@ -93,7 +93,8 @@ test('misión de enseñar un Pokémon de un tipo y misión de la Pokédex', () =
 });
 
 test('los objetos de misión del suelo solo se ven con la misión empezada, y hay una misión para cada uno', () => {
-  const ground = Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e) => e.type === 'item' && e.id.startsWith('item.mision.')));
+  type Item = Extract<MapEvent, { type: 'item' }>;
+  const ground = Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e): e is Item => e.type === 'item' && e.id.startsWith('item.mision.')));
   assert.ok(ground.length >= 12);
   for (const e of ground) {
     const need = ([] as string[]).concat(e.if?.flag ?? [])[0];
@@ -101,7 +102,7 @@ test('los objetos de misión del suelo solo se ven con la misión empezada, y ha
     assert.ok(!condOk(e.if, {}), `${e.id} no se ve antes de empezar`);
     assert.ok(condOk(e.if, { [need]: true }), `${e.id} se ve con la misión empezada`);
   }
-  const quests = Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e) => e.type === 'quest'));
+  const quests = Object.values(MAPS).flatMap((m) => (m.events ?? []).filter((e): e is Extract<MapEvent, { type: 'quest' }> => e.type === 'quest'));
   assert.ok(quests.length >= 30, `hay ${quests.length} misiones`);
   assert.equal(new Set(quests.map((q) => q.id)).size, quests.length, 'cada misión una vez');
 });
