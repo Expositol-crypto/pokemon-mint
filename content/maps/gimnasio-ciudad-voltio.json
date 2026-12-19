@@ -2,59 +2,88 @@
  "id": "map.gimnasio-ciudad-voltio",
  "name": "Gimnasio de Ciudad Voltio",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "voltio",
  "area": "map.ciudad-voltio",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "c": "counter",
+  "H": "house",
+  "t": "toggle:gym7.carga",
+  "u": "gateon:gym7.carga",
+  "r": "gateoff:gym7.carga"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.ciudad-voltio",
-   "tx": 24,
-   "ty": 12
+   "tx": 18,
+   "ty": 24
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.ciudad-voltio",
+   "tx": 18,
+   "ty": 24
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.ciudad-voltio",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-voltio",
-   "tx": 24,
-   "ty": 12
+   "tx": 18,
+   "ty": 24
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym7.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l7",
@@ -77,28 +106,8 @@
    ],
    "team": [
     {
-     "species": "magnezone",
-     "level": 48,
-     "moves": [
-      "supercellslam",
-      "flashcannon",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "rotom",
-     "level": 49,
-     "moves": [
-      "poltergeist",
-      "thunderbolt",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
      "species": "electivire",
-     "level": 47,
+     "level": 48,
      "moves": [
       "supercellslam",
       "doubleedge",
@@ -107,22 +116,42 @@
      ]
     },
     {
-     "species": "bellibolt",
-     "level": 48,
+     "species": "ragingbolt",
+     "level": 49,
      "moves": [
+      "outrage",
       "supercellslam",
-      "hypervoice",
-      "muddywater",
+      "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "eelektross",
-     "level": 49,
+     "species": "magnezone",
+     "level": 47,
      "moves": [
       "supercellslam",
-      "closecombat",
-      "outrage",
+      "flashcannon",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "kilowattrel",
+     "level": 48,
+     "moves": [
+      "bravebird",
+      "supercellslam",
+      "uproar",
+      "protect"
+     ]
+    },
+    {
+     "species": "morpeko",
+     "level": 49,
+     "moves": [
+      "foulplay",
+      "thunderbolt",
+      "doubleedge",
       "protect"
      ]
     }
@@ -130,7 +159,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -142,7 +171,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -155,22 +184,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym7.a",
-   "x": 5,
-   "y": 9,
+   "x": 13,
+   "y": 11,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t9",
-   "name": "Aprendiz Leo",
-   "intro": "¡Para llegar a Nerea tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 2,
+   "sprite": "npc-t10",
+   "name": "Técnico Iván",
+   "intro": "¡Zzzt! ¿Notas el chispazo? ¡Es mi espíritu de combate!",
+   "defeat": "Se me han fundido los plomos.",
    "reward": 1040,
    "team": [
     {
-     "species": "magnezone",
+     "species": "manectric",
      "level": 45
     },
     {
-     "species": "arctozolt",
+     "species": "kilowattrel",
      "level": 46
     }
    ]
@@ -178,48 +207,134 @@
   {
    "type": "trainer",
    "id": "trainer.gym7.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t2",
-   "name": "Aprendiz Bruno",
-   "intro": "Nerea nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1060,
+   "x": 14,
+   "y": 8,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Técnica Nerea",
+   "intro": "Esta barrera la controlo yo. ¡Gánate el paso!",
+   "defeat": "Cortocircuito total...",
+   "reward": 1070,
    "team": [
     {
-     "species": "ampharos",
+     "species": "dedenne",
      "level": 46
     },
     {
-     "species": "toxtricity",
+     "species": "electrode",
      "level": 47
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym7.c",
+   "x": 7,
+   "y": 7,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Técnico Gael",
+   "intro": "¡Has cambiado la corriente! Muy listo. ¡Pero no más fuerte!",
+   "defeat": "Vale, también más fuerte.",
+   "reward": 1100,
+   "team": [
+    {
+     "species": "plusle",
+     "level": 47
+    },
+    {
+     "species": "heliolisk",
+     "level": 47
+    },
+    {
+     "species": "electivire",
+     "level": 48
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Las barreras rojas tienen corriente cuando las azules no, y al revés.\nCada interruptor del suelo lo cambia todo. ¡Piensa antes de pisar!",
+   "if": {
+    "not": "trainer.gym7.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym7.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Nerea.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico.",
+   "if": {
+    "not": "trainer.gym7.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym7.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico.",
+   "if": {
+    "not": "trainer.gym7.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE CIUDAD VOLTIO\nLíder: Scalper Nerea · Tipo Eléctrico.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym7.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##c.c..SSSSS..c.c##",
+  "##.....SSSSS.....##",
+  "##.......=.......##",
+  "########rrr########",
+  "##...............##",
+  "##........t......##",
+  "#############uu####",
+  "##...............##",
+  "##.t.............##",
+  "##...............##",
+  "####uu#######rr####",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

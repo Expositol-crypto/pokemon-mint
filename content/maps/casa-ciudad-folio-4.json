@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 10,
-   "ty": 23
+   "tx": 35,
+   "ty": 39
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 10,
-   "ty": 23
+   "tx": 35,
+   "ty": 39
   }
  ],
  "events": [

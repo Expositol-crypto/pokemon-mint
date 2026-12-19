@@ -1,0 +1,84 @@
+{
+ "id": "map.casa-ciudad-gradua-12",
+ "name": "Hotel Gran Gradua",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 53,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-dependiente",
+   "name": "Recepcionista",
+   "text": "Bienvenido al Hotel Gran Gradua. Lo siento, no quedan habitaciones: media región ha venido a tasar sus cartas."
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Turista",
+   "text": "He venido desde muy lejos para tasar la carta de mi abuelo. Dicen que vale... ¡tres Poké Balls! Me vuelvo a casa."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-abuela",
+   "name": "Señora",
+   "text": "Mi nieto juega la Liga este año. Yo vengo a animar... y a probar los pasteles del desayuno."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

@@ -31,22 +31,22 @@
    "x": 5,
    "y": 17,
    "to": "map.ciudad-gradua",
-   "tx": 7,
-   "ty": 12
+   "tx": 6,
+   "ty": 21
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.ciudad-gradua",
-   "tx": 7,
-   "ty": 12
+   "tx": 6,
+   "ty": 21
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.ciudad-gradua",
-   "tx": 7,
-   "ty": 12
+   "tx": 6,
+   "ty": 21
   }
  ],
  "events": [

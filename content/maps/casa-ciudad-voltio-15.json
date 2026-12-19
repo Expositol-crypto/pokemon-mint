@@ -1,0 +1,66 @@
+{
+ "id": "map.casa-ciudad-voltio-15",
+ "name": "Bloque de pisos",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-voltio",
+   "tx": 64,
+   "ty": 38
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Portera",
+   "text": "Soy la portera. En este bloque viven doce familias y veinte Pokémon. Y un Snorlax en el ático."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

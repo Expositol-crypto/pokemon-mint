@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-ilustre",
-   "tx": 22,
-   "ty": 23
+   "tx": 32,
+   "ty": 12
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-ilustre",
-   "tx": 22,
-   "ty": 23
+   "tx": 32,
+   "ty": 12
   }
  ],
  "events": [

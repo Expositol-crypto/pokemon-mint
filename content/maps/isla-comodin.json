@@ -1,0 +1,282 @@
+{
+ "id": "map.isla-comodin",
+ "name": "Isla Comodín",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house",
+  "fence",
+  "hedge"
+ ],
+ "encounterTile": "tallgrass",
+ "encounters": "enc.ruta-24",
+ "encounterRate": 0.09,
+ "area": "map.isla-comodin",
+ "spawn": [
+  {
+   "x": 11,
+   "y": 12
+  },
+  {
+   "x": 12,
+   "y": 12
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-monument",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "sprite": "bld-center",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "sprite": "house-small",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 26,
+   "y": 15
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "sprite": "deco-lighthouse",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 12
+  }
+ ],
+ "warps": [
+  {
+   "x": 11,
+   "y": 11,
+   "to": "map.centro-isla-comodin",
+   "tx": 6,
+   "ty": 16
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "to": "map.casa-isla-comodin-1",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 8,
+   "y": 19,
+   "to": "map.casa-isla-comodin-2",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 28,
+   "y": 19,
+   "to": "map.casa-isla-comodin-3",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 14,
+   "y": 26,
+   "to": "map.casa-isla-comodin-4",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "to": "map.ruta-24",
+   "tx": 17,
+   "ty": 74
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "to": "map.ruta-24",
+   "tx": 18,
+   "ty": 74
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "to": "map.ruta-25",
+   "tx": 90,
+   "ty": 15
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "to": "map.ruta-25",
+   "tx": 90,
+   "ty": 16
+  }
+ ],
+ "events": [
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 5,
+   "text": "ISLA COMODÍN\nLa isla que vale por cualquier carta."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 17,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Pescador",
+   "text": "En la arena de los islotes a veces brilla algo. ¡Son perlas enterradas! Acércate y mira.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 21,
+   "y": 15,
+   "dir": "left",
+   "sprite": "npc-joven",
+   "name": "Turista",
+   "text": "He venido nadando desde Puerto Mazo con mi Wailmer. ¡La próxima vez vengo en barco!",
+   "idle": "still"
+  },
+  {
+   "type": "npc",
+   "x": 5,
+   "y": 13,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Isleño",
+   "text": "Al oeste está el Remolino del Comodín. Mi abuelo decía que ahí duerme el guardián del mar.\nSolo despierta ante quien ha ganado ocho medallas.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 13,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
+   "walk": "RRRR..LLLL.."
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 24,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Joven",
+   "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
+   "walk": "DD..UU.."
+  }
+ ],
+ "flyPoint": {
+  "x": 11,
+  "y": 12
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~~~%%%%%%%%~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~~~%%%%%%%%~~",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~~~%%HHHH%%~~",
+  "~~~~~~,,HHH,,,,,,,,,,,,,,,%%%%HHHH%%~~",
+  "~~~~~,,,HHH,,,,,,,,,,,,,,,%%%%HHHH%%~~",
+  "~~~~,,TT........T.,,........%%HHHH%%~~",
+  "~~~~,,T.........T.,,........%%HHHH%%~~",
+  "~~~~,,.........FF.,,........%%%%%%%%~~",
+  "~~~~,,..HHHHHHHFF.,,.HHHHHH.....,,~~~~",
+  "~~~~,,HHHHHHHHHFF.,,.HHHHHH.....,,~~~~",
+  "~~~~,,HHHHHDHHH...,,.HHDHHH.....,,~~~~",
+  "~~~~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~",
+  "~~~~,,,,,,FF,,,,,,,,,,,,,,,,,,,,,,~~~~",
+  "~~~~,,........H::::::::H,,......,,~~~~",
+  "~~~~,,........::::::::::,,......,,~~~~",
+  "~~~~,,.HHHHH..:::HHHH:::,,.....T,,~~~~",
+  "~~~~,,.HHHHH..HH:HHHH:HH,,HHHHHT,,~~~~",
+  "~~~~,,.HHHHH..:::HHHH:::,,HHHHH.,,~~~~",
+  "~~~~,,.HDHHH......,,....,,HHDHH.,,~~~~",
+  "~~~~,,..,.........,,....,,,,,...,,~~~~",
+  "~~~~,,\"\"\"\"\".HHHHH.,,\"\"\"\".....FF.,,~~~~",
+  "~~~~,,\"\"\"\"\".HHHHH.,,\"\"\"\".....FF.,,~~~~",
+  "~~~~,,\"\"\"\"\".HHHHH.,,\"\"\"\"FF......,,~~~~",
+  "~~~~,,\"\"\"\"\".HHHHH.,,\"\"\"\"FF.HH..T,,~~~~",
+  "~~~~,,\"\"\"\"\".HHHHH.,,\"\"\"\"...HH.TT,,~~~~",
+  "~~~~~,,,,,,,HHDHH,,,,,,,,,,,,,,,,~~~~~",
+  "~~~~~~,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "healPoint": {
+  "x": 11,
+  "y": 12
+ }
+}

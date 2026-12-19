@@ -25,6 +25,14 @@ interface Base {
   idle?: 'still' | 'look';
 }
 export interface Prize { item: string; qty: number; nuzlocke?: boolean }
+/**
+ * Lo que pide una misión para darse por cumplida (todo lo que se ponga): objetos de la Mochila (se entregan), un
+ * Pokémon del equipo de una de las especies o de un tipo (solo hay que enseñarlo), marcas (combates ganados,
+ * pasos de la misión) o un número de especies capturadas en la Pokédex.
+ */
+export interface QuestWant { item?: string; qty?: number; species?: string[]; type?: string; flag?: string | string[]; caught?: number }
+/** Recompensa de una misión (para cada jugador): un objeto, dinero o un Pokémon. */
+export interface QuestReward { item?: string; qty?: number; money?: number; species?: string; level?: number }
 export type MapEvent = Base & (
   | { type: 'sign'; text: string }
   | { type: 'npc'; dir: Dir; sprite: string; name: string; text: string }
@@ -38,6 +46,28 @@ export type MapEvent = Base & (
   | { type: 'trade'; id: string; dir: Dir; sprite: string; name: string; text: string; after: string }
   /** La Profesora: da el primer Pokémon (en Nuzlocke, uno al azar). `after`: lo que dice luego. */
   | { type: 'starter'; dir: Dir; sprite: string; name: string; text: string; after: string }
+  /**
+   * Árbol de bayas: da `qty` bayas de su clase y vuelve a dar fruto al día siguiente (marca `${id}@${día}`, ver
+   * berryDay). En cooperativo, las bayas son para los dos.
+   */
+  | { type: 'berry'; id: string; berry: string; qty: number }
+  /**
+   * Misión secundaria: quien la encarga. Marcas: `${id}.start` al encargarla y `${id}` al cumplirla. `give`: lo
+   * que da al empezar (un paquete que entregar...). `hint`: lo que dice mientras tanto (también sale en el diario).
+   */
+  | {
+    type: 'quest'; id: string; dir: Dir; sprite: string; name: string; title: string; text: string; hint: string;
+    done: string; after: string; want: QuestWant; give?: Prize; reward: QuestReward;
+  }
+  /**
+   * Paso de una misión en otro sitio (a quien entregar el paquete, el niño perdido...). Solo hace algo con la
+   * misión empezada: entonces se lleva `take` (si no lo tienes, dice `need`), da `give`, dice `text` y pone la
+   * marca `${quest}.${step}`. Antes dice `before` (si no, nada); después, `after`.
+   */
+  | {
+    type: 'questStep'; quest: string; step: string; dir: Dir; sprite: string; name: string; text: string; after: string;
+    before?: string; need?: string; take?: Prize; give?: Prize;
+  }
   /** Pokémon legendario quieto en el mapa: se lucha contra él al hablarle y desaparece al capturarlo. */
   | { type: 'legend'; id: string; species: string; level: number; text: string }
   | {
@@ -74,15 +104,22 @@ export interface MapData {
   flyPoint?: { x: number; y: number };
   /** Delante del Centro Pokémon: aquí se vuelve al perder un combate. */
   healPoint?: { x: number; y: number };
-  /** Aspecto: 'cave' dibuja paredes de roca y suelo de cueva en vez de árboles y hierba. */
-  theme?: 'cave';
+  /** Aspecto: 'cave' dibuja paredes de roca y suelo de cueva; 'gym', un gimnasio por casillas (suelo, paredes y puzle). */
+  theme?: 'cave' | 'gym';
+  /** Estación del exterior: cambia el color de la hierba y de los árboles (sin estación, la de siempre). */
+  season?: Season;
+  /** Gimnasios: colores del suelo y de las paredes (los define el cliente, en GYM_PALETTES). */
+  palette?: string;
+  /** Sala a oscuras: solo se ve alrededor del jugador (como en los gimnasios con focos). */
+  dark?: boolean;
   /** Para el mapa de la región: el lugar al que pertenece (las casas y Centros, su ciudad). */
   area?: string;
   rows: string[];
 }
 
 /** Objetos de mapa que existen en public/assets/bw: casillas que ocupan y ajuste del dibujo en píxeles. */
-export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number }> = {
+/** `base`: en los adornos, cuántas filas de abajo no se pueden pisar (por las de arriba se pasa por detrás). */
+export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: number; base?: number }> = {
   'house-small': { w: 5, h: 6, offsetX: -3 },
   'obj-center': { w: 7, h: 9, offsetX: 0 },
   'obj-gym': { w: 7, h: 9, offsetX: 0 },
@@ -98,14 +135,73 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   'bld-house-dark2': { w: 5, h: 8, offsetX: 0 },
   'bld-shop-flower': { w: 5, h: 7, offsetX: 0 },
   'bld-shop-cafe': { w: 5, h: 9, offsetX: 0 },
+  // Desde la versión 7 (scripts/assets/extract_decor.py): edificios y decoración de calles, plazas y puertos.
+  'bld-hall': { w: 7, h: 7, offsetX: 0 },
+  'bld-house-small2': { w: 5, h: 5, offsetX: 0 },
+  // Ciudades grandes (versión 10).
+  'bld-tower': { w: 7, h: 10, offsetX: 0 },
+  'bld-office': { w: 7, h: 10, offsetX: 0 },
+  'bld-museum': { w: 8, h: 9, offsetX: 0 },
+  'bld-hotel': { w: 5, h: 11, offsetX: 0 },
+  'bld-flat': { w: 5, h: 8, offsetX: 0 },
+  'bld-house-terra': { w: 7, h: 7, offsetX: 0 },
+  'bld-house-terra2': { w: 6, h: 7, offsetX: 0 },
+  'bld-dome': { w: 6, h: 7, offsetX: 0 },
+  'bld-tower-round': { w: 4, h: 8, offsetX: 0 },
+  'bld-block': { w: 5, h: 10, offsetX: 0 },
+  'deco-lamp': { w: 1, h: 3, offsetX: 0, base: 1 },
+  'deco-bench': { w: 2, h: 1, offsetX: 0, base: 1 },
+  'deco-crates': { w: 3, h: 2, offsetX: 0, base: 2 },
+  'deco-table': { w: 2, h: 3, offsetX: 0, base: 1 },
+  'deco-stall': { w: 4, h: 6, offsetX: 0, base: 4 },
+  'deco-tree': { w: 2, h: 4, offsetX: 0, base: 2 },
+  'deco-statue': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-fountain': { w: 4, h: 7, offsetX: 0, base: 5 },
+  'deco-board': { w: 2, h: 2, offsetX: 0, base: 1 },
+  'deco-bust': { w: 1, h: 2, offsetX: 0, base: 2 },
+  'deco-plant': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-pot': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-hydrant': { w: 1, h: 2, offsetX: 0, base: 1 },
+  'deco-monument': { w: 4, h: 6, offsetX: 0, base: 3 },
+  'deco-container': { w: 5, h: 3, offsetX: 0, base: 3 },
+  'deco-kiosk': { w: 3, h: 5, offsetX: 0, base: 3 },
+  'deco-lighthouse': { w: 4, h: 8, offsetX: 0, base: 5 },
+  // Desde la versión 9 (scripts/assets/extract_items.py): rocas de adorno en las rutas y en el mar.
+  'deco-boulder': { w: 1, h: 1, offsetX: 0, base: 1 },
+  'deco-searock': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-searock2': { w: 2, h: 2, offsetX: 0, base: 2 },
+  'deco-searock-s': { w: 1, h: 1, offsetX: 0, base: 1 },
 };
+
+export type Season = 'winter' | 'autumn' | 'spring';
+
+/**
+ * Cómo se ve cada objeto en el suelo (public/assets/bw/item-balls.png, scripts/assets/extract_items.py): las Poké
+ * Balls se ven como lo que son, las MT en una Ball dorada y los objetos de misión en una Ball menta; lo demás, en
+ * una Poké Ball normal.
+ */
+export const BALL_FRAMES = ['pokeball', 'greatball', 'ultraball', 'masterball', 'premierball', 'netball', 'nestball', 'duskball', 'quickball',
+  'timerball', 'repeatball', 'healball', 'fastball', 'levelball', 'moonball', 'heavyball', 'loveball', 'tm', 'quest'];
+export function groundFrame(item: string): number {
+  const d = ITEMS[item];
+  const key = d?.kind === 'tm' ? 'tm' : d?.kind === 'quest' ? 'quest' : item;
+  return Math.max(0, BALL_FRAMES.indexOf(key));
+}
+/** Árboles de bayas que hay dibujados (public/assets/bw/berrytrees.png): dos filas de 4 fotogramas por baya. */
+export const BERRY_TREES = ['oranberry', 'sitrusberry', 'pechaberry', 'cheriberry', 'chestoberry', 'rawstberry', 'aspearberry', 'persimberry',
+  'lumberry', 'leppaberry', 'liechiberry', 'salacberry', 'petayaberry', 'occaberry', 'passhoberry', 'yacheberry'];
+/** El día (UTC) para los árboles de bayas: cada día vuelven a dar fruto. */
+export const berryDay = (now = Date.now()) => Math.floor(now / 86_400_000);
+export const berryFlag = (id: string, now = Date.now()) => `${id}@${berryDay(now)}`;
+/** Marcas de las misiones. */
+export const questStart = (id: string) => `${id}.start`;
 
 export interface EncounterSlot { species: string; weight: number; moves?: string[] }
 export interface EncounterTable { id: string; name: string; count: number; levels: [number, number]; slots: EncounterSlot[] }
 export interface StarterDef { id: string; species: string; moves: string[] }
 
 export type ItemKind = 'ball' | 'heal' | 'status' | 'revive' | 'pp' | 'level' | 'evolution' | 'nature' | 'iv' | 'sacredash' | 'tm' | 'expshare'
-  | 'ev' | 'ability' | 'repel' | 'escape' | 'battle' | 'held' | 'valuable';
+  | 'ev' | 'ability' | 'repel' | 'escape' | 'battle' | 'held' | 'valuable' | 'quest';
 export type Pocket = 'items' | 'medicine' | 'balls' | 'berries' | 'held' | 'battle' | 'tms' | 'key';
 export type BallKind = 'net' | 'nest' | 'repeat' | 'timer' | 'quick' | 'dusk' | 'heal' | 'fast' | 'level' | 'moon' | 'heavy' | 'love' | 'master';
 export interface ItemDef {
@@ -125,6 +221,8 @@ export interface ItemDef {
   hold?: boolean;
   /** Descripción para la Mochila y la tienda. */
   desc?: string;
+  /** Nombre propio (los objetos de misión, que no existen en los juegos). */
+  name?: string;
   /** MT: movimiento que enseña y su número. */
   move?: string; num?: number;
   /** Infinito: siempre hay en la Mochila y no se gasta (Caramelo Raro). */
@@ -136,7 +234,7 @@ export const GAME = game;
 export const MAPS: Record<string, MapData> = Object.fromEntries((MAP_FILES as MapData[]).map((m) => [m.id, m]));
 export const ENCOUNTERS: Record<string, EncounterTable> = Object.fromEntries((ENCOUNTER_FILES as EncounterTable[]).map((e) => [e.id, e]));
 /** Mapa de la región para el menú: lugares (con su posición en pantalla) y caminos. */
-export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][] };
+export const REGION = region as { name: string; nodes: { x: number; y: number; name: string; map: string; town: boolean; fly: boolean }[]; roads: [number, number][]; lines?: [number, number][][]; seaLines?: [number, number][][] };
 /** El lugar del mapa de la región al que pertenece un mapa (las casas y Centros, a su ciudad). */
 export function areaOf(mapId: string): string {
   const m = MAPS[mapId];
@@ -203,6 +301,40 @@ export const FIELD: Record<string, { medal: number; name: string; verb: string }
 };
 export const fieldOpen = (tile: string, flags: Flags) => !!FIELD[tile] && !!flags[medalFlag(FIELD[tile].medal)];
 
+/**
+ * Puzles de gimnasio. Las casillas con parámetro se escriben «tipo:marca» en la leyenda del mapa:
+ * - switch:M  interruptor: al pisarlo se pone la marca M (y se queda puesta).
+ * - toggle:M  interruptor que cambia: cada vez que se pisa, la marca M se pone o se quita.
+ * - gate:M / gateon:M  barrera que se abre con la marca M; gateoff:M  barrera abierta solo SIN la marca.
+ */
+export function gateOpen(tile: string, flags: Flags): boolean | null {
+  const i = tile.indexOf(':');
+  if (i < 0) return null;
+  const kind = tile.slice(0, i), flag = tile.slice(i + 1);
+  if (kind === 'gate' || kind === 'gateon') return !!flags[flag];
+  if (kind === 'gateoff') return !flags[flag];
+  return null;
+}
+export function switchOf(tile: string): { flag: string; toggle: boolean } | null {
+  if (tile.startsWith('switch:')) return { flag: tile.slice(7), toggle: false };
+  if (tile.startsWith('toggle:')) return { flag: tile.slice(7), toggle: true };
+  return null;
+}
+/** Hielo: se resbala hasta chocar. Flechas (cintas, viento): empujan hacia su lado. */
+export const ICE = 'ice';
+export const ARROWS: Record<string, Dir> = { 'arrow-up': 'up', 'arrow-down': 'down', 'arrow-left': 'left', 'arrow-right': 'right' };
+/**
+ * Si desde (x, y), llegando con la dirección `dir`, el suelo obliga a seguir: hacia dónde (null si se anda libre).
+ * En el hielo se sigue recto hasta chocar; en una flecha, hacia donde apunta (si se puede).
+ */
+export function forcedStep(map: MapData, x: number, y: number, dir: Dir, flags: Flags = {}): Dir | null {
+  const t = tileAt(map, x, y);
+  const want = t === ICE ? dir : ARROWS[t];
+  if (!want) return null;
+  const [dx, dy] = DIRS[want];
+  return canEnter(map, x, y, x + dx, y + dy, flags) ? want : null;
+}
+
 export type Flags = Record<string, boolean>;
 const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 export function condOk(c: Cond | undefined, flags: Flags): boolean {
@@ -238,6 +370,8 @@ export function isSolid(map: MapData, x: number, y: number, flags: Flags = {}): 
   if (y < 0 || y >= map.rows.length || x < 0 || x >= map.rows[0].length) return true; // fuera del mapa
   const t = tileAt(map, x, y);
   if (fieldOpen(t, flags)) return false;
+  const gate = gateOpen(t, flags);
+  if (gate !== null) return !gate;
   return map.solid.includes(t) || !!FIELD[t];
 }
 
@@ -356,7 +490,7 @@ export const moveName = (id: string) => NAMES.moves[id] ?? id;
 export const itemName = (id: string) => {
   const d = ITEMS[id];
   if (d?.kind === 'tm' && d.move) return `MT${String(d.num ?? 0).padStart(2, '0')} ${moveName(d.move)}`;
-  return NAMES.items[id] ?? id;
+  return d?.name ?? NAMES.items[id] ?? id;
 };
 export const typeName = (t: string) => NAMES.types[t] ?? t;
 export const natureName = (n: string) => NAMES.natures[n] ?? n;

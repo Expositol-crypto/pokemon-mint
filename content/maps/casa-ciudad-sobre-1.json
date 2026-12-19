@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-sobre",
-   "tx": 4,
-   "ty": 23
+   "tx": 5,
+   "ty": 24
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-sobre",
-   "tx": 4,
-   "ty": 23
+   "tx": 5,
+   "ty": 24
   }
  ],
  "events": [

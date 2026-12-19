@@ -1,6 +1,6 @@
 // Guardado de la partida con versión y migraciones.
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
-import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, vialUses } from '../shared/content';
+import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, switchOf, vialUses } from '../shared/content';
 import { DEFAULT_SETTINGS, type Dir, type GameSettings, type NuzlockeLevel, type RoomMode } from '../shared/protocol';
 import { createMon, type Mon } from './pokemon';
 
@@ -105,7 +105,40 @@ export const MIGRATIONS: Record<number, Migration> = {
     if (s.players.some((p: SavedPlayer) => p.team?.length || p.box?.length)) { flags['story.inicial'] = true; flags['story.reglas'] = true; }
     return { ...s, saveVersion: 6, flags };
   },
+  // v6 -> v7 (contenido v10): Folio, Escarcha e Ilustre crecen por el oeste con un distrito nuevo y todo su plano se
+  // corre a la derecha. Quien guardó dentro de ellas (o se curó allí por última vez) se corre lo mismo, para
+  // aparecer donde estaba y no en mitad del distrito nuevo.
+  6: (s) => ({
+    ...s, saveVersion: 7,
+    players: s.players.map((p: SavedPlayer) => ({
+      ...p,
+      x: p.x + (GREW_WEST_V10[p.map] ?? 0),
+      ...(p.lastHeal ? { lastHeal: { ...p.lastHeal, x: p.lastHeal.x + (GREW_WEST_V10[p.lastHeal.map] ?? 0) } } : {}),
+    })),
+  }),
+  // v7 -> v8 (contenido v11): las rutas de tierra y las dos cuevas se han rehecho enteras (campos abiertos con
+  // acantilados, bordillos, lagos y bosques). Quien guardó en una de ellas (o se curó allí por última vez) vuelve a
+  // su entrada, y si ya había vencido a alguien en ella, sus entrenadores nuevos cuentan también como vencidos.
+  7: (s) => {
+    const flags: Record<string, boolean> = { ...(s.flags ?? {}) };
+    for (const id of REDONE_V11) {
+      const prefix = `trainer.${id.replace(/^map\./, '')}.`;
+      if (!MAPS[id] || !Object.keys(flags).some((f) => f.startsWith(prefix) && flags[f])) continue;
+      for (const e of MAPS[id].events ?? []) if (e.type === 'trainer' && e.id.startsWith(prefix)) flags[e.id] = true;
+    }
+    const entrance = (at: { map: string; x: number; y: number }) => (REDONE_V11.includes(at.map) && MAPS[at.map] ? { ...at, ...MAPS[at.map].spawn[0] } : at);
+    return {
+      ...s, saveVersion: 8, flags,
+      players: s.players.map((p: SavedPlayer) => ({ ...entrance(p), ...(p.lastHeal ? { lastHeal: entrance(p.lastHeal) } : {}) })),
+    };
+  },
 };
+
+/** Las rutas rehechas en el contenido v11: todas las de tierra que salen del generador (la Ruta 1 es a mano) y las cuevas. */
+export const REDONE_V11: string[] = [...Array.from({ length: 22 }, (_, i) => `map.ruta-${i + 2}`), 'map.cueva-relieve', 'map.calle-victoria'];
+
+/** Cuántas casillas creció por el oeste cada ciudad en el contenido v10 (las mismas que en scripts/world/ensanches.ts). */
+export const GREW_WEST_V10: Record<string, number> = { 'map.ciudad-folio': 24, 'map.ciudad-escarcha': 24, 'map.ciudad-ilustre': 26 };
 
 export function migrate(raw: any): RoomSave {
   let s = raw;
@@ -131,6 +164,17 @@ export function adoptRedesignedRoutes(s: RoomSave): RoomSave {
     const now = new Set(ids);
     const passed = Object.keys(s.flags).some((f) => f.startsWith(prefix) && s.flags[f] && !now.has(f));
     if (passed) for (const id of ids) s.flags[id] = true;
+  }
+  // Gimnasios rediseñados (v7): si ya venció al líder, el gimnasio queda como lo dejó al ganar: todos sus
+  // entrenadores vencidos y las barreras de un solo uso abiertas (las que se alternan se quedan como estén).
+  for (const map of Object.values(MAPS)) {
+    const leader = (map.events ?? []).find((e) => e.type === 'trainer' && /^trainer\.gym\d+\.lider$/.test((e as { id: string }).id)) as { id: string } | undefined;
+    if (!leader || !s.flags[leader.id]) continue;
+    for (const e of map.events ?? []) {
+      if (e.type === 'trainer') s.flags[(e as { id: string }).id] = true;
+      if (e.sets) s.flags[e.sets] = true;
+    }
+    for (const tile of Object.values(map.legend)) { const sw = switchOf(tile); if (sw && !sw.toggle) s.flags[sw.flag] = true; }
   }
   return s;
 }

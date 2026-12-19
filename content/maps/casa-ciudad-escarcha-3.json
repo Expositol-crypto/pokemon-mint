@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-escarcha",
-   "tx": 25,
-   "ty": 23
+   "tx": 51,
+   "ty": 22
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-escarcha",
-   "tx": 25,
-   "ty": 23
+   "tx": 51,
+   "ty": 22
   }
  ],
  "events": [

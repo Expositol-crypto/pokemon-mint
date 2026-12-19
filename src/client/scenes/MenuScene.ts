@@ -4,13 +4,13 @@
 // Cada pantalla es una "Screen" apilada.
 import Phaser from 'phaser';
 import {
-  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOPS, STARTERS, abilityName, areaOf, canTradeFor, holdable, itemName, levelCap, moveName, natureName, sellPrice,
-  shopStock, speciesName, typeName, whereFound, type ItemDef,
+  ENCOUNTERS, ITEMS, MAPS, MEDALS, REGION, SHOPS, STARTERS, abilityName, areaOf, canTradeFor, holdable, itemName, levelCap, moveName, natureName, questStart,
+  sellPrice, shopStock, speciesName, typeName, whereFound, type ItemDef, type MapEvent,
 } from '../../shared/content';
 import { nuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
-import { ZOOM_NAMES, options, saveOptions } from '../options';
+import { BATTLE_SPEED_NAMES, ZOOM_NAMES, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
@@ -140,12 +140,13 @@ export class MenuScene extends Phaser.Scene {
       { label: 'Pokévial', go: () => this.vial() },
       { label: 'Mapa', go: () => this.push(this.mapScreen()) },
       { label: 'Medallas', go: () => this.push(this.medalsScreen()) },
+      { label: 'Misiones', go: () => this.push(this.questsScreen()) },
       { label: 'Caja', go: () => this.push(this.boxScreen()) },
       { label: 'Opciones', go: () => this.push(this.optionsScreen()) },
       { label: 'Guardar', go: () => session.net.send({ t: 'save' }) },
       { label: 'Salir', go: () => this.close() },
     ];
-    const rowH = 32;
+    const rowH = 31;
     const bh = entries.length * rowH + 28;
     root.add(windowBox(this, W - 184, 4, 180, bh));
     const list = new ListMenu(this, { x: W - 170, y: 18, w: 156, rows: entries.length, rowH, size: 24 }, entries.map((e) => ({ label: e.label })), {
@@ -1053,6 +1054,8 @@ export class MenuScene extends Phaser.Scene {
         width: W, height: 330, lines,
         towns: nodes.filter((n) => n.town).map((n) => [n.x, n.y]),
         mountains: nodes.filter((n) => mountainMaps.includes(n.map ?? '')).map((n) => [n.x, n.y]),
+        seaLines: REGION.seaLines,
+        isles: (REGION.seaLines ?? []).flatMap((l) => l).filter(([x, y]) => nodes.some((n) => n.town && n.x === x && n.y === y)),
       });
       this.textures.addCanvas('region-art', art);
     }
@@ -1075,6 +1078,18 @@ export class MenuScene extends Phaser.Scene {
         for (const [x, y] of pl) { roadsG.fillStyle(col, 1); roadsG.fillRect(x - w / 2, y - w / 2, w, w); }
       }
     });
+    // Rutas por el mar: una línea de puntos blancos sobre el agua.
+    for (const pl of REGION.seaLines ?? []) {
+      for (let i = 1; i < pl.length; i++) {
+        const [ax, ay] = pl[i - 1], [bx, by] = pl[i];
+        const len = Math.hypot(bx - ax, by - ay);
+        for (let d = 0; d <= len; d += 7) {
+          const x = ax + ((bx - ax) * d) / len, y = ay + ((by - ay) * d) / len;
+          roadsG.fillStyle(0x184878, 1); roadsG.fillRect(x - 3, y - 3, 6, 6);
+          roadsG.fillStyle(0xf0f8ff, 1); roadsG.fillRect(x - 2, y - 2, 4, 4);
+        }
+      }
+    }
     for (const n of nodes) {
       if (n.town) {
         roadsG.fillStyle(0x6a4010, 1); roadsG.fillCircle(n.x, n.y, 12);
@@ -1175,6 +1190,49 @@ export class MenuScene extends Phaser.Scene {
     root.add(label(this, W - 24, 264, `Cartas Origen: ${cartas}/18`, 18, C.accent).setOrigin(1, 0));
     root.add(label(this, W - 24, 290, `Tope de nivel: ${levelCap(n)}`, 18, C.text).setOrigin(1, 0));
     return { root, update: () => { if (this.controls.pressed('back') || this.controls.pressed('ok')) this.pop(); } };
+  }
+
+  /**
+   * Diario de misiones: las que te han encargado (en curso primero), quién y dónde, y la pista o cómo acabó.
+   * Las misiones salen de los mapas (eventos «quest»); las marcas dicen si están empezadas o cumplidas.
+   */
+  private questsScreen(): Screen {
+    type Quest = Extract<MapEvent, { type: 'quest' }>;
+    const all: { q: Quest; place: string }[] = [];
+    const placeOf = (mapId: string) => REGION.nodes.find((n) => n.map === areaOf(mapId))?.name ?? MAPS[mapId]?.name ?? '';
+    for (const m of Object.values(MAPS)) for (const e of m.events ?? []) if (e.type === 'quest') all.push({ q: e, place: placeOf(m.id) });
+    const root = this.page('Misiones');
+    const flags = () => session.world.flags;
+    const mine = () => all.filter(({ q }) => flags()[questStart(q.id)])
+      .sort((a, b) => Number(!!flags()[a.q.id]) - Number(!!flags()[b.q.id]));
+    const done = () => all.filter(({ q }) => flags()[q.id]).length;
+    root.add(label(this, W - 20, 14, `Cumplidas ${done()} de ${all.length}`, 18, C.light).setOrigin(1, 0));
+    root.add(windowBox(this, 4, 44, 268, 336));
+    root.add(windowBox(this, 276, 44, W - 280, 336));
+    const info = this.add.container(0, 0);
+    root.add(info);
+    const show = (i: number) => {
+      info.removeAll(true);
+      const it = mine()[i];
+      if (!it) {
+        info.add(label(this, 292, 60, 'Aún no tienes misiones.\n\nBusca a la gente con un bocadillo «!» encima: en las ciudades, en las casas y en las rutas. Te pedirán ayuda.', 18, C.dim, { wordWrap: { width: W - 312 }, lineSpacing: 3 }));
+        return;
+      }
+      const { q, place } = it;
+      const ok = !!flags()[q.id];
+      info.add(label(this, 292, 58, q.title, 22, C.text, { wordWrap: { width: W - 312 } }));
+      info.add(label(this, 292, 90, `${q.name} · ${place}`, 16, C.dim));
+      info.add(label(this, 292, 114, ok ? 'CUMPLIDA' : 'EN CURSO', 16, ok ? C.good : C.accent));
+      const r = q.reward;
+      const prize = [r.item ? `${(r.qty ?? 1) > 1 ? `${r.qty} × ` : ''}${itemName(r.item)}` : '', r.money ? money(r.money) : '', r.species ? speciesName(r.species) : ''].filter(Boolean).join(', ');
+      info.add(label(this, 292, 146, ok ? q.after : q.hint, 17, C.text, { wordWrap: { width: W - 312 }, lineSpacing: 3 }));
+      if (prize) info.add(label(this, 292, 340, `Recompensa: ${ok ? prize : '???'}`, 16, C.dim, { wordWrap: { width: W - 312 } }));
+    };
+    const items = (): ListItem[] => mine().map(({ q }) => ({ label: q.title, right: flags()[q.id] ? '✓' : '', color: flags()[q.id] ? C.dim : undefined }));
+    const list = new ListMenu(this, { x: 16, y: 58, w: 244, rows: 10, rowH: 31, size: 18 }, items(), { move: show, back: () => this.pop(), pick: () => {} });
+    root.add(list.container);
+    show(0);
+    return { root, update: (t) => list.update(this.controls, t), refresh: () => { list.setItems(items()); show(list.index); } };
   }
 
   // ------------------------------------------------------------------ Primer Pokémon (Profesora Valeria)
@@ -1393,6 +1451,9 @@ export class MenuScene extends Phaser.Scene {
     const rows = (): ListItem[] => [
       { label: 'Velocidad del texto', right: TEXT[options.textSpeed] },
       { label: 'Avance rápido', right: `×${options.gameSpeed}` },
+      { label: 'Velocidad de combate', right: BATTLE_SPEED_NAMES[options.battleSpeed] },
+      { label: 'Texto de combate', right: options.battleText === 'press' ? 'Al pulsar' : 'Solo' },
+      { label: 'Animaciones de ataques', right: options.battleAnims ? 'Sí' : 'No' },
       { label: 'Sprites animados', right: options.animatedSprites ? 'Sí' : 'No' },
       { label: 'Día y noche', right: options.dayNight ? 'Sí' : 'No' },
       { label: 'Cámara', right: ZOOM_NAMES[options.zoom] },
@@ -1407,12 +1468,15 @@ export class MenuScene extends Phaser.Scene {
     const change = (i: number, dir: number) => {
       if (i === 0) options.textSpeed = ((options.textSpeed + dir + 4) % 4) as 0 | 1 | 2 | 3;
       if (i === 1) options.gameSpeed = (((options.gameSpeed - 1 + dir + 3) % 3) + 1) as 1 | 2 | 3;
-      if (i === 2) options.animatedSprites = !options.animatedSprites;
-      if (i === 3) options.dayNight = !options.dayNight;
-      if (i === 4) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
-      if (i === 5) options.hints = !options.hints;
-      if (i === 6) session.net.send({ t: 'setting', expShare: !session.me.expShare });
-      if (i >= 7 && i <= 10) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 7];
+      if (i === 2) options.battleSpeed = ((options.battleSpeed + dir + 3) % 3) as 0 | 1 | 2;
+      if (i === 3) options.battleText = options.battleText === 'press' ? 'auto' : 'press';
+      if (i === 4) options.battleAnims = !options.battleAnims;
+      if (i === 5) options.animatedSprites = !options.animatedSprites;
+      if (i === 6) options.dayNight = !options.dayNight;
+      if (i === 7) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
+      if (i === 8) options.hints = !options.hints;
+      if (i === 9) session.net.send({ t: 'setting', expShare: !session.me.expShare });
+      if (i >= 10 && i <= 13) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 10];
       saveOptions();
       list.setItems(rows());
     };

@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, isBlocked, stranded, tileAt, warpAt } from '../shared/content';
+import { DIRS, ENCOUNTERS, GAME, ITEMS, MAPS, PROGRESSION, canEnter, ensureInfinite, forcedStep, isBlocked, stranded, switchOf, tileAt, warpAt } from '../shared/content';
 import {
   DEFAULT_SETTINGS, PROTOCOL_VERSION, type ClientMsg, type GameSettings, type LobbyView, type PlayerInfo, type RoomMode, type RoomSummary, type ServerMsg,
 } from '../shared/protocol';
@@ -274,7 +274,7 @@ export class Room extends DurableObject<Env> {
 
     if (msg.t === 'ping') return this.send(ws, { t: 'pong' });
     if (msg.t === 'hello') return this.hello(ws, msg);
-    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as { map: string; x: number; y: number; flags?: string[]; medals?: number });
+    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as Parameters<typeof this.devWarp>[1]);
     if (!att?.playerId) return;
     const save = await this.load();
     if (!save) return;
@@ -288,13 +288,31 @@ export class Room extends DurableObject<Env> {
         if (!map || inBattle) return;
         if (Math.abs(msg.x - me.x) + Math.abs(msg.y - me.y) > 1) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
         if (!canEnter(map, me.x, me.y, msg.x, msg.y, save.flags)) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+        // Hielo y flechas de los gimnasios: mientras el suelo obliga, solo vale seguir hacia donde manda (ni girarse).
+        const forced = forcedStep(map, me.x, me.y, me.dir, save.flags);
+        if (forced) {
+          const [fx, fy] = DIRS[forced];
+          if (msg.x !== me.x + fx || msg.y !== me.y + fy) return this.send(ws, { t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
+          msg.dir = forced;
+        }
+        const stepped = msg.x !== me.x || msg.y !== me.y;
         me.x = msg.x; me.y = msg.y; me.dir = msg.dir;
+        // Interruptores de los gimnasios: abren (o alternan) barreras para todos.
+        const sw = switchOf(tileAt(map, me.x, me.y));
+        if (sw && stepped && (sw.toggle || !save.flags[sw.flag])) {
+          save.flags[sw.flag] = sw.toggle ? !save.flags[sw.flag] : true;
+          this.broadcast({ t: 'world', world: worldView(save) });
+          if (!sw.toggle) this.dialog(ws, ['¡Clic! Se ha oído cómo se abría algo en la sala.']);
+        }
         const warp = warpAt(map, me.x, me.y);
-        if (warp && MAPS[warp.to]) {
+        // (solo al llegar andando: las baldosas de teletransporte dejan sobre otra baldosa, y girarse no la activa)
+        if (warp && stepped && MAPS[warp.to]) {
           me.map = warp.to; me.x = warp.tx; me.y = warp.ty;
           if (!me.visited.includes(me.map)) me.visited.push(me.map);
+          const fell = tileAt(map, msg.x, msg.y) === 'pit';
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir });
           this.sendMe(me);
+          if (fell) this.dialog(ws, ['¡El suelo agrietado ha cedido!', 'Has caído al principio del gimnasio.']);
         } else {
           this.broadcast({ t: 'moved', id: me.id, map: me.map, x: me.x, y: me.y, dir: me.dir }, ws);
         }
@@ -477,13 +495,15 @@ export class Room extends DurableObject<Env> {
   }
 
   /** Desarrollo local: lleva al jugador a un mapa y pone marcas o medallas (para probar sin jugar horas). */
-  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number }) {
+  /** Solo con DEV_TOOLS (pruebas en local): lleva al jugador a un sitio, con marcas, medallas y, si se pide, un equipo. */
+  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number; team?: { species: string; level: number; moves?: string[] }[] }) {
     const att = ws.deserializeAttachment() as Attachment;
     const save = await this.load();
     const me = save?.players.find((p) => p.id === att?.playerId);
     if (!save || !me || !MAPS[m.map]) return;
     for (const f of m.flags ?? []) save.flags[f] = true;
     if (m.medals) setMedals(save, m.medals);
+    if (m.team?.length) { me.team = m.team.map((t) => createMon(t.species, t.level, Math.random, { moves: t.moves })); me.starter ||= m.team[0].species; }
     me.map = m.map; me.x = m.x; me.y = m.y;
     if (!me.visited.includes(m.map)) me.visited.push(m.map);
     await this.persistLive();
@@ -537,7 +557,8 @@ export class Room extends DurableObject<Env> {
     const table = ENCOUNTERS[encounterId];
     if (!table) return;
     const fighters = save.players.filter(hasAble);
-    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map });
+    // Nadando por el mar salen Pokémon de tipo Agua.
+    const foes = rollEncounter(table, { count: 1, random: true, zone: by.map, water: MAPS[by.map]?.encounterTile === 'water' });
     if (minLevel && foes.every((f) => f.level < minLevel)) return;
     const noCatch = save.settings.nuzlocke ? fighters.filter((p) => save.nuzlockeZones[p.id]?.includes(by.map)).map((p) => p.id) : [];
     await this.beginBattle(by, fighters, foes, 'wild', null, noCatch, []);

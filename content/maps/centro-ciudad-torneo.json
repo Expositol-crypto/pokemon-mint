@@ -31,22 +31,22 @@
    "x": 5,
    "y": 17,
    "to": "map.ciudad-torneo",
-   "tx": 7,
-   "ty": 12
+   "tx": 11,
+   "ty": 7
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.ciudad-torneo",
-   "tx": 7,
-   "ty": 12
+   "tx": 11,
+   "ty": 7
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.ciudad-torneo",
-   "tx": 7,
-   "ty": 12
+   "tx": 11,
+   "ty": 7
   }
  ],
  "events": [

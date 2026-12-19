@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-19",
@@ -28,115 +34,413 @@
  "area": "map.ciudad-gradua",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 6,
+   "y": 21
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 7,
+   "y": 21
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
+   "sprite": "bld-hall",
+   "x": 15,
+   "y": 15
   },
   {
    "sprite": "bld-gym-a",
-   "x": 20,
-   "y": 3
+   "x": 27,
+   "y": 13
   },
   {
-   "sprite": "bld-house-teal",
-   "x": 18,
-   "y": 18
-  },
-  {
-   "sprite": "bld-apartment",
-   "x": 2,
-   "y": 14
-  },
-  {
-   "sprite": "house-small",
-   "x": 8,
-   "y": 17
+   "sprite": "bld-center",
+   "x": 3,
+   "y": 16
   },
   {
    "sprite": "bld-house-dark2",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "sprite": "house-small",
+   "x": 26,
+   "y": 29
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 31,
+   "y": 28
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 13,
+   "y": 29
+  },
+  {
+   "sprite": "deco-bust",
+   "x": 23,
+   "y": 29
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "sprite": "deco-fountain",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "sprite": "deco-lamp",
    "x": 25,
+   "y": 25
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 34
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 25,
+   "y": 34
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "sprite": "bld-museum",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "sprite": "deco-fountain",
+   "x": 53,
+   "y": 4
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 51,
+   "y": 8
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 57,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 51,
+   "y": 3
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 58,
+   "y": 3
+  },
+  {
+   "sprite": "bld-dome",
+   "x": 64,
+   "y": 2
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 63,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 70,
+   "y": 8
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 64,
+   "y": 9
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 69,
+   "y": 9
+  },
+  {
+   "sprite": "bld-tower",
+   "x": 40,
+   "y": 14
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 47,
+   "y": 21
+  },
+  {
+   "sprite": "bld-hotel",
+   "x": 51,
+   "y": 13
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 56,
+   "y": 21
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 57,
+   "y": 18
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 63,
+   "y": 14
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 69,
    "y": 15
+  },
+  {
+   "sprite": "deco-table",
+   "x": 63,
+   "y": 21
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 68,
+   "y": 19
+  },
+  {
+   "sprite": "bld-tower",
+   "x": 40,
+   "y": 27
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 47,
+   "y": 35
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 50,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 57,
+   "y": 34
+  },
+  {
+   "sprite": "bld-flat",
+   "x": 63,
+   "y": 29
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 68,
+   "y": 34
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 69,
+   "y": 31
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 6,
+   "y": 20,
    "to": "map.centro-ciudad-gradua",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 31,
+   "y": 21,
    "to": "map.gimnasio-ciudad-gradua",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 18,
+   "y": 21,
    "to": "map.casa-ciudad-gradua-1",
    "tx": 7,
    "ty": 11
   },
   {
-   "x": 9,
-   "y": 22,
+   "x": 5,
+   "y": 35,
    "to": "map.casa-ciudad-gradua-2",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 27,
-   "y": 22,
+   "y": 34,
    "to": "map.casa-ciudad-gradua-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 33,
+   "y": 34,
    "to": "map.casa-ciudad-gradua-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 0,
-   "y": 12,
-   "to": "map.ruta-14",
-   "tx": 32,
-   "ty": 14
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 43,
+   "y": 10,
+   "to": "map.casa-ciudad-gradua-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 44,
+   "y": 10,
+   "to": "map.casa-ciudad-gradua-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 45,
+   "y": 10,
+   "to": "map.casa-ciudad-gradua-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 66,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 67,
+   "y": 8,
+   "to": "map.casa-ciudad-gradua-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 43,
+   "y": 23,
+   "to": "map.casa-ciudad-gradua-11",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 53,
+   "y": 23,
+   "to": "map.casa-ciudad-gradua-12",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 43,
+   "y": 36,
+   "to": "map.casa-ciudad-gradua-13",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 53,
+   "y": 36,
+   "to": "map.casa-ciudad-gradua-14",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 64,
+   "y": 36,
+   "to": "map.casa-ciudad-gradua-15",
+   "tx": 7,
+   "ty": 11
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 24,
    "to": "map.ruta-14",
-   "tx": 32,
-   "ty": 15
+   "tx": 61,
+   "ty": 19
   },
   {
-   "x": 15,
+   "x": 0,
    "y": 25,
+   "to": "map.ruta-14",
+   "tx": 61,
+   "ty": 20
+  },
+  {
+   "x": 18,
+   "y": 41,
    "to": "map.ruta-19",
-   "tx": 5,
+   "tx": 31,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
+   "x": 19,
+   "y": 41,
    "to": "map.ruta-19",
-   "tx": 6,
+   "tx": 32,
    "ty": 1
   }
  ],
@@ -150,19 +454,113 @@
     "not": "trainer.historia.subasta"
    },
    "text": "El gimnasio está cerrado durante la subasta del presidente Lacre.\nLa casa de subastas está en el centro de la ciudad.",
-   "x": 24,
-   "y": 12
+   "x": 31,
+   "y": 22
   },
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 17,
+   "y": 38,
    "text": "CIUDAD GRADUA\nSede de tasación de la Grading Company."
   },
   {
+   "type": "berry",
+   "id": "berry.ciudad-gradua.1",
+   "x": 9,
+   "y": 7,
+   "berry": "lumberry",
+   "qty": 2
+  },
+  {
+   "type": "sign",
+   "x": 38,
+   "y": 23,
+   "text": "DISTRITO DE LA TASACIÓN\nOficinas, bancos y el Museo de la Carta."
+  },
+  {
    "type": "npc",
-   "x": 12,
-   "y": 6,
+   "x": 52,
+   "y": 9,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Turista",
+   "text": "¡Qué ciudad tan grande! Me he perdido tres veces buscando el Museo de la Carta.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 58,
+   "y": 9,
+   "dir": "left",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Desde que se supo lo del presidente Lacre, el banco está lleno de gente sacando sus cartas.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 68,
+   "y": 10,
+   "dir": "left",
+   "sprite": "npc-chico",
+   "name": "Repartidor",
+   "text": "Llevo sobres de cartas a todas las oficinas. ¡Las torres no tienen ascensor para repartidores!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 64,
+   "y": 20,
+   "dir": "up",
+   "sprite": "npc-abuelo",
+   "name": "Coleccionista",
+   "text": "Yo tasé mi primera carta aquí hace cincuenta años. Me dieron un 7. Para mí siempre fue un 10.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 52,
+   "y": 11,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Estudiante",
+   "text": "En el mercado venden fundas, carpetas y cajas para cartas. ¡De todo menos sobres!",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 58,
+   "y": 25,
+   "dir": "left",
+   "sprite": "npc-ejecutivo",
+   "name": "Tasador",
+   "text": "En este distrito se decide cuánto vale cada carta de Naipa. Antes lo decidía la Grading Company... y siempre salía carísimo.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 48,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Desde que se supo lo del presidente Lacre, el banco está lleno de gente sacando sus cartas.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 61,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Repartidor",
+   "text": "Llevo sobres de cartas a todas las oficinas. ¡Las torres no tienen ascensor para repartidores!",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 23,
    "dir": "down",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo",
@@ -173,8 +571,8 @@
   },
   {
    "type": "npc",
-   "x": 12,
-   "y": 6,
+   "x": 16,
+   "y": 23,
    "dir": "down",
    "sprite": "npc-joven",
    "name": "Chica",
@@ -185,59 +583,75 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 11,
+   "y": 35,
+   "dir": "right",
    "sprite": "npc-chica",
    "name": "Chica",
    "text": "Los objetos que brillan en el suelo de las rutas son para quien los recoja.",
-   "walk": "RRR...LLL..."
+   "walk": "RRR..LLL.."
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
+   "x": 34,
+   "y": 26,
+   "dir": "down",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "Si juegas en Nuzlocke, el Pokémon que se debilita ya no vuelve. ¡Ve con cuidado!",
-   "idle": "still"
+   "walk": "DD..UU.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 6,
+  "y": 21
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFFF.TT.,,.TT..........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT....F........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,......FF.....TT",
-  "TT.............,,.............TT",
-  "TTHHHHH........,,.............TT",
-  "TTHHHHH........,,........HHHHHTT",
-  "TTHHHHH........,,........HHHHHTT",
-  "TTHHHHH.HHHHHF.,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHDHHH.HDHHH..,,.HHDHHH.HHDHHTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT........T.................................TT........TT..........TT",
+  "TT................................................TTTTTT++++............TT",
+  "TT...............HHHHH.................HHHHHHHH...++++++++++..F.HHHHHH.FTT",
+  "TT...............HHHHH.......HHHHH.....HHHHHHHH...+H++++++H+..F.HHHHHH.FTT",
+  "TTTHHHHHH..HHHHH.HHHHH.......HHHHH.....HHHHHHHH...+++HHHH+++..F.HHHHHH.FTT",
+  "TTTHHHHHH..HHHHH.HHHHHFF.....HHHHH.....HHHHHHHH...T++HHHH+++..F.HHHHHH.FTT",
+  "TT.HHDHHHF.HHDHH.HHDHHFF.....HDHHH.....HHHHHHHH...THHHHHHHH+..F.HHDDHH.FTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...HHHHHHHH...T++HHHH+++..h+H++++H+hTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...HHHHDDDH+..T++HHHH+++..+HH++++HH+TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTT....::::::::::::::::::::::::::::::::::TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTT....::::::::::::::::::::::::::::::::::TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT.....................::..........::..........TT",
+  "TTTT....TT..TT..TT..TT..TT......................::..........::TT++++TTTTTT",
+  "TT.........................HHHHHHHHH............::.HHHHH....::T++++++HHHTT",
+  "TT........hhhh.........hhhhHHHHHHHHH....HHHHHHH.::.HHHHH....::+HHHH++HHHTT",
+  "TT.........FF..HHHHHHH..FF.HHHHHHHHH....HHHHHHH.::.HHHHH....::+HHHH++++TTT",
+  "TT.HHHHHHH.FF..HHHHHHH..FF.HHHHHHHHH....HHHHHHH.::.HHHHH....::THHHH++++TTT",
+  "TT.HHHHHHH.FF..HHHHHHH..FF.HHHHHHHHH....HHHHHHH.::.HHHHH....::THHHH++++TTT",
+  "TT.HHHDHHH.FF..HHHHHHH..FF.HHHHHHHHH....HHHHHHH.::.HHHHH.HH.::++++++++++TT",
+  "TT....:...hhhh.HHHDHHH.hhhhHHHHDHHHH....HHHHHHH.::.HHHHH.HH.::++++++HHH+TT",
+  "TT....:...........:............:........HHHHHHH.::.HHHHH.FFF::++++++HHH+TT",
+  "TT....:...........:............:.......+HHHDHHHH::+HHDHHHFFF::THH+++HHHTTT",
+  "::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::TT",
+  "::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::TT",
+  "TT................::............................::..........::.........TTT",
+  "TT........H::::::::::::::H......................::..........::..FFF....TTT",
+  "TT........::hhh::HHHH:hhh:......................::.FFFFF....::..FFF.....TT",
+  "TT........:::H:::HHHH::H::..............HHHHHHH.::.FFFFF....::..........TT",
+  "TT.HHHHH..:::H:::HHHH::H::.....HHHHH....HHHHHHH.::..........::.........TTT",
+  "TT.HHHHH..::hhh::HHHH:hhh:HHHHHHHHHH....HHHHHHH.::..........::.HHHHH...TTT",
+  "TTTHHHHH..:::::::HHHH:::::HHHHHHHHHH....HHHHHHH.::HHHHHHH...::.HHHHH....TT",
+  "TTTHHHHH..::::::H::::H::::HHHHHHHHHH....HHHHHHH.::HHHHHHH...::.HHHHH.HH.TT",
+  "TTTHHHHH..::::::H::::H::::HDHHHHHDHH....HHHHHHH.::HHHHHHH...::.HHHHH.HH.TT",
+  "TTTHHDHH..:::::::::::::::,,,,,,,,,......HHHHHHH.::HHHHHHHFFF::.HHHHHFFFFTT",
+  "TT...,,,,,H::::::::::::::H.............+HHHDHHHH::HHHDHHHHFF::+HDHHHHFFFTT",
+  "TT................::..................::::::::::::::::::::::::::::::::::TT",
+  "TTT...............::..................::::::::::::::::::::::::::::::::::TT",
+  "TTTTTT......TT....::......TT............TT..TT..TT......TT......TTTTTT.TTT",
+  "TTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 6,
+  "y": 21
  }
 }

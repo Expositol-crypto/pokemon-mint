@@ -1,0 +1,66 @@
+{
+ "id": "map.casa-ciudad-gradua-13",
+ "name": "Torre de oficinas",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 43,
+   "ty": 37
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Oficinista",
+   "text": "Trabajo en la planta 14. Desde mi ventana se ve toda la ciudad... y el atasco de cada mañana."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

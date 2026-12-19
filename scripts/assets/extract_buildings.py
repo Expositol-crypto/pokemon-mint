@@ -74,3 +74,21 @@ building('bld-house-dark2', 'bw', list(range(689, 698)), [0, 1, 2, 3, 4, 5])
 building('bld-shop-flower', 'od', list(range(83, 91)), [0, 1, 2, 3, 4, 5])
 building('bld-shop-cafe', 'bw', [669, 670, 672, 673, 674, 675, 676, 677, 678, 679], [1, 2, 3, 4, 5, 6],
          clear={(675, 6), (676, 6), (679, 1), (679, 2), (679, 3)})
+
+# Ciudades grandes (versión 10): torres de oficinas (con y sin puerta), museo, hotel, bloque de pisos, casas de
+# tejado naranja, edificio con cúpula, torre redonda y bloque de viviendas sin puerta.
+building('bld-tower', 'bw', list(range(740, 751)), [0, 1, 2, 3, 4, 5, 6, 7])
+building('bld-office', 'bw', list(range(729, 740)), [0, 1, 2, 3, 4, 5, 6, 7], clear={(739, c) for c in range(8)})
+building('bld-museum', 'bw', list(range(709, 719)), [0, 1, 2, 3, 4, 5, 6, 7])
+building('bld-hotel', 'bw', list(range(315, 326)), [0, 1, 2, 3, 4, 5])
+building('bld-flat', 'bw', list(range(296, 305)), [0, 1, 2, 3, 4, 5])
+building('bld-house-terra', 'bw', list(range(880, 888)), [0, 1, 2, 3, 4, 5, 6])
+building('bld-house-terra2', 'bw', list(range(888, 896)), [0, 1, 2, 3, 4, 5, 6])
+cells('bld-dome', 'bw', 16, 929 * 32, list(range(0, 14)), list(range(0, 14)))
+building('bld-tower-round', 'bw', list(range(920, 929)), [1, 2, 3, 4])
+building('bld-block', 'bw', list(range(252, 262)), [0, 1, 2, 3, 4])
+
+# Acantilados de las rutas (versión 11): la cara de roca de una meseta del kit, en una hoja de 5 x 3 casillas.
+# Fila 0: el borde de arriba (hierba con su orilla); filas 1 y 2: la pared de roca (arriba y abajo).
+# Columnas: 0 y 4, la roca que sobresale por los lados; 1 y 3, los extremos; 2, el tramo que se repite.
+building('cliff', 'od', [169, 170, 171], [0, 1, 2, 3, 4])

@@ -77,7 +77,11 @@ export function toSet(m: Mon): PokemonSet {
   };
 }
 
-export function rollEncounter(table: EncounterTable, opts: { count: number; random?: boolean; zone?: string }, rand: Rand = Math.random): Mon[] {
+/** Pokémon de agua de la lista al azar (los que salen nadando por el mar). */
+let waterPool: string[] | null = null;
+export const randomWaterPool = () => (waterPool ??= RULES.randomPool.filter((s) => Dex.species.get(s).types.includes('Water')));
+
+export function rollEncounter(table: EncounterTable, opts: { count: number; random?: boolean; zone?: string; water?: boolean }, rand: Rand = Math.random): Mon[] {
   const total = table.slots.reduce((s, x) => s + x.weight, 0);
   const out: Mon[] = [];
   for (let i = 0; i < opts.count; i++) {
@@ -86,7 +90,7 @@ export function rollEncounter(table: EncounterTable, opts: { count: number; rand
     let species: string;
     let moves: string[] | undefined;
     if (opts.random) {
-      const pool = RULES.randomPool;
+      const pool = opts.water && randomWaterPool().length ? randomWaterPool() : RULES.randomPool;
       species = pool[Math.floor(rand() * pool.length)];
     } else {
       let r = rand() * total;

@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-5",
@@ -28,116 +34,359 @@
  "area": "map.ciudad-calcomania",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 28,
+   "y": 26
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 29,
+   "y": 26
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
+   "sprite": "bld-gym-b",
+   "x": 13,
+   "y": 1
   },
   {
-   "sprite": "bld-gym-a",
-   "x": 20,
+   "sprite": "bld-center",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 2,
    "y": 3
   },
   {
    "sprite": "bld-apartment",
-   "x": 18,
-   "y": 14
-  },
-  {
-   "sprite": "bld-house-dark2",
-   "x": 2,
-   "y": 15
+   "x": 3,
+   "y": 18
   },
   {
    "sprite": "bld-shop-flower",
-   "x": 24,
-   "y": 16
+   "x": 7,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "sprite": "deco-board",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "sprite": "deco-board",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 29,
+   "y": 18
   },
   {
    "sprite": "bld-house-blue",
-   "x": 8,
+   "x": 3,
+   "y": 31
+  },
+  {
+   "sprite": "house-small",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 28,
+   "y": 33
+  },
+  {
+   "sprite": "bld-flat",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 39,
+   "y": 6
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 43,
+   "y": 17
+  },
+  {
+   "sprite": "bld-block",
+   "x": 44,
+   "y": 9
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 45,
+   "y": 4
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 49,
+   "y": 17
+  },
+  {
+   "sprite": "bld-museum",
+   "x": 55,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 54,
    "y": 16
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 63,
+   "y": 16
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 55,
+   "y": 17
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 62,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 44,
+   "y": 29
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 46,
+   "y": 26
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 53,
+   "y": 22
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 59,
+   "y": 22
+  },
+  {
+   "sprite": "deco-table",
+   "x": 53,
+   "y": 29
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 62,
+   "y": 27
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 45,
+   "y": 34
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 44,
+   "y": 38
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 61,
+   "y": 34
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 60,
+   "y": 38
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 28,
+   "y": 25,
    "to": "map.centro-ciudad-calcomania",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 17,
+   "y": 10,
    "to": "map.gimnasio-ciudad-calcomania",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 19,
-   "y": 22,
+   "x": 4,
+   "y": 10,
    "to": "map.casa-ciudad-calcomania-1",
    "tx": 7,
    "ty": 11
   },
   {
    "x": 4,
-   "y": 22,
+   "y": 26,
    "to": "map.casa-ciudad-calcomania-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 26,
-   "y": 22,
+   "x": 9,
+   "y": 10,
    "to": "map.casa-ciudad-calcomania-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 22,
+   "x": 29,
+   "y": 8,
    "to": "map.casa-ciudad-calcomania-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 0,
-   "y": 12,
-   "to": "map.ruta-5",
-   "tx": 46,
-   "ty": 14
+   "x": 5,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 11,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 22,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 37,
+   "to": "map.casa-ciudad-calcomania-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 39,
+   "y": 18,
+   "to": "map.casa-ciudad-calcomania-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 59,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 60,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 61,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 40,
+   "y": 31,
+   "to": "map.casa-ciudad-calcomania-11",
+   "tx": 3,
+   "ty": 9
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 16,
    "to": "map.ruta-5",
-   "tx": 46,
-   "ty": 15
+   "tx": 81,
+   "ty": 11
   },
   {
-   "x": 15,
-   "y": 0,
-   "to": "map.ruta-6",
-   "tx": 10,
-   "ty": 35
+   "x": 0,
+   "y": 17,
+   "to": "map.ruta-5",
+   "tx": 81,
+   "ty": 12
   },
   {
-   "x": 16,
+   "x": 22,
    "y": 0,
    "to": "map.ruta-6",
-   "tx": 11,
-   "ty": 35
+   "tx": 28,
+   "ty": 53
+  },
+  {
+   "x": 23,
+   "y": 0,
+   "to": "map.ruta-6",
+   "tx": 29,
+   "ty": 53
   }
  ],
  "events": [
@@ -150,30 +399,158 @@
     "not": "trainer.historia.pliego"
    },
    "text": "El gimnasio está cerrado. Órdenes del Tasador Pliego.\nSi quieres entrar, ve a hablar con él a la imprenta clandestina... si te atreves.",
-   "x": 24,
-   "y": 12
+   "x": 17,
+   "y": 11
   },
   {
    "type": "sign",
-   "x": 14,
+   "x": 3,
    "y": 15,
    "text": "CIUDAD CALCOMANÍA\nLa gran imprenta de Naipa."
   },
   {
-   "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
-   "sprite": "npc-abuelo",
-   "name": "Impresor jubilado",
-   "text": "Carmen quema tiradas enteras para que las cartas valgan más. ¡Qué desperdicio!",
-   "idle": "still"
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.1",
+   "x": 8,
+   "y": 36,
+   "berry": "pechaberry",
+   "qty": 2
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.2",
+   "x": 48,
+   "y": 36,
+   "berry": "persimberry",
+   "qty": 2
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.3",
+   "x": 64,
+   "y": 36,
+   "berry": "sitrusberry",
+   "qty": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-calcomania.distrito1",
+   "x": 37,
+   "y": 40,
+   "item": "ether",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-calcomania.distrito2",
+   "x": 52,
+   "y": 40,
+   "item": "maxrepel",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "sign",
+   "x": 36,
+   "y": 18,
+   "text": "BARRIO DE LAS IMPRENTAS\nTalleres, papel y el Museo de la Imprenta."
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
+   "x": 61,
+   "y": 18,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Impresor",
+   "text": "Esta imprenta hace las cartas de verdad. Las falsas las hacían al otro lado de la ciudad... y ya no.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 54,
+   "y": 28,
+   "dir": "up",
+   "sprite": "npc-chica",
+   "name": "Diseñadora",
+   "text": "Dibujo las ilustraciones de las cartas. Mi favorita es la de un Ditto disfrazado de Ditto.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 60,
+   "y": 28,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Huele a tinta todo el día. Al principio molesta; ahora no puedo dormir sin ese olor.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 43,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Aprendiz",
+   "text": "Mi trabajo es contar las cartas de cada sobre. Siempre hay diez. Siempre. Lo he contado.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 59,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Mi abuelo imprimió la primera carta de Naipa. Era un Pikachu. Lo imprimió del revés.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 48,
+   "y": 19,
    "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Impresor",
+   "text": "Esta imprenta hace las cartas de verdad. Las falsas las hacían al otro lado de la ciudad... y ya no.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 54,
+   "y": 33,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Diseñadora",
+   "text": "Dibujo las ilustraciones de las cartas. Mi favorita es la de un Ditto disfrazado de Ditto.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 50,
+   "y": 23,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Huele a tinta todo el día. Al principio molesta; ahora no puedo dormir sin ese olor.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 15,
+   "dir": "up",
+   "sprite": "npc-abuelo",
+   "name": "Impresor jubilado",
+   "text": "Carmen quema tiradas enteras para que las cartas valgan más. ¡Qué desperdicio!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 18,
+   "dir": "up",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "Dicen que en la casa del medio imprimen cartas falsas. ¡El Sindicato Holo tiene la llave!",
@@ -181,59 +558,76 @@
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 18,
-   "dir": "left",
+   "x": 19,
+   "y": 23,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Joven",
    "text": "Desde el menú de Pokémon puedes hacer que recuerden movimientos que olvidaron.",
-   "idle": "look"
+   "walk": "RRR..LLL.."
   },
   {
    "type": "npc",
-   "x": 22,
-   "y": 12,
-   "dir": "right",
+   "x": 30,
+   "y": 17,
+   "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "El Sindicato Holo anda revolviendo cartas por toda la región. Yo no me fío ni un pelo.",
-   "idle": "look"
+   "walk": "LLL..RRR.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 28,
+  "y": 26
  },
  "rows": [
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFF..TT.,,.TT...F......TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TT.............,,.HHHHH.......TT",
-  "TTHHHHH........,,.HHHHH.......TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHDHH.HHDHH..,,.HDHHH.HHDHH.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.........::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT..TTT.........::TT....TT.....T....TT..TT..................TT",
+  "TT...........HHHHHHHHH::..........................................TT",
+  "TT...........HHHHHHHHH::..........................................TT",
+  "TTHHHHH......HHHHHHHHH::..........................................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.............HH...................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.............HH...................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHDHH.......HH........................TTT",
+  "TTHHHHHHHHHH.HHHHHHHHH::.....:.........HH........................TTT",
+  "TTHHDHHHHDHH.HHHHDHHHH::.....:......................FF.HHHHHHHH.FFTT",
+  "TTT.,....,.......:....::.....:..............HHHHH...FF.HHHHHHHH.FFTT",
+  "TTT.,....,..H::::::::::::::::H..............HHHHH...FF.HHHHHHHH.FFTT",
+  "TTT.,....,..::::::::::::::::::HHH.....HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "TT..,....,..:::::::HH::::HH:::HHH.....HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "TT..,,,,,,,,::::::::::::::::::........HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "::::::::::::::::::::::::::::::........HHHHH.HHHHH...FF.HHHHDDDH.FFTT",
+  "::::::::::::::::::::::::::::::........HHHHH.HHHHH...hh;H;;;;;;H;hhTT",
+  "TT..........::::::::::::::::::.......;HDHHHHHHHHHH..;;HH;;;;;;HH;;TT",
+  "TT..........::::::::::::::::::......::::::::::::::::::::::::::::::TT",
+  "TT.HHHHH....H::::::::::::::::H......::::::::::::::::::::::::::::::TT",
+  "TT.HHHHH...,............:.........................::.............TTT",
+  "TT.HHHHH...,.........H..:.........................::TT;;;;TTTT;;;;TT",
+  "TT.HHHHH...,.HHHHH......:HHHHHHH......FFFFF.......::;;;;;;;;;;;;;;TT",
+  "TTTHHHHH...,.HHHHH......:HHHHHHH......FFFFF.......::;HHHH;;HHHH;;;TT",
+  "TTTHHHHH...,...HHH......:HHHDHHH..................::;HHHH;;HHHH;;;TT",
+  "TT.HDHHH...,............:::::.....................::;HHHH;;HHHH;;;TT",
+  "TT..,,,,,,,,....TT......TT....TT.....HHHHHHH......::;HHHH;;HHHH;;;TT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHH..HH..::T;;;;;;;;;;;;TTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHH..HH..::T;;;;;;;;;HHHTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHHFFFFFF::T;;;;;;;;;HHH;TT",
+  "TTT.....TT..TT....,,TTTTTT...........HHHDHHHH;FFFF::THH;;;;;;;HHH;TT",
+  "TTT...............,,................::::::::::::::::::::::::::::::TT",
+  "TTTHHHHH..........,,................::::::::::::::::::::::::::::::TT",
+  "TTTHHHHH..HHHHH...,,.......................,...............,.....TTT",
+  "TTTHHHHH..HHHHH...,,HHHHHH..HHHHH..........,...............,.....TTT",
+  "TTTHHHHH..HHHHHFF.,,HHHHHHFFHHHHH..........,.HH............,.HH..TTT",
+  "TT.HHDHHF.HDHHHFF.,,HHDHHHFFHHDHH....,,,,,,,,HH,,,..,,,,,,,,,HH,,,TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..........HH..............HH....TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.................................TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........TTTT.FFT..........TTTFF.TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 28,
+  "y": 26
  }
 }

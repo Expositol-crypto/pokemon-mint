@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-calcomania",
-   "tx": 10,
-   "ty": 23
+   "tx": 29,
+   "ty": 9
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-calcomania",
-   "tx": 10,
-   "ty": 23
+   "tx": 29,
+   "ty": 9
   }
  ],
  "events": [

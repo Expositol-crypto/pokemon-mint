@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-2",
@@ -28,128 +34,187 @@
  "area": "map.pueblo-brillo",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 20,
+   "y": 11
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 21,
+   "y": 11
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
    "sprite": "bld-gym-b",
-   "x": 3,
+   "x": 4,
    "y": 2
   },
   {
+   "sprite": "bld-center",
+   "x": 17,
+   "y": 6
+  },
+  {
    "sprite": "bld-house-orange",
-   "x": 18,
+   "x": 3,
    "y": 15
   },
   {
-   "sprite": "house-small",
-   "x": 2,
-   "y": 17
+   "sprite": "bld-house-teal",
+   "x": 22,
+   "y": 16
   },
   {
    "sprite": "bld-shop-flower",
-   "x": 8,
+   "x": 15,
    "y": 16
+  },
+  {
+   "sprite": "deco-pot",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "sprite": "deco-plant",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "sprite": "house-small",
+   "x": 10,
+   "y": 28
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 17,
+   "y": 29
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 20,
+   "y": 10,
    "to": "map.centro-pueblo-brillo",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
+   "x": 8,
    "y": 11,
    "to": "map.gimnasio-pueblo-brillo",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 16
   },
   {
-   "x": 22,
+   "x": 7,
    "y": 22,
    "to": "map.casa-pueblo-brillo-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 24,
+   "y": 20,
    "to": "map.casa-pueblo-brillo-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
+   "x": 17,
    "y": 22,
    "to": "map.casa-pueblo-brillo-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 31,
-   "y": 12,
-   "to": "map.ruta-2",
-   "tx": 1,
-   "ty": 18
+   "x": 5,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-4",
+   "tx": 3,
+   "ty": 9
   },
   {
-   "x": 31,
+   "x": 11,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-5",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 19,
+   "y": 33,
+   "to": "map.casa-pueblo-brillo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 29,
    "y": 13,
    "to": "map.ruta-2",
    "tx": 1,
-   "ty": 19
+   "ty": 27
+  },
+  {
+   "x": 29,
+   "y": 14,
+   "to": "map.ruta-2",
+   "tx": 1,
+   "ty": 28
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "to": "map.ruta-3",
+   "tx": 16,
+   "ty": 70
   },
   {
    "x": 15,
    "y": 0,
    "to": "map.ruta-3",
-   "tx": 10,
-   "ty": 45
-  },
-  {
-   "x": 16,
-   "y": 0,
-   "to": "map.ruta-3",
-   "tx": 11,
-   "ty": 45
+   "tx": 17,
+   "ty": 70
   }
  ],
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 16,
+   "y": 12,
    "text": "PUEBLO BRILLO\nDonde brillan las cartas holográficas."
   },
   {
-   "type": "npc",
-   "x": 26,
-   "y": 12,
-   "dir": "right",
-   "sprite": "npc-senora",
-   "name": "Señora",
-   "text": "Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!",
-   "idle": "still"
+   "type": "berry",
+   "id": "berry.pueblo-brillo.1",
+   "x": 8,
+   "y": 32,
+   "berry": "oranberry",
+   "qty": 2
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 11,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-holo2",
    "name": "Recluta Holo",
    "text": "El jefe dice que la carta de la vieja es la llave de algo muy gordo... Uy, ¡yo no he dicho nada!",
@@ -159,9 +224,9 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 8,
-   "dir": "down",
+   "x": 11,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-joven",
    "name": "Chica",
    "text": "El recluta del Sindicato se ha ido hacia Ciudad Folio. Dicen que allí tienen un almacén.",
@@ -171,8 +236,8 @@
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 17,
+   "x": 18,
+   "y": 15,
    "dir": "down",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -184,59 +249,83 @@
   },
   {
    "type": "npc",
-   "x": 24,
-   "y": 3,
-   "dir": "left",
-   "sprite": "npc-abuelo",
-   "name": "Abuelo",
-   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
-   "walk": "LLL...RRR..."
+   "x": 16,
+   "y": 14,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Señora",
+   "text": "Lía compra todas las cartas de bichos que llegan al pueblo. ¡Hasta las de mi nieto!",
+   "idle": "still"
   },
   {
    "type": "npc",
-   "x": 13,
+   "x": 21,
    "y": 15,
    "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
+   "walk": "RR..LL.."
+  },
+  {
+   "type": "npc",
+   "x": 25,
+   "y": 15,
+   "dir": "down",
    "sprite": "npc-joven",
    "name": "Joven",
    "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
-   "idle": "still"
+   "walk": "DD..UU.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 20,
+  "y": 11
  },
  "rows": [
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TT..FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..F.......TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,....F......TTTT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHHF..,,....HHHDHHH..TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,.............TT",
-  "TT.............,,..........\"\"\"TT",
-  "TT.............,,..........\"\"\"TT",
-  "TT.............,,.HHHHHHHH.\"\"\"TT",
-  "TT...F..HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHHHHH.HHHHH..,,.HHHHHHHH.\"\"\"TT",
-  "TTHDHHH.HHDHH..,,.HHHHDHHH....TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TTTT..........,,T\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTT...........,,.\"\"\"\"\"\"\"\"\"\"TTT",
+  "TT.hHHHHHHHHHh,,.\"\"\"\"\"\"\"\"\"\"TTT",
+  "TT.hHHHHHHHHHh,,.........\"\"TTT",
+  "TT.hHHHHHHHHHh,,.........\"\".TT",
+  "TT.hHHHHHHHHHh,,.........\"\".TT",
+  "TTThHHHHHHHHHh,,.HHHHHHH.\"\"TTT",
+  "TTThHHHHHHHHHh,,.HHHHHHH.\"\"TTT",
+  "TT.hHHHHHHHHHh,,.HHHDHHH.\"\".TT",
+  "TT.hHHHHDHHHHh,,H...,....\"\".TT",
+  "TT...FFF,FFFF.,,FFFF,FFFFFF.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "TT..........,...HH..........TT",
+  "TT..........,F......FF......TT",
+  "TT.HHHHHHHHH,F......FF......TT",
+  "TT.HHHHHHHH.,F.HHHHHFFHHHHHHTT",
+  "TT.HHHHHHHH.,F.HHHHHFFHHHHHHTT",
+  "TT.HHHHHHHH.,F.HHHHHFFHHDHHHTT",
+  "TT.HHHHHHHH.,F.HHHHHFF..,.HHTT",
+  "TT.HHHHDHHH.,.HHHDHHFF..,.HHTT",
+  "TTTT..T,,,,,,,,,,,,,,,,,,.TTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
+  "TTT............,,..........TTT",
+  "TT.............,,..........TTT",
+  "TT.HHHHH.......,,..........TTT",
+  "TT.HHHHH..HHHHH,,..........TTT",
+  "TTTHHHHH..HHHHH,,HHHHHH.....TT",
+  "TTTHHHHH..HHHHH,,HHHHHHFF...TT",
+  "TTTHHDHHF.HDHHH,,HHDHHHFF..TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
+ "season": "spring",
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 20,
+  "y": 11
  }
 }

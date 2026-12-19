@@ -1,0 +1,83 @@
+{
+ "id": "map.casa-isla-comodin-2",
+ "name": "Casa de la buscadora de perlas",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.isla-comodin",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 8,
+   "ty": 20
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.isla-comodin",
+   "tx": 8,
+   "ty": 20
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.isla.perlas",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Buscadora de perlas",
+   "title": "Perlas para el collar",
+   "text": "Busco perlas en las islas del mar. Quiero hacer un collar para la fiesta de la isla y me faltan 3 Perlas.\nSalen enterradas en la arena de los islotes. ¡Mira bien donde brille algo!",
+   "hint": "Trae 3 Perlas. Están escondidas en la arena de los islotes de las rutas del mar.",
+   "done": "¡Tres perlas preciosas! El collar va a quedar de cine. Toma, una campana de concha: a tus Pokémon les curará un poco al atacar.",
+   "after": "El collar quedó precioso. Lo llevaré en la fiesta de la isla.",
+   "want": {
+    "item": "pearl",
+    "qty": 3
+   },
+   "reward": {
+    "item": "shellbell",
+    "qty": 1,
+    "money": 5000
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

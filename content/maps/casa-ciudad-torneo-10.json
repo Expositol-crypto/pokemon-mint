@@ -1,0 +1,78 @@
+{
+ "id": "map.casa-ciudad-torneo-10",
+ "name": "Casa del aficionado",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 65,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-torneo",
+   "tx": 65,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Aficionado",
+   "text": "Tengo entradas para todas las finales desde hace diez años. ¡Y la gorra firmada por Kira!"
+  },
+  {
+   "type": "npc",
+   "x": 2,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Mi nieto no sale de casa sin la gorra. Ni para dormir."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

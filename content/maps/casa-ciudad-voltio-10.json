@@ -1,0 +1,116 @@
+{
+ "id": "map.casa-ciudad-voltio-10",
+ "name": "Torre Voltio",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-voltio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-voltio",
+   "tx": 54,
+   "ty": 12
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.voltio.apagon",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Ingeniera Amperia",
+   "title": "Miedo al apagón",
+   "text": "Soy la ingeniera de la Torre Voltio. Esta ciudad nunca se desconecta... y los niños ya no saben lo que es la oscuridad.\nPara una charla en el colegio quiero enseñarles un Pokémon de tipo Siniestro. ¿Me traes uno en tu equipo?",
+   "hint": "Necesito un Pokémon de tipo Siniestro en tu equipo para la charla del colegio.",
+   "done": "¡Perfecto! Míralo: es de lo más simpático. Los niños van a perder el miedo a la noche.\nToma, unas Gafas de Sol. A los Pokémon Siniestro les sientan de maravilla.",
+   "after": "La charla fue un éxito. Ahora los niños piden apagar la luz para ver las estrellas.",
+   "want": {
+    "type": "Dark"
+   },
+   "reward": {
+    "item": "blackglasses",
+    "qty": 1,
+    "money": 3000
+   }
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.voltio.torre",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-chico",
+   "name": "Técnico Ohm",
+   "doubles": true,
+   "intro": "Esta torre reparte la luz a toda la ciudad. Si quieres subir a ver el panel, primero pasa una prueba de carga.",
+   "defeat": "¡Sobrecarga! Vale, vale, el panel es todo tuyo. No toques el botón rojo.",
+   "reward": 3600,
+   "team": [
+    {
+     "species": "magneton",
+     "level": 45
+    },
+    {
+     "species": "klinklang",
+     "level": 45
+    },
+    {
+     "species": "ampharos",
+     "level": 46
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-ejecutivo",
+   "name": "Operario",
+   "text": "Desde aquí arriba se ven las luces de toda Naipa. Bueno, de Voltio. Las demás ciudades se van a dormir pronto."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

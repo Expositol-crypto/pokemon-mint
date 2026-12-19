@@ -1,0 +1,81 @@
+{
+ "id": "map.casa-ciudad-folio-6",
+ "name": "Casa del ayudante",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-folio",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 36,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-folio",
+   "tx": 36,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.folio.pokedex",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Ayudante de la Profesora",
+   "title": "El ayudante de la Profesora",
+   "text": "¡Soy ayudante de la Profesora! Estoy contando cuántos Pokémon distintos ha capturado cada entrenador.\nSi llegas a 15 especies capturadas, vuelve: tengo un regalo de la Profesora.",
+   "hint": "Captura 15 especies distintas de Pokémon y vuelve a verme.",
+   "done": "¡15 especies! La Profesora estará orgullosa. Toma, con esto tus Pokémon aprenderán el doble.",
+   "after": "La Profesora dice que la Pokédex de Naipa es la más grande del mundo. ¡Hay de todas las regiones!",
+   "want": {
+    "caught": 15
+   },
+   "reward": {
+    "item": "luckyegg",
+    "qty": 1
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

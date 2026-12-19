@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.cantera-relieve",
-   "tx": 20,
-   "ty": 23
+   "tx": 4,
+   "ty": 25
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.cantera-relieve",
-   "tx": 20,
-   "ty": 23
+   "tx": 4,
+   "ty": 25
   }
  ],
  "events": [
@@ -67,6 +67,28 @@
    "text": "Ahora no hago tratos con cualquiera. Vuelve cuando tengas la medalla 8.",
    "if": {
     "not": "medal.8"
+   }
+  },
+  {
+   "type": "quest",
+   "id": "quest.relieve.martillo",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Minero Paco",
+   "title": "El martillo perdido",
+   "text": "He perdido mi martillo en la Cueva Relieve. Treinta años con él...\nSin mi martillo no soy nadie. ¿Lo buscarías? Estará en algún sitio abierto de la cueva.",
+   "hint": "Busca el martillo de Paco en la Cueva Relieve.",
+   "done": "¡Mi martillo! ¡Paco vuelve a picar! Toma, una piedra durísima que saqué el primer día.",
+   "after": "Pico, pico y pico. ¡Qué feliz soy!",
+   "want": {
+    "item": "martillo-minero"
+   },
+   "reward": {
+    "item": "hardstone",
+    "qty": 1,
+    "money": 5000
    }
   }
  ],

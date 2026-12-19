@@ -1,0 +1,113 @@
+{
+ "id": "map.casa-ciudad-gradua-11",
+ "name": "Torre de Tasación",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 43,
+   "ty": 24
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.gradua.torre",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-tasador",
+   "name": "Tasadora Escala",
+   "doubles": true,
+   "intro": "En esta torre tasamos cartas desde que sale el sol hasta que se pone. ¿Y tus Pokémon?\nA ver cuánto valen en un combate de verdad.",
+   "defeat": "Tasación final: incalculable. Me guardo la lupa.",
+   "reward": 8500,
+   "prizes": [
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    }
+   ],
+   "team": [
+    {
+     "species": "bronzong",
+     "level": 82
+    },
+    {
+     "species": "alakazam",
+     "level": 82
+    },
+    {
+     "species": "metagross",
+     "level": 83
+    },
+    {
+     "species": "gardevoir",
+     "level": 83
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Oficinista",
+   "text": "Trabajo en la planta 14 y taso trescientas cartas al día. Todas «casi perfectas». Si fueran perfectas, cobraríamos el triple."
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Becaria",
+   "text": "Me han dicho que la lupa de la jefa tiene más años que el edificio. Y que la limpia con un Pokémon de Agua."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

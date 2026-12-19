@@ -1,0 +1,2137 @@
+{
+ "id": "map.ruta-25",
+ "name": "Ruta 25",
+ "tileSize": 16,
+ "legend": {
+  ".": "grass",
+  ",": "path",
+  "\"": "tallgrass",
+  "T": "tree",
+  "~": "water",
+  "F": "flowers",
+  "_": "ledge",
+  "H": "house",
+  "D": "door",
+  "B": "bush",
+  "R": "rock",
+  "C": "climb",
+  "=": "bridge",
+  "|": "fence",
+  "h": "hedge",
+  "K": "reef",
+  "Y": "cliff",
+  "S": "stairs"
+ },
+ "solid": [
+  "tree",
+  "water",
+  "house",
+  "fence",
+  "hedge",
+  "reef",
+  "cliff"
+ ],
+ "encounterTile": "water",
+ "encounters": "enc.ruta-25",
+ "encounterRate": 0.09,
+ "area": "map.ruta-25",
+ "spawn": [
+  {
+   "x": 90,
+   "y": 15
+  },
+  {
+   "x": 90,
+   "y": 16
+  }
+ ],
+ "warps": [
+  {
+   "x": 91,
+   "y": 15,
+   "to": "map.isla-comodin",
+   "tx": 1,
+   "ty": 14
+  },
+  {
+   "x": 91,
+   "y": 16,
+   "to": "map.isla-comodin",
+   "tx": 1,
+   "ty": 15
+  },
+  {
+   "x": 65,
+   "y": 10,
+   "to": "map.descanso-ruta-25",
+   "tx": 3,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador1",
+   "x": 82,
+   "y": 8,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Nadadoras Vera y Julia",
+   "intro": "¡Una, dos... y a por ti! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 2320,
+   "team": [
+    {
+     "species": "lumineon",
+     "level": 47,
+     "moves": [
+      "waterpulse",
+      "gust",
+      "pound",
+      "watergun"
+     ]
+    },
+    {
+     "species": "lapras",
+     "level": 49,
+     "moves": [
+      "icebeam",
+      "hydropump",
+      "bodyslam",
+      "brine"
+     ]
+    },
+    {
+     "species": "ninjask",
+     "level": 47,
+     "moves": [
+      "leechlife",
+      "aerialace",
+      "slash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "flamigo",
+     "level": 49,
+     "moves": [
+      "airslash",
+      "doublekick",
+      "megakick",
+      "roost"
+     ]
+    },
+    {
+     "species": "pelipper",
+     "level": 47,
+     "moves": [
+      "hydropump",
+      "hurricane",
+      "fling",
+      "protect"
+     ]
+    },
+    {
+     "species": "emolga",
+     "level": 49,
+     "moves": [
+      "voltswitch",
+      "acrobatics",
+      "quickattack",
+      "spark"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador2",
+   "x": 76,
+   "y": 9,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Nadadora Julia",
+   "intro": "¡Nado más rápido que un Lumineon! ¡A ver tú!",
+   "defeat": "Me han dejado atrás...",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "vaporeon",
+     "level": 45,
+     "moves": [
+      "hydropump",
+      "doubleedge",
+      "aurorabeam",
+      "muddywater"
+     ]
+    },
+    {
+     "species": "azumarill",
+     "level": 46,
+     "moves": [
+      "hydropump",
+      "playrough",
+      "doubleedge",
+      "aquatail"
+     ]
+    },
+    {
+     "species": "cloyster",
+     "level": 46,
+     "moves": [
+      "icebeam",
+      "hydropump",
+      "tackle",
+      "protect"
+     ]
+    },
+    {
+     "species": "veluza",
+     "level": 48,
+     "moves": [
+      "liquidation",
+      "psychocut",
+      "nightslash",
+      "aquacutter"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.isla1",
+   "x": 61,
+   "y": 24,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Campista Samuel",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "magcargo",
+     "level": 45,
+     "moves": [
+      "flamethrower",
+      "rockslide",
+      "earthpower",
+      "recover"
+     ]
+    },
+    {
+     "species": "vibrava",
+     "level": 46,
+     "moves": [
+      "earthquake",
+      "dragonbreath",
+      "superpower",
+      "earthpower"
+     ]
+    },
+    {
+     "species": "staraptor",
+     "level": 47,
+     "moves": [
+      "takedown",
+      "aerialace",
+      "closecombat",
+      "endeavor"
+     ]
+    },
+    {
+     "species": "farfetchd",
+     "level": 48,
+     "moves": [
+      "bravebird",
+      "slash",
+      "poisonjab",
+      "swordsdance"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador3",
+   "x": 46,
+   "y": 16,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Nadador Iván",
+   "intro": "¡Glup! ¡Te he visto pasar nadando! ¡Combate en el agua!",
+   "defeat": "¡Me he quedado sin aire!",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "jellicent",
+     "level": 46,
+     "moves": [
+      "waterspout",
+      "shadowball",
+      "absorb",
+      "recover"
+     ]
+    },
+    {
+     "species": "kingdra",
+     "level": 47,
+     "moves": [
+      "hydropump",
+      "dragonpulse",
+      "brine",
+      "bubblebeam"
+     ]
+    },
+    {
+     "species": "alomomola",
+     "level": 48,
+     "moves": [
+      "hydropump",
+      "pound",
+      "protect",
+      "brine"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador4",
+   "x": 42,
+   "y": 19,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Nadadoras Celia y Lucía",
+   "intro": "¡Somos dos y luchamos juntas! ¡Combate doble!",
+   "defeat": "¡Nos has ganado a las dos a la vez!",
+   "reward": 2320,
+   "team": [
+    {
+     "species": "empoleon",
+     "level": 48,
+     "moves": [
+      "brine",
+      "metalclaw",
+      "tackle",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "cloyster",
+     "level": 48,
+     "moves": [
+      "icebeam",
+      "hydropump",
+      "tackle",
+      "protect"
+     ]
+    },
+    {
+     "species": "jumpluff",
+     "level": 48,
+     "moves": [
+      "gigadrain",
+      "acrobatics",
+      "uturn",
+      "leechseed"
+     ]
+    },
+    {
+     "species": "milotic",
+     "level": 49,
+     "moves": [
+      "surf",
+      "flail",
+      "dragontail",
+      "recover"
+     ]
+    },
+    {
+     "species": "wugtrio",
+     "level": 47,
+     "moves": [
+      "waterpulse",
+      "headbutt",
+      "suckerpunch",
+      "tripledive"
+     ]
+    },
+    {
+     "species": "drednaw",
+     "level": 49,
+     "moves": [
+      "liquidation",
+      "rocktomb",
+      "crunch",
+      "protect"
+     ]
+    }
+   ],
+   "doubles": true,
+   "casual": true
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador5",
+   "x": 28,
+   "y": 7,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Nadador Gael",
+   "intro": "¡Cien largos al día! ¡Y ahora, un combate!",
+   "defeat": "Mejor vuelvo a la orilla...",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "dracovish",
+     "level": 46,
+     "moves": [
+      "dragonbreath",
+      "watergun",
+      "stomp",
+      "protect"
+     ]
+    },
+    {
+     "species": "lapras",
+     "level": 46,
+     "moves": [
+      "icebeam",
+      "brine",
+      "bodyslam",
+      "waterpulse"
+     ]
+    },
+    {
+     "species": "alomomola",
+     "level": 48,
+     "moves": [
+      "hydropump",
+      "pound",
+      "protect",
+      "brine"
+     ]
+    },
+    {
+     "species": "wishiwashi",
+     "level": 49,
+     "moves": [
+      "hydropump",
+      "doubleedge",
+      "beatup",
+      "aquatail"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador6",
+   "x": 75,
+   "y": 10,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Nadadora Lucía",
+   "intro": "¡El mar es mío! ¿Te atreves con un combate entre olas?",
+   "defeat": "¡Qué revolcón me has dado!",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "skrelp",
+     "level": 44,
+     "moves": [
+      "sludgebomb",
+      "hydropump",
+      "dragonpulse",
+      "toxic"
+     ]
+    },
+    {
+     "species": "azumarill",
+     "level": 46,
+     "moves": [
+      "hydropump",
+      "playrough",
+      "doubleedge",
+      "aquatail"
+     ]
+    },
+    {
+     "species": "palafin",
+     "level": 46,
+     "moves": [
+      "aquatail",
+      "doublehit",
+      "acrobatics",
+      "flipturn"
+     ]
+    },
+    {
+     "species": "sealeo",
+     "level": 48,
+     "moves": [
+      "surf",
+      "blizzard",
+      "bodyslam",
+      "aurorabeam"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador7",
+   "x": 51,
+   "y": 7,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Nadador Rubén",
+   "intro": "¡Glup! ¡Te he visto pasar nadando! ¡Combate en el agua!",
+   "defeat": "¡Me he quedado sin aire!",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "golisopod",
+     "level": 46,
+     "moves": [
+      "firstimpression",
+      "liquidation",
+      "slash",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "dracovish",
+     "level": 47,
+     "moves": [
+      "dragonbreath",
+      "watergun",
+      "stomp",
+      "protect"
+     ]
+    },
+    {
+     "species": "slowbro",
+     "level": 48,
+     "moves": [
+      "psychic",
+      "surf",
+      "headbutt",
+      "zenheadbutt"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador8",
+   "x": 35,
+   "y": 20,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t2",
+   "name": "Nadador Álex",
+   "intro": "¡Glup! ¡Te he visto pasar nadando! ¡Combate en el agua!",
+   "defeat": "¡Me he quedado sin aire!",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "clawitzer",
+     "level": 44,
+     "moves": [
+      "crabhammer",
+      "dragonpulse",
+      "aurasphere",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "arctovish",
+     "level": 46,
+     "moves": [
+      "freezedry",
+      "watergun",
+      "ancientpower",
+      "protect"
+     ]
+    },
+    {
+     "species": "cramorant",
+     "level": 46,
+     "moves": [
+      "drillpeck",
+      "watergun",
+      "spitup",
+      "pluck"
+     ]
+    },
+    {
+     "species": "lanturn",
+     "level": 48,
+     "moves": [
+      "discharge",
+      "bubblebeam",
+      "takedown",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "azumarill",
+     "level": 49,
+     "moves": [
+      "hydropump",
+      "playrough",
+      "doubleedge",
+      "aquatail"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-25.nadador9",
+   "x": 18,
+   "y": 11,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-t7",
+   "name": "Nadador Lucas",
+   "intro": "¡Glup! ¡Te he visto pasar nadando! ¡Combate en el agua!",
+   "defeat": "¡Me he quedado sin aire!",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "samurott",
+     "level": 45,
+     "moves": [
+      "aquatail",
+      "megahorn",
+      "slash",
+      "razorshell"
+     ]
+    },
+    {
+     "species": "politoed",
+     "level": 47,
+     "moves": [
+      "hydropump",
+      "doubleedge",
+      "earthpower",
+      "bubblebeam"
+     ]
+    },
+    {
+     "species": "bibarel",
+     "level": 48,
+     "moves": [
+      "takedown",
+      "aquajet",
+      "superpower",
+      "swordsdance"
+     ]
+    },
+    {
+     "species": "luvdisc",
+     "level": 49,
+     "moves": [
+      "hydropump",
+      "takedown",
+      "drainingkiss",
+      "waterpulse"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.arena1",
+   "item": "pearl",
+   "qty": 1,
+   "hidden": true,
+   "x": 85,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.1",
+   "item": "duskball",
+   "qty": 2,
+   "x": 85,
+   "y": 4
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.arena2",
+   "item": "pearl",
+   "qty": 1,
+   "hidden": true,
+   "x": 86,
+   "y": 11
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.1",
+   "berry": "persimberry",
+   "qty": 3,
+   "x": 77,
+   "y": 3
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.2",
+   "item": "duskball",
+   "qty": 2,
+   "x": 78,
+   "y": 12
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.arena3",
+   "item": "stardust",
+   "qty": 1,
+   "hidden": true,
+   "x": 77,
+   "y": 22
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.2",
+   "berry": "lumberry",
+   "qty": 2,
+   "x": 67,
+   "y": 20
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.3",
+   "berry": "occaberry",
+   "qty": 3,
+   "x": 67,
+   "y": 22
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.4",
+   "berry": "persimberry",
+   "qty": 3,
+   "x": 67,
+   "y": 24
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.3",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 47,
+   "y": 19
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.4",
+   "item": "superpotion",
+   "qty": 1,
+   "x": 38,
+   "y": 3
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.5",
+   "berry": "persimberry",
+   "qty": 2,
+   "x": 31,
+   "y": 20
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-25.6",
+   "berry": "persimberry",
+   "qty": 3,
+   "x": 22,
+   "y": 24
+  },
+  {
+   "type": "legend",
+   "id": "legend.lugia",
+   "species": "lugia",
+   "level": 60,
+   "if": {
+    "flag": "medal.8"
+   },
+   "text": "El agua del remolino se abre de golpe...\n¡Lugia, el guardián del mar, ha salido del fondo!",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "sign",
+   "text": "REMOLINO DEL COMODÍN\nAquí duerme el guardián del mar.\nDicen que despierta ante quien tiene ocho medallas.",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.oculto1",
+   "item": "bigpearl",
+   "qty": 1,
+   "hidden": true,
+   "x": 55,
+   "y": 22
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.oculto2",
+   "item": "bigmushroom",
+   "qty": 1,
+   "hidden": true,
+   "x": 58,
+   "y": 9
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.islote1",
+   "item": "tm.hex",
+   "qty": 1,
+   "x": 77,
+   "y": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.islote2",
+   "item": "shinystone",
+   "qty": 1,
+   "x": 45,
+   "y": 13
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.islote3",
+   "item": "firestone",
+   "qty": 1,
+   "x": 30,
+   "y": 20
+  },
+  {
+   "type": "item",
+   "id": "item.ruta-25.islote4",
+   "item": "bottlecap",
+   "qty": 1,
+   "x": 22,
+   "y": 26
+  },
+  {
+   "dir": "down",
+   "type": "item",
+   "id": "item.mision.botella",
+   "item": "botella-mensaje",
+   "qty": 1,
+   "if": {
+    "flag": "quest.isla.botella.start"
+   },
+   "x": 59,
+   "y": 24
+  },
+  {
+   "dir": "down",
+   "type": "npc",
+   "sprite": "npc-joven",
+   "name": "Campista",
+   "text": "Esta noche acampamos aquí. Con las bayas de los árboles hacemos una merienda estupenda.",
+   "x": 57,
+   "y": 15
+  }
+ ],
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "K~~~~~~~~~~~~~~~~KKK~~~~~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,TTTTTTTTTTTTTTTTT,~KKK~~~~~KK~~~~~~KKK",
+  "K~~~~~~~~~~~~~~~~KKK~~~~~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,..TTT.TTTTTTT....,~KKK,,,~~KK~~~~~~KKK",
+  "K~~~~~~~~~~~~~~~~KKK~~~~~~~KK~K~~~KK~,,~~KK~~~~~~KKK~,......TT.........,~KKK,.,~~KK~~,,,~KKK",
+  "K~,,,,,,,,,,,,,,~KKK~~~~~~~KK~~~~~KK~,,~~KK~~~~~~KKK~,......TT.........,~KKK,.,~~KK~~,,,~KKK",
+  "K~,......F.....,~KKK~~~~~~~~~~~~~~KK~,,~~KK~~~~~~KKK~,......TT.........,~KKK,.,~~KK~~,,,~KKK",
+  "K~,..F..F......,~KKK~~~~~~~~~~~~~~KK~,,~~KK~~~~~~KKK~,......TT.........,~KKK,,,~~~~~~~~~~KKK",
+  "K~,............,~KKK~~~~~~~K~~~~~~KK~,,~~KK~~~~~~KK~~,...TT.TT..HHHHH..,~KKK~~~~~~~~~~~~~KKK",
+  "K~,............,~KKK~~~~~~~KK~~~~~KK~,,~~KK~~~~~~~~~~,...TT.TT..HHHHH..,~~~~~~~~~K~~~~~~~KKK",
+  "K~,............,~~~~~~~~~~~KK~~~~~KK~~~~~KK~~~~K~~~~~,......TT..HHHHH..,~~~~~~~~~KK~~~~~~KKK",
+  "K~,.......F....,~~~~~~~~~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,......TT..HDHHH..,~KK~~~~~KKK~~~~~~KKK",
+  "K~,............,~K~K~~~~~~~KK~~~~~KKK~~~~KK~~,,,~KKK~,......TT.........,~KKK~,,~KKK~~~,,~KKK",
+  "K~,............,~KKK~~~~~K~KKK~~~~KK~~~~~KK~~,,,~KKK~,......TT.........,~KKK~,,~~KK~~~,,~KKK",
+  "K~,............,~KKK~~~~~~~KKK~~~~KK~~~~~KK~~,,,~KKK~,......TT....F....,~KKK~,,~~KK~~~,,~KKK",
+  "K~,.........F..,~KKK~~~~~~KKK~~~~~KK~~K~KKK~~~~~~KKK~,......TT.........,~KKK~,,~~KK~~~,,~KKK",
+  "K~,........F...,~KKKK~~~~~KKK~~~~~KK~~~~KKK~~~~~~KKK~,......TT.........,~KKK~~~~~KK~~~~~~~~~",
+  "K~,........F...,~KKK~~~~~~~KK~~~~~KK~~~~KKK~~~~~~KKK~,...TT.TT.........,~KKK~~~~KKK~~~~~~~~~",
+  "K~,..F.........,~KKK~~K~~~~KK~,,,~KK~~~~KKK~K~K~~KKK~,..FTT.TT..F......,~KKK~~K~KKK~~~~~~KKK",
+  "K~,............,~KKK~~~~~~KKK~,.,~~~~~~~~KK~~~~~~KKK~,......TT.........,~KKKK~~~~KK~~,,,~KKK",
+  "K~,............,~KKK~~~~~~KKK~,.,~~~~~~~~K~~~,,,~KKK~,......TT.........,~KKK~~~~~KK~~,.,~KKK",
+  "K~,............,~KKK~~~~~~~KKK,.,~K~~~~~~~~~~,,,~KKK~,......TT.....F...,~KKK~~~~~KK~~,.,~KKK",
+  "K~,F...........,~KKK~~~~~~~KKK,,,~KK~~~~~~~~~,,,~KKK~,....F.TT.........,~KKK~,,~~KK~~,,,~KKK",
+  "K~,............,~KKK~,,,~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,..TT..,,.........,~KKK~,,~~KK~~~~~~KKK",
+  "K~,............,~KKK~,.,~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,..TT..,,.........,~KKK~,,~~KK~~~~~~KKK",
+  "K~,...........F,~KKK~,.,~~~KK~~~~~KK~~~~~KKK~~~~~KKK~,......T.......F..,~KKK~~~~~KKK~~~~~KKK",
+  "K~,,,,,,,,,,,,,,~KKK~,.,~~~KK~~~~~KK~~~~~KKK~~~~~KKK~,......T..........,~KKK~~~~~KKK~~~~~KKK",
+  "K~~~~~~~~~~~~~~~~KKK~,,,~~~KK~~~~~KK~~K~KKK~~~~~~KKK~,......TT.........,~KKKK~~~~KK~~~~~~KKK",
+  "K~~~~~~~~~~~~~~~~KKK~~~~~~~KK~~~~~KK~~~~KKK~~~~~~KKK~,TT.T.TTT..T..T.TT,~KKK~~~~~KK~~~~~~KKK",
+  "K~~~~~~~~~~~~~~~~KKK~~~~~~~KK~~~~~KK~~~~~KK~~~~~~KKK~,TTTTTTTTTTTTTTTTT,~KKK~~~~~KK~~~~~~KKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+ ],
+ "objects": [
+  {
+   "sprite": "deco-searock",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 41,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 73,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 1
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 2
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 2
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 41,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 81,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 89,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 90,
+   "y": 3
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 4
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 4
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 4
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 41,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 49,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 50,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 73,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 81,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 82,
+   "y": 5
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 49,
+   "y": 6
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 6
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 6
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 41,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 49,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 50,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 73,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 74,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 7
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 81,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 8
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 41,
+   "y": 9
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 9
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 47,
+   "y": 9
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 9
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 41,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 49,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 80,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 10
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 36,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 41,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 80,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 11
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 73,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 74,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 89,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 90,
+   "y": 12
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 41,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 73,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 81,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 89,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 90,
+   "y": 13
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 40,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 49,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 89,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 90,
+   "y": 14
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 40,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 15
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 80,
+   "y": 16
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 34,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 40,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 41,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 44,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 46,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 78,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 80,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 17
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 76,
+   "y": 18
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 41,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 81,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 82,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 19
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 49,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 20
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 21
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 41,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 73,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 22
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 23
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 23
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 89,
+   "y": 23
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 41,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 43,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 49,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 81,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 83,
+   "y": 24
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 43,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 83,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 25
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 38,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 40,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 49,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 73,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 76,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 81,
+   "y": 26
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock2",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock",
+   "x": 89,
+   "y": 27
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 19,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 27,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 41,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 42,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 49,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 50,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 51,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 73,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 74,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 75,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 81,
+   "y": 28
+  },
+  {
+   "sprite": "deco-searock-s",
+   "x": 82,
+   "y": 28
+  },
+  {
+   "sprite": "house-small",
+   "x": 64,
+   "y": 5
+  }
+ ]
+}

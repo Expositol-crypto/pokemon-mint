@@ -17,6 +17,30 @@ Archivos: `grass.png`, `tallgrass.png`, `path.png`, `water.png`, `flowers.png`, 
 
 Interiores y personajes, sacados del mismo kit con `scripts/assets/extract_interiors.py`: el Centro Pokémon (`int-centro.png`, con su capa alta `int-centro-hi.png`) y la casa (`int-casa.png`, `int-casa-hi.png`) son los mapas de ejemplo del kit dibujados con sus tilesets; los personajes `npc-*.png` son sus hojas `BW003`, `BW009`, `BW015`, `BW017`, `BW021`, `BW053`, `BW063`, `BW070` y `BW071`.
 
+### Ciudades, gimnasios y estaciones
+
+Del mismo kit (tilesets `PkmnBlackWhiteSet.png`, `Outdoor.png`, `Outdoor_winter.png`, `Outdoor_autumn.png`,
+`Outdoor_spring.png` y `Gyms interior.png`), recortados y reducidos a 16 px por casilla con
+`scripts/assets/extract_buildings.py` y `scripts/assets/extract_decor.py`:
+
+- Edificios: `bld-*.png`.
+- Adornos de calles, plazas y puertos: `deco-*.png` (farola, banco, cajas, mesa, puesto, árbol, estatua, fuente,
+  tablón, busto, planta, macetero, boca de riego, monumento, contenedores, quiosco y faro).
+- Suelos de ciudad `ground-*.png`, valla `fence.png` y seto `hedge.png`.
+- Estaciones: `grass-winter/autumn/spring.png` y `tree-winter/autumn/spring.png`. La hierba alta de cada estación
+  (`tallgrass-winter/autumn/spring.png`) es `tallgrass.png` con el color cambiado por
+  `scripts/assets/season_tallgrass.py`.
+
+### Objetos del suelo, bayas y rocas
+
+Del mismo kit, con `scripts/assets/extract_items.py`: las Poké Balls del suelo de cada clase (`item-balls.png`,
+con el personaje `Object ball` recoloreado para cada Ball, la MT dorada y la Ball de misión), los árboles de bayas
+(`berrytrees.png`, de los personajes `berrytree*`), la roca de los claros (`deco-boulder.png`, de `Object boulder`)
+y las rocas del mar (`deco-searock.png`, `deco-searock2.png` y `deco-searock-s.png`, recortadas de `Outdoor.png`).
+
+Los suelos, paredes, cintas, hielo y demás casillas de los gimnasios se dibujan con código
+(`src/client/textures.ts`), sin imágenes de otros juegos.
+
 ## Letra
 
 `public/fonts/power-clear.ttf`: letra **Power Clear** (archivo `pkmndp.ttf`) que incluye Pokémon Essentials, imitación fan-made de la letra de los juegos de Pokémon de DS. Se distribuye gratis con el kit para fan games.

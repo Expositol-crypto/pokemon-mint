@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.villa-arcilla",
-   "tx": 3,
-   "ty": 23
+   "tx": 24,
+   "ty": 22
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.villa-arcilla",
-   "tx": 3,
-   "ty": 23
+   "tx": 24,
+   "ty": 22
   }
  ],
  "events": [

@@ -1,0 +1,88 @@
+{
+ "id": "map.casa-ciudad-gradua-10",
+ "name": "Banco de Naipa",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 66,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Guardia del banco",
+   "text": "Esto es el Banco de Naipa. Aquí se guarda el dinero... y alguna carta que vale más que este edificio."
+  },
+  {
+   "type": "gift",
+   "id": "gift.gradua.banco",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Director del banco",
+   "item": "amuletcoin",
+   "qty": 1,
+   "text": "Abrimos una cuenta a cada Entrenador que pasa por Gradua. Como regalo de bienvenida, una Moneda Amuleto.\nSi la lleva un Pokémon que combate, ganarás el doble de dinero en los combates.",
+   "after": "Gastar con cabeza también es una forma de ganar combates. Y de tener siempre Hiperpociones."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Clienta",
+   "text": "Vengo a guardar mis cartas en la caja fuerte. Con lo que cuestan ahora, ¡ni en casa me fío!"
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

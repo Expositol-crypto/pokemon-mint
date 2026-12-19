@@ -2068,6 +2068,251 @@
    "num": 60,
    "price": 5000,
    "pocket": "tms"
+  },
+  "tm.bugbuzz": {
+   "kind": "tm",
+   "move": "bugbuzz",
+   "num": 61,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.heatwave": {
+   "kind": "tm",
+   "move": "heatwave",
+   "num": 62,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.icywind": {
+   "kind": "tm",
+   "move": "icywind",
+   "num": 63,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.drainpunch": {
+   "kind": "tm",
+   "move": "drainpunch",
+   "num": 64,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.zenheadbutt": {
+   "kind": "tm",
+   "move": "zenheadbutt",
+   "num": 65,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.seedbomb": {
+   "kind": "tm",
+   "move": "seedbomb",
+   "num": 66,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.aquatail": {
+   "kind": "tm",
+   "move": "aquatail",
+   "num": 67,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.crunch": {
+   "kind": "tm",
+   "move": "crunch",
+   "num": 68,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.wildcharge": {
+   "kind": "tm",
+   "move": "wildcharge",
+   "num": 69,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.hex": {
+   "kind": "tm",
+   "move": "hex",
+   "num": 70,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.moonblast": {
+   "kind": "tm",
+   "move": "moonblast",
+   "num": 71,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.dragonclaw": {
+   "kind": "tm",
+   "move": "dragonclaw",
+   "num": 72,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.powergem": {
+   "kind": "tm",
+   "move": "powergem",
+   "num": 73,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.bulldoze": {
+   "kind": "tm",
+   "move": "bulldoze",
+   "num": 74,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.acrobatics": {
+   "kind": "tm",
+   "move": "acrobatics",
+   "num": 75,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.liquidation": {
+   "kind": "tm",
+   "move": "liquidation",
+   "num": 76,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.firefang": {
+   "kind": "tm",
+   "move": "firefang",
+   "num": 77,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.thunderfang": {
+   "kind": "tm",
+   "move": "thunderfang",
+   "num": 78,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.icefang": {
+   "kind": "tm",
+   "move": "icefang",
+   "num": 79,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.psychicfangs": {
+   "kind": "tm",
+   "move": "psychicfangs",
+   "num": 80,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.flipturn": {
+   "kind": "tm",
+   "move": "flipturn",
+   "num": 81,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "tm.snarl": {
+   "kind": "tm",
+   "move": "snarl",
+   "num": 82,
+   "price": 3000,
+   "pocket": "tms"
+  },
+  "gafas-lupas": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Gafas de Lupas",
+   "desc": "Unas gafas de culo de botella. Son del abuelo Lupas, de Ciudad Sobre."
+  },
+  "carta-brillo": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Carta de Brillo",
+   "desc": "Una carta perfumada con olor a flores. Va dirigida a alguien de Ciudad Folio."
+  },
+  "papel-lino": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Papel de lino",
+   "desc": "Un pliego de papel de lino antiguo, de los que se usaban para las primeras cartas."
+  },
+  "paquete-aduana": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Paquete de aduana",
+   "desc": "Un paquete sellado por la aduana de Puerto Mazo. Es para el faro de Isla Comodín."
+  },
+  "bombilla": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Bombilla del faro",
+   "desc": "Una bombilla enorme y muy potente, hecha en Ciudad Voltio para el faro de Isla Comodín."
+  },
+  "botella-mensaje": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Botella con mensaje",
+   "desc": "Una botella con un papel enrollado dentro. Huele a mar."
+  },
+  "bote-tinta": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Bote de tinta",
+   "desc": "Tinta especial de imprenta, de la que usan en Ciudad Calcomanía."
+  },
+  "carta-urgente": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Carta urgente",
+   "desc": "Una carta con el sello rojo de URGENTE del correo aéreo de Altos de Sello."
+  },
+  "pila": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Pila gastada",
+   "desc": "Una pila grande y gastada. En Ciudad Voltio alguien las recicla."
+  },
+  "martillo-minero": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Martillo de minero",
+   "desc": "Un martillo pesado, gastado de tanto picar piedra. Lleva grabado «Paco»."
+  },
+  "fragmento-vasija": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Fragmento de vasija",
+   "desc": "Un trozo de vasija de barro muy antigua, con dibujos de cartas."
+  },
+  "bufanda-lana": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Bufanda de lana",
+   "desc": "Una bufanda de lana tejida a mano, larguísima. Abriga mucho."
+  },
+  "carta-falsa": {
+   "kind": "quest",
+   "price": 0,
+   "pocket": "key",
+   "name": "Carta sospechosa",
+   "desc": "Una carta que parece auténtica... pero el holograma está al revés."
   }
  },
  "startingBag": {

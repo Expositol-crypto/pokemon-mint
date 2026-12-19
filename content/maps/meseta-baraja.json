@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.calle-victoria",
@@ -28,99 +34,144 @@
  "area": "map.meseta-baraja",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 5,
+   "y": 18
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 6,
+   "y": 18
   }
  ],
  "objects": [
   {
-   "sprite": "bld-center",
-   "x": 4,
-   "y": 7
-  },
-  {
    "sprite": "obj-gym",
-   "x": 20,
-   "y": 3
+   "x": 12,
+   "y": 0
   },
   {
-   "sprite": "bld-house-teal",
-   "x": 18,
-   "y": 18
+   "sprite": "bld-center",
+   "x": 2,
+   "y": 13
   },
   {
    "sprite": "bld-house-blue",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "sprite": "house-small",
    "x": 2,
-   "y": 16
+   "y": 20
   },
   {
-   "sprite": "bld-house-dark",
+   "sprite": "bld-house-small2",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "sprite": "bld-house-teal",
    "x": 8,
-   "y": 15
+   "y": 21
   },
   {
-   "sprite": "bld-apartment",
-   "x": 25,
-   "y": 14
+   "sprite": "deco-monument",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 13,
+   "y": 24
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 18
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 5,
+   "y": 17,
    "to": "map.centro-meseta-baraja",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 4,
-   "y": 22,
+   "x": 26,
+   "y": 17,
    "to": "map.casa-meseta-baraja-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
-   "y": 22,
+   "x": 3,
+   "y": 25,
    "to": "map.casa-meseta-baraja-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 26,
+   "y": 25,
    "to": "map.casa-meseta-baraja-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 26,
-   "y": 22,
+   "x": 10,
+   "y": 25,
    "to": "map.casa-meseta-baraja-4",
    "tx": 3,
    "ty": 9
   },
   {
    "x": 15,
-   "y": 25,
+   "y": 29,
+   "to": "map.calle-victoria",
+   "tx": 19,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 29,
    "to": "map.calle-victoria",
    "tx": 20,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 25,
-   "to": "map.calle-victoria",
-   "tx": 21,
-   "ty": 1
-  },
-  {
-   "x": 23,
-   "y": 11,
+   "x": 15,
+   "y": 8,
    "to": "map.liga-1",
    "tx": 10,
    "ty": 11
@@ -130,24 +181,24 @@
   {
    "type": "sign",
    "x": 14,
-   "y": 15,
+   "y": 21,
    "text": "MESETA BARAJA\nSede de la Grading Company y de la Liga Pokémon."
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
+   "x": 12,
+   "y": 15,
+   "dir": "right",
    "sprite": "npc-ejecutivo",
    "name": "Empleado de la Grading Company",
    "text": "Bienvenido a la sede. Aquí se decide cuánto vale cada carta de Naipa... y quién manda en la región.",
-   "idle": "still"
+   "idle": "look"
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
-   "dir": "right",
+   "x": 17,
+   "y": 17,
+   "dir": "up",
    "sprite": "npc-guardia",
    "name": "Guardia",
    "text": "La Liga es una sucesión de salas. No hay vuelta atrás: ¡prepara bien a tu equipo!",
@@ -155,23 +206,23 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 9,
+   "y": 12,
+   "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
    "text": "Paseo todas las tardes por Meseta Baraja. ¡Así me entero de todo lo que pasa!",
-   "walk": "RRR...LLL..."
+   "walk": "RR..LL.."
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 18,
-   "dir": "left",
+   "x": 20,
+   "y": 23,
+   "dir": "right",
    "sprite": "npc-chico",
    "name": "Chico",
    "text": "El Pokévial cura a tu equipo en cualquier parte. Se rellena en cada Centro Pokémon.",
-   "idle": "look"
+   "walk": "RR..LL.."
   },
   {
    "type": "npc",
@@ -182,44 +233,48 @@
     "not": "medal.14"
    },
    "text": "Solo los entrenadores con las 14 medallas pueden entrar en la Liga.",
-   "x": 23,
-   "y": 12
+   "x": 15,
+   "y": 9
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 5,
+  "y": 18
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFF..TT.,,.TT..........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT....F..F.....,,...HHHHHHH...TT",
-  "TT.............,,...HHHHHHH...TT",
-  "TTTT.........F.,,...HHHHHHH...TT",
-  "TTTT..F........,,...HHHHHHH...TT",
-  "TTTTHHHHHHH....,,...HHHHHHH...TT",
-  "TTTTHHHHHHH....,,...HHHHHHH...TT",
-  "TT..HHHDHHH....,,...HHHDHHH...TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.............,,.............TT",
-  "TT.............,,.............TT",
-  "TT.............,,........HHHHHTT",
-  "TT......HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHDHH.HHDHH..,,.HHDHHH.HDHHHTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTT.......TTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.......TTTTTTTTTTTTT",
+  "TTTTTT..TT..HHHHHHHT..TT......TT",
+  "TT..........HHHHHHH...........TT",
+  "TT..........HHHHHHH..........TTT",
+  "TT..........HHHHHHH..........TTT",
+  "TT..........HHHHHHH..........TTT",
+  "TT..........HHHHHHH..........TTT",
+  "TTT.........HHHDHHH...........TT",
+  "TTT............;;.............TT",
+  "TT......H;;;;;;;;;;;;;;H.....TTT",
+  "TT......;;;;;;;;;;;;;;;;.....TTT",
+  "TT......;;;;;;;;;;;;;;;;.....TTT",
+  "TT......;;;;;;;;;;;;;;;;HHHHHTTT",
+  "TT......;;;;;;;;;;;;;;;;HHHHH.TT",
+  "TTHHHHHHH;;;;;;;;;HHHH;;HHHHH.TT",
+  "TTHHHHHHH;;;;;;;;;HHHH;;HHHHH.TT",
+  "TTHHHDHHH;;;;;;;;;HHHH;;HHDHH.TT",
+  "TT...;;;;;;;;;;;;;;;;;;;..,...TT",
+  "TT......;;;;;;;;;;;;;;;;,,,...TT",
+  "TT......H;;;;;;;;;;;;;;H......TT",
+  "TT...........H.;;.H...........TT",
+  "TTHHHHH......H.;;.H...........TT",
+  "TTHHHHH.HHHHHH.;;.......HHHHH.TT",
+  "TTHHHHH.HHHHHH.;;.H.....HHHHHTTT",
+  "TTHDHHH.HHDHHH.;;.H.....HHDHHTTT",
+  "TT.,,,,,,,,,,,,;;,,,,,,,,,,...TT",
+  "TT..TTTT..TT..T;;.TTTT........TT",
+  "TTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 5,
+  "y": 18
  }
 }

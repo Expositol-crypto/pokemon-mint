@@ -34,6 +34,9 @@ export interface RegionArtInput {
   towns: Pt[];
   /** Sitios con montañas alrededor (cuevas, mesetas...). */
   mountains: Pt[];
+  /** Rutas por el mar: alrededor, agua (aunque haya tierra cerca); `isles`, islas con ciudad. */
+  seaLines?: Pt[][];
+  isles?: Pt[];
 }
 
 export function drawRegionArt(input: RegionArtInput): HTMLCanvasElement {
@@ -53,6 +56,16 @@ export function drawRegionArt(input: RegionArtInput): HTMLCanvasElement {
     for (const [a, b] of segs) d = Math.min(d, distToSeg(p, a, b));
     dist[j * cols + i] = d;
     landF[j * cols + i] = 30 + noise(p[0], p[1]) * 34 - d;
+  }
+  // Rutas del mar: un golfo alrededor (salvo pegado a los caminos de tierra) y sus islas.
+  const seaSegs: [Pt, Pt][] = (input.seaLines ?? []).flatMap((l) => l.slice(1).map((p, i) => [l[i], p] as [Pt, Pt]));
+  if (seaSegs.length) for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const p: Pt = [i * CELL + 2, j * CELL + 2], k = j * cols + i;
+    let ds = Infinity;
+    for (const [a, b] of seaSegs) ds = Math.min(ds, distToSeg(p, a, b));
+    const R = 19 + noise(p[0] + 31, p[1] + 17) * 10;
+    if (ds < R && dist[k] > 6) landF[k] = Math.min(landF[k], -(R - ds) * 2);
+    for (const [x, y] of input.isles ?? []) landF[k] = Math.max(landF[k], 14 + noise(p[0] + 5, p[1] + 9) * 5 - Math.hypot(p[0] - x, p[1] - y));
   }
   // Islotes en el mar: unos pocos, lejos de la costa.
   const islets: [number, number, number][] = [];

@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.altos-de-sello",
-   "tx": 4,
-   "ty": 23
+   "tx": 20,
+   "ty": 32
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.altos-de-sello",
-   "tx": 4,
-   "ty": 23
+   "tx": 20,
+   "ty": 32
   }
  ],
  "events": [

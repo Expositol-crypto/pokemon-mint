@@ -31,22 +31,22 @@
    "x": 5,
    "y": 17,
    "to": "map.altos-de-sello",
-   "tx": 24,
-   "ty": 12
+   "tx": 7,
+   "ty": 32
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.altos-de-sello",
-   "tx": 24,
-   "ty": 12
+   "tx": 7,
+   "ty": 32
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.altos-de-sello",
-   "tx": 24,
-   "ty": 12
+   "tx": 7,
+   "ty": 32
   }
  ],
  "events": [

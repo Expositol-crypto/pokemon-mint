@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-9",
@@ -28,129 +34,555 @@
  "area": "map.ciudad-torneo",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 11,
+   "y": 7
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 12,
+   "y": 7
   }
  ],
  "objects": [
   {
+   "sprite": "deco-monument",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "sprite": "bld-gym-b",
+   "x": 22,
+   "y": 0
+  },
+  {
    "sprite": "bld-center",
-   "x": 4,
-   "y": 7
+   "x": 8,
+   "y": 2
   },
   {
-   "sprite": "bld-gym-a",
-   "x": 20,
-   "y": 3
-  },
-  {
-   "sprite": "bld-house-teal",
-   "x": 18,
-   "y": 18
-  },
-  {
-   "sprite": "house-small",
-   "x": 2,
+   "sprite": "bld-house-blue",
+   "x": 3,
    "y": 17
   },
   {
    "sprite": "bld-shop-cafe",
-   "x": 8,
-   "y": 14
+   "x": 29,
+   "y": 12
   },
   {
-   "sprite": "bld-house-dark2",
-   "x": 25,
+   "sprite": "bld-house-small2",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "sprite": "house-small",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 10,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 28,
+   "y": 31
+  },
+  {
+   "sprite": "deco-monument",
+   "x": 44,
+   "y": 3
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 40,
+   "y": 6
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 50,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 40,
+   "y": 3
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 51,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 56,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 63,
+   "y": 2
+  },
+  {
+   "sprite": "bld-museum",
+   "x": 42,
+   "y": 11
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 41,
+   "y": 17
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 50,
+   "y": 17
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 56,
+   "y": 12
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 62,
+   "y": 12
+  },
+  {
+   "sprite": "deco-table",
+   "x": 56,
+   "y": 17
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 66,
    "y": 15
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 39,
+   "y": 24
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 46,
+   "y": 28
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 48,
+   "y": 24
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 56,
+   "y": 24
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 63,
+   "y": 28
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 65,
+   "y": 24
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 48,
+   "y": 33
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 47,
+   "y": 38
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 64,
+   "y": 33
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 67,
+   "y": 33
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 63,
+   "y": 38
   }
  ],
  "warps": [
   {
-   "x": 7,
-   "y": 11,
+   "x": 11,
+   "y": 6,
    "to": "map.centro-ciudad-torneo",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 24,
-   "y": 11,
+   "x": 26,
+   "y": 9,
    "to": "map.gimnasio-ciudad-torneo",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 15
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 5,
+   "y": 23,
    "to": "map.casa-ciudad-torneo-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 12,
-   "y": 22,
+   "x": 33,
+   "y": 20,
    "to": "map.casa-ciudad-torneo-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 27,
-   "y": 22,
+   "x": 16,
+   "y": 26,
    "to": "map.casa-ciudad-torneo-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 23,
+   "y": 26,
    "to": "map.casa-ciudad-torneo-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 15,
-   "y": 0,
-   "to": "map.ruta-9",
-   "tx": 17,
-   "ty": 53
+   "x": 4,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-5",
+   "tx": 3,
+   "ty": 9
   },
   {
-   "x": 16,
+   "x": 12,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 23,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 30,
+   "y": 37,
+   "to": "map.casa-ciudad-torneo-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 58,
+   "y": 8,
+   "to": "map.casa-ciudad-torneo-9",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 65,
+   "y": 8,
+   "to": "map.casa-ciudad-torneo-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 46,
+   "y": 19,
+   "to": "map.casa-ciudad-torneo-11",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 47,
+   "y": 19,
+   "to": "map.casa-ciudad-torneo-11",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 48,
+   "y": 19,
+   "to": "map.casa-ciudad-torneo-11",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 42,
+   "y": 30,
+   "to": "map.casa-ciudad-torneo-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 50,
+   "y": 30,
+   "to": "map.casa-ciudad-torneo-13",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 59,
+   "y": 30,
+   "to": "map.casa-ciudad-torneo-14",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 67,
+   "y": 30,
+   "to": "map.casa-ciudad-torneo-15",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 18,
    "y": 0,
    "to": "map.ruta-9",
-   "tx": 18,
-   "ty": 53
+   "tx": 33,
+   "ty": 89
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "to": "map.ruta-9",
+   "tx": 34,
+   "ty": 89
   },
   {
    "x": 0,
-   "y": 12,
+   "y": 14,
    "to": "map.ruta-10",
-   "tx": 27,
-   "ty": 14
+   "tx": 48,
+   "ty": 30
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 15,
    "to": "map.ruta-10",
-   "tx": 27,
-   "ty": 15
+   "tx": 48,
+   "ty": 31
   }
  ],
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 17,
+   "y": 9,
    "text": "CIUDAD TORNEO\nSede de los torneos de Naipa."
   },
   {
+   "type": "berry",
+   "id": "berry.ciudad-torneo.1",
+   "x": 8,
+   "y": 36,
+   "berry": "sitrusberry",
+   "qty": 2
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-torneo.2",
+   "x": 51,
+   "y": 36,
+   "berry": "chestoberry",
+   "qty": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-torneo.distrito1",
+   "x": 39,
+   "y": 40,
+   "item": "ultraball",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-torneo.distrito2",
+   "x": 55,
+   "y": 40,
+   "item": "hyperpotion",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "sign",
+   "x": 38,
+   "y": 19,
+   "text": "BARRIO DEL ESTADIO\nEl Salón de la Fama y el hotel de los campeones."
+  },
+  {
    "type": "npc",
-   "x": 12,
-   "y": 6,
+   "x": 43,
+   "y": 7,
+   "dir": "right",
+   "sprite": "npc-chico",
+   "name": "Aficionado",
+   "text": "¡He visto todos los torneos de Ciudad Torneo desde la grada! Bueno, desde la grada de atrás.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 49,
+   "y": 8,
+   "dir": "left",
+   "sprite": "npc-guardia",
+   "name": "Árbitro",
+   "text": "En los torneos oficiales no vale usar objetos. Pero aquí, en la calle, puedes comer lo que quieras.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 57,
+   "y": 18,
+   "dir": "up",
+   "sprite": "npc-abuelo",
+   "name": "Excampeón",
+   "text": "Gané el Torneo de Naipa hace cuarenta años. Mi foto sigue en el Salón de la Fama. Muy al fondo.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 63,
+   "y": 18,
+   "dir": "up",
+   "sprite": "npc-chica",
+   "name": "Vendedora",
+   "text": "¡Bufandas del torneo! ¡Gorras del torneo! ¡Sobres del torneo! ...Ah, no, sobres no quedan.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 46,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Aficionado",
+   "text": "¡He visto todos los torneos de Ciudad Torneo desde la grada! Bueno, desde la grada de atrás.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 62,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-guardia",
+   "name": "Árbitro",
+   "text": "En los torneos oficiales no vale usar objetos. Pero aquí, en la calle, puedes comer lo que quieras.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 51,
+   "y": 9,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Entrenadora",
+   "text": "Mañana tengo la final juvenil. Llevo una semana entrenando a mi Riolu. ¡Y una semana sin dormir!",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 57,
+   "y": 21,
+   "dir": "left",
+   "sprite": "npc-abuelo",
+   "name": "Excampeón",
+   "text": "Gané el Torneo de Naipa hace cuarenta años. Mi foto sigue en el Salón de la Fama. Muy al fondo.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 51,
+   "y": 31,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Vendedora",
+   "text": "¡Bufandas del torneo! ¡Gorras del torneo! ¡Sobres del torneo! ...Ah, no, sobres no quedan.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 53,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Aficionado",
+   "text": "¡He visto todos los torneos de Ciudad Torneo desde la grada! Bueno, desde la grada de atrás.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 9,
    "dir": "down",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -161,9 +593,9 @@
   },
   {
    "type": "npc",
-   "x": 9,
-   "y": 12,
-   "dir": "left",
+   "x": 16,
+   "y": 18,
+   "dir": "up",
    "sprite": "npc-ejecutivo",
    "name": "Ejecutivo de la Grading Company",
    "text": "La subasta de Ciudad Gradua será histórica. El presidente Lacre pujará por algo muy especial.",
@@ -171,59 +603,76 @@
   },
   {
    "type": "npc",
-   "x": 19,
-   "y": 15,
-   "dir": "down",
+   "x": 29,
+   "y": 27,
+   "dir": "left",
    "sprite": "npc-abuelo",
    "name": "Abuelo",
    "text": "Los Caramelos Raros no se acaban, pero tus Pokémon no pasan del tope que marcan tus medallas.",
-   "walk": "RRR...LLL..."
+   "walk": "LLL..RRR.."
   },
   {
    "type": "npc",
    "x": 13,
-   "y": 15,
+   "y": 12,
    "dir": "right",
    "sprite": "npc-joven",
    "name": "Joven",
    "text": "Los gimnasios de Naipa son de combates dobles. Piensa bien qué pareja sacas primero.",
-   "idle": "still"
+   "walk": "RR..LL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 11,
+  "y": 7
  },
  "rows": [
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT...FFFFF..TT.,,.TTF.........TT",
-  "TT..........TT.,,.TT..........TT",
-  "TT.............,,...HHHHHHHHH.TT",
-  "TT......F......,,...HHHHHHHHH.TT",
-  "TTTT...F.......,,...HHHHHHHHH.TT",
-  "TTTT...........,,...HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,.F.HHHHHHHHH.TT",
-  "TTTTHHHHHHH....,,...HHHHHHHHH.TT",
-  "TT..HHHDHHH....,,...HHHHDHHHH.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TT.........F...,,.............TT",
-  "TT.............,,.............TT",
-  "TT......HHHHH..,,.............TT",
-  "TT......HHHHH..,,........HHHHHTT",
-  "TT....F.HHHHH..,,.F......HHHHHTT",
-  "TTHHHHH.HHHHH..,,........HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHHHHH.HHHHH..,,.HHHHHH.HHHHHTT",
-  "TTHDHHH.HHHHD..,,.HHDHHH.HHDHHTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTT::TT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT::TT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT..........TT::TTHHHHHHHHH.TT.....T....TT....TTTT........T.......TT",
+  "TT................::..HHHHHHHHH........TT++TTTT++++++.................TT",
+  "TT......HHHHHHH...::..HHHHHHHHH........++++++++++++++...HHHHHH.HHHHH.TTT",
+  "TT......HHHHHHH...::..HHHHHHHHH........TH++++++++++H+...HHHHHH.HHHHH.TTT",
+  "TTT.....HHHDHHH...::..HHHHHHHHH........THH++HHHH++HH+...HHHHHH.HHHHH..TT",
+  "TTT........:......::..HHHHHHHHH........+++++HHHH++++T...HHHHHHFHHHHHF.TT",
+  "TT.........:......::..HHHHHHHHH........+++++HHHH++++T..+HHDHHH+HHDHH++TT",
+  "TT.HHHH....:......::..HHHHDHHHH.......::::::::::::::::::::::::::::::::TT",
+  "TTTHHHH...H::::::::::::::::H..........::::::::::::::::::::::::::::::::TT",
+  "TTTHHHH...::::::::::::::::::.........................::..............TTT",
+  "TTTHHHH...::::::::::::::::::.........................::TTTT++++++++TTTTT",
+  "TTT.......::::::::::::::::::...........FF.HHHHHHHH.FF::+++++++++++++++TT",
+  ":::::::::::::::::HHHH:::::::.HHHHH.....FF.HHHHHHHH.FF::THHHH++HHHH++++TT",
+  ":::::::::::::::::HHHH:::::::.HHHHH.....FF.HHHHHHHH.FF::THHHH++HHHH++++TT",
+  "TT........:::::::HHHH:::::::.HHHHH.....FF.HHHHHHHH.FF::THHHH++HHHH+++TTT",
+  "TT........::::::::::::::::::.HHHHH.....FF.HHHHHHHH.FF::THHHH++HHHHHHHTTT",
+  "TTT.......::::::::::::::::::.HHHHH.....hh.HHHHHHHH.hh::+++++++++++HHHTTT",
+  "TTTHHHHH..::HHHH::::::HHHH::.HHHHH.....++HHHHHDDDHH++::+HH++++++++HHHTTT",
+  "TTTHHHHH..::::::::::::::::::.HHHHD....::::::::::::::::::::::::::::::::TT",
+  "TTTHHHHH..H:,::::::::::::::H::::::....::::::::::::::::::::::::::::::::TT",
+  "TT.HHHHH....,...........................FFFFF....FFF.::..FFFFF....FFF.TT",
+  "TT.HHDHH....,...........................FFFFF....FFF.::..FFFFF....FFF.TT",
+  "TTT..,,,,,,,,.HHHHH..HHHHHH..........................::...............TT",
+  "TTT.........,.HHHHH..HHHHHH..........................::...............TT",
+  "TTT.........,.HHDHH..HHDHHH............HHHHHHH..HHHHH::.HHHHHHH..HHHHHTT",
+  "TTT.........,,,,,,,,,,,,,,,,,,,........HHHHHHH..HHHHH::.HHHHHHH..HHHHHTT",
+  "TT....TT................TTTT..TT.......HHHHHHH..HHHHH::.HHHHHHH..HHHHHTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTT.....HHHHHHHFFHHHHH::.HHHHHHHFFHHHHHTT",
+  "TTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTT.....HHHDHHHH+HHDHH::+HHHDHHHH+HHDHHTT",
+  "TTTTTT......TT..TT.,,.TTTT............::::::::::::::::::::::::::::::::TT",
+  "TT.................,,.................::::::::::::::::::::::::::::::::TT",
+  "TT.................,,.......HHHHH.............,...............,.......TT",
+  "TT.HHHHH...........,,.......HHHHH.............,...............,.......TT",
+  "TT.HHHHH..HHHHHH...,,HHHHH..HHHHH.............,.HH............,.HH.HH.TT",
+  "TT.HHHHH..HHHHHHFF.,,HHHHHFFHHHHHFF...........,.HH............,.HH.HH.TT",
+  "TTTHDHHHF.HHDHHHFF.,,HHDHHFFHHDHHFF....,,,,,,,,,,,,,,..,,,,,,,,,,,,,,,TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...........HH..............HH.....TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...................................TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........TTTTTTFFTT....TT.......FF.TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 7,
-  "y": 12
+  "x": 11,
+  "y": 7
  }
 }

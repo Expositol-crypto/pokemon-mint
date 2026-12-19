@@ -1,0 +1,81 @@
+{
+ "id": "map.casa-ciudad-ilustre-5",
+ "name": "Casa del conservador",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-ilustre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-ilustre",
+   "tx": 38,
+   "ty": 38
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-ilustre",
+   "tx": 38,
+   "ty": 38
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.ilustre.museo",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-ejecutivo",
+   "name": "Conservador del museo",
+   "title": "Una pieza para el museo",
+   "text": "El museo busca una pieza que brille como las estrellas. Dicen que hay trozos de estrella escondidos por las rutas.\nSi me traes un Trozo Estrella, te pago con algo que no se vende en ninguna tienda.",
+   "hint": "Trae un Trozo Estrella. Algunos están escondidos por las rutas (mira donde brille algo).",
+   "done": "¡Precioso! Brilla de verdad. Toma, una chapa de oro: deja a tu Pokémon en su mejor forma.",
+   "after": "El Trozo Estrella está en la vitrina principal. Con tu nombre.",
+   "want": {
+    "item": "starpiece"
+   },
+   "reward": {
+    "item": "goldbottlecap",
+    "qty": 1
+   }
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

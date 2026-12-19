@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { alliesFor, startBattle } from '../src/server/battle';
 import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
-import { cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
-import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, vialUses, warpAt, type Flags } from '../src/shared/content';
+import { CURRENT_SAVE_VERSION, cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
+import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, tileAt, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
 function solo(map = 'map.pueblo-barajas', x = 14, y = 13) {
@@ -42,13 +42,15 @@ test('rutas: casi todos los combates son obligatorios, ninguna se cruza sin pele
   const steps: number[] = [];
   const sizes: number[] = [];
   for (const map of Object.values(MAPS)) {
-    if (map.interior || !/^map\.(ruta-([2-9]|1\d|2\d)|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
+    if (map.interior || !/^map\.(ruta-\d+|cueva-relieve|calle-victoria)$/.test(map.id)) continue;
     const { save, p } = solo(map.id);
     // Con todas las medallas y la historia al día (bloqueos y atajos de la historia, abiertos): lo más fácil para esquivar.
     Object.assign(save.flags, allMedals(), { 'story.calco': true, 'story.tabla': true });
     const trainers = (map.events ?? []).filter((e) => e.type === 'trainer') as Trainer[];
     const entryTo = map.warps![0].to;
-    const exits = new Set((map.warps ?? []).filter((w) => w.to !== entryTo).map((w) => `${w.x},${w.y}`));
+    const exits = new Set((map.warps ?? []).filter((w) => w.to !== entryTo && !MAPS[w.to]?.interior).map((w) => `${w.x},${w.y}`)); // (las casas de descanso no son salidas)
+    // Las rutas sin salida (el Remolino del Comodín) acaban en su legendario: la meta es llegar a su lado.
+    if (!exits.size) for (const e of (map.events ?? []).filter((x) => x.type === 'legend')) for (const [dx, dy] of Object.values(DIRS)) exits.add(`${e.x + dx},${e.y + dy}`);
     /** Pasos hasta la salida desde la entrada sin que nos vea ninguno de los que quedan por vencer (-1: imposible). */
     const walk = (undefeated: Trainer[]) => {
       for (const t of trainers) save.flags[t.id] = !undefeated.includes(t);
@@ -291,11 +293,13 @@ test('Arceus aparece tras vencer a Lacre y desaparece al capturarlo', () => {
 test('partidas antiguas: las medallas pasan a ser marcas y nadie se queda dentro de algo sólido', () => {
   const old = { saveVersion: 4, mode: 'solo', createdAt: 1, savedAt: 1, members: ['a'], players: [], flags: {}, medals: 1, settings: {}, nuzlockeZones: {} };
   const s = migrate(old);
-  assert.equal(s.saveVersion, 6);
+  assert.equal(s.saveVersion, CURRENT_SAVE_VERSION);
   assert.ok(s.flags[medalFlag(1)] && s.flags['story.robo']);
-  // Cada paso de un mapa lleva a uno que existe y vuelve.
+  // Cada paso de un mapa lleva a uno que existe y no deja encima de otro paso (salvo las baldosas de
+  // teletransporte de un gimnasio, que van de una a otra: al llegar no se activa la de destino).
   for (const m of Object.values(MAPS)) for (const w of m.warps ?? []) {
     assert.ok(MAPS[w.to], `${m.id} -> ${w.to}`);
+    if (w.to === m.id && tileAt(m, w.tx, w.ty) === 'pad') continue;
     assert.equal(warpAt(MAPS[w.to], w.tx, w.ty), undefined);
   }
 });

@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-voltio",
-   "tx": 9,
-   "ty": 23
+   "tx": 27,
+   "ty": 36
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-voltio",
-   "tx": 9,
-   "ty": 23
+   "tx": 27,
+   "ty": 36
   }
  ],
  "events": [

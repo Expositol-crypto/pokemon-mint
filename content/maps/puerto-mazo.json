@@ -12,15 +12,21 @@
   "_": "ledge",
   "H": "house",
   "D": "door",
-  "B": "bush",
-  "R": "rock",
-  "C": "climb",
-  "=": "bridge"
+  "=": "bridge",
+  "-": "road",
+  "+": "plaza",
+  ":": "tiles",
+  ";": "stone",
+  "%": "cobble",
+  "|": "fence",
+  "h": "hedge"
  },
  "solid": [
   "tree",
   "water",
-  "house"
+  "house",
+  "fence",
+  "hedge"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-15",
@@ -28,139 +34,504 @@
  "area": "map.puerto-mazo",
  "spawn": [
   {
-   "x": 15,
-   "y": 14
+   "x": 9,
+   "y": 21
   },
   {
-   "x": 16,
-   "y": 14
+   "x": 10,
+   "y": 21
   }
  ],
  "objects": [
   {
+   "sprite": "bld-gym-a",
+   "x": 16,
+   "y": 12
+  },
+  {
    "sprite": "bld-center",
-   "x": 21,
-   "y": 7
-  },
-  {
-   "sprite": "bld-gym-b",
-   "x": 3,
-   "y": 2
-  },
-  {
-   "sprite": "bld-house-dark",
-   "x": 18,
-   "y": 15
-  },
-  {
-   "sprite": "bld-apartment",
-   "x": 2,
-   "y": 14
-  },
-  {
-   "sprite": "bld-shop-cafe",
-   "x": 24,
-   "y": 14
+   "x": 6,
+   "y": 16
   },
   {
    "sprite": "house-small",
-   "x": 8,
-   "y": 17
+   "x": 2,
+   "y": 23
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "sprite": "bld-shop-cafe",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "sprite": "deco-lighthouse",
+   "x": 32,
+   "y": 30
+  },
+  {
+   "sprite": "deco-container",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "sprite": "deco-container",
+   "x": 21,
+   "y": 28
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 27,
+   "y": 28
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 5,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 17,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 36,
+   "y": 18
+  },
+  {
+   "sprite": "deco-table",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 14,
+   "y": 25
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-small2",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "sprite": "house-small",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "sprite": "deco-container",
+   "x": 42,
+   "y": 4
+  },
+  {
+   "sprite": "deco-container",
+   "x": 48,
+   "y": 4
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 42,
+   "y": 6
+  },
+  {
+   "sprite": "bld-dome",
+   "x": 60,
+   "y": 2
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 59,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 66,
+   "y": 6
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 42,
+   "y": 14
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 49,
+   "y": 13
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 57,
+   "y": 12
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 63,
+   "y": 12
+  },
+  {
+   "sprite": "deco-table",
+   "x": 57,
+   "y": 18
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 66,
+   "y": 16
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 41,
+   "y": 26
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 46,
+   "y": 31
+  },
+  {
+   "sprite": "bld-block",
+   "x": 47,
+   "y": 23
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 52,
+   "y": 31
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 56,
+   "y": 26
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 62,
+   "y": 30
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 63,
+   "y": 25
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 68,
+   "y": 30
   }
  ],
  "warps": [
   {
-   "x": 24,
-   "y": 11,
+   "x": 9,
+   "y": 20,
    "to": "map.centro-puerto-mazo",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 7,
-   "y": 11,
+   "x": 20,
+   "y": 20,
    "to": "map.gimnasio-puerto-mazo",
-   "tx": 10,
-   "ty": 11
+   "tx": 9,
+   "ty": 15
   },
   {
-   "x": 20,
-   "y": 22,
+   "x": 3,
+   "y": 28,
    "to": "map.casa-puerto-mazo-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 3,
-   "y": 22,
+   "x": 11,
+   "y": 27,
    "to": "map.casa-puerto-mazo-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 28,
-   "y": 22,
+   "x": 32,
+   "y": 20,
    "to": "map.casa-puerto-mazo-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 9,
-   "y": 22,
+   "x": 35,
+   "y": 29,
    "to": "map.casa-puerto-mazo-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 31,
-   "y": 12,
-   "to": "map.ruta-5",
-   "tx": 1,
-   "ty": 8
-  },
-  {
-   "x": 31,
-   "y": 13,
-   "to": "map.ruta-5",
-   "tx": 1,
+   "x": 5,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-5",
+   "tx": 3,
    "ty": 9
   },
   {
-   "x": 0,
-   "y": 12,
-   "to": "map.ruta-15",
-   "tx": 26,
-   "ty": 4
+   "x": 13,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-6",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-7",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 29,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 62,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 63,
+   "y": 8,
+   "to": "map.casa-puerto-mazo-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 44,
+   "y": 20,
+   "to": "map.casa-puerto-mazo-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 51,
+   "y": 20,
+   "to": "map.casa-puerto-mazo-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 43,
+   "y": 32,
+   "to": "map.casa-puerto-mazo-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 58,
+   "y": 32,
+   "to": "map.casa-puerto-mazo-13",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 65,
+   "y": 32,
+   "to": "map.casa-puerto-mazo-14",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 71,
+   "y": 21,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 10
+  },
+  {
+   "x": 71,
+   "y": 22,
+   "to": "map.ruta-5",
+   "tx": 1,
+   "ty": 11
   },
   {
    "x": 0,
-   "y": 13,
+   "y": 21,
    "to": "map.ruta-15",
-   "tx": 26,
-   "ty": 5
+   "tx": 49,
+   "ty": 15
+  },
+  {
+   "x": 0,
+   "y": 22,
+   "to": "map.ruta-15",
+   "tx": 49,
+   "ty": 16
+  },
+  {
+   "x": 20,
+   "y": 41,
+   "to": "map.ruta-24",
+   "tx": 10,
+   "ty": 1
+  },
+  {
+   "x": 21,
+   "y": 41,
+   "to": "map.ruta-24",
+   "tx": 11,
+   "ty": 1
   }
  ],
  "events": [
   {
    "type": "sign",
-   "x": 14,
-   "y": 15,
+   "x": 3,
+   "y": 20,
    "text": "PUERTO MAZO\nPuerto y aduana de Naipa."
   },
   {
-   "type": "npc",
-   "x": 26,
-   "y": 12,
-   "dir": "right",
-   "sprite": "npc-montanero",
-   "name": "Pescador",
-   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
-   "idle": "still"
+   "type": "berry",
+   "id": "berry.puerto-mazo.1",
+   "x": 16,
+   "y": 7,
+   "berry": "pechaberry",
+   "qty": 2
+  },
+  {
+   "type": "sign",
+   "x": 40,
+   "y": 20,
+   "text": "BARRIO DEL MUELLE\nLa lonja, los almacenes y el hotel del puerto."
   },
   {
    "type": "npc",
-   "x": 19,
+   "x": 45,
    "y": 8,
+   "dir": "up",
+   "sprite": "npc-montanero",
+   "name": "Estibador",
+   "text": "Cada día llegan barcos de otras regiones con sobres, cajas y algún Wingull despistado.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 58,
+   "y": 18,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Pescadera",
+   "text": "¡Pescado fresco! Bueno, solo para mirar: los Pokémon de agua no se venden.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 64,
+   "y": 18,
+   "dir": "up",
+   "sprite": "npc-chico",
+   "name": "Grumete",
+   "text": "El capitán dice que algún día me dejará llevar el timón. Llevo tres años esperando.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 52,
+   "y": 9,
+   "dir": "right",
+   "sprite": "npc-guardia",
+   "name": "Aduanero",
+   "text": "Desde que Bruno cerró el muelle del Sindicato, aquí no entra ni una carta falsa.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 58,
+   "y": 22,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Estibador",
+   "text": "Cada día llegan barcos de otras regiones con sobres, cajas y algún Wingull despistado.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 52,
+   "y": 33,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Marinero",
+   "text": "He navegado por todos los mares. El más bonito, el de la Isla Comodín, al sur.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 54,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Pescadera",
+   "text": "¡Pescado fresco! Bueno, solo para mirar: los Pokémon de agua no se venden.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 24,
+   "y": 32,
    "dir": "down",
    "sprite": "npc-rival",
    "name": "Dani",
@@ -172,59 +543,85 @@
   },
   {
    "type": "npc",
-   "x": 24,
-   "y": 3,
-   "dir": "left",
+   "x": 13,
+   "y": 32,
+   "dir": "down",
    "sprite": "npc-montanero",
-   "name": "Montañero",
-   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
-   "walk": "LLL...RRR..."
+   "name": "Pescador",
+   "text": "El mar del este solo se cruza nadando. ¡Consigue la medalla de Bruno!",
+   "idle": "still"
   },
   {
    "type": "npc",
-   "x": 13,
-   "y": 15,
+   "x": 30,
+   "y": 24,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Montañero",
+   "text": "Cada ruta tiene sus propios Pokémon. Si no encuentras uno, prueba en la hierba de otra.",
+   "walk": "RR..LL.."
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 29,
    "dir": "right",
    "sprite": "npc-senora",
    "name": "Señora",
    "text": "Con el Repartir Experiencia de la Mochila, todo tu equipo gana experiencia a la vez.",
-   "idle": "still"
+   "walk": "RRR..LLL.."
   }
  ],
  "flyPoint": {
-  "x": 15,
-  "y": 14
+  "x": 9,
+  "y": 21
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.............,,.............TT",
-  "TT..........TT.,,.TTF.FFFFF...TT",
-  "TT.HHHHHHHHHTT.,,.TT..........TT",
-  "TT.HHHHHHHHH...,,........F.F..TT",
-  "TT.HHHHHHHHH...,,.............TT",
-  "TT.HHHHHHHHH...,,....F......TTTT",
-  "TT.HHHHHHHHH...,,...........TTTT",
-  "TT.HHHHHHHHH...,,..F.HHHHHHHTTTT",
-  "TT.HHHHHHHHH...,,....HHHHHHHTTTT",
-  "TT.HHHHDHHHH...,,....HHHDHHH..TT",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-  "TT.............,,..F..........TT",
-  "TT.............,,.............TT",
-  "TTHHHHH........,,.......HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH........,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHHHHH.HHHHH..,,.HHHHH.HHHHH.TT",
-  "TTHDHHH.HDHHH..,,.HHDHH.HHHHD.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT....TT..TTTT..........TTTTTT.........T............................TT",
+  "TT.......................................TTTT;;TT;;;;;................TT",
+  "TTT...............HHHHH..................;HHHHH;HHHHH;..FFF.HHHHHH.FFFTT",
+  "TTT...............HHHHH.....HHHHH........;HHHHH;HHHHH;..FFF.HHHHHH.FFFTT",
+  "TT.HHHHHH..HHHHH..HHHHH.....HHHHH........;HHHHH;HHHHH;..FFF.HHHHHH.FFFTT",
+  "TT.HHHHHHFFHHHHH..HHHHHFF...HHHHHFF......;HHH;;;;;;;;;..hhh.HHHHHH.hhhTT",
+  "TT.HHDHHHFFHHDHHF.HHDHHFF...HDHHHFF......;;;;;;;;;;;;TT.%%%HHHDDHHH%%%TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..------------------------------TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..------------------------------TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTT..............FFF.--..............TT",
+  "TTTTTTTTTTTTTTTT.........T,,.....TTT.......FFFF...FFF.--TTTTTT%%TT%%%TTT",
+  "TTTTTTTTTTTTTTTT.........T,,.....TTT.......FFFF.......--%%%%%%%%%%%%%TTT",
+  "TTTT..........TTHHHHHHHHHT..HHHHHT....................--THHHH%%HHHH%%%TT",
+  "TT..............HHHHHHHHH...HHHHH................HHHHH--THHHH%%HHHH%%%TT",
+  "TT..............HHHHHHHHH...HHHHH.........HHHHHH.HHHHH--THHHH%%HHHH%%TTT",
+  "TT..............HHHHHHHHH...HHHHH.........HHHHHH.HHHHH--THHHH%%HHHH%%TTT",
+  "TTT...HHHHHHH...HHHHHHHHH...HHHHH.........HHHHHH.HHHHH--%%%%%%%%%%HHH%TT",
+  "TTT...HHHHHHH...HHHHHHHHH...HHHHH.........HHHHHHFHHHHH--%%%%%%%%%%HHH%TT",
+  "TT..H.HHHDHHHH..HHHHDHHHH.H.HHHHD.HHH....%HHDHHH%HHDHH--%HH%%%%%%%HHHTTT",
+  "---------------------------------------------------------------------T--",
+  "------------------------------------------------------------------------",
+  "TT.....%%......%%%%%%%%%%%%%%%%%%.....................--........FFF...TT",
+  "TT.....%%......%%%%%%%%%%%%%%%%%%.........FFF.........--.FFFF...FFF...TT",
+  "TTHHHHH%%HHHHHHH%%%%%%%%%%%%%%%%%HHHHH....FFF..HHHHH..--.FFFF.........TT",
+  "TTHHHHH%%HHHHHH%%%%%%%%%%%%%%%%%%HHHHH.........HHHHH..--.............TTT",
+  "TTHHHHH%%HHDHHH%%%%%%%%%%%%%%%%%%HHHHH.........HHHHH..--.......HHHHH.TTT",
+  "TTHDHHH%%%%%%%%%HHHHHHHHHH%HHH%%%HHHHH...HHHHH.HHHHH..--HHHHHH.HHHHH..TT",
+  "TT%%%%%%%%%%%%%%HHHHHHHHHH%HHH%%%HHDHH...HHHHH.HHHHH..--HHHHHH.HHHHH..TT",
+  "TT%HHH%%%%%%%%%%HHHHHHHHHH%%%%%%%%%%%%...HHHHH.HHHHH..--HHHHHH.HHHHH..TT",
+  "TT%HHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%...HHHHH.HHHHH..--HHHHHHFHHHHHF.TT",
+  "TT%%%H%%%%%H%%%%%H%%%%%H%%%%%H%%%%%%%%...HHDHHHHHHHHH%--HHDHHHHHHDHHH%TT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~==~~~~HHHH~~~~------------------------------TT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~==~~%%HHHH%%~~------------------------------TT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~====%%HHHH%%~~.TTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~====%%HHHH%%~~.TTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~==~~~~~~~~~~~~~~~~%%HHHH%%~~.TTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%%%%%%%%~~.TTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.TTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 24,
-  "y": 12
+  "x": 9,
+  "y": 21
  }
 }

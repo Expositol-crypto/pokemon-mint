@@ -2,59 +2,86 @@
  "id": "map.gimnasio-ciudad-folio",
  "name": "Gimnasio de Ciudad Folio",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "folio",
  "area": "map.ciudad-folio",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "h": "hedge",
+  "f": "flowers",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 15
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 14
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 16,
    "to": "map.ciudad-folio",
-   "tx": 24,
-   "ty": 12
+   "tx": 40,
+   "ty": 22
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "to": "map.ciudad-folio",
+   "tx": 40,
+   "ty": 22
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 16,
    "to": "map.ciudad-folio",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.ciudad-folio",
-   "tx": 24,
-   "ty": 12
+   "tx": 40,
+   "ty": 22
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym3.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l3",
@@ -77,49 +104,50 @@
    ],
    "team": [
     {
-     "species": "dolliv",
+     "species": "lileep",
      "level": 25,
      "moves": [
-      "flail",
-      "razorleaf",
+      "ancientpower",
       "megadrain",
-      "tackle"
+      "brine",
+      "acid"
      ]
     },
     {
-     "species": "petilil",
+     "species": "ivysaur",
      "level": 23,
      "moves": [
-      "gigadrain",
+      "seedbomb",
+      "takedown",
       "leechseed",
-      "magicalleaf",
-      "megadrain"
+      "razorleaf"
      ]
     },
     {
-     "species": "skiddo",
+     "species": "pansage",
      "level": 24,
      "moves": [
-      "razorleaf",
+      "seedbomb",
       "vinewhip",
-      "takedown",
+      "bite",
       "leechseed"
      ]
     },
     {
-     "species": "bayleef",
+     "species": "shroomish",
      "level": 25,
      "moves": [
-      "magicalleaf",
-      "razorleaf",
-      "tackle"
+      "megadrain",
+      "absorb",
+      "headbutt",
+      "leechseed"
      ]
     }
    ]
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -131,7 +159,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -144,14 +172,14 @@
   {
    "type": "trainer",
    "id": "trainer.gym3.a",
-   "x": 5,
-   "y": 9,
+   "x": 10,
+   "y": 7,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t9",
-   "name": "Aprendiz Marta",
-   "intro": "¡Para llegar a Hortensia tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 1,
+   "sprite": "npc-t4",
+   "name": "Jardinera Luna",
+   "intro": "¡Te has perdido? Yo te enseño la salida... después de combatir.",
+   "defeat": "Por ahí, por ahí. Bueno, o por allá.",
    "reward": 560,
    "team": [
     {
@@ -159,7 +187,7 @@
      "level": 21
     },
     {
-     "species": "cottonee",
+     "species": "bounsweet",
      "level": 22
     }
    ]
@@ -167,48 +195,129 @@
   {
    "type": "trainer",
    "id": "trainer.gym3.b",
-   "x": 15,
-   "y": 6,
+   "x": 8,
+   "y": 11,
    "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t10",
-   "name": "Aprendiz Lola",
-   "intro": "Hortensia nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 580,
+   "sight": 1,
+   "sprite": "npc-t8",
+   "name": "Jardinero Álex",
+   "intro": "¡Estaba podando! Y ahora voy a podar tu equipo.",
+   "defeat": "Me he podado yo solito...",
+   "reward": 590,
    "team": [
     {
-     "species": "fomantis",
+     "species": "tangela",
      "level": 22
     },
     {
-     "species": "tropius",
+     "species": "morelull",
      "level": 23
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym3.c",
+   "x": 4,
+   "y": 11,
+   "dir": "left",
+   "sight": 1,
+   "sprite": "npc-t4",
+   "name": "Jardinera Nora",
+   "intro": "Las plantas crecen despacio, pero golpean fuerte.",
+   "defeat": "Hoy no ha sido mi temporada.",
+   "reward": 620,
+   "team": [
+    {
+     "species": "sewaddle",
+     "level": 23
+    },
+    {
+     "species": "lileep",
+     "level": 24
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "Este jardín es un laberinto de setos. Solo hay un camino hasta Ofelia...\nY los jardineros se esconden en los recodos: ¡no te los saltarás!",
+   "if": {
+    "not": "trainer.gym3.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym3.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Hortensia.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta."
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta.",
+   "if": {
+    "not": "trainer.gym3.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym3.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta.",
+   "if": {
+    "not": "trainer.gym3.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIUDAD FOLIO\nLíder: Scalper Hortensia · Tipo Planta.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym3.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##f.f..SSSSS..f.f##",
+  "##.....SSSSS.....##",
+  "##hhhhhh..hhhhhhh##",
+  "##h.......h.....h##",
+  "##h.hhhhhh..hhh.h##",
+  "##h.h.....h.h...h##",
+  "##h.h.hhh.h.h.h.h##",
+  "##h.h...h...h.h.h##",
+  "##h..hh..hhhh.h.h##",
+  "##h.....h.....h.h##",
+  "##hhhhhhh.hhhhhhh##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

@@ -2,50 +2,81 @@
  "id": "map.gimnasio-pueblo-brillo",
  "name": "Gimnasio de Pueblo Brillo",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "brillo",
  "area": "map.pueblo-brillo",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "h": "hedge",
+  "f": "flowers",
+  "H": "house",
+  "m": "switch:gym2.flor1",
+  "n": "switch:gym2.flor2",
+  "x": "gate:gym2.flor1",
+  "y": "gate:gym2.flor2"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 16
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 16
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 15
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 17,
    "to": "map.pueblo-brillo",
-   "tx": 7,
+   "tx": 8,
+   "ty": 12
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "to": "map.pueblo-brillo",
+   "tx": 8,
    "ty": 12
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 17,
    "to": "map.pueblo-brillo",
-   "tx": 7,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.pueblo-brillo",
-   "tx": 7,
+   "tx": 8,
    "ty": 12
   }
  ],
@@ -53,8 +84,8 @@
   {
    "type": "trainer",
    "id": "trainer.gym2.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l2",
@@ -77,39 +108,40 @@
    ],
    "team": [
     {
-     "species": "combee",
+     "species": "shelmet",
      "level": 17,
      "moves": [
-      "bugbite",
-      "gust",
-      "strugglebug"
+      "leechlife",
+      "strugglebug",
+      "acid",
+      "protect"
      ]
     },
     {
-     "species": "spinarak",
+     "species": "kricketune",
      "level": 18,
      "moves": [
       "leechlife",
-      "poisonsting",
-      "nightshade",
-      "infestation"
+      "furycutter",
+      "tackle",
+      "absorb"
      ]
     },
     {
-     "species": "sizzlipede",
+     "species": "nincada",
      "level": 19,
      "moves": [
-      "flamewheel",
-      "ember",
-      "bite",
-      "wrap"
+      "leechlife",
+      "mudslap",
+      "falseswipe",
+      "scratch"
      ]
     }
    ]
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -121,7 +153,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -134,22 +166,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym2.a",
-   "x": 5,
-   "y": 9,
+   "x": 13,
+   "y": 13,
    "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t3",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Lía tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Cazabichos Adrián",
+   "intro": "¡Shhh! Estaba mirando cómo brilla un Volbeat... ¡Ahora te toca a ti!",
+   "defeat": "Me vuelvo a mirar bichos.",
    "reward": 440,
    "team": [
     {
-     "species": "dewpider",
+     "species": "anorith",
      "level": 15
     },
     {
-     "species": "tarountula",
+     "species": "rellor",
      "level": 16
     }
    ]
@@ -157,48 +189,130 @@
   {
    "type": "trainer",
    "id": "trainer.gym2.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t6",
-   "name": "Aprendiz Bruno",
-   "intro": "Lía nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 460,
+   "x": 11,
+   "y": 10,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Cazabichos Pablo",
+   "intro": "¡Mis bichos han crecido en este invernadero! ¡Son fortísimos!",
+   "defeat": "Necesitan más sol, creo.",
+   "reward": 470,
    "team": [
     {
-     "species": "vivillon",
+     "species": "grubbin",
      "level": 16
     },
     {
-     "species": "illumise",
+     "species": "beedrill",
      "level": 17
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym2.c",
+   "x": 7,
+   "y": 10,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t8",
+   "name": "Cazabichos Rubén",
+   "intro": "¿Has pisado la flor? ¡Pues ahora pisa la derrota!",
+   "defeat": "La derrota me ha pisado a mí...",
+   "reward": 500,
+   "team": [
+    {
+     "species": "joltik",
+     "level": 17
+    },
+    {
+     "species": "karrablast",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "¡Bienvenido al invernadero! Los setos se abren pisando las flores de los rincones.\nPrimero la de la derecha... y luego ya verás.",
+   "if": {
+    "not": "trainer.gym2.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 16,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym2.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Lía.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho."
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho.",
+   "if": {
+    "not": "trainer.gym2.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 16,
+   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym2.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho.",
+   "if": {
+    "not": "trainer.gym2.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 16,
+   "text": "GIMNASIO DE PUEBLO BRILLO\nLíder: Scalper Lía · Tipo Bicho.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym2.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##ff...SSSSS...ff##",
+  "##f....SSSSS....f##",
+  "##.......=.......##",
+  "##hhhhxxhhhhhhhhh##",
+  "##m......h......n##",
+  "##.f..f..h..f..f.##",
+  "##.......h.......##",
+  "##hhh...hhh...hhh##",
+  "##.......h.......##",
+  "##.......h.......##",
+  "##hyyhhhhhhhh...h##",
+  "##.......=.......##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }

@@ -2,59 +2,86 @@
  "id": "map.gimnasio-cienaga-toner",
  "name": "Gimnasio de Ciénaga Tóner",
  "tileSize": 16,
- "image": "int-gym",
  "interior": true,
+ "theme": "gym",
+ "palette": "toner",
  "area": "map.cienaga-toner",
  "legend": {
   "#": "wall",
   ".": "floor",
-  "C": "counter"
+  "=": "carpet",
+  "S": "stage",
+  "E": "mat",
+  "g": "glass",
+  "c": "counter",
+  "H": "house"
  },
  "solid": [
   "wall",
-  "counter"
+  "glass",
+  "lava",
+  "pool",
+  "sky",
+  "boulder",
+  "shelf",
+  "hedge",
+  "counter",
+  "seat",
+  "house"
  ],
  "encounterTile": "none",
  "encounters": "",
  "spawn": [
   {
    "x": 9,
-   "y": 11
+   "y": 15
   },
   {
-   "x": 11,
-   "y": 11
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "objects": [
+  {
+   "sprite": "deco-statue",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 16,
+   "y": 14
   }
  ],
  "warps": [
   {
-   "x": 9,
-   "y": 12,
+   "x": 8,
+   "y": 16,
    "to": "map.cienaga-toner",
-   "tx": 24,
-   "ty": 12
+   "tx": 16,
+   "ty": 22
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "to": "map.cienaga-toner",
+   "tx": 16,
+   "ty": 22
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 16,
    "to": "map.cienaga-toner",
-   "tx": 24,
-   "ty": 12
-  },
-  {
-   "x": 11,
-   "y": 12,
-   "to": "map.cienaga-toner",
-   "tx": 24,
-   "ty": 12
+   "tx": 16,
+   "ty": 22
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.gym11.lider",
-   "x": 10,
-   "y": 5,
+   "x": 9,
+   "y": 4,
    "dir": "down",
    "sight": 0,
    "sprite": "npc-l11",
@@ -77,62 +104,62 @@
    ],
    "team": [
     {
-     "species": "tentacruel",
+     "species": "swalot",
      "level": 71,
      "moves": [
       "gunkshot",
-      "surf",
-      "icebeam",
+      "doubleedge",
+      "earthquake",
       "protect"
      ]
     },
     {
-     "species": "clodsire",
+     "species": "muk",
      "level": 72,
      "moves": [
-      "earthquake",
       "gunkshot",
-      "doubleedge",
+      "fireblast",
+      "thunderbolt",
       "protect"
      ]
     },
     {
-     "species": "skuntank",
+     "species": "crobat",
      "level": 73,
      "moves": [
-      "gunkshot",
-      "foulplay",
-      "doubleedge",
+      "bravebird",
+      "sludgebomb",
+      "uproar",
       "protect"
      ]
     },
     {
-     "species": "gengar",
+     "species": "beedrill",
      "level": 71,
      "moves": [
-      "poltergeist",
+      "sludgebomb",
+      "xscissor",
+      "brickbreak",
+      "protect"
+     ]
+    },
+    {
+     "species": "revavroom",
+     "level": 72,
+     "moves": [
+      "spinout",
       "gunkshot",
-      "foulplay",
+      "doubleedge",
       "protect"
      ]
     },
     {
      "species": "overqwil",
-     "level": 72,
+     "level": 73,
      "moves": [
       "gunkshot",
       "crunch",
       "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "amoonguss",
-     "level": 73,
-     "moves": [
-      "leafstorm",
-      "sludgebomb",
-      "foulplay",
       "protect"
      ]
     }
@@ -140,7 +167,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -152,7 +179,7 @@
   },
   {
    "type": "npc",
-   "x": 12,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "sprite": "npc-ejecutivo",
@@ -165,22 +192,22 @@
   {
    "type": "trainer",
    "id": "trainer.gym11.a",
-   "x": 5,
+   "x": 6,
    "y": 9,
-   "dir": "right",
-   "sight": 10,
-   "sprite": "npc-t1",
-   "name": "Aprendiz Iker",
-   "intro": "¡Para llegar a Olga tendrás que pasar por encima de mí!",
-   "defeat": "Uf... Ve, el líder te espera.",
+   "dir": "down",
+   "sight": 1,
+   "sprite": "npc-t9",
+   "name": "Científica Luna",
+   "intro": "¡Pum! ¿Te has dado con el cristal? Ahora, con mi equipo.",
+   "defeat": "Hipótesis refutada.",
    "reward": 1520,
    "team": [
     {
-     "species": "toxtricity",
+     "species": "salazzle",
      "level": 69
     },
     {
-     "species": "dragalge",
+     "species": "skuntank",
      "level": 70
     }
    ]
@@ -188,48 +215,133 @@
   {
    "type": "trainer",
    "id": "trainer.gym11.b",
-   "x": 15,
-   "y": 6,
-   "dir": "left",
-   "sight": 10,
-   "sprite": "npc-t2",
-   "name": "Aprendiz Unai",
-   "intro": "Olga nos enseñó que todo tiene un precio. ¡Hasta este combate!",
-   "defeat": "Hmpf. Ese precio lo has pagado tú.",
-   "reward": 1540,
+   "x": 12,
+   "y": 9,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t10",
+   "name": "Científico Álex",
+   "intro": "Mi experimento necesita un rival. ¡Tú!",
+   "defeat": "Experimento fallido.",
+   "reward": 1550,
    "team": [
     {
-     "species": "amoonguss",
+     "species": "gengar",
      "level": 70
     },
     {
-     "species": "toxicroak",
+     "species": "weezing",
      "level": 71
     }
    ]
   },
   {
+   "type": "trainer",
+   "id": "trainer.gym11.c",
+   "x": 8,
+   "y": 11,
+   "dir": "up",
+   "sight": 1,
+   "sprite": "npc-t9",
+   "name": "Científica Nora",
+   "intro": "Esta pared es invisible. Mi victoria no.",
+   "defeat": "Pues también era invisible...",
+   "reward": 1580,
+   "team": [
+    {
+     "species": "nidoqueen",
+     "level": 71
+    },
+    {
+     "species": "toxapex",
+     "level": 71
+    },
+    {
+     "species": "scolipede",
+     "level": 72
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "text": "El laboratorio está lleno de paredes de cristal. ¡No se ven, pero están!\nFíjate en los brillos del suelo... y en quién te espera en cada recodo.",
+   "if": {
+    "not": "trainer.gym11.lider"
+   }
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 15,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Guía del gimnasio",
+   "idle": "still",
+   "if": {
+    "flag": "trainer.gym11.lider"
+   },
+   "text": "¡Lo has conseguido! Has ganado a Olga.\nTu nombre ya está en las estatuas de la entrada."
+  },
+  {
    "type": "sign",
-   "x": 9,
-   "y": 3,
-   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno."
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno.",
+   "if": {
+    "not": "trainer.gym11.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 15,
+   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym11.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno.",
+   "if": {
+    "not": "trainer.gym11.lider"
+   }
+  },
+  {
+   "type": "sign",
+   "x": 16,
+   "y": 15,
+   "text": "GIMNASIO DE CIÉNAGA TÓNER\nLíder: Scalper Olga · Tipo Veneno.\nHan ganado al líder: ¡TÚ!",
+   "if": {
+    "flag": "trainer.gym11.lider"
+   }
   }
  ],
  "rows": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#####..........#####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####...........####",
-  "#####..#....#..#####",
-  "#####..#....#..#####",
-  "#########...########",
-  "####################",
-  "####################"
+  "###################",
+  "###################",
+  "###################",
+  "##c.c..SSSSS..c.c##",
+  "##.....SSSSS.....##",
+  "##gggggg..ggggggg##",
+  "##g.....g.......g##",
+  "##ggg.g.ggggg.g.g##",
+  "##g...g.......g.g##",
+  "##g.gg.ggggg.gg.g##",
+  "##g.g.......g...g##",
+  "##g.g.gg.gg.g.ggg##",
+  "##g.....g...g...g##",
+  "##ggggggg.ggggggg##",
+  "##H......=......H##",
+  "##H......=......H##",
+  "########EEE########"
  ]
 }
