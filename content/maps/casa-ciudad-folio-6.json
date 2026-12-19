@@ -31,14 +31,14 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 12,
+   "tx": 36,
    "ty": 9
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 12,
+   "tx": 36,
    "ty": 9
   }
  ],

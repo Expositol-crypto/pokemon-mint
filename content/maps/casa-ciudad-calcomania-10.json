@@ -1,0 +1,97 @@
+{
+ "id": "map.casa-ciudad-calcomania-10",
+ "name": "Museo de la Imprenta",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 59,
+   "ty": 17
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.calco.imprenta",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Conservador Tipo",
+   "title": "La prensa oxidada",
+   "text": "Bienvenido al Museo de la Imprenta. Esta prensa imprimió las primeras pegatinas de Naipa... pero lleva cien años sin moverse.\nDicen que un Pokémon de tipo Acero sabe cómo tratar el hierro viejo. ¿Me traes uno en tu equipo?",
+   "hint": "Hace falta un Pokémon de tipo Acero en el equipo para revisar la prensa.",
+   "done": "¡Se mueve! ¡La prensa se mueve! Cien años parada y tu Pokémon la ha arreglado en un momento.\nToma, este Revestimiento Metálico estaba en el cajón de las herramientas.",
+   "after": "Los sábados imprimimos pegatinas con la prensa antigua. Las primeras, para ti.",
+   "want": {
+    "type": "Steel"
+   },
+   "reward": {
+    "item": "metalcoat",
+    "qty": 1,
+    "money": 2500
+   }
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Visitante",
+   "text": "Esta máquina hacía las letras una a una, de plomo. ¡Imagínate escribir una carta entera así!"
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-ejecutivo",
+   "name": "Impresor jubilado",
+   "text": "Trabajé cuarenta años en la imprenta grande. Las cartas buenas se huelen: tinta fresca y papel de Folio."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

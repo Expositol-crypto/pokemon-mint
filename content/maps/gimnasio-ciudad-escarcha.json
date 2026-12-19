@@ -58,21 +58,21 @@
    "x": 8,
    "y": 17,
    "to": "map.ciudad-escarcha",
-   "tx": 18,
+   "tx": 42,
    "ty": 11
   },
   {
    "x": 9,
    "y": 17,
    "to": "map.ciudad-escarcha",
-   "tx": 18,
+   "tx": 42,
    "ty": 11
   },
   {
    "x": 10,
    "y": 17,
    "to": "map.ciudad-escarcha",
-   "tx": 18,
+   "tx": 42,
    "ty": 11
   }
  ],

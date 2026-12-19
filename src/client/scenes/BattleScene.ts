@@ -3,8 +3,9 @@ import { ITEMS, itemName, moveName, speciesName } from '../../shared/content';
 import type { BattleAction, BattleView, MonView, ServerMsg } from '../../shared/protocol';
 import { describe, setResolver, typeName, who } from '../battleLog';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
-import { TYPE_COLORS, effectiveness } from '../dex';
-import { options } from '../options';
+import { type FxMon, fxTextures, playBoost, playCrit, playHeal, playMove, playSendOut, playStatus, playWeather } from '../battleAnims';
+import { TYPE_COLORS, dex, effectiveness } from '../dex';
+import { BATTLE_SPEEDS, TEXT_MS, options } from '../options';
 import { session } from '../session';
 import type { Controls as ControlsT } from '../ui/controls';
 import { Controls } from '../ui/controls';
@@ -17,8 +18,10 @@ import { describeItem } from './MenuScene';
 
 interface MonUi {
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Rectangle; barW: number; hpText?: Phaser.GameObjects.Text; box: Phaser.GameObjects.Container; uid: string; maxhp: number;
-  lv: Phaser.GameObjects.Text; exp?: Phaser.GameObjects.Rectangle; expW: number;
+  lv: Phaser.GameObjects.Text; exp?: Phaser.GameObjects.Rectangle; expW: number; hpNow: number;
 }
+
+const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const BOX_Y = H - 96; // caja de texto
 const POS = {
@@ -107,7 +110,15 @@ export class BattleScene extends Phaser.Scene {
   private chosen = new Set<number>(); // huecos que ya he elegido este turno
   private controls!: Controls;
   private mode: Mode = { kind: 'idle' };
+  /** Velocidad de combate (Opciones), aparte del avance rápido del mapa. */
   private speed = 1;
+  /** Cada combate nuevo cambia el número: lo que quedara del anterior deja de reproducirse. */
+  private gen = 0;
+  /** Lo que hace la próxima pulsación de Aceptar mientras se reproduce el turno (completar o pasar el texto). */
+  private onPress: (() => void) | null = null;
+  /** La última línea fue un ataque con su animación de golpe (el daño que sigue no vuelve a parpadear). */
+  private animatedHit = false;
+  private moreArrow!: Phaser.GameObjects.Text;
 
   constructor() { super('battle'); }
 
@@ -118,6 +129,9 @@ export class BattleScene extends Phaser.Scene {
     this.chosen.clear();
     this.playing = false;
     this.mode = { kind: 'idle' };
+    this.gen++;
+    this.onPress = null;
+    this.animatedHit = false;
   }
 
   preload() {
@@ -128,7 +142,8 @@ export class BattleScene extends Phaser.Scene {
   create() {
     uiCamera(this);
     this.controls = new Controls(this);
-    this.speed = options.gameSpeed;
+    this.speed = BATTLE_SPEEDS[options.battleSpeed] ?? 1;
+    fxTextures(this);
     this.add.image(0, 0, 'bw.battle-bg-field').setOrigin(0).setDisplaySize(W, H);
     this.add.image(POS.singles.foe[0].x, 170, 'bw.battle-base-foe-field').setScale(2);
     this.add.image(this.latest.doubles ? 150 : 140, 322, 'bw.battle-base-ally-field').setScale(1.1);
@@ -136,6 +151,10 @@ export class BattleScene extends Phaser.Scene {
     this.msgBox = this.add.container(0, 0).setDepth(20);
     this.logText = autoFit(label(this, 20, BOX_Y + 16, '', 22, C.light, { wordWrap: { width: W - 60 }, lineSpacing: 6, stroke: '#101010', strokeThickness: 4 }).setDepth(21), 70, 22);
     this.setMessageWidth(W - 8);
+    // Flecha de «sigue» cuando el texto espera a que se pulse Aceptar.
+    this.moreArrow = label(this, W - 26, H - 30, '▼', 18, C.light, { stroke: '#101010', strokeThickness: 3 }).setDepth(22).setVisible(false);
+    this.tweens.add({ targets: this.moreArrow, y: H - 26, yoyo: true, repeat: -1, duration: 300 });
+    this.input.on('pointerdown', () => { if (this.playing) this.onPress?.(); });
     this.menu = this.add.container(0, 0).setDepth(25);
 
     setResolver((uid) => [...this.latest.allies, ...this.latest.foes].find((m) => m.uid === uid), this.latest.trainer);
@@ -240,7 +259,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const owner = mon.owner && session.mode === 'coop' ? session.players.find((p) => p.id === mon.owner)?.name : null;
     if (owner && !full) box.add(txt(mine ? 30 : 8, y0 + bh + 2, owner, 14, '#d0d8e8'));
-    const ui: MonUi = { sprite, bar, barW, hpText, box, uid: mon.uid ?? '', maxhp: mon.maxhp, lv, exp, expW };
+    const ui: MonUi = { sprite, bar, barW, hpText, box, uid: mon.uid ?? '', maxhp: mon.maxhp, lv, exp, expW, hpNow: hp };
     this.setHp(ui, hp, mon.maxhp, false);
     if (hp <= 0) { sprite.setAlpha(0); box.setVisible(false); }
     // Entrada: la ficha se desliza desde el borde.
@@ -292,13 +311,30 @@ export class BattleScene extends Phaser.Scene {
     this.time.delayedCall(2600 / this.speed, () => c.destroy());
   }
 
-  private setHp(ui: MonUi, hp: number, max: number, animate = true) {
-    const ratio = Math.max(0, hp) / max;
-    const color = ratio > 0.5 ? 0x58e070 : ratio > 0.2 ? 0xf8d038 : 0xf05038;
-    ui.bar.setFillStyle(color);
-    if (animate) this.tweens.add({ targets: ui.bar, width: ui.barW * ratio, duration: 400 / this.speed });
-    else ui.bar.width = ui.barW * ratio;
-    ui.hpText?.setText(`${Math.max(0, hp)}/ ${max}`);
+  /** Pone los PS: la barra baja (o sube) poco a poco, cambia de color al pasar de mitad y de un quinto, y los números cuentan. */
+  private setHp(ui: MonUi, hp: number, max: number, animate: boolean | number = true) {
+    const to = Math.max(0, hp);
+    const color = (r: number) => (r > 0.5 ? 0x58e070 : r > 0.2 ? 0xf8d038 : 0xf05038);
+    const from = Math.max(0, Math.min(ui.hpNow ?? to, max));
+    ui.hpNow = to;
+    if (animate === false) {
+      ui.bar.width = ui.barW * (to / max);
+      ui.bar.setFillStyle(color(to / max));
+      ui.hpText?.setText(`${to}/ ${max}`);
+      return;
+    }
+    const duration = typeof animate === 'number' ? animate : 400 / this.speed;
+    this.tweens.addCounter({
+      from, to, duration,
+      onUpdate: (tw) => {
+        const v = tw.getValue() ?? to;
+        if (!ui.bar.active) return;
+        ui.bar.width = ui.barW * (Math.max(0, v) / max);
+        ui.bar.setFillStyle(color(v / max));
+        ui.hpText?.setText(`${Math.round(Math.max(0, v))}/ ${max}`);
+      },
+      onComplete: () => { if (ui.bar.active) { ui.bar.width = ui.barW * (to / max); ui.bar.setFillStyle(color(to / max)); ui.hpText?.setText(`${to}/ ${max}`); } },
+    });
   }
 
   private onMsg(m: ServerMsg) {
@@ -319,89 +355,252 @@ export class BattleScene extends Phaser.Scene {
     else this.pump();
   }
 
-  /** Reproduce las líneas del registro una a una y después muestra el menú. */
+  /** Reproduce las líneas del registro una a una (con su texto y su animación) y después muestra el menú. */
   private pump() {
     if (this.playing) return;
-    const line = this.queue.shift();
-    if (line === undefined) return this.showMenu();
+    if (!this.queue.length) return this.showMenu();
     this.clearMenu();
     this.playing = true;
+    void this.run(this.gen);
+  }
+
+  private async run(gen: number) {
+    while (this.queue.length) {
+      this.damageFirst();
+      const line = this.queue.shift()!;
+      try { await this.playLine(line); } catch (e) { console.error('combate', line, e); }
+      if (gen !== this.gen) return;
+    }
+    this.playing = false;
+    this.showMenu();
+  }
+
+  /**
+   * El simulador dice «¡Es súper eficaz!» (o «golpe crítico») antes del daño; en los juegos primero baja la barra y
+   * después sale el mensaje. Si el turno empieza por esos avisos seguidos de daño, el daño va delante.
+   */
+  private damageFirst() {
+    const cmd = (l: string) => l.split('|')[1];
+    const marks = ['-supereffective', '-resisted', '-crit'];
+    if (!marks.includes(cmd(this.queue[0] ?? ''))) return;
+    let n = 0;
+    while (n < this.queue.length && (marks.includes(cmd(this.queue[n])) || cmd(this.queue[n]) === '-damage')) n++;
+    const run = this.queue.splice(0, n);
+    this.queue.unshift(...run.filter((l) => cmd(l) === '-damage'), ...run.filter((l) => cmd(l) !== '-damage'));
+  }
+
+  private wait(ms: number): Promise<void> {
+    return new Promise((r) => { if (ms <= 0) r(); else this.time.delayedCall(ms, () => r()); });
+  }
+
+  /** Espera `ms` o a que se pulse Aceptar (lo que antes pase). */
+  private waitOrPress(ms: number): Promise<void> {
+    return new Promise((done) => {
+      const ev = this.time.delayedCall(Math.max(1, ms), () => { this.onPress = null; done(); });
+      this.onPress = () => { ev.remove(false); this.onPress = null; done(); };
+    });
+  }
+
+  /**
+   * Escribe el texto letra a letra en la caja y lo deja el tiempo justo para leerlo (más cuanto más largo) o,
+   * con «Texto de combate: Al pulsar», hasta que se pulse Aceptar. Pulsar mientras se escribe lo completa.
+   * `hold`: 'read' (normal), 'short' (antes de una animación) o un mínimo en ms.
+   */
+  private async say(text: string, hold: 'read' | 'short' | number = 'read') {
+    this.logText.setText(text); // ajusta el tamaño de la letra con el texto entero
+    const full = this.logText.getWrappedText(text).join('\n');
+    const raw = (s: string) => Phaser.GameObjects.Text.prototype.setText.call(this.logText, s);
+    const per = (TEXT_MS[options.textSpeed] * 0.8) / this.speed;
+    if (per > 0 && full.length > 3) {
+      raw('');
+      await new Promise<void>((done) => {
+        let shown = 0;
+        const ev = this.time.addEvent({
+          delay: per, loop: true,
+          callback: () => { shown += 1; raw(full.slice(0, shown)); if (shown >= full.length) { ev.remove(false); this.onPress = null; done(); } },
+        });
+        this.onPress = () => { ev.remove(false); raw(full); this.onPress = null; done(); };
+      });
+    }
+    raw(full);
+    if (hold === 'short') return this.wait(320 / this.speed);
+    const auto = Math.max(typeof hold === 'number' ? hold : 0, 500 + 26 * full.length) / this.speed;
+    if (options.battleText === 'press' && full !== '...') {
+      this.moreArrow.setVisible(true);
+      await new Promise<void>((done) => { this.onPress = () => { this.onPress = null; done(); }; });
+      this.moreArrow.setVisible(false);
+      return;
+    }
+    // Mantener Aceptar pulsado acelera los mensajes.
+    await this.waitOrPress(full === '...' ? 420 / this.speed : this.controls.isDown('ok') ? auto * 0.3 : auto);
+  }
+
+  /** Dónde está un Pokémon en pantalla, para las animaciones. */
+  private fxMon(side: 0 | 1, slot: number): FxMon | null {
+    const ui = slot >= 0 ? this.ui[side][slot] : null;
+    const p = this.pos(side, Math.max(0, slot));
+    const sp = ui?.sprite.active ? ui.sprite : undefined;
+    const h = sp && sp.visible ? Math.max(40, sp.displayHeight) : 80;
+    return { x: sp?.x ?? p.x, y: (sp?.y ?? p.y) - h * 0.5, h, side, sprite: sp };
+  }
+
+  /** Ataque: el texto «¡X ha usado Y!» y, debajo, su animación sobre el objetivo (o sobre todos si es en área). */
+  private async moveLine(parts: string[], text: string | null) {
+    if (text) await this.say(text, options.battleAnims ? 'short' : 'read');
+    if (!options.battleAnims || parts.some((p) => /^\[(still|notarget|miss)\]$/.test(p))) return;
+    const d = dex()?.moves[toId(parts[2] ?? '')];
+    if (!d) return;
+    const u = who(parts[1]);
+    const user = this.fxMon(u.side, u.slot);
+    if (!user?.sprite) return;
+    const foeSide = (1 - u.side) as 0 | 1;
+    const spread = ['allAdjacentFoes', 'allAdjacent', 'all', 'foeSide'].includes(d.target);
+    let targets: FxMon[] = [];
+    if (spread) {
+      targets = [0, 1].map((s) => this.fxMon(foeSide, s)).filter((t): t is FxMon => !!t?.sprite && t.sprite.alpha > 0);
+      if (d.target === 'allAdjacent') { const ally = this.fxMon(u.side, 1 - u.slot); if (ally?.sprite && ally.sprite.alpha > 0 && this.latest.doubles) targets.push(ally); }
+    } else if (parts[3]) {
+      const t = who(parts[3]);
+      const m = this.fxMon(t.side, t.slot);
+      if (m?.sprite && !(t.side === u.side && t.slot === u.slot)) targets = [m];
+    }
+    const ms = playMove(this, { type: d.type, cat: d.cat, power: d.power, target: d.target }, user, targets, this.speed);
+    this.animatedHit = d.cat !== 'Status';
+    await this.wait(ms);
+  }
+
+  /** Reproduce una línea del registro: su animación y su texto. */
+  private async playLine(line: string) {
     const parts = line.split('|').slice(1);
-    let wait = 0;
-    if (parts[0] === 'switch' || parts[0] === 'drag') {
+    const cmd = parts[0];
+    const text = describe(line);
+    const anim = options.battleAnims;
+    const sp = this.speed;
+    if (cmd === 'move') return this.moveLine(parts, text);
+    if (cmd === 'switch' || cmd === 'drag') {
       const w = who(parts[1]);
       const mon = [...this.latest.allies, ...this.latest.foes].find((x) => x.uid === w.uid);
       const old = this.ui[w.side][w.slot];
       if (old) { old.sprite.destroy(); old.box.destroy(); }
       const [hp] = (parts[3] ?? '').split(' ')[0].split('/').map(Number);
-      if (mon && w.slot >= 0) this.ui[w.side][w.slot] = this.makeMon(mon, w.side, w.slot, Number.isFinite(hp) ? hp : mon.hp);
-      wait = 300;
-    } else if (parts[0] === '-damage' || parts[0] === '-heal' || parts[0] === '-sethp') {
+      let t = 300 / sp;
+      if (mon && w.slot >= 0) {
+        const ui = this.makeMon(mon, w.side, w.slot, Number.isFinite(hp) ? hp : mon.hp);
+        this.ui[w.side][w.slot] = ui;
+        const fx = this.fxMon(w.side, w.slot);
+        if (anim && fx) {
+          if (w.side === 1 && !this.latest.trainer) {
+            // Pokémon salvaje: aparece desde la sombra.
+            ui.sprite.setTint(0x202028);
+            this.time.delayedCall(380 / sp, () => ui.sprite.active && ui.sprite.clearTint());
+            t = 420 / sp;
+          } else t = playSendOut(this, { ...fx, sprite: ui.sprite }, sp);
+        }
+      }
+      await Promise.all([this.wait(t), text ? this.say(text) : null]);
+      return;
+    }
+    if (cmd === '-damage' || cmd === '-heal' || cmd === '-sethp') {
       const w = who(parts[1]);
       const [hp, max] = (parts[2]?.split(' ')[0] ?? '0').split('/').map(Number);
       const ui = w.slot >= 0 ? this.ui[w.side][w.slot] : null;
-      if (ui) {
-        this.setHp(ui, hp, max || ui.maxhp);
-        if (parts[0] === '-damage') this.tweens.add({ targets: ui.sprite, alpha: 0.2, yoyo: true, repeat: 2, duration: 60 / this.speed });
+      if (!ui) return;
+      const before = ui.hpNow;
+      const fx = this.fxMon(w.side, w.slot);
+      let t = 0;
+      if (cmd === '-damage' && !this.animatedHit) {
+        // Daño sin animación de ataque (veneno, quemadura, retroceso...): parpadeo y, si viene de un estado, su efecto.
+        const from = parts.find((p) => p.startsWith('[from]')) ?? '';
+        if (anim && fx && /psn|tox|brn/.test(from)) t = playStatus(this, fx, /brn/.test(from) ? 'brn' : 'psn', sp);
+        this.tweens.add({ targets: ui.sprite, alpha: 0.2, yoyo: true, repeat: 2, duration: 60 / sp });
       }
-      wait = 450;
-    } else if (parts[0] === 'faint') {
+      if (cmd === '-heal' && anim && fx) t = playHeal(this, fx, sp);
+      this.animatedHit = false;
+      const drain = Math.min(1100, Math.max(320, (Math.abs(before - hp) / (max || ui.maxhp)) * 1300)) / sp;
+      this.setHp(ui, hp, max || ui.maxhp, drain);
+      await this.wait(Math.max(drain, t) + 120 / sp);
+      if (text) await this.say(text);
+      return;
+    }
+    if (cmd === 'faint') {
       const w = who(parts[1]);
       const ui = this.ui[w.side][w.slot];
       if (ui) {
-        this.tweens.add({ targets: ui.sprite, y: ui.sprite.y + 40, alpha: 0, duration: 400 / this.speed });
-        this.time.delayedCall(450 / this.speed, () => ui.box.setVisible(false));
+        this.tweens.add({ targets: ui.sprite, y: ui.sprite.y + 40, alpha: 0, duration: 420 / sp });
+        this.time.delayedCall(450 / sp, () => ui.box.setVisible(false));
+        await this.wait(480 / sp);
       }
-    } else if (parts[0] === 'mint-exp') {
+      if (text) await this.say(text);
+      return;
+    }
+    if (cmd === '-boost' || cmd === '-unboost' || cmd === '-status' || cmd === '-crit' || cmd === '-weather') {
+      let t = 0;
+      if (anim) {
+        if (cmd === '-crit') t = playCrit(this, sp);
+        else if (cmd === '-weather') t = parts[1] && parts[1] !== 'none' ? playWeather(this, parts[1], sp) : 0;
+        else {
+          const w = who(parts[1]);
+          const fx = this.fxMon(w.side, w.slot);
+          if (fx?.sprite) t = cmd === '-status' ? playStatus(this, fx, parts[2], sp) : playBoost(this, fx, cmd === '-boost', sp);
+        }
+      }
+      await Promise.all([this.wait(t), text ? this.say(text) : null]);
+      return;
+    }
+    if (cmd === 'mint-exp') {
       // La barra de experiencia se llena (y se vacía al subir de nivel).
       const ui = this.allyUi(parts[1]);
       if (ui?.exp) {
         ui.exp.width = ui.expW * Number(parts[2]);
-        this.tweens.add({ targets: ui.exp, width: ui.expW * Number(parts[3]), duration: 700 / this.speed });
-        wait = 750;
+        this.tweens.add({ targets: ui.exp, width: ui.expW * Number(parts[3]), duration: 800 / sp });
+        await this.wait(850 / sp);
       }
-    } else if (parts[0] === 'mint-level') {
+      return;
+    }
+    if (cmd === 'mint-level') {
       // Sube de nivel en el propio combate: nivel, PS y la ventana con las características nuevas.
       const ui = this.allyUi(parts[1]);
       if (ui) {
         ui.lv.setText(`Nv${parts[2]}`);
         ui.maxhp = Number(parts[4]);
         this.setHp(ui, Number(parts[3]), ui.maxhp);
-        this.tweens.add({ targets: ui.sprite, scaleX: ui.sprite.scaleX * 1.08, scaleY: ui.sprite.scaleY * 1.08, yoyo: true, duration: 150 / this.speed });
+        this.tweens.add({ targets: ui.sprite, scaleX: ui.sprite.scaleX * 1.08, scaleY: ui.sprite.scaleY * 1.08, yoyo: true, duration: 150 / sp });
+        if (anim) { const fx = this.fxMon(0, this.ui[0].indexOf(ui)); if (fx) playBoost(this, fx, true, sp); }
         this.showStatGains(parts[5].split(',').map(Number), parts[6].split(',').map(Number));
-        wait = 200;
+        await this.wait(200 / sp);
       }
-    } else if (parts[0] === '-message' && /ha lanzado una (.+)!$/.test(parts[1] ?? '')) {
-      wait = this.throwBall(/ha lanzado una (.+)!$/.exec(parts[1])![1]);
-    } else if (parts[0] === '-message' && parts[1] === '...' && this.catching) {
+      return;
+    }
+    if (cmd === '-message' && /ha lanzado una (.+)!$/.test(parts[1] ?? '')) {
+      const t = this.throwBall(/ha lanzado una (.+)!$/.exec(parts[1])![1]);
+      await Promise.all([this.wait(t), text ? this.say(text) : null]);
+      return;
+    }
+    if (cmd === '-message' && parts[1] === '...' && this.catching) {
       // Cada sacudida de la Poké Ball.
       const ball = this.catching.ball;
-      this.tweens.add({ targets: ball, angle: { from: -28, to: 28 }, yoyo: true, duration: 140 / this.speed, onComplete: () => ball.setAngle(0) });
-    } else if (parts[0] === '-message' && this.catching && /se ha escapado|Parecía que lo tenías|Casi lo consigues|Casi lo atrapas|no sirve aquí/.test(parts[1] ?? '')) {
+      this.tweens.add({ targets: ball, angle: { from: -28, to: 28 }, yoyo: true, duration: 160 / sp, onComplete: () => ball.setAngle(0) });
+    } else if (cmd === '-message' && this.catching && /se ha escapado|Parecía que lo tenías|Casi lo consigues|Casi lo atrapas|no sirve aquí/.test(parts[1] ?? '')) {
       // Se escapa: la Poké Ball se abre con un destello y el Pokémon vuelve a salir.
       const { ball, ui, scale } = this.catching;
       this.catching = null;
       this.flash(ball.x, ball.y);
       ball.destroy();
-      if (ui?.sprite.active) this.tweens.add({ targets: ui.sprite, scale, alpha: 1, duration: 250 / this.speed });
-    } else if (parts[0] === '-message' && /¡Ya está! ¡.+ atrapado!/.test(parts[1] ?? '')) {
+      if (ui?.sprite.active) this.tweens.add({ targets: ui.sprite, scale, alpha: 1, duration: 250 / sp });
+    } else if (cmd === '-message' && /¡Ya está! ¡.+ atrapado!/.test(parts[1] ?? '')) {
       // Captura: la Poké Ball se queda quieta, salen estrellitas y desaparece.
       if (this.catching) {
         const { ball } = this.catching;
         this.catching = null;
         for (let k = 0; k < 3; k++) {
           const star = this.add.star(ball.x, ball.y - 6, 5, 3, 7, 0xffe040).setDepth(30);
-          this.tweens.add({ targets: star, x: ball.x + (k - 1) * 30, y: ball.y - 40, alpha: 0, angle: 180, duration: 700 / this.speed, onComplete: () => star.destroy() });
+          this.tweens.add({ targets: star, x: ball.x + (k - 1) * 30, y: ball.y - 40, alpha: 0, angle: 180, duration: 700 / sp, onComplete: () => star.destroy() });
         }
-        this.tweens.add({ targets: ball, alpha: 0, delay: 900 / this.speed, duration: 300, onComplete: () => ball.destroy() });
+        this.tweens.add({ targets: ball, alpha: 0, delay: 900 / sp, duration: 300, onComplete: () => ball.destroy() });
       }
       for (const ui of this.ui[1]) if (ui && !this.latest.foes.some((f) => f.uid === ui.uid)) { ui.sprite.setAlpha(0); ui.box.setVisible(false); }
     }
-    const text = describe(line);
-    if (text) { this.logText.setText(text); wait = text === '...' ? 450 : /ha subido al nivel/.test(text) ? 2500 : 1100; }
-    // Mantener Aceptar acelera los mensajes.
-    const fast = this.controls.isDown('ok') ? 3 : 1;
-    this.time.delayedCall(wait / this.speed / fast, () => { this.playing = false; this.pump(); });
+    if (text) await this.say(text, /ha subido al nivel/.test(text) ? 2600 : 'read');
   }
 
   /** Poké Ball en vuelo (captura en curso): el Pokémon salvaje está dentro. */
@@ -471,7 +670,10 @@ export class BattleScene extends Phaser.Scene {
 
   update(time: number) {
     this.controls.poll();
-    if (this.playing) return;
+    if (this.playing) {
+      if (this.controls.pressed('ok') || this.controls.pressed('back')) this.onPress?.();
+      return;
+    }
     if (this.mode.kind === 'list') this.mode.list.update(this.controls, time);
     if (this.mode.kind === 'grid') this.mode.grid.update(this.controls, time);
   }

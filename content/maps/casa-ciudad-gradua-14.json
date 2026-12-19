@@ -1,0 +1,69 @@
+{
+ "id": "map.casa-ciudad-gradua-14",
+ "name": "Casa del grabador",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.ciudad-gradua",
+   "tx": 53,
+   "ty": 37
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.ciudad-gradua",
+   "tx": 53,
+   "ty": 37
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Grabador",
+   "text": "Grabo a mano los marcos de las cartas de edición limitada. Un marco me lleva una semana.\nLa Grading Company dice que una máquina lo hace en un segundo. Ya, pero sin alma."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

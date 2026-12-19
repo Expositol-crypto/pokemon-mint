@@ -31,14 +31,14 @@
    "x": 3,
    "y": 10,
    "to": "map.ciudad-escarcha",
-   "tx": 10,
+   "tx": 34,
    "ty": 22
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ciudad-escarcha",
-   "tx": 10,
+   "tx": 34,
    "ty": 22
   }
  ],

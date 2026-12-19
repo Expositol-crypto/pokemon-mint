@@ -1,0 +1,97 @@
+{
+ "id": "map.casa-ciudad-ilustre-9",
+ "name": "Museo de Arte de Ilustre",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-ilustre",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-ilustre",
+   "tx": 7,
+   "ty": 20
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.ilustre.arte",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Comisaria Lienzo",
+   "title": "Retrato con mente",
+   "text": "Bienvenido al Museo de Arte. Preparo una exposición sobre los Pokémon que inspiraron a los grandes ilustradores de cartas.\nFalta el retrato de un Pokémon de tipo Psíquico, y el pintor dice que no sabe imaginarse lo que piensa. ¿Le enseñas uno?",
+   "hint": "Trae un Pokémon de tipo Psíquico en el equipo para que el pintor pueda retratarlo.",
+   "done": "¡Qué mirada! El pintor dice que tu Pokémon le ha leído el pensamiento. Y que le ha gustado el cuadro.\nToma, una Cuchara Torcida. Era del modelo del último retrato, que se fue sin ella.",
+   "after": "El retrato ya está colgado en la sala grande. Hay cola para verlo.",
+   "want": {
+    "type": "Psychic"
+   },
+   "reward": {
+    "item": "twistedspoon",
+    "qty": 1,
+    "money": 6000
+   }
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Pintor",
+   "text": "Llevo tres días pintando un Smeargle. Él lleva tres días pintándome a mí. El suyo es mejor."
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Visitante",
+   "text": "Las cartas firmadas por los ilustradores valen una fortuna. Pero la que me firmó mi nieto vale más."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

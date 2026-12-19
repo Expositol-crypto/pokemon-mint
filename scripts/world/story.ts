@@ -1,6 +1,8 @@
 // La historia de Naipa como datos: ciudades, rutas, gimnasios, la Liga y lo que dice cada persona.
 // Lo usa scripts/world/build.ts. Los ids (mapas, entrenadores, marcas) no deben cambiar nunca:
 // las partidas guardadas los recuerdan. Los textos y nombres visibles sí se pueden cambiar.
+import type { DistrictCfg } from './districts';
+import { ENSANCHES } from './ensanches';
 import { BARRIO, HOUSE_QUESTS, ISLA_HOUSES, ROUTE_FOLK as QUEST_FOLK, ROUTE_PIER, ROUTE_REST } from './quests';
 
 type Side = 'N' | 'S' | 'E' | 'W';
@@ -19,6 +21,11 @@ export interface CityStory {
   barrio?: { name?: string; events: Ev[] }[];
   npcs: Ev[];
   centerNpcs: { sprite: string; name: string; text: string }[];
+  /**
+   * Distritos nuevos de las ciudades grandes (scripts/world/districts.ts): el plano (`cfg`), su lema, sus edificios
+   * con puerta (`houses`, por su sprite; los grandes, con interior de laboratorio) y la gente de sus calles.
+   */
+  distritos?: { cfg: Omit<DistrictCfg, 'seed'>; motto: string; houses?: { name?: string; lab?: boolean; sprite?: string; shop?: string; clerk?: string; events: Ev[] }[]; folk?: [string, string, string][] }[];
 }
 export interface RouteStory {
   slug: string; name: string; from: string; to: string; side: Side; level: number;
@@ -624,6 +631,7 @@ const region = { name: 'Región de Naipa', nodes: [] as ReturnType<typeof node>[
 // Misiones secundarias (scripts/world/quests.ts): a las casas del barrio nuevo, a las rutas y a los muelles.
 for (const c of cities) {
   if (BARRIO[c.slug]) c.barrio = BARRIO[c.slug];
+  if (ENSANCHES[c.slug]) c.distritos = ENSANCHES[c.slug];
   for (const h of HOUSE_QUESTS[c.slug] ?? []) c.houses[h.house].events.push(...h.events);
 }
 for (const r of routes) {

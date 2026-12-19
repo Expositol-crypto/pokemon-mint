@@ -107,3 +107,19 @@ test('gimnasios rediseñados: si ya venció al líder, el gimnasio queda superad
   adoptRedesignedRoutes(s);
   assert.deepEqual(s.flags, again, 'aplicarlo otra vez no cambia nada');
 });
+
+test('ciudades que crecen por el oeste (v7): quien guardó dentro aparece en el mismo sitio de su ciudad', async () => {
+  const { GREW_WEST_V10 } = await import('../src/server/save');
+  const { ENSANCHES } = await import('../scripts/world/ensanches');
+  // La tabla de la migración coincide con lo que crece cada ciudad en el generador.
+  const west = Object.fromEntries(Object.entries(ENSANCHES).flatMap(([slug, ds]) => {
+    const w = ds.filter((d) => d.cfg.side === 'W').reduce((a, d) => a + d.cfg.width, 0);
+    return w ? [[`map.${slug}`, w]] : [];
+  }));
+  assert.deepEqual(GREW_WEST_V10, west);
+  const v6 = structuredClone(fixtures.find((x) => x.f === 'v6-coop.json')!.data);
+  v6.players[0] = { ...v6.players[0], map: 'map.ciudad-folio', x: 10, y: 20, lastHeal: { map: 'map.ciudad-folio', x: 7, y: 9 } };
+  const s = migrate(v6);
+  assert.deepEqual([s.players[0].x, s.players[0].y, s.players[0].lastHeal.x], [10 + west['map.ciudad-folio'], 20, 7 + west['map.ciudad-folio']]);
+  assert.equal(s.players[1].x, v6.players[1].x, 'quien está en otro mapa no se mueve');
+});

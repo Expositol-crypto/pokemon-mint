@@ -32,20 +32,20 @@ No se copia ningún mapa: solo las ideas que hacen que una ciudad o un gimnasio 
 
 | Ciudad | Tamaño | Casas | Cómo es |
 | --- | --- | --- | --- |
-| Ciudad Sobre | 36×42 | 8 | Avenida de adoquín desde la Ruta 1 hasta una plaza con fuente; gimnasio con jardín vallado. |
+| Ciudad Sobre | 60×42 | 13 | Avenida de adoquín desde la Ruta 1 hasta una plaza con fuente; gimnasio con jardín vallado. **Ensanche de Sobre** (versión 10). |
 | Pueblo Brillo | 30×39 | 6 | Primavera. Flores, caminos de tierra y el gimnasio-invernadero entre setos. |
-| Ciudad Folio | 34×42 | 8 | Plaza de losas, almacén de papel con cajas e hileras de árboles. |
-| Puerto Mazo | 40×42 | 8 | Calle mayor, muelle empedrado con contenedores, embarcaderos y un faro. Al sur, el mar (Ruta 24). |
-| Ciudad Calcomanía | 36×43 | 8 | La gran imprenta: plaza de baldosas, quiosco de prensa, carteles. |
+| Ciudad Folio | 58×42 | 13 | Plaza de losas, almacén de papel con cajas e hileras de árboles. **Barrio del Papel** (versión 10). |
+| Puerto Mazo | 72×42 | 14 | Calle mayor, muelle empedrado con contenedores, embarcaderos y un faro. Al sur, el mar (Ruta 24). **Barrio del Muelle** (versión 10): Lonja del Puerto, almacenes y la calle del muelle. |
+| Ciudad Calcomanía | 68×43 | 11 | La gran imprenta: plaza de baldosas, quiosco de prensa, carteles. **Barrio de las Imprentas** (versión 10): Museo de la Imprenta, bloques y talleres. |
 | Altos de Sello | 30×40 | 6 | Otoño. Pueblo de montaña en dos terrazas (se baja saltando y se sube por la escalera). |
-| Ciudad Voltio | 38×42 | 8 | Cuadrícula de calles con farolas, bocas de riego y quiosco. |
+| Ciudad Voltio | 74×42 | 15 | Cuadrícula de calles con farolas, bocas de riego y quiosco. **Distrito Voltio** (versión 10): Torre Voltio, Hotel Dínamo, bloques de pisos y avenidas. |
 | Cantera Relieve | 34×30 | 4 | Patio de losa con la estatua que tallan y bordillos de roca. |
-| Ciudad Torneo | 38×43 | 8 | Gran plaza con el trofeo, gradas de bancos y la taquilla. |
+| Ciudad Torneo | 72×43 | 15 | Gran plaza con el trofeo, gradas de bancos y la taquilla. **Barrio del Estadio** (versión 10): Salón de la Fama, plazas y casas de aficionados. |
 | Villa Arcilla | 32×41 | 6 | Otoño. Las ruinas valladas con bustos y estatuas antiguas. |
 | Ciénaga Tóner | 34×42 | 7 | Charcas, pasarelas de madera y hierba alta por todas partes. |
-| Ciudad Escarcha | 34×41 | 7 | Invierno. Plaza de losas con el gran abeto, bancos y farolas. |
-| Ciudad Gradua | 38×42 | 8 | Avenidas de baldosa, jardines de setos, bustos y la casa de subastas. |
-| Ciudad Ilustre | 34×43 | 7 | Primavera. Galería al aire libre, esculturas y terrazas de café. |
+| Ciudad Escarcha | 58×41 | 12 | Invierno. Plaza de losas con el gran abeto, bancos y farolas. **Barrio del Abeto** (versión 10). |
+| Ciudad Gradua | 74×42 | 15 | Avenidas de baldosa, jardines de setos, bustos y la casa de subastas. **Distrito de la Tasación** (versión 10): torres, Museo de la Carta, Banco de Naipa, Hotel Gran Gradua, plaza y mercado. |
+| Ciudad Ilustre | 60×43 | 12 | Primavera. Galería al aire libre, esculturas y terrazas de café. **Barrio de las Artes** (versión 10): Museo de Arte. |
 | Meseta Baraja | 32×30 | 4 | La explanada de la Liga con estatuas y el monumento. |
 | Isla Comodín | 38×32 | 4 | Isla en medio del mar (solo se llega nadando): playa, faro en las rocas, plaza con la estatua del Comodín y muelle. |
 
@@ -60,6 +60,29 @@ pueblo por un camino de 2 hasta una casilla a la que se llega desde el Centro. E
 misiones secundarias (`BARRIO` en `scripts/world/quests.ts`; ver [`docs/misiones.md`](misiones.md)); si faltan,
 vecinos con algo que contar. Las casas del barrio van después de las de siempre, así que sus interiores tienen
 números nuevos (`map.casa-<ciudad>-5`...) y los de antes no cambian.
+
+### Los distritos nuevos (versión 10)
+
+Desde la versión 10, las 9 ciudades que más pesan en la historia crecen con un **distrito** entero a un lado
+(`district()` en `scripts/world/districts.ts`, configurado en `scripts/world/ensanches.ts`). Las que más:
+Gradua (sede de la tasación, +36 columnas), Voltio (+36), Torneo (+34), Calcomanía y Puerto Mazo (+32). Sobre,
+Folio, Escarcha e Ilustre crecen algo menos (+24 a +26) y los pueblos pequeños se quedan como estaban.
+
+- El distrito sigue la calle principal de la ciudad (o su salida por ese lado) y la cruza con calles cada 11 a 13
+  casillas y una o dos avenidas; entre calles quedan manzanas.
+- Cada manzana es de un tipo, según el orden de `blocks` y lo que cabe: **torres** (oficinas, hotel, bloques de
+  pisos), un **hito** (museo, banco), **plaza** (fuente o monumento, bancos y farolas), **mercado** (puestos, cajas y
+  quiosco), **muelle** (contenedores), **casas** con jardín o **parque** (estanque, árboles, un árbol de bayas y un
+  rincón con un objeto escondido).
+- Edificios nuevos del kit: `bld-tower`, `bld-office`, `bld-museum`, `bld-hotel`, `bld-flat`, `bld-house-terra`,
+  `bld-house-terra2`, `bld-dome`, `bld-tower-round` y `bld-block` (los que no tienen puerta son solo fachada).
+- Quién vive en cada edificio: `DISTRICT_HOUSES` en `scripts/world/quests.ts` (por el sprite del edificio). Hay 6
+  misiones nuevas (museos, Torre Voltio, Salón de la Fama y Lonja), 3 combates opcionales (Tasadora Escala, Técnico
+  Ohm y Excampeona Brisa) y el Director del Banco de Naipa regala una Moneda Amuleto. Los edificios sin nadie de la
+  historia tienen oficinistas, porteras o recepcionistas de ambiente.
+- Nadie se planta ni pasea delante de una puerta, y las ciudades que crecen por el oeste (Folio, Escarcha e
+  Ilustre) mueven todo su plano: las partidas guardadas allí se corren lo mismo al cargar (migración v6 a v7 en
+  `src/server/save.ts`).
 
 ### Cómo se dibuja una ciudad
 

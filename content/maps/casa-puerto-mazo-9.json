@@ -1,0 +1,97 @@
+{
+ "id": "map.casa-puerto-mazo-9",
+ "name": "Lonja del Puerto",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.puerto-mazo",
+   "tx": 62,
+   "ty": 9
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.mazo.lonja",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Pescadera Marisa",
+   "title": "Un Pokémon del mar",
+   "text": "Esto es la Lonja del Puerto: aquí se subasta todo lo que traen los barcos. Bueno, todo lo que se puede subastar.\nMi hija quiere ver un Pokémon de Agua que no sea de los que se escapan de las redes. ¿Le enseñas uno de los tuyos?",
+   "hint": "Trae un Pokémon de tipo Agua en el equipo y se lo enseñamos a mi hija.",
+   "done": "¡Mira, cariño, qué bonito! Y no huele a pescado. Toma, esto lo dejó un pescador que ya no veía bien. Ayuda a acertar.",
+   "after": "Ahora mi hija dice que de mayor será Entrenadora de Agua. Y que nunca más comerá pescado.",
+   "want": {
+    "type": "Water"
+   },
+   "reward": {
+    "item": "widelens",
+    "qty": 1,
+    "money": 1500
+   }
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Subastador",
+   "text": "¡Lote de algas frescas! ¿Quién da más? ¿Nadie? ¡Vendido a la gaviota del fondo!"
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 10,
+   "dir": "up",
+   "sprite": "npc-nino",
+   "name": "Hija de Marisa",
+   "text": "Mi madre se levanta a las cuatro de la mañana. Yo me levanto a las ocho y ya estoy cansada."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}
