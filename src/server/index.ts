@@ -274,7 +274,7 @@ export class Room extends DurableObject<Env> {
 
     if (msg.t === 'ping') return this.send(ws, { t: 'pong' });
     if (msg.t === 'hello') return this.hello(ws, msg);
-    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as { map: string; x: number; y: number; flags?: string[]; medals?: number });
+    if ((msg as { t: string }).t === 'devWarp' && this.env.DEV_TOOLS === '1') return this.devWarp(ws, msg as unknown as Parameters<typeof this.devWarp>[1]);
     if (!att?.playerId) return;
     const save = await this.load();
     if (!save) return;
@@ -495,13 +495,15 @@ export class Room extends DurableObject<Env> {
   }
 
   /** Desarrollo local: lleva al jugador a un mapa y pone marcas o medallas (para probar sin jugar horas). */
-  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number }) {
+  /** Solo con DEV_TOOLS (pruebas en local): lleva al jugador a un sitio, con marcas, medallas y, si se pide, un equipo. */
+  private async devWarp(ws: WebSocket, m: { map: string; x: number; y: number; flags?: string[]; medals?: number; team?: { species: string; level: number; moves?: string[] }[] }) {
     const att = ws.deserializeAttachment() as Attachment;
     const save = await this.load();
     const me = save?.players.find((p) => p.id === att?.playerId);
     if (!save || !me || !MAPS[m.map]) return;
     for (const f of m.flags ?? []) save.flags[f] = true;
     if (m.medals) setMedals(save, m.medals);
+    if (m.team?.length) { me.team = m.team.map((t) => createMon(t.species, t.level, Math.random, { moves: t.moves })); me.starter ||= m.team[0].species; }
     me.map = m.map; me.x = m.x; me.y = m.y;
     if (!me.visited.includes(m.map)) me.visited.push(m.map);
     await this.persistLive();

@@ -16,6 +16,18 @@ const CURE: Record<string, string> = {
   slp: 'se ha despertado', frz: 'se ha descongelado',
 };
 
+/** Tiempo atmosférico: [al empezar, en cada turno]. */
+const WEATHER: Record<string, [string, string]> = {
+  raindance: ['¡Ha empezado a llover!', 'Sigue lloviendo.'],
+  primordialsea: ['¡Ha empezado a diluviar!', 'Sigue diluviando.'],
+  sunnyday: ['¡El sol pega fuerte!', 'El sol sigue pegando fuerte.'],
+  desolateland: ['¡El sol abrasa!', 'El sol sigue abrasando.'],
+  sandstorm: ['¡Se ha levantado una tormenta de arena!', 'La tormenta de arena sopla con fuerza.'],
+  hail: ['¡Ha empezado a granizar!', 'Sigue granizando.'],
+  snow: ['¡Ha empezado a nevar!', 'Sigue nevando.'],
+  snowscape: ['¡Ha empezado a nevar!', 'Sigue nevando.'],
+};
+
 export interface Who { side: 0 | 1; slot: number; uid: string; name: string }
 
 let resolver: (uid: string) => { species: string; nickname?: string } | undefined = () => undefined;
@@ -56,7 +68,12 @@ export function describe(line: string): string | null {
     case '-boost': return `¡Ha subido ${STATS[b] ?? b} de ${who(a).name}!`;
     case 'win': return a === 'Jugadores' ? '¡Habéis ganado el combate!' : 'Vuestro equipo se ha debilitado...';
     case '-message': return a.replace(/\[\[|\]\]/g, '');
-    case '-weather': return a === 'none' ? 'El tiempo ha vuelto a la normalidad.' : null;
+    case '-weather': {
+      if (a === 'none') return 'El tiempo ha vuelto a la normalidad.';
+      const up = parts.includes('[upkeep]');
+      const w = WEATHER[toId(a)];
+      return w ? w[up ? 1 : 0] : null;
+    }
     default: return null;
   }
 }

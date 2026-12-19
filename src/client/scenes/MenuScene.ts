@@ -10,7 +10,7 @@ import {
 import { nuzlockeLevel, type PokemonView, type ServerMsg } from '../../shared/protocol';
 import { loadBattleSprite, showBattleSprite, spriteKey } from '../battleSprites';
 import { TYPE_COLORS, dex, dexOrder, loadDex } from '../dex';
-import { ZOOM_NAMES, options, saveOptions } from '../options';
+import { BATTLE_SPEED_NAMES, ZOOM_NAMES, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
 import { Controls } from '../ui/controls';
 import { catIcon, catName, frame, moveCard, moveInfo, typePill } from '../ui/classic';
@@ -1451,6 +1451,9 @@ export class MenuScene extends Phaser.Scene {
     const rows = (): ListItem[] => [
       { label: 'Velocidad del texto', right: TEXT[options.textSpeed] },
       { label: 'Avance rápido', right: `×${options.gameSpeed}` },
+      { label: 'Velocidad de combate', right: BATTLE_SPEED_NAMES[options.battleSpeed] },
+      { label: 'Texto de combate', right: options.battleText === 'press' ? 'Al pulsar' : 'Solo' },
+      { label: 'Animaciones de ataques', right: options.battleAnims ? 'Sí' : 'No' },
       { label: 'Sprites animados', right: options.animatedSprites ? 'Sí' : 'No' },
       { label: 'Día y noche', right: options.dayNight ? 'Sí' : 'No' },
       { label: 'Cámara', right: ZOOM_NAMES[options.zoom] },
@@ -1465,12 +1468,15 @@ export class MenuScene extends Phaser.Scene {
     const change = (i: number, dir: number) => {
       if (i === 0) options.textSpeed = ((options.textSpeed + dir + 4) % 4) as 0 | 1 | 2 | 3;
       if (i === 1) options.gameSpeed = (((options.gameSpeed - 1 + dir + 3) % 3) + 1) as 1 | 2 | 3;
-      if (i === 2) options.animatedSprites = !options.animatedSprites;
-      if (i === 3) options.dayNight = !options.dayNight;
-      if (i === 4) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
-      if (i === 5) options.hints = !options.hints;
-      if (i === 6) session.net.send({ t: 'setting', expShare: !session.me.expShare });
-      if (i >= 7 && i <= 10) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 7];
+      if (i === 2) options.battleSpeed = ((options.battleSpeed + dir + 3) % 3) as 0 | 1 | 2;
+      if (i === 3) options.battleText = options.battleText === 'press' ? 'auto' : 'press';
+      if (i === 4) options.battleAnims = !options.battleAnims;
+      if (i === 5) options.animatedSprites = !options.animatedSprites;
+      if (i === 6) options.dayNight = !options.dayNight;
+      if (i === 7) { options.zoom = ((options.zoom + dir + 4) % 4) as 0 | 1 | 2 | 3; }
+      if (i === 8) options.hints = !options.hints;
+      if (i === 9) session.net.send({ t: 'setting', expShare: !session.me.expShare });
+      if (i >= 10 && i <= 13) waitingKey = (['ok', 'back', 'menu', 'fast'] as const)[i - 10];
       saveOptions();
       list.setItems(rows());
     };
