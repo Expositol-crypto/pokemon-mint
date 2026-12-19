@@ -33,6 +33,17 @@ export const BUILDINGS: Record<string, { w: number; h: number; door: number[] }>
   'bld-shop-cafe': { w: 5, h: 9, door: [4] },
   'bld-hall': { w: 7, h: 7, door: [3] },
   'bld-house-small2': { w: 5, h: 5, door: [2] },
+  // Ciudades grandes (versión 10). Sin puerta (`door: []`): edificios de relleno que no se pueden visitar.
+  'bld-tower': { w: 7, h: 10, door: [3] },
+  'bld-office': { w: 7, h: 10, door: [] },
+  'bld-museum': { w: 8, h: 9, door: [4, 5, 6] },
+  'bld-hotel': { w: 5, h: 11, door: [2] },
+  'bld-flat': { w: 5, h: 8, door: [1] },
+  'bld-house-terra': { w: 7, h: 7, door: [3] },
+  'bld-house-terra2': { w: 6, h: 7, door: [2] },
+  'bld-dome': { w: 6, h: 7, door: [2, 3] },
+  'bld-tower-round': { w: 4, h: 8, door: [] },
+  'bld-block': { w: 5, h: 10, door: [] },
 };
 
 /** Adornos: cuántas filas de abajo no se pueden pisar (las de arriba se pasan por detrás) y su tamaño. */
@@ -56,7 +67,7 @@ export class TB {
   center!: P;
   gym: P | null = null;
   gymSprite: string | null = null;
-  lots: { sprite: string; door: P }[] = [];
+  lots: { sprite: string; door: P; doors: P[] }[] = [];
   exits: Partial<Record<Side, P[]>> = {};
   sign!: P;
   fly!: P;
@@ -97,10 +108,15 @@ export class TB {
     for (let yy = y + 2; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) this.set(xx, yy, 'H');
     for (const d of door) this.set(x + d, y + h - 1, 'D');
     this.objects.push({ sprite, x, y });
-    return { x: x + door[0], y: y + h - 1 };
+    return { x: x + (door[0] ?? 0), y: y + h - 1 };
   }
-  /** Casa de la calle (el orden de las parcelas es el de las casas del pueblo). */
-  lot(sprite: string, x: number, y: number) { this.lots.push({ sprite, door: this.building(sprite, x, y) }); }
+  /** Casa de la calle (el orden de las parcelas es el de las casas del pueblo). Las puertas anchas tienen varias casillas. */
+  lot(sprite: string, x: number, y: number) {
+    const door = this.building(sprite, x, y);
+    this.lots.push({ sprite, door, doors: BUILDINGS[sprite].door.map((d) => ({ x: x + d, y: y + BUILDINGS[sprite].h - 1 })) });
+  }
+  /** Edificio de relleno, sin puerta (torres de oficinas, bloques de pisos...). */
+  prop(sprite: string, x: number, y: number) { this.building(sprite, x, y); }
   deco(sprite: string, x: number, y: number) {
     const [w, h] = DECOR_SIZE[sprite];
     for (let yy = y + h - DECOR[sprite]; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) this.set(xx, yy, 'H');
@@ -135,7 +151,7 @@ export class TB {
     for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) g2[y + dy][x + dx] = this.g[y][x];
     this.g = g2; this.w = w2; this.h = h2;
     const sh = (p: P) => { p.x += dx; p.y += dy; };
-    this.objects.forEach(sh); sh(this.center); if (this.gym) sh(this.gym); this.lots.forEach((l) => sh(l.door));
+    this.objects.forEach(sh); sh(this.center); if (this.gym) sh(this.gym); this.lots.forEach((l) => { sh(l.door); l.doors.forEach(sh); });
     for (const cells of Object.values(this.exits)) cells!.forEach(sh);
     sh(this.sign); sh(this.fly); this.story.forEach(sh); this.spots.forEach(sh);
   }

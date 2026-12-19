@@ -1,7 +1,8 @@
 # Misiones secundarias
 
-Desde la versión 9, Naipa tiene **33 misiones secundarias** repartidas por el mapa, de Ciudad Sobre a Ciudad Ilustre:
-en las casas del barrio nuevo de cada ciudad, en Isla Comodín, en el muelle de un lago y en dos casas de descanso.
+Desde la versión 9, Naipa tiene misiones secundarias repartidas por el mapa (**39** desde la versión 10), de Ciudad Sobre a Ciudad Ilustre:
+en las casas del barrio nuevo de cada ciudad, en los museos y torres de los distritos nuevos, en Isla Comodín, en el muelle
+de un lago y en dos casas de descanso.
 Las hay de traer algo que se perdió en una ruta, de llevar un paquete o una carta a otra ciudad (y volver a
 cobrar), de buscar a alguien, de enseñar un Pokémon de un tipo, de capturar muchas especies o de ganar a los
 Entrenadores Guay de varias rutas. Varias cruzan medio mapa: la bombilla del faro de Isla Comodín se fabrica en
@@ -21,7 +22,7 @@ Ciudad Voltio, y la carta de Pueblo Brillo es para alguien de Ciudad Folio.
   jugador**: si la cumple uno, los dos reciben el objeto, el dinero o el Pokémon. Lo que se entrega sale de la
   Mochila de quien habla.
 
-## Las 33 misiones
+## Las 39 misiones
 
 | Misión | Quién (dónde) | Qué pide | Recompensa | id |
 | --- | --- | --- | --- | --- |
@@ -58,6 +59,12 @@ Ciudad Voltio, y la carta de Pueblo Brillo es para alguien de Ciudad Folio.
 | La gran colección | Coleccionista Mira (Ciudad Gradua) | Captura 60 especies distintas de Pokémon y vuelve. | 1 × Master Ball | `quest.gradua.coleccion` |
 | El retrato | Pintora Acuarela (Ciudad Ilustre) | Trae un Pokémon de tipo Hada en el equipo. | 1 × Pluma Feérica + 6000 ₽ | `quest.ilustre.retrato` |
 | Una pieza para el museo | Conservador del museo (Ciudad Ilustre) | Trae un Trozo Estrella. Algunos están escondidos por las rutas (mira donde brille algo). | 1 × Chapa Dorada | `quest.ilustre.museo` |
+| Un Pokémon del mar | Pescadera Marisa (Lonja del Puerto, Puerto Mazo) | Trae un Pokémon de tipo Agua en el equipo. | 1 × Lupa + 1500 ₽ | `quest.mazo.lonja` |
+| La prensa oxidada | Conservador Tipo (Museo de la Imprenta, Ciudad Calcomanía) | Trae un Pokémon de tipo Acero en el equipo. | 1 × Revest. Metálico + 2500 ₽ | `quest.calco.imprenta` |
+| Miedo al apagón | Ingeniera Amperia (Torre Voltio, Ciudad Voltio) | Trae un Pokémon de tipo Siniestro en el equipo. | 1 × Gafas de Sol + 3000 ₽ | `quest.voltio.apagon` |
+| La ficha del Salón | Archivero Lauro (Salón de la Fama, Ciudad Torneo) | Captura 35 especies distintas de Pokémon y vuelve. | 1 × Vidasfera + 4000 ₽ | `quest.torneo.fama` |
+| La sala del dragón | Conservadora Albina (Museo de la Carta, Ciudad Gradua) | Trae un Pokémon de tipo Dragón en el equipo. | 1 × Colmillo de Dragón + 6000 ₽ | `quest.gradua.museo` |
+| Retrato con mente | Comisaria Lienzo (Museo de Arte, Ciudad Ilustre) | Trae un Pokémon de tipo Psíquico en el equipo. | 1 × Cuchara Torcida + 6000 ₽ | `quest.ilustre.arte` |
 
 ## Cómo se hacen
 

@@ -138,6 +138,17 @@ export const OBJECT_SPRITES: Record<string, { w: number; h: number; offsetX: num
   // Desde la versión 7 (scripts/assets/extract_decor.py): edificios y decoración de calles, plazas y puertos.
   'bld-hall': { w: 7, h: 7, offsetX: 0 },
   'bld-house-small2': { w: 5, h: 5, offsetX: 0 },
+  // Ciudades grandes (versión 10).
+  'bld-tower': { w: 7, h: 10, offsetX: 0 },
+  'bld-office': { w: 7, h: 10, offsetX: 0 },
+  'bld-museum': { w: 8, h: 9, offsetX: 0 },
+  'bld-hotel': { w: 5, h: 11, offsetX: 0 },
+  'bld-flat': { w: 5, h: 8, offsetX: 0 },
+  'bld-house-terra': { w: 7, h: 7, offsetX: 0 },
+  'bld-house-terra2': { w: 6, h: 7, offsetX: 0 },
+  'bld-dome': { w: 6, h: 7, offsetX: 0 },
+  'bld-tower-round': { w: 4, h: 8, offsetX: 0 },
+  'bld-block': { w: 5, h: 10, offsetX: 0 },
   'deco-lamp': { w: 1, h: 3, offsetX: 0, base: 1 },
   'deco-bench': { w: 2, h: 1, offsetX: 0, base: 1 },
   'deco-crates': { w: 3, h: 2, offsetX: 0, base: 2 },

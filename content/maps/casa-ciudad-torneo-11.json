@@ -1,0 +1,126 @@
+{
+ "id": "map.casa-ciudad-torneo-11",
+ "name": "Salón de la Fama",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-torneo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-torneo",
+   "tx": 46,
+   "ty": 20
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.torneo.fama",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Archivero Lauro",
+   "title": "La ficha del Salón",
+   "text": "Este es el Salón de la Fama de Ciudad Torneo. Guardamos la ficha de cada gran Entrenador... y de cada Pokémon que ha capturado.\n¿Me dejas ver tu Pokédex? Si has capturado 35 especies distintas, te abro una ficha con tu nombre.",
+   "hint": "Cuando hayas capturado 35 especies distintas, vuelve y te abro la ficha.",
+   "done": "¡35 especies! Ya tienes ficha en el Salón de la Fama, justo al lado de la de una antigua campeona.\nToma, esto lo dejó aquí un campeón que ya no lo necesita.",
+   "after": "Tu ficha está en la estantería de la izquierda. La he puesto a la altura de los ojos.",
+   "want": {
+    "caught": 35
+   },
+   "reward": {
+    "item": "lifeorb",
+    "qty": 1,
+    "money": 4000
+   }
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.torneo.fama",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "npc-joven",
+   "name": "Excampeona Brisa",
+   "doubles": true,
+   "intro": "Hace veinte años gané el gran torneo de esta ciudad. Ahora vengo cada tarde a mirar mi foto.\n¿Un combate amistoso? Te advierto que todavía no he perdido las buenas costumbres.",
+   "defeat": "¡Qué combate! Me has recordado por qué me enamoré de esto. Vuelve a verme cuando seas campeón.",
+   "reward": 6000,
+   "prizes": [
+    {
+     "item": "goldbottlecap",
+     "qty": 1
+    }
+   ],
+   "team": [
+    {
+     "species": "togekiss",
+     "level": 58
+    },
+    {
+     "species": "lucario",
+     "level": 58
+    },
+    {
+     "species": "gyarados",
+     "level": 59
+    },
+    {
+     "species": "garchomp",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "Cuando sea mayor, mi foto estará en esta pared. ¡Justo encima de la de mi padre, para que la vea siempre!"
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "map.casa-ciudad-gradua-9",
+ "name": "Museo de la Carta",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-gradua",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-gradua",
+   "tx": 43,
+   "ty": 11
+  }
+ ],
+ "events": [
+  {
+   "type": "quest",
+   "id": "quest.gradua.museo",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Conservadora Albina",
+   "title": "La sala del dragón",
+   "text": "Bienvenido al Museo de la Carta. Preparamos una sala nueva con las cartas de Pokémon Dragón más antiguas de Naipa.\nEl problema es que nadie del museo ha visto un Dragón de verdad. ¿Me enseñas uno de tu equipo? Así los dibujantes lo pintan bien.",
+   "hint": "Tráeme un Pokémon de tipo Dragón en el equipo. Los dibujantes esperan con el lápiz en la mano.",
+   "done": "¡Qué escamas! ¡Qué porte! Los dibujantes ya están tomando notas.\nToma, esto lo encontramos en una vitrina vieja. Es tuyo: un Dragón lo aprovechará mejor que una estantería.",
+   "after": "La sala del dragón abre la semana que viene. Tu Pokémon sale en el cartel, ¿sabes?",
+   "want": {
+    "type": "Dragon"
+   },
+   "reward": {
+    "item": "dragonfang",
+    "qty": 1,
+    "money": 6000
+   }
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 5,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Guía del museo",
+   "text": "En esta vitrina está la primera carta que se imprimió en Naipa. Una tasadora la valoró en mil Pokédólares...\nAl día siguiente, la Grading Company ofreció un millón. Desde entonces nadie sabe lo que vale de verdad."
+  },
+  {
+   "type": "npc",
+   "x": 6,
+   "y": 5,
+   "dir": "up",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡Una carta de Mew hecha de cristal! Mi madre dice que no se toca. Ni se respira cerca."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 10,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Estudiante de arte",
+   "text": "Vengo a copiar las ilustraciones antiguas. Antes las cartas se dibujaban a mano, una a una. ¡Ahora las imprimen por millones!"
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

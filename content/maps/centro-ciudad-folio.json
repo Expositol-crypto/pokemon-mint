@@ -31,21 +31,21 @@
    "x": 5,
    "y": 17,
    "to": "map.ciudad-folio",
-   "tx": 22,
+   "tx": 46,
    "ty": 38
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.ciudad-folio",
-   "tx": 22,
+   "tx": 46,
    "ty": 38
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.ciudad-folio",
-   "tx": 22,
+   "tx": 46,
    "ty": 38
   }
  ],

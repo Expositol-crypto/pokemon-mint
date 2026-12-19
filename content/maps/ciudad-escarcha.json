@@ -34,178 +34,263 @@
  "area": "map.ciudad-escarcha",
  "spawn": [
   {
-   "x": 27,
+   "x": 51,
    "y": 10
   },
   {
-   "x": 28,
+   "x": 52,
    "y": 10
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
-   "x": 14,
+   "x": 38,
    "y": 2
   },
   {
    "sprite": "bld-center",
-   "x": 24,
+   "x": 48,
    "y": 5
   },
   {
    "sprite": "bld-house-blue",
-   "x": 3,
+   "x": 27,
    "y": 3
   },
   {
    "sprite": "house-small",
-   "x": 3,
+   "x": 27,
    "y": 16
   },
   {
    "sprite": "bld-house-small2",
-   "x": 25,
+   "x": 49,
    "y": 17
   },
   {
    "sprite": "bld-house-teal",
-   "x": 8,
+   "x": 32,
    "y": 17
   },
   {
    "sprite": "deco-bench",
-   "x": 15,
+   "x": 39,
    "y": 20
   },
   {
    "sprite": "deco-bench",
-   "x": 21,
+   "x": 45,
    "y": 20
   },
   {
    "sprite": "deco-statue",
-   "x": 14,
+   "x": 38,
    "y": 15
   },
   {
    "sprite": "deco-statue",
-   "x": 23,
+   "x": 47,
    "y": 15
   },
   {
    "sprite": "deco-lamp",
-   "x": 13,
+   "x": 37,
    "y": 13
   },
   {
    "sprite": "deco-lamp",
-   "x": 24,
+   "x": 48,
    "y": 19
   },
   {
    "sprite": "house-small",
-   "x": 3,
+   "x": 27,
    "y": 30
   },
   {
    "sprite": "bld-house-teal",
-   "x": 10,
+   "x": 34,
    "y": 31
   },
   {
    "sprite": "bld-house-small2",
-   "x": 20,
+   "x": 44,
    "y": 31
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "sprite": "deco-fountain",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "sprite": "bld-house-dark",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 15,
+   "y": 30
   }
  ],
  "warps": [
   {
-   "x": 27,
+   "x": 51,
    "y": 9,
    "to": "map.centro-ciudad-escarcha",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 18,
+   "x": 42,
    "y": 10,
    "to": "map.gimnasio-ciudad-escarcha",
    "tx": 9,
    "ty": 16
   },
   {
-   "x": 5,
+   "x": 29,
    "y": 9,
    "to": "map.casa-ciudad-escarcha-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 4,
+   "x": 28,
    "y": 21,
    "to": "map.casa-ciudad-escarcha-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 27,
+   "x": 51,
    "y": 21,
    "to": "map.casa-ciudad-escarcha-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
+   "x": 34,
    "y": 21,
    "to": "map.casa-ciudad-escarcha-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 4,
+   "x": 28,
    "y": 35,
    "to": "map.casa-ciudad-escarcha-5",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 12,
+   "x": 36,
    "y": 35,
    "to": "map.casa-ciudad-escarcha-6",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 22,
+   "x": 46,
    "y": 35,
    "to": "map.casa-ciudad-escarcha-7",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 10,
+   "x": 5,
+   "y": 12,
+   "to": "map.casa-ciudad-escarcha-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 24,
+   "to": "map.casa-ciudad-escarcha-9",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 16,
+   "y": 24,
+   "to": "map.casa-ciudad-escarcha-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 5,
+   "y": 36,
+   "to": "map.casa-ciudad-escarcha-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 17,
+   "y": 36,
+   "to": "map.casa-ciudad-escarcha-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 34,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 10,
    "ty": 60
   },
   {
-   "x": 11,
+   "x": 35,
    "y": 0,
    "to": "map.ruta-13",
    "tx": 11,
    "ty": 60
   },
   {
-   "x": 33,
+   "x": 57,
    "y": 13,
    "to": "map.ruta-18",
    "tx": 1,
    "ty": 12
   },
   {
-   "x": 33,
+   "x": 57,
    "y": 14,
    "to": "map.ruta-18",
    "tx": 1,
@@ -215,21 +300,87 @@
  "events": [
   {
    "type": "sign",
-   "x": 29,
+   "x": 53,
    "y": 15,
    "text": "CIUDAD ESCARCHA\nLa ciudad más fría de Naipa."
   },
   {
    "type": "berry",
    "id": "berry.ciudad-escarcha.1",
-   "x": 8,
+   "x": 32,
    "y": 34,
    "berry": "leppaberry",
    "qty": 2
   },
   {
+   "type": "sign",
+   "x": 23,
+   "y": 12,
+   "text": "BARRIO DEL ABETO\nChimeneas, chocolate caliente y nieve hasta las rodillas."
+  },
+  {
+   "type": "npc",
+   "x": 15,
+   "y": 11,
+   "dir": "right",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "En invierno todo el barrio se junta en la plaza a tomar chocolate. ¡Y aquí siempre es invierno!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 21,
+   "y": 9,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡He hecho un muñeco de nieve con forma de Snorunt! Bueno, es una bola.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 10,
+   "y": 13,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Leñador",
+   "text": "Cada casa tiene su chimenea. Si ves humo, es que dentro hay chocolate.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 26,
+   "dir": "left",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "En invierno todo el barrio se junta en la plaza a tomar chocolate. ¡Y aquí siempre es invierno!",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 10,
+   "y": 37,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡He hecho un muñeco de nieve con forma de Snorunt! Bueno, es una bola.",
+   "walk": "RRR..LLL.."
+  },
+  {
    "type": "npc",
    "x": 12,
+   "y": 17,
+   "dir": "down",
+   "sprite": "npc-montanero",
+   "name": "Leñador",
+   "text": "Cada casa tiene su chimenea. Si ves humo, es que dentro hay chocolate.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 36,
    "y": 12,
    "dir": "right",
    "sprite": "npc-rival",
@@ -241,7 +392,7 @@
   },
   {
    "type": "npc",
-   "x": 5,
+   "x": 29,
    "y": 23,
    "dir": "right",
    "sprite": "npc-joven",
@@ -251,7 +402,7 @@
   },
   {
    "type": "npc",
-   "x": 30,
+   "x": 54,
    "y": 17,
    "dir": "down",
    "sprite": "npc-abuelo",
@@ -261,55 +412,55 @@
   }
  ],
  "flyPoint": {
-  "x": 27,
+  "x": 51,
   "y": 10
  },
  "rows": [
-  "TTTTTTTTTT;;TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTT;;TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT......;;...........T........TT",
-  "TT........;;....................TT",
-  "TTT.......;;..HHHHHHHHH........TTT",
-  "TTTHHHHH..;;..HHHHHHHHH........TTT",
-  "TT.HHHHH..;;..HHHHHHHHH.........TT",
-  "TT.HHHHH..;;..HHHHHHHHH.HHHHHHH.TT",
-  "TTTHHHHH..;;..HHHHHHHHH.HHHHHHHTTT",
-  "TTTHHDHH..;;..HHHHHHHHH.HHHDHHHTTT",
-  "TT...,....;;..HHHHDHHHH....;....TT",
-  "TT...,....;;......;........;....TT",
-  "TT...,....;;......;........;....TT",
-  "TT.;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
-  "TT.;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
-  "TT...........HH;;;;;;;;H........TT",
-  "TT............H;;;;;;;;H.......TTT",
-  "TT............;;;;TT;;;;.......TTT",
-  "TTTHHHHH......;;;;TT;;;;........TT",
-  "TTTHHHHHHHHHHH;;;;;;;;;;.HHHHH..TT",
-  "TT.HHHHHHHHHHH;HH;;;;HH;.HHHHH..TT",
-  "TT.HDHHHHHDHHH;;;;;;;;;;HHHDHH..TT",
-  "TTT.,,,,,,,,,,;;;;;;;;;;,,,,....TT",
-  "TTT.............................TT",
-  "TTT.............................TT",
-  "TTT.TT..TT......TT....TTTT..TTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTT..TT....TTTT,,..........TTTT",
-  "TT................,,............TT",
-  "TTT...............,,............TT",
-  "TTTHHHHH..........,,............TT",
-  "TT.HHHHH..HHHHHH..,,HHHHH.......TT",
-  "TT.HHHHH..HHHHHHFF,,HHHHHFF.....TT",
-  "TTTHDHHHF.HHDHHHFF,,HHDHHFF....TTT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT........TT....TTT...........;;...........T........TT",
+  "TT............TT++++TT+...........;;....................TT",
+  "TT..FFFF......+++++++++...........;;..HHHHHHHHH........TTT",
+  "TT..FFFF......TH+++++H+....HHHHH..;;..HHHHHHHHH........TTT",
+  "TT............T+HHHH+++....HHHHH..;;..HHHHHHHHH.........TT",
+  "TT............++HHHH+++....HHHHH..;;..HHHHHHHHH.HHHHHHH.TT",
+  "TT.HHHHHH.....++HHHH+++....HHHHH..;;..HHHHHHHHH.HHHHHHHTTT",
+  "TT.HHHHHH.....++HHHH+++....HHDHH..;;..HHHHHHHHH.HHHDHHHTTT",
+  "TT.HHHHHH.....++HHHH+++......,....;;..HHHHDHHHH....;....TT",
+  "TT.HHHHHHFF...++++++++T......,....;;......;........;....TT",
+  "TT.HHDHHHH....++++++++T......,....;;......;........;....TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;...;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TT;;;;;;;;;;;;;;;;;;;;;;...;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TTT.........;;.FFF...................HH;;;;;;;;H........TT",
+  "TT.FFF......;;.FFF....................H;;;;;;;;H.......TTT",
+  "TT.FFF......;;........................;;;;TT;;;;.......TTT",
+  "TT..........;;.............HHHHH......;;;;TT;;;;........TT",
+  "TT..........;;HHHHH........HHHHHHHHHHH;;;;;;;;;;.HHHHH..TT",
+  "TTHHHHH.....;;HHHHH........HHHHHHHHHHH;HH;;;;HH;.HHHHH..TT",
+  "TTHHHHH..HH.;;HHHHH........HDHHHHHDHHH;;;;;;;;;;HHHDHH..TT",
+  "TTHHHHH..HH.;;HHHHH.........,,,,,,,,,,;;;;;;;;;;,,,,....TT",
+  "TTHHHHHFFFFF;;HHHHHFFFF.................................TT",
+  "TTHHDHHFFFFF;;HHDHHFFFF.................................TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;....TT..TT......TT....TTTT..TTTTTT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;....TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TT..........;;..............TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TT.FFFFF....;;..FFFF........TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
+  "TT.FFFFF....;;..FFFF........TT..TT....TTTT,,..........TTTT",
+  "TT..........;;............................,,............TT",
+  "TT..........;;............................,,............TT",
+  "TTHHHHHHH...;;.HHHHHH......HHHHH..........,,............TT",
+  "TTHHHHHHH...;;.HHHHHH......HHHHH..HHHHHH..,,HHHHH.......TT",
+  "TTHHHHHHH...;;.HHHHHH......HHHHH..HHHHHHFF,,HHHHHFF.....TT",
+  "TTHHHHHHHFF.;;.HHHHHHF.....HDHHHF.HHDHHHFF,,HHDHHFF....TTT",
+  "TTHHHDHHHFF.;;.HHDHHHF.....,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;...,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "season": "winter",
  "healPoint": {
-  "x": 27,
+  "x": 51,
   "y": 10
  }
 }

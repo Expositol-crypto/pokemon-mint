@@ -374,3 +374,158 @@ export const ROUTE_REST: Record<string, Ev[]> = {
       { item: 'moomoomilk' }, { item: 'lumberry', qty: 3, money: 2000 }, { x: 3, y: 5, dir: 'right' }),
   ],
 };
+
+/**
+ * Edificios con puerta de los distritos nuevos (scripts/world/ensanches.ts) con su gente: cada uno va al edificio de
+ * su `sprite` (los grandes: museo, torre, hotel, banco) o, sin sprite, a una casa del distrito.
+ */
+export const DISTRICT_HOUSES: Record<string, { name?: string; lab?: boolean; sprite?: string; shop?: string; clerk?: string; events: Ev[] }[]> = {
+  // Dentro de los edificios grandes (interior de laboratorio) hay sitio en (12,9), (17,5), (6,5), (16,10) y (19,9);
+  // en las casas, en (9,6), (2,5), (10,8) y (5,8).
+  'ciudad-gradua': [
+    { name: 'Museo de la Carta', sprite: 'bld-museum', events: [
+      quest('quest.gradua.museo', 'npc-senora', 'Conservadora Albina', 'La sala del dragón',
+        'Bienvenido al Museo de la Carta. Preparamos una sala nueva con las cartas de Pokémon Dragón más antiguas de Naipa.\nEl problema es que nadie del museo ha visto un Dragón de verdad. ¿Me enseñas uno de tu equipo? Así los dibujantes lo pintan bien.',
+        'Tráeme un Pokémon de tipo Dragón en el equipo. Los dibujantes esperan con el lápiz en la mano.',
+        '¡Qué escamas! ¡Qué porte! Los dibujantes ya están tomando notas.\nToma, esto lo encontramos en una vitrina vieja. Es tuyo: un Dragón lo aprovechará mejor que una estantería.',
+        'La sala del dragón abre la semana que viene. Tu Pokémon sale en el cartel, ¿sabes?',
+        { type: 'Dragon' }, { item: 'dragonfang', qty: 1, money: 6000 }, { x: 12, y: 9 }),
+      npc(17, 5, 'npc-abuelo', 'Guía del museo', 'En esta vitrina está la primera carta que se imprimió en Naipa. Una tasadora la valoró en mil Pokédólares...\nAl día siguiente, la Grading Company ofreció un millón. Desde entonces nadie sabe lo que vale de verdad.'),
+      npc(6, 5, 'npc-nino', 'Niño', '¡Una carta de Mew hecha de cristal! Mi madre dice que no se toca. Ni se respira cerca.', 'up'),
+      npc(16, 10, 'npc-joven', 'Estudiante de arte', 'Vengo a copiar las ilustraciones antiguas. Antes las cartas se dibujaban a mano, una a una. ¡Ahora las imprimen por millones!'),
+    ] },
+    { name: 'Banco de Naipa', sprite: 'bld-dome', events: [
+      npc(12, 9, 'npc-guardia', 'Guardia del banco', 'Esto es el Banco de Naipa. Aquí se guarda el dinero... y alguna carta que vale más que este edificio.'),
+      { type: 'gift', id: 'gift.gradua.banco', x: 17, y: 5, dir: 'down', sprite: 'npc-ejecutivo', name: 'Director del banco', item: 'amuletcoin', qty: 1,
+        text: 'Abrimos una cuenta a cada Entrenador que pasa por Gradua. Como regalo de bienvenida, una Moneda Amuleto.\nSi la lleva un Pokémon que combate, ganarás el doble de dinero en los combates.',
+        after: 'Gastar con cabeza también es una forma de ganar combates. Y de tener siempre Hiperpociones.' },
+      npc(16, 10, 'npc-senora', 'Clienta', 'Vengo a guardar mis cartas en la caja fuerte. Con lo que cuestan ahora, ¡ni en casa me fío!', 'up'),
+    ] },
+    { name: 'Torre de Tasación', sprite: 'bld-tower', events: [
+      { type: 'trainer', id: 'trainer.gradua.torre', x: 12, y: 9, dir: 'down', sight: 0, sprite: 'npc-tasador', name: 'Tasadora Escala', doubles: true,
+        intro: 'En esta torre tasamos cartas desde que sale el sol hasta que se pone. ¿Y tus Pokémon?\nA ver cuánto valen en un combate de verdad.',
+        defeat: 'Tasación final: incalculable. Me guardo la lupa.',
+        reward: 8500, prizes: [{ item: 'goldbottlecap', qty: 1 }],
+        team: [{ species: 'bronzong', level: 82 }, { species: 'alakazam', level: 82 }, { species: 'metagross', level: 83 }, { species: 'gardevoir', level: 83 }] },
+      npc(17, 5, 'npc-ejecutivo', 'Oficinista', 'Trabajo en la planta 14 y taso trescientas cartas al día. Todas «casi perfectas». Si fueran perfectas, cobraríamos el triple.'),
+      npc(6, 5, 'npc-chica', 'Becaria', 'Me han dicho que la lupa de la jefa tiene más años que el edificio. Y que la limpia con un Pokémon de Agua.', 'right'),
+    ] },
+    { name: 'Hotel Gran Gradua', sprite: 'bld-hotel', events: [
+      npc(12, 9, 'npc-dependiente', 'Recepcionista', 'Bienvenido al Hotel Gran Gradua. Lo siento, no quedan habitaciones: media región ha venido a tasar sus cartas.'),
+      npc(17, 5, 'npc-montanero', 'Turista', 'He venido desde muy lejos para tasar la carta de mi abuelo. Dicen que vale... ¡tres Poké Balls! Me vuelvo a casa.'),
+      npc(16, 10, 'npc-abuela', 'Señora', 'Mi nieto juega la Liga este año. Yo vengo a animar... y a probar los pasteles del desayuno.', 'up'),
+    ] },
+    { name: 'Casa del grabador', events: [
+      npc(9, 6, 'npc-abuelo', 'Grabador', 'Grabo a mano los marcos de las cartas de edición limitada. Un marco me lleva una semana.\nLa Grading Company dice que una máquina lo hace en un segundo. Ya, pero sin alma.'),
+    ] },
+  ],
+  'ciudad-voltio': [
+    { name: 'Torre Voltio', sprite: 'bld-tower', events: [
+      quest('quest.voltio.apagon', 'npc-chica', 'Ingeniera Amperia', 'Miedo al apagón',
+        'Soy la ingeniera de la Torre Voltio. Esta ciudad nunca se desconecta... y los niños ya no saben lo que es la oscuridad.\nPara una charla en el colegio quiero enseñarles un Pokémon de tipo Siniestro. ¿Me traes uno en tu equipo?',
+        'Necesito un Pokémon de tipo Siniestro en tu equipo para la charla del colegio.',
+        '¡Perfecto! Míralo: es de lo más simpático. Los niños van a perder el miedo a la noche.\nToma, unas Gafas de Sol. A los Pokémon Siniestro les sientan de maravilla.',
+        'La charla fue un éxito. Ahora los niños piden apagar la luz para ver las estrellas.',
+        { type: 'Dark' }, { item: 'blackglasses', qty: 1, money: 3000 }, { x: 12, y: 9 }),
+      { type: 'trainer', id: 'trainer.voltio.torre', x: 17, y: 5, dir: 'down', sight: 0, sprite: 'npc-chico', name: 'Técnico Ohm', doubles: true,
+        intro: 'Esta torre reparte la luz a toda la ciudad. Si quieres subir a ver el panel, primero pasa una prueba de carga.',
+        defeat: '¡Sobrecarga! Vale, vale, el panel es todo tuyo. No toques el botón rojo.',
+        reward: 3600, team: [{ species: 'magneton', level: 45 }, { species: 'klinklang', level: 45 }, { species: 'ampharos', level: 46 }] },
+      npc(6, 5, 'npc-ejecutivo', 'Operario', 'Desde aquí arriba se ven las luces de toda Naipa. Bueno, de Voltio. Las demás ciudades se van a dormir pronto.', 'right'),
+    ] },
+    { name: 'Hotel Dínamo', sprite: 'bld-hotel', events: [
+      npc(12, 9, 'npc-dependiente', 'Recepcionista', 'Bienvenido al Hotel Dínamo. Todas las habitaciones tienen enchufe para el móvil... y para el Pikachu.'),
+      npc(17, 5, 'npc-joven', 'Streamer', '¡Hola, chat! Estoy en directo desde Voltio. Saluda, que nos están viendo... tres personas. Y mi madre.'),
+      npc(16, 10, 'npc-nino', 'Niño', 'Mi Rotom se ha metido en la tele de la habitación. Ahora solo pone dibujos animados. ¡Es el mejor hotel del mundo!', 'up'),
+    ] },
+    { name: 'Casa del electricista', events: [
+      npc(9, 6, 'npc-montanero', 'Electricista', 'Arreglo enchufes por toda la ciudad. Cuando un Pikachu se come un cable, me llaman a mí.\nEl truco es darle una Baya antes. Con la boca llena no muerde.'),
+    ] },
+  ],
+  'ciudad-torneo': [
+    { name: 'Salón de la Fama', sprite: 'bld-museum', events: [
+      quest('quest.torneo.fama', 'npc-abuelo', 'Archivero Lauro', 'La ficha del Salón',
+        'Este es el Salón de la Fama de Ciudad Torneo. Guardamos la ficha de cada gran Entrenador... y de cada Pokémon que ha capturado.\n¿Me dejas ver tu Pokédex? Si has capturado 35 especies distintas, te abro una ficha con tu nombre.',
+        'Cuando hayas capturado 35 especies distintas, vuelve y te abro la ficha.',
+        '¡35 especies! Ya tienes ficha en el Salón de la Fama, justo al lado de la de una antigua campeona.\nToma, esto lo dejó aquí un campeón que ya no lo necesita.',
+        'Tu ficha está en la estantería de la izquierda. La he puesto a la altura de los ojos.',
+        { caught: 35 }, { item: 'lifeorb', qty: 1, money: 4000 }, { x: 17, y: 5 }),
+      { type: 'trainer', id: 'trainer.torneo.fama', x: 12, y: 9, dir: 'down', sight: 0, sprite: 'npc-joven', name: 'Excampeona Brisa', doubles: true,
+        intro: 'Hace veinte años gané el gran torneo de esta ciudad. Ahora vengo cada tarde a mirar mi foto.\n¿Un combate amistoso? Te advierto que todavía no he perdido las buenas costumbres.',
+        defeat: '¡Qué combate! Me has recordado por qué me enamoré de esto. Vuelve a verme cuando seas campeón.',
+        reward: 6000, prizes: [{ item: 'goldbottlecap', qty: 1 }],
+        team: [{ species: 'togekiss', level: 58 }, { species: 'lucario', level: 58 }, { species: 'gyarados', level: 59 }, { species: 'garchomp', level: 60 }] },
+      npc(6, 5, 'npc-nino', 'Niño', 'Cuando sea mayor, mi foto estará en esta pared. ¡Justo encima de la de mi padre, para que la vea siempre!', 'right'),
+    ] },
+    { name: 'Casa de la árbitra', events: [
+      npc(9, 6, 'npc-senora', 'Árbitra', 'Soy árbitra del torneo. En los combates dobles hay que mirar a los cuatro Pokémon a la vez. ¡Acabo con tortícolis!'),
+    ] },
+    { name: 'Casa del aficionado', events: [
+      npc(9, 6, 'npc-chico', 'Aficionado', 'Tengo entradas para todas las finales desde hace diez años. ¡Y la gorra firmada por Kira!'),
+      npc(2, 5, 'npc-abuela', 'Abuela', 'Mi nieto no sale de casa sin la gorra. Ni para dormir.', 'right'),
+    ] },
+  ],
+  'ciudad-calcomania': [
+    { name: 'Museo de la Imprenta', sprite: 'bld-museum', events: [
+      quest('quest.calco.imprenta', 'npc-abuelo', 'Conservador Tipo', 'La prensa oxidada',
+        'Bienvenido al Museo de la Imprenta. Esta prensa imprimió las primeras pegatinas de Naipa... pero lleva cien años sin moverse.\nDicen que un Pokémon de tipo Acero sabe cómo tratar el hierro viejo. ¿Me traes uno en tu equipo?',
+        'Hace falta un Pokémon de tipo Acero en el equipo para revisar la prensa.',
+        '¡Se mueve! ¡La prensa se mueve! Cien años parada y tu Pokémon la ha arreglado en un momento.\nToma, este Revestimiento Metálico estaba en el cajón de las herramientas.',
+        'Los sábados imprimimos pegatinas con la prensa antigua. Las primeras, para ti.',
+        { type: 'Steel' }, { item: 'metalcoat', qty: 1, money: 2500 }, { x: 12, y: 9 }),
+      npc(17, 5, 'npc-chica', 'Visitante', 'Esta máquina hacía las letras una a una, de plomo. ¡Imagínate escribir una carta entera así!'),
+      npc(6, 5, 'npc-ejecutivo', 'Impresor jubilado', 'Trabajé cuarenta años en la imprenta grande. Las cartas buenas se huelen: tinta fresca y papel de Folio.', 'right'),
+    ] },
+    { name: 'Casa del rotulista', events: [
+      npc(9, 6, 'npc-joven', 'Rotulista', 'Pinto los carteles de las tiendas de la ciudad. El de la Boutique me salió torcido, pero dicen que es «estilo».'),
+    ] },
+  ],
+  'puerto-mazo': [
+    { name: 'Lonja del Puerto', sprite: 'bld-dome', events: [
+      quest('quest.mazo.lonja', 'npc-senora', 'Pescadera Marisa', 'Un Pokémon del mar',
+        'Esto es la Lonja del Puerto: aquí se subasta todo lo que traen los barcos. Bueno, todo lo que se puede subastar.\nMi hija quiere ver un Pokémon de Agua que no sea de los que se escapan de las redes. ¿Le enseñas uno de los tuyos?',
+        'Trae un Pokémon de tipo Agua en el equipo y se lo enseñamos a mi hija.',
+        '¡Mira, cariño, qué bonito! Y no huele a pescado. Toma, esto lo dejó un pescador que ya no veía bien. Ayuda a acertar.',
+        'Ahora mi hija dice que de mayor será Entrenadora de Agua. Y que nunca más comerá pescado.',
+        { type: 'Water' }, { item: 'widelens', qty: 1, money: 1500 }, { x: 12, y: 9 }),
+      npc(17, 5, 'npc-montanero', 'Subastador', '¡Lote de algas frescas! ¿Quién da más? ¿Nadie? ¡Vendido a la gaviota del fondo!'),
+      npc(16, 10, 'npc-nino', 'Hija de Marisa', 'Mi madre se levanta a las cuatro de la mañana. Yo me levanto a las ocho y ya estoy cansada.', 'up'),
+    ] },
+    { name: 'Casa de la estibadora', events: [
+      npc(9, 6, 'npc-chica', 'Estibadora', 'Cargo y descargo los contenedores del muelle. Mi Machoke hace el trabajo duro y yo apunto los números.'),
+    ] },
+    { name: 'Casa del farero', events: [
+      npc(9, 6, 'npc-abuelo', 'Farero', 'Cuido del faro desde hace treinta años. Con niebla, un Chinchou en la ventana se ve desde alta mar.'),
+    ] },
+  ],
+  'ciudad-ilustre': [
+    { name: 'Museo de Arte de Ilustre', sprite: 'bld-museum', events: [
+      quest('quest.ilustre.arte', 'npc-joven', 'Comisaria Lienzo', 'Retrato con mente',
+        'Bienvenido al Museo de Arte. Preparo una exposición sobre los Pokémon que inspiraron a los grandes ilustradores de cartas.\nFalta el retrato de un Pokémon de tipo Psíquico, y el pintor dice que no sabe imaginarse lo que piensa. ¿Le enseñas uno?',
+        'Trae un Pokémon de tipo Psíquico en el equipo para que el pintor pueda retratarlo.',
+        '¡Qué mirada! El pintor dice que tu Pokémon le ha leído el pensamiento. Y que le ha gustado el cuadro.\nToma, una Cuchara Torcida. Era del modelo del último retrato, que se fue sin ella.',
+        'El retrato ya está colgado en la sala grande. Hay cola para verlo.',
+        { type: 'Psychic' }, { item: 'twistedspoon', qty: 1, money: 6000 }, { x: 12, y: 9 }),
+      npc(17, 5, 'npc-chico', 'Pintor', 'Llevo tres días pintando un Smeargle. Él lleva tres días pintándome a mí. El suyo es mejor.'),
+      npc(6, 5, 'npc-senora', 'Visitante', 'Las cartas firmadas por los ilustradores valen una fortuna. Pero la que me firmó mi nieto vale más.', 'right'),
+    ] },
+    { name: 'Taller de enmarcado', events: [
+      npc(9, 6, 'npc-montanero', 'Enmarcador', 'Enmarco cartas, cuadros y diplomas. El otro día vino uno a enmarcar una medalla de gimnasio. ¡Qué orgullo!'),
+    ] },
+  ],
+  'ciudad-sobre': [
+    { name: 'Casa de la cartera', events: [
+      npc(9, 6, 'npc-senora', 'Cartera', 'Reparto el correo por toda Ciudad Sobre. Desde que creció el barrio nuevo, ¡ando el doble cada mañana!'),
+    ] },
+  ],
+  'ciudad-folio': [
+    { name: 'Casa del encuadernador', events: [
+      npc(9, 6, 'npc-abuelo', 'Encuadernador', 'Encuaderno los álbumes de cartas de media región. Con cola de Pokémon Planta: pega y huele a bosque.'),
+    ] },
+  ],
+  'ciudad-escarcha': [
+    { name: 'Casa del quitanieves', events: [
+      npc(9, 6, 'npc-montanero', 'Quitanieves', 'Cada mañana limpio de nieve las calles del barrio del Abeto. Mi Mamoswine empuja y yo le doy ánimos.'),
+    ] },
+  ],
+};

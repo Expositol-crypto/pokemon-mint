@@ -31,21 +31,21 @@
    "x": 5,
    "y": 17,
    "to": "map.ciudad-ilustre",
-   "tx": 28,
+   "tx": 54,
    "ty": 13
   },
   {
    "x": 6,
    "y": 17,
    "to": "map.ciudad-ilustre",
-   "tx": 28,
+   "tx": 54,
    "ty": 13
   },
   {
    "x": 7,
    "y": 17,
    "to": "map.ciudad-ilustre",
-   "tx": 28,
+   "tx": 54,
    "ty": 13
   }
  ],

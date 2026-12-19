@@ -167,6 +167,81 @@
    "sprite": "house-small",
    "x": 23,
    "y": 3
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "sprite": "deco-monument",
+   "x": 51,
+   "y": 3
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 49,
+   "y": 7
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 55,
+   "y": 7
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 49,
+   "y": 3
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 56,
+   "y": 3
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 37,
+   "y": 16
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 42,
+   "y": 20
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 43,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "sprite": "house-small",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 39,
+   "y": 26
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 48,
+   "y": 29
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 54,
+   "y": 33
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 55,
+   "y": 30
   }
  ],
  "warps": [
@@ -241,6 +316,41 @@
    "ty": 9
   },
   {
+   "x": 40,
+   "y": 9,
+   "to": "map.casa-ciudad-sobre-9",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 39,
+   "y": 22,
+   "to": "map.casa-ciudad-sobre-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 52,
+   "y": 22,
+   "to": "map.casa-ciudad-sobre-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 39,
+   "y": 35,
+   "to": "map.casa-ciudad-sobre-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 50,
+   "y": 35,
+   "to": "map.casa-ciudad-sobre-13",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 17,
    "y": 41,
    "to": "map.ruta-1",
@@ -275,6 +385,72 @@
    "x": 15,
    "y": 39,
    "text": "CIUDAD SOBRE\nLa ciudad de los sobres... que nadie puede comprar."
+  },
+  {
+   "type": "sign",
+   "x": 36,
+   "y": 22,
+   "text": "ENSANCHE DE SOBRE\nCasas nuevas para una ciudad que no para de crecer."
+  },
+  {
+   "type": "npc",
+   "x": 50,
+   "y": 8,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Este barrio lo han construido hace nada. ¡Todavía huele a pintura!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 56,
+   "y": 9,
+   "dir": "left",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡En la plaza nueva hay una fuente! Mi Lillipup se mete dentro cada tarde.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 44,
+   "y": 10,
+   "dir": "right",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Dicen que en el Bazar de Tomás venden Balls raras. Yo solo tengo dinero para una normal.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 50,
+   "y": 24,
+   "dir": "left",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Este barrio lo han construido hace nada. ¡Todavía huele a pintura!",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 44,
+   "y": 36,
+   "dir": "right",
+   "sprite": "npc-nino",
+   "name": "Niño",
+   "text": "¡En la plaza nueva hay una fuente! Mi Lillipup se mete dentro cada tarde.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 46,
+   "y": 14,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Chico",
+   "text": "Dicen que en el Bazar de Tomás venden Balls raras. Yo solo tengo dinero para una normal.",
+   "walk": "DDD..UUU.."
   },
   {
    "type": "npc",
@@ -346,48 +522,48 @@
   "y": 38
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT....TTTT..............TT....TTTT",
-  "TT................................TT",
-  "TTT..............HHHHH...........TTT",
-  "TTT..............HHHHH.HHHHH.....TTT",
-  "TT.HHHHHH..HHHHH.HHHHH.HHHHH......TT",
-  "TT.HHHHHH..HHHHH.HHHHH.HHHHHFF....TT",
-  "TTTHHDHHH..HHDHH.HHDHH.HDHHHFF...TTT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTT.........TTTTTTTTTTTTT",
-  "TTTTTT.....|TT...........|TTTT..TTTT",
-  "TT.........|FFHHHHHHHHHFF|...HH...TT",
-  "TTT........|FFHHHHHHHHHFF|...HH...TT",
-  "TTT........|FFHHHHHHHHHFF|........TT",
-  "TT.........|FFHHHHHHHHHFF|.......TTT",
-  "TT.HHHHH...|FFHHHHHHHHHFF|.......TTT",
-  "TT.HHHHH...|FFHHHHHHHHHFF|.HHHHH.TTT",
-  "TT.HHHHH...|FFHHHHDHHHHFF|.HHHHH.TTT",
-  "TT.HHHHH...|||||-----|||||.HHHHH..TT",
-  "TT.HHDHH..H++++++++++++++H.HHHHH..TT",
-  "TT...,....++++++++++++++++.HHHHH.TTT",
-  "TT...,....++++++++++++++++.HHHHHHHTT",
-  "TTT..,....++++++HHHH++++++HHHHHD..TT",
-  "----------++++++HHHH++++++------..TT",
-  "----------++++++HHHH++++++------..TT",
-  "TT........++++++HHHH++++++.....,..TT",
-  "TT........++HH++HHHH++HH++.....,..TT",
-  "TT........++++++++++++++++.....,..TT",
-  "TT......HHH++++++++++++++H.....,.TTT",
-  "TT.HHHHHHH.......--............,.TTT",
-  "TT.HHHHH........H--HFFFF.......,.TTT",
-  "TT.HHDHH.HHHHHHH.--.FFFF.HHHHHH,.TTT",
-  "TT...,...HHHHHHH.--......HHHHHH,..TT",
-  "TT...,...HHHDHHHH--H.....HHDHHH,..TT",
-  "TT...,,,,----------......,,,,,,,..TT",
-  "TT..TT....TT.....--T....TT..TT....TT",
-  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT....TTTT..............TT.........T....TT........TT...TTT",
+  "TT..............................................TT++++TTTTTT",
+  "TTT..............HHHHH..........................+++++++++TTT",
+  "TTT..............HHHHH.HHHHH..........HHHHHH....+H++++++H+TT",
+  "TT.HHHHHH..HHHHH.HHHHH.HHHHH..........HHHHHH....+++HHHH+++TT",
+  "TT.HHHHHH..HHHHH.HHHHH.HHHHHFF........HHHHHH....+HHHHHHHH+TT",
+  "TTTHHDHHH..HHDHH.HHDHH.HDHHHFF........HHHHHHF...+++HHHH+++TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.....HHDHHHF...T+++++++++TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...----------------------TT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT....----------------------TT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT..............--..........TT",
+  "TTTTTTTTT,,TTT.........TTTTTTTTT..............--..........TT",
+  "TTTTTT.....|TT...........|TTTT........FFF.....--..FFFFF..TTT",
+  "TT.........|FFHHHHHHHHHFF|...HH.......FFF.....--..FFFFF..TTT",
+  "TTT........|FFHHHHHHHHHFF|...HH...............--..........TT",
+  "TTT........|FFHHHHHHHHHFF|....................--..........TT",
+  "TT.........|FFHHHHHHHHHFF|...........HHHHH....--.HHHHHHH..TT",
+  "TT.HHHHH...|FFHHHHHHHHHFF|...........HHHHH.HH.--.HHHHHHH..TT",
+  "TT.HHHHH...|FFHHHHHHHHHFF|.HHHHH.....HHHHH.HH.--.HHHHHHH..TT",
+  "TT.HHHHH...|FFHHHHDHHHHFF|.HHHHH.....HHHHHFFFF--.HHHHHHHFFTT",
+  "TT.HHHHH...|||||-----|||||.HHHHH.....HHDHHHFFF--.HHHDHHHFFTT",
+  "TT.HHDHH..H++++++++++++++H.HHHHH....----------------------TT",
+  "TT...,....++++++++++++++++.HHHHH....----------------------TT",
+  "TT...,....++++++++++++++++.HHHHHHH............--.........TTT",
+  "TTT..,....++++++HHHH++++++HHHHHD..............--.........TTT",
+  "----------++++++HHHH++++++------..............--.FFFF....TTT",
+  "----------++++++HHHH++++++------.......HH.....--.FFFF.....TT",
+  "TT........++++++HHHH++++++.....,.......HH.....--..........TT",
+  "TT........++HH++HHHH++HH++.....,..............--..........TT",
+  "TT........++++++++++++++++.....,..............--HHHHHH....TT",
+  "TT......HHH++++++++++++++H.....,......HHHHH...--HHHHHH.HH.TT",
+  "TT.HHHHHHH.......--............,......HHHHH...--HHHHHH.HH.TT",
+  "TT.HHHHH........H--HFFFF.......,......HHHHHFFF--HHHHHHFFFFTT",
+  "TT.HHDHH.HHHHHHH.--.FFFF.HHHHHH,......HDHHHFFF--HHDHHHHFFFTT",
+  "TT...,...HHHHHHH.--......HHHHHH,....----------------------TT",
+  "TT...,...HHHDHHHH--H.....HHDHHH,....----------------------TT",
+  "TT...,,,,----------......,,,,,,,..........................TT",
+  "TT..TT....TT.....--T....TT..TT..........TTTTTT......TT..TTTT",
+  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT--TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
   "x": 12,

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { alliesFor, startBattle } from '../src/server/battle';
 import { chooseStarter, finishBattle, interact, setMedals, spottedBy, trade, type Trainer } from '../src/server/game';
 import { createMon } from '../src/server/pokemon';
-import { cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
+import { CURRENT_SAVE_VERSION, cleanSettings, migrate, newSave, withV4Fields } from '../src/server/save';
 import { DIRS, MAPS, REGION, canEnter, eventAt, medalFlag, stranded, tileAt, vialUses, warpAt, type Flags } from '../src/shared/content';
 import { simulateStory } from '../src/shared/progress';
 
@@ -293,7 +293,7 @@ test('Arceus aparece tras vencer a Lacre y desaparece al capturarlo', () => {
 test('partidas antiguas: las medallas pasan a ser marcas y nadie se queda dentro de algo sólido', () => {
   const old = { saveVersion: 4, mode: 'solo', createdAt: 1, savedAt: 1, members: ['a'], players: [], flags: {}, medals: 1, settings: {}, nuzlockeZones: {} };
   const s = migrate(old);
-  assert.equal(s.saveVersion, 6);
+  assert.equal(s.saveVersion, CURRENT_SAVE_VERSION);
   assert.ok(s.flags[medalFlag(1)] && s.flags['story.robo']);
   // Cada paso de un mapa lleva a uno que existe y no deja encima de otro paso (salvo las baldosas de
   // teletransporte de un gimnasio, que van de una a otra: al llegar no se activa la de destino).

@@ -105,7 +105,21 @@ export const MIGRATIONS: Record<number, Migration> = {
     if (s.players.some((p: SavedPlayer) => p.team?.length || p.box?.length)) { flags['story.inicial'] = true; flags['story.reglas'] = true; }
     return { ...s, saveVersion: 6, flags };
   },
+  // v6 -> v7 (contenido v10): Folio, Escarcha e Ilustre crecen por el oeste con un distrito nuevo y todo su plano se
+  // corre a la derecha. Quien guardó dentro de ellas (o se curó allí por última vez) se corre lo mismo, para
+  // aparecer donde estaba y no en mitad del distrito nuevo.
+  6: (s) => ({
+    ...s, saveVersion: 7,
+    players: s.players.map((p: SavedPlayer) => ({
+      ...p,
+      x: p.x + (GREW_WEST_V10[p.map] ?? 0),
+      ...(p.lastHeal ? { lastHeal: { ...p.lastHeal, x: p.lastHeal.x + (GREW_WEST_V10[p.lastHeal.map] ?? 0) } } : {}),
+    })),
+  }),
 };
+
+/** Cuántas casillas creció por el oeste cada ciudad en el contenido v10 (las mismas que en scripts/world/ensanches.ts). */
+export const GREW_WEST_V10: Record<string, number> = { 'map.ciudad-folio': 24, 'map.ciudad-escarcha': 24, 'map.ciudad-ilustre': 26 };
 
 export function migrate(raw: any): RoomSave {
   let s = raw;

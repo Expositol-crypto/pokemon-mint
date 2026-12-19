@@ -1,0 +1,69 @@
+{
+ "id": "map.casa-puerto-mazo-11",
+ "name": "Casa del farero",
+ "tileSize": 16,
+ "image": "int-casa",
+ "interior": true,
+ "area": "map.puerto-mazo",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 3,
+   "y": 9
+  },
+  {
+   "x": 4,
+   "y": 9
+  }
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 51,
+   "ty": 21
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "to": "map.puerto-mazo",
+   "tx": 51,
+   "ty": 21
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Farero",
+   "text": "Cuido del faro desde hace treinta años. Con niebla, un Chinchou en la ventana se ve desde alta mar."
+  }
+ ],
+ "rows": [
+  "#############",
+  "#############",
+  "#############",
+  "#......####.#",
+  "#....###....#",
+  "#....###....#",
+  "#....###.....",
+  "#......#.....",
+  "#............",
+  "#........####",
+  "###..########"
+ ]
+}

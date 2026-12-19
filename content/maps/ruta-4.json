@@ -47,14 +47,14 @@
    "x": 0,
    "y": 10,
    "to": "map.ciudad-folio",
-   "tx": 32,
+   "tx": 56,
    "ty": 26
   },
   {
    "x": 0,
    "y": 11,
    "to": "map.ciudad-folio",
-   "tx": 32,
+   "tx": 56,
    "ty": 27
   },
   {

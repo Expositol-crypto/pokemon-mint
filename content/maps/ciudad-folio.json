@@ -34,220 +34,315 @@
  "area": "map.ciudad-folio",
  "spawn": [
   {
-   "x": 22,
+   "x": 46,
    "y": 38
   },
   {
-   "x": 23,
+   "x": 47,
    "y": 38
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-a",
-   "x": 12,
+   "x": 36,
    "y": 13
   },
   {
    "sprite": "bld-center",
-   "x": 19,
+   "x": 43,
    "y": 33
   },
   {
    "sprite": "bld-house-orange",
-   "x": 2,
+   "x": 26,
    "y": 23
   },
   {
    "sprite": "deco-crates",
-   "x": 2,
+   "x": 26,
    "y": 32
   },
   {
    "sprite": "deco-crates",
-   "x": 6,
+   "x": 30,
    "y": 33
   },
   {
    "sprite": "deco-container",
-   "x": 3,
+   "x": 27,
    "y": 36
   },
   {
    "sprite": "bld-shop-cafe",
-   "x": 25,
+   "x": 49,
    "y": 16
   },
   {
    "sprite": "bld-house-blue",
-   "x": 3,
+   "x": 27,
    "y": 14
   },
   {
    "sprite": "bld-house-teal",
-   "x": 9,
+   "x": 33,
    "y": 34
   },
   {
    "sprite": "deco-tree",
-   "x": 20,
+   "x": 44,
    "y": 28
   },
   {
    "sprite": "deco-tree",
-   "x": 24,
+   "x": 48,
    "y": 28
   },
   {
    "sprite": "deco-tree",
-   "x": 28,
+   "x": 52,
    "y": 28
   },
   {
    "sprite": "deco-board",
-   "x": 13,
+   "x": 37,
    "y": 29
   },
   {
    "sprite": "deco-bench",
-   "x": 19,
+   "x": 43,
    "y": 30
   },
   {
    "sprite": "deco-lamp",
-   "x": 10,
+   "x": 34,
    "y": 20
   },
   {
    "sprite": "deco-lamp",
-   "x": 23,
+   "x": 47,
    "y": 20
   },
   {
    "sprite": "deco-lamp",
-   "x": 10,
+   "x": 34,
    "y": 29
   },
   {
    "sprite": "deco-lamp",
-   "x": 23,
+   "x": 47,
    "y": 29
   },
   {
    "sprite": "house-small",
-   "x": 3,
+   "x": 27,
    "y": 3
   },
   {
    "sprite": "bld-house-teal",
-   "x": 10,
+   "x": 34,
    "y": 4
   },
   {
    "sprite": "bld-house-small2",
-   "x": 19,
+   "x": 43,
    "y": 4
   },
   {
    "sprite": "bld-house-blue",
-   "x": 25,
+   "x": 49,
    "y": 2
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "sprite": "deco-crates",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "sprite": "deco-table",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "sprite": "bld-house-dark2",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 19,
+   "y": 32
   }
  ],
  "warps": [
   {
-   "x": 22,
+   "x": 46,
    "y": 37,
    "to": "map.centro-ciudad-folio",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 16,
+   "x": 40,
    "y": 21,
    "to": "map.gimnasio-ciudad-folio",
    "tx": 9,
    "ty": 15
   },
   {
-   "x": 6,
+   "x": 30,
    "y": 30,
    "to": "map.casa-ciudad-folio-1",
    "tx": 7,
    "ty": 11
   },
   {
-   "x": 29,
+   "x": 53,
    "y": 24,
    "to": "map.casa-ciudad-folio-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 5,
+   "x": 29,
    "y": 20,
    "to": "map.casa-ciudad-folio-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 11,
+   "x": 35,
    "y": 38,
    "to": "map.casa-ciudad-folio-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 4,
+   "x": 28,
    "y": 8,
    "to": "map.casa-ciudad-folio-5",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 12,
+   "x": 36,
    "y": 8,
    "to": "map.casa-ciudad-folio-6",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 21,
+   "x": 45,
    "y": 8,
    "to": "map.casa-ciudad-folio-7",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 27,
+   "x": 51,
    "y": 8,
    "to": "map.casa-ciudad-folio-8",
    "tx": 3,
    "ty": 9
   },
   {
+   "x": 6,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-9",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 17,
+   "y": 8,
+   "to": "map.casa-ciudad-folio-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 17,
+   "y": 21,
+   "to": "map.casa-ciudad-folio-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 6,
+   "y": 34,
+   "to": "map.casa-ciudad-folio-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 16,
+   "y": 34,
+   "to": "map.casa-ciudad-folio-13",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 40,
    "y": 41,
    "to": "map.ruta-3",
    "tx": 14,
    "ty": 1
   },
   {
-   "x": 17,
+   "x": 41,
    "y": 41,
    "to": "map.ruta-3",
    "tx": 15,
    "ty": 1
   },
   {
-   "x": 33,
+   "x": 57,
    "y": 26,
    "to": "map.ruta-4",
    "tx": 1,
    "ty": 10
   },
   {
-   "x": 33,
+   "x": 57,
    "y": 27,
    "to": "map.ruta-4",
    "tx": 1,
@@ -257,21 +352,77 @@
  "events": [
   {
    "type": "sign",
-   "x": 15,
+   "x": 39,
    "y": 38,
    "text": "CIUDAD FOLIO\nAquí se fabrica el papel de todas las cartas."
   },
   {
    "type": "berry",
    "id": "berry.ciudad-folio.1",
-   "x": 8,
+   "x": 32,
    "y": 7,
    "berry": "oranberry",
    "qty": 2
   },
   {
+   "type": "sign",
+   "x": 23,
+   "y": 21,
+   "text": "BARRIO DEL PAPEL\nTalleres de papel y el mercado de los sábados."
+  },
+  {
    "type": "npc",
-   "x": 14,
+   "x": 4,
+   "y": 18,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Papelera",
+   "text": "El mejor papel se hace con fibras de Pokémon Planta... que se les caen solas, ¡eh!",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 10,
+   "y": 9,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "El mercado de los sábados es el mejor de Naipa. Hoy es martes, pero da igual: aquí siempre es sábado.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 16,
+   "y": 23,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Chica",
+   "text": "Compro sobres vacíos. Los colecciono. Las cartas no me interesan nada.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 10,
+   "y": 35,
+   "dir": "right",
+   "sprite": "npc-senora",
+   "name": "Papelera",
+   "text": "El mejor papel se hace con fibras de Pokémon Planta... que se les caen solas, ¡eh!",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Abuelo",
+   "text": "El mercado de los sábados es el mejor de Naipa. Hoy es martes, pero da igual: aquí siempre es sábado.",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 38,
    "y": 28,
    "dir": "up",
    "sprite": "npc-abuelo",
@@ -281,7 +432,7 @@
   },
   {
    "type": "npc",
-   "x": 20,
+   "x": 44,
    "y": 24,
    "dir": "left",
    "sprite": "npc-joven",
@@ -291,7 +442,7 @@
   },
   {
    "type": "npc",
-   "x": 27,
+   "x": 51,
    "y": 34,
    "dir": "right",
    "sprite": "npc-chica",
@@ -301,7 +452,7 @@
   },
   {
    "type": "npc",
-   "x": 11,
+   "x": 35,
    "y": 26,
    "dir": "right",
    "sprite": "npc-nino",
@@ -311,55 +462,55 @@
   }
  ],
  "flyPoint": {
-  "x": 22,
+  "x": 46,
   "y": 38
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT..TT........................TT",
-  "TT..............................TT",
-  "TT.......................HHHHH..TT",
-  "TT.HHHHH.................HHHHH..TT",
-  "TT.HHHHH..HHHHHH...HHHHH.HHHHH..TT",
-  "TT.HHHHH..HHHHHH...HHHHH.HHHHH..TT",
-  "TT.HDHHHF.HHDHHH...HHDHH.HHDHH..TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT.........TTTTTTTTTTTTT",
-  "TTT.......TT............TTTT....TT",
-  "TTT.......hhHHHHHHHHHhh.........TT",
-  "TTTHHHHH..hhHHHHHHHHHhh.........TT",
-  "TTTHHHHH..hhHHHHHHHHHhh.........TT",
-  "TT.HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
-  "TT.HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
-  "TT.HHDHH..hhHHHHHHHHHhh..HHHHH..TT",
-  "TT...,....hhHHHHDHHHHhh..HHHHH..TT",
-  "TT...,,,,,H;;;;;;;;;;;;H.HHHHH.TTT",
-  "TT........;;;;;;;;;;;;;;.HHHHH.TTT",
-  "TT........;;;;;;;;;;;;;;.HHHHD..TT",
-  "TTHHHHHHHH;;;;;;;;;;;;;;.....;..TT",
-  "TTHHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
-  "TTHHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
-  "TTHHHHHHHH;;;;;;;;;;;;;;.......TTT",
-  "TTHHHHHHHH;;;;;;;;;;;;;;.......TTT",
-  "TTHHHHDHHH;;;HH;;;;HHH;;HH..HH..TT",
-  "TT....,,,,H;;;;;;;;;HH;HHH..HH..TT",
-  "TTHHH...........;;..............TT",
-  "TTHHH.HHH.......;;..............TT",
-  "TT....HHH.......;;..............TT",
-  "TT..............;;.HHHHHHH......TT",
-  "TT.HHHHH.HHHHHH.;;.HHHHHHH......TT",
-  "TT.HHHHH.HHHHHH.;;.HHHDHHH......TT",
-  "TTTHHHHH.HHDHHH.;;;;;;;........TTT",
-  "TTTTTT..TT.,,,,,,;TTTTTT..TTTT.TTT",
-  "TTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT..................TT.......TT........................TT",
+  "TT......................................................TT",
+  "TTTHHHHHHH.....HHHHHH............................HHHHH..TT",
+  "TTTHHHHHHH.....HHHHHH......HHHHH.................HHHHH..TT",
+  "TT.HHHHHHH.....HHHHHH......HHHHH..HHHHHH...HHHHH.HHHHH..TT",
+  "TT.HHHHHHHF....HHHHHHFF....HHHHH..HHHHHH...HHHHH.HHHHH..TT",
+  "TT.HHHDHHHF....HHDHHHH.....HDHHHF.HHDHHH...HHDHH.HHDHH..TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;...,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TT..........;;..............TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTTT;;;;TT;;;;..............TTTTTTTTTTTTT,,TTTTTTTTTTTTTTT",
+  "TTT;;;;;;HHH;;..............TTTTTTTT.........TTTTTTTTTTTTT",
+  "TT;HHHH;;HHH;;...HH...............TT............TTTT....TT",
+  "TT;HHHH;;;;T;;...HH...............hhHHHHHHHHHhh.........TT",
+  "TT;HHHH;;;;T;;.............HHHHH..hhHHHHHHHHHhh.........TT",
+  "TT;HHHH;;;;T;;.............HHHHH..hhHHHHHHHHHhh.........TT",
+  "TTT;;;;;;;;T;;.............HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
+  "TTT;;;;;HHHT;;.HHHHHH......HHHHH..hhHHHHHHHHHhh..HHHHH.TTT",
+  "TT;;;;;;HHHT;;.HHHHHHFF....HHDHH..hhHHHHHHHHHhh..HHHHH..TT",
+  "TT;HH;;;HHHT;;.HHDHHHFF......,....hhHHHHDHHHHhh..HHHHH..TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;.....,,,,,H;;;;;;;;;;;;H.HHHHH.TTT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;..........;;;;;;;;;;;;;;.HHHHH.TTT",
+  "TTT.........;;....................;;;;;;;;;;;;;;.HHHHD..TT",
+  "TTT.........;;.FFF........HHHHHHHH;;;;;;;;;;;;;;.....;..TT",
+  "TT..FFFFF...;;.FFF........HHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TT..FFFFF...;;............HHHHHHHH;;;;;;;;;;;;;;;;;;;;;;;;",
+  "TTT.........;;............HHHHHHHH;;;;;;;;;;;;;;.......TTT",
+  "TTT.........;;HHHHH.......HHHHHHHH;;;;;;;;;;;;;;.......TTT",
+  "TT.HHHHHHH..;;HHHHH.......HHHHDHHH;;;HH;;;;HHH;;HH..HH..TT",
+  "TT.HHHHHHH..;;HHHHH...........,,,,H;;;;;;;;;HH;HHH..HH..TT",
+  "TT.HHHHHHH..;;HHHHH.......HHH...........;;..............TT",
+  "TT.HHHHHHHF.;;HHHHHFFFF...HHH.HHH.......;;..............TT",
+  "TTTHHHDHHHF.;;HHDHHH.FF.......HHH.......;;..............TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;................;;.HHHHHHH......TT",
+  "TT;;;;;;;;;;;;;;;;;;;;;;...HHHHH.HHHHHH.;;.HHHHHHH......TT",
+  "TT.........................HHHHH.HHHHHH.;;.HHHDHHH......TT",
+  "TT.........................HHHHH.HHDHHH.;;;;;;;........TTT",
+  "TT..TTTTTTTT................TT..TT.,,,,,,;TTTTTT..TTTT.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT;;TTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
-  "x": 22,
+  "x": 46,
   "y": 38
  }
 }

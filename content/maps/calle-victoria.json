@@ -47,14 +47,14 @@
    "x": 10,
    "y": 80,
    "to": "map.ciudad-ilustre",
-   "tx": 12,
+   "tx": 38,
    "ty": 1
   },
   {
    "x": 11,
    "y": 80,
    "to": "map.ciudad-ilustre",
-   "tx": 13,
+   "tx": 39,
    "ty": 1
   },
   {

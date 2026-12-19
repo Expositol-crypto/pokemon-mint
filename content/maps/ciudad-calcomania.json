@@ -142,6 +142,116 @@
    "sprite": "bld-house-small2",
    "x": 28,
    "y": 33
+  },
+  {
+   "sprite": "bld-flat",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 39,
+   "y": 6
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 43,
+   "y": 17
+  },
+  {
+   "sprite": "bld-block",
+   "x": 44,
+   "y": 9
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 45,
+   "y": 4
+  },
+  {
+   "sprite": "deco-hydrant",
+   "x": 49,
+   "y": 17
+  },
+  {
+   "sprite": "bld-museum",
+   "x": 55,
+   "y": 8
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 54,
+   "y": 16
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 63,
+   "y": 16
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 55,
+   "y": 17
+  },
+  {
+   "sprite": "deco-statue",
+   "x": 62,
+   "y": 17
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 44,
+   "y": 29
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 46,
+   "y": 26
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 53,
+   "y": 22
+  },
+  {
+   "sprite": "deco-stall",
+   "x": 59,
+   "y": 22
+  },
+  {
+   "sprite": "deco-table",
+   "x": 53,
+   "y": 29
+  },
+  {
+   "sprite": "deco-kiosk",
+   "x": 62,
+   "y": 27
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 45,
+   "y": 34
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 44,
+   "y": 38
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 61,
+   "y": 34
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 60,
+   "y": 38
   }
  ],
  "warps": [
@@ -216,6 +326,41 @@
    "ty": 9
   },
   {
+   "x": 39,
+   "y": 18,
+   "to": "map.casa-ciudad-calcomania-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 59,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 60,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 61,
+   "y": 16,
+   "to": "map.casa-ciudad-calcomania-10",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 40,
+   "y": 31,
+   "to": "map.casa-ciudad-calcomania-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
    "x": 0,
    "y": 16,
    "to": "map.ruta-5",
@@ -272,6 +417,126 @@
    "qty": 2
   },
   {
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.2",
+   "x": 48,
+   "y": 36,
+   "berry": "persimberry",
+   "qty": 2
+  },
+  {
+   "type": "berry",
+   "id": "berry.ciudad-calcomania.3",
+   "x": 64,
+   "y": 36,
+   "berry": "sitrusberry",
+   "qty": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-calcomania.distrito1",
+   "x": 37,
+   "y": 40,
+   "item": "ether",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-calcomania.distrito2",
+   "x": 52,
+   "y": 40,
+   "item": "maxrepel",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "sign",
+   "x": 36,
+   "y": 18,
+   "text": "BARRIO DE LAS IMPRENTAS\nTalleres, papel y el Museo de la Imprenta."
+  },
+  {
+   "type": "npc",
+   "x": 61,
+   "y": 18,
+   "dir": "left",
+   "sprite": "npc-montanero",
+   "name": "Impresor",
+   "text": "Esta imprenta hace las cartas de verdad. Las falsas las hacían al otro lado de la ciudad... y ya no.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 54,
+   "y": 28,
+   "dir": "up",
+   "sprite": "npc-chica",
+   "name": "Diseñadora",
+   "text": "Dibujo las ilustraciones de las cartas. Mi favorita es la de un Ditto disfrazado de Ditto.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 60,
+   "y": 28,
+   "dir": "up",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Huele a tinta todo el día. Al principio molesta; ahora no puedo dormir sin ese olor.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 43,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-chico",
+   "name": "Aprendiz",
+   "text": "Mi trabajo es contar las cartas de cada sobre. Siempre hay diez. Siempre. Lo he contado.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 59,
+   "y": 37,
+   "dir": "down",
+   "sprite": "npc-abuela",
+   "name": "Abuela",
+   "text": "Mi abuelo imprimió la primera carta de Naipa. Era un Pikachu. Lo imprimió del revés.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 48,
+   "y": 19,
+   "dir": "right",
+   "sprite": "npc-montanero",
+   "name": "Impresor",
+   "text": "Esta imprenta hace las cartas de verdad. Las falsas las hacían al otro lado de la ciudad... y ya no.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 54,
+   "y": 33,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Diseñadora",
+   "text": "Dibujo las ilustraciones de las cartas. Mi favorita es la de un Ditto disfrazado de Ditto.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 50,
+   "y": 23,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Vecina",
+   "text": "Huele a tinta todo el día. Al principio molesta; ahora no puedo dormir sin ese olor.",
+   "walk": "DDD..UUU.."
+  },
+  {
    "type": "npc",
    "x": 16,
    "y": 15,
@@ -317,49 +582,49 @@
   "y": 26
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTT",
-  "TTTTTTTTTTTTT.........::TTTTTTTTTTTT",
-  "TTTTTTTT..TTT.........::TT....TTTTTT",
-  "TT...........HHHHHHHHH::..........TT",
-  "TT...........HHHHHHHHH::..........TT",
-  "TTHHHHH......HHHHHHHHH::..........TT",
-  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.TTT",
-  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.TTT",
-  "TTHHHHHHHHHH.HHHHHHHHH::...HHDHH..TT",
-  "TTHHHHHHHHHH.HHHHHHHHH::.....:....TT",
-  "TTHHDHHHHDHH.HHHHDHHHH::.....:...TTT",
-  "TTT.,....,.......:....::.....:...TTT",
-  "TTT.,....,..H::::::::::::::::H....TT",
-  "TTT.,....,..::::::::::::::::::HHH.TT",
-  "TT..,....,..:::::::HH::::HH:::HHH.TT",
-  "TT..,,,,,,,,::::::::::::::::::....TT",
-  "::::::::::::::::::::::::::::::....TT",
-  "::::::::::::::::::::::::::::::....TT",
-  "TT..........::::::::::::::::::...TTT",
-  "TT..........::::::::::::::::::...TTT",
-  "TT.HHHHH....H::::::::::::::::H...TTT",
-  "TT.HHHHH...,............:........TTT",
-  "TT.HHHHH...,.........H..:.........TT",
-  "TT.HHHHH...,.HHHHH......:HHHHHHH..TT",
-  "TTTHHHHH...,.HHHHH......:HHHHHHH..TT",
-  "TTTHHHHH...,...HHH......:HHHDHHH..TT",
-  "TT.HDHHH...,............:::::.....TT",
-  "TT..,,,,,,,,....TT......TT....TT..TT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTT.....TT..TT....,,TTTTTT......TTTT",
-  "TTT...............,,..............TT",
-  "TTTHHHHH..........,,..............TT",
-  "TTTHHHHH..HHHHH...,,..............TT",
-  "TTTHHHHH..HHHHH...,,HHHHHH..HHHHH.TT",
-  "TTTHHHHH..HHHHHFF.,,HHHHHHFFHHHHH.TT",
-  "TT.HHDHHF.HDHHHFF.,,HHDHHHFFHHDHH.TT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT.........::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT..TTT.........::TT....TT.....T....TT..TT..................TT",
+  "TT...........HHHHHHHHH::..........................................TT",
+  "TT...........HHHHHHHHH::..........................................TT",
+  "TTHHHHH......HHHHHHHHH::..........................................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.............HH...................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHHHH.............HH...................TT",
+  "TTHHHHHHHHHH.HHHHHHHHH::...HHDHH.......HH........................TTT",
+  "TTHHHHHHHHHH.HHHHHHHHH::.....:.........HH........................TTT",
+  "TTHHDHHHHDHH.HHHHDHHHH::.....:......................FF.HHHHHHHH.FFTT",
+  "TTT.,....,.......:....::.....:..............HHHHH...FF.HHHHHHHH.FFTT",
+  "TTT.,....,..H::::::::::::::::H..............HHHHH...FF.HHHHHHHH.FFTT",
+  "TTT.,....,..::::::::::::::::::HHH.....HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "TT..,....,..:::::::HH::::HH:::HHH.....HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "TT..,,,,,,,,::::::::::::::::::........HHHHH.HHHHH...FF.HHHHHHHH.FFTT",
+  "::::::::::::::::::::::::::::::........HHHHH.HHHHH...FF.HHHHDDDH.FFTT",
+  "::::::::::::::::::::::::::::::........HHHHH.HHHHH...hh;H;;;;;;H;hhTT",
+  "TT..........::::::::::::::::::.......;HDHHHHHHHHHH..;;HH;;;;;;HH;;TT",
+  "TT..........::::::::::::::::::......::::::::::::::::::::::::::::::TT",
+  "TT.HHHHH....H::::::::::::::::H......::::::::::::::::::::::::::::::TT",
+  "TT.HHHHH...,............:.........................::.............TTT",
+  "TT.HHHHH...,.........H..:.........................::TT;;;;TTTT;;;;TT",
+  "TT.HHHHH...,.HHHHH......:HHHHHHH......FFFFF.......::;;;;;;;;;;;;;;TT",
+  "TTTHHHHH...,.HHHHH......:HHHHHHH......FFFFF.......::;HHHH;;HHHH;;;TT",
+  "TTTHHHHH...,...HHH......:HHHDHHH..................::;HHHH;;HHHH;;;TT",
+  "TT.HDHHH...,............:::::.....................::;HHHH;;HHHH;;;TT",
+  "TT..,,,,,,,,....TT......TT....TT.....HHHHHHH......::;HHHH;;HHHH;;;TT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHH..HH..::T;;;;;;;;;;;;TTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHH..HH..::T;;;;;;;;;HHHTTT",
+  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT.....HHHHHHHFFFFFF::T;;;;;;;;;HHH;TT",
+  "TTT.....TT..TT....,,TTTTTT...........HHHDHHHH;FFFF::THH;;;;;;;HHH;TT",
+  "TTT...............,,................::::::::::::::::::::::::::::::TT",
+  "TTTHHHHH..........,,................::::::::::::::::::::::::::::::TT",
+  "TTTHHHHH..HHHHH...,,.......................,...............,.....TTT",
+  "TTTHHHHH..HHHHH...,,HHHHHH..HHHHH..........,...............,.....TTT",
+  "TTTHHHHH..HHHHHFF.,,HHHHHHFFHHHHH..........,.HH............,.HH..TTT",
+  "TT.HHDHHF.HDHHHFF.,,HHDHHHFFHHDHH....,,,,,,,,HH,,,..,,,,,,,,,HH,,,TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..........HH..............HH....TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.................................TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........TTTT.FFT..........TTTFF.TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "healPoint": {
   "x": 28,

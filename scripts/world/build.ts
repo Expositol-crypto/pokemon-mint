@@ -13,6 +13,7 @@ import itemsData from '../../content/items.json';
 import { STORY, type CityStory, type RouteKind } from './story';
 import { GYM_LAYOUTS, GYM_SOLID, GYM_TILES } from './gyms';
 import { BUILDINGS, TB, TOWNS, TOWN_LEGEND, TOWN_SOLID, barrio } from './towns';
+import { district } from './districts';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 type Side = 'N' | 'S' | 'E' | 'W';
@@ -317,6 +318,57 @@ function buildTown(st: CityStory, index: number): Town {
     });
     barrioBerry = got.berry;
   }
+  // Distritos nuevos de las ciudades grandes (desde la versión 10; ver scripts/world/districts.ts). Sus edificios con
+  // puerta son los de la historia (`distritos[].houses`, por su sprite) o, si faltan, vecinos y oficinas de ambiente.
+  const districtExtra: { berries: { x: number; y: number }[]; hidden: { x: number; y: number }[]; events: Ev[] } = { berries: [], hidden: [], events: [] };
+  (st.distritos ?? []).forEach((d, k) => {
+    const got = district(b, { ...d.cfg, seed: 3001 + index * 53 + k * 17 });
+    // Al crecer por el oeste se corre todo el plano: lo que se guardó antes de crecer se corre también.
+    if (d.cfg.side === 'W') {
+      const sh = (p: { x: number }) => { p.x += d.cfg.width; };
+      if (barrioBerry) sh(barrioBerry);
+      districtExtra.berries.forEach(sh); districtExtra.hidden.forEach(sh); districtExtra.events.forEach(sh);
+    }
+    // Nadie se planta en una puerta ni delante de ella (ni pasea por ahí): taparía la entrada.
+    const doorCells = new Set<string>();
+    for (const p of [b.center, ...(b.gym ? [b.gym] : []), ...b.lots.flatMap((l) => (l.doors.length ? l.doors : [l.door]))]) {
+      doorCells.add(`${p.x},${p.y}`); doorCells.add(`${p.x},${p.y + 1}`);
+    }
+    const pathOf = (p: { x: number; y: number; walk?: string }) => {
+      const cells = [`${p.x},${p.y}`];
+      let x = p.x, y = p.y;
+      for (const ch of p.walk ?? '') {
+        const dd = ({ U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] } as Record<string, [number, number]>)[ch];
+        if (!dd) continue;
+        x += dd[0]; y += dd[1]; cells.push(`${x},${y}`);
+      }
+      return cells;
+    };
+    const specs = [...(d.houses ?? [])];
+    got.lots.forEach((sprite, i) => {
+      let j = specs.findIndex((h) => h.sprite === sprite);
+      if (j < 0 && !BIG_BUILDINGS[sprite]) j = specs.findIndex((h) => !h.sprite);
+      const spec = j >= 0 ? specs.splice(j, 1)[0] : null;
+      const n = NEIGHBOURS[(index * 5 + k * 3 + i + 2) % NEIGHBOURS.length];
+      const big = BIG_BUILDINGS[sprite];
+      plan.push({
+        sprite, extra: !spec,
+        house: spec ? { ...spec, lab: spec.lab ?? !!big, sprite: undefined }
+          : big ? { name: big[0], lab: true, events: [{ type: 'npc', x: 12, y: 9, dir: 'down', sprite: big[1], name: big[2], text: big[3] }] }
+            : { events: [{ type: 'npc', x: 9, y: 6, dir: 'down', sprite: n[0], name: n[1], text: n[2] }] },
+      });
+    });
+    if (specs.length) throw new Error(`${slug}: en el distrito «${d.cfg.name}» no caben ${specs.map((h) => h.name ?? h.sprite).join(', ')}`);
+    districtExtra.berries.push(...got.berries);
+    districtExtra.hidden.push(...got.hidden);
+    districtExtra.events.push({ type: 'sign', x: got.sign.x, y: got.sign.y, text: `${d.cfg.name.toUpperCase()}\n${d.motto}` });
+    const folk = d.folk?.length ? d.folk : AMBIENT;
+    got.people.forEach((p, i) => {
+      if (!b.walkable(p.x, p.y) || pathOf(p).some((c) => doorCells.has(c))) return;
+      const f = folk[i % folk.length];
+      districtExtra.events.push({ type: 'npc', x: p.x, y: p.y, dir: p.dir, sprite: f[0], name: f[1], text: f[2].replace('{pueblo}', st.name), ...(p.walk ? { walk: p.walk } : { idle: 'look' }) });
+    });
+  });
   const m: MapOut = {
     id, name: st.name, tileSize: 16, legend: { ...TOWN_LEGEND }, solid: [...TOWN_SOLID], encounterTile: 'tallgrass', encounters: st.enc ?? townEncounters(slug),
     encounterRate: 0.09, area: id, spawn: [b.fly, { x: b.fly.x + 1, y: b.fly.y }], objects: b.objects, warps: [], events: [], flyPoint: b.fly, rows: [],
@@ -342,15 +394,18 @@ function buildTown(st: CityStory, index: number): Town {
   plan.forEach(({ house: h }, i) => {
     const hid = `map.casa-${slug}-${i + 1}`;
     const d = b.lots[i].door;
-    m.warps.push({ ...d, to: hid, tx: 3, ty: 9 });
+    for (const dd of b.lots[i].doors.length ? b.lots[i].doors : [d]) m.warps.push({ ...dd, to: hid, tx: 3, ty: 9 });
     const events = h.shop ? [...h.events, ...shopEvents(h.shop, h.name ?? 'Tienda', h.clerk)] : h.events;
     if (h.lab) {
       interior(hid, h.name ?? st.name, 'int-lab', LAB_ROWS, id, [{ x: 7, y: 12 }], { to: id, tx: d.x, ty: d.y + 1 }, events, {});
-      const w = m.warps[m.warps.length - 1]; w.tx = 7; w.ty = 11;
+      for (const w of m.warps.filter((w) => w.to === hid)) { w.tx = 7; w.ty = 11; }
     } else interior(hid, h.name ?? st.name, 'int-casa', HOUSE_ROWS, id, [{ x: 3, y: 10 }, { x: 4, y: 10 }], { to: id, tx: d.x, ty: d.y + 1 }, events);
   });
   m.events.push({ type: 'sign', x: b.sign.x, y: b.sign.y, text: `${st.name.toUpperCase()}\n${st.motto}` });
   if (barrioBerry) m.events.push({ type: 'berry', id: `berry.${slug}.1`, ...barrioBerry, berry: ['oranberry', 'pechaberry', 'sitrusberry', 'leppaberry', 'lumberry'][Math.min(4, Math.floor(index / 3))], qty: 2 });
+  districtExtra.berries.forEach((p, i) => m.events.push({ type: 'berry', id: `berry.${slug}.${i + 2}`, ...p, berry: ['cheriberry', 'chestoberry', 'rawstberry', 'aspearberry', 'persimberry', 'sitrusberry', 'lumberry'][(index + i) % 7], qty: 2 }));
+  districtExtra.hidden.forEach((p, i) => m.events.push({ type: 'item', id: `item.${slug}.distrito${i + 1}`, ...p, item: ['ultraball', 'hyperpotion', 'revive', 'rarecandy', 'ether', 'maxrepel', 'nugget', 'stardust'][(index * 3 + i) % 8], qty: 1, hidden: true }));
+  m.events.push(...districtExtra.events);
   // La gente de la historia que se turna en una casilla va a los sitios de historia del plano (por orden de
   // casilla); el resto, a los sitios con sentido (fuente, bancos, puestos...), y dos paseantes de ambiente.
   const storyAt = new Map<string, number>();
@@ -422,6 +477,15 @@ const REST_LINES = [
   'Los entrenadores de esta ruta son durillos. Descansa bien antes de seguir.',
   'Una vez me quedé dormido en ese sillón y me desperté al día siguiente. ¡Qué bien se está aquí!',
 ];
+
+/** Edificios grandes de los distritos sin historia: [nombre, sprite de quien está dentro, su nombre, lo que dice]. */
+const BIG_BUILDINGS: Record<string, [string, string, string, string]> = {
+  'bld-tower': ['Torre de oficinas', 'npc-ejecutivo', 'Oficinista', 'Trabajo en la planta 14. Desde mi ventana se ve toda la ciudad... y el atasco de cada mañana.'],
+  'bld-museum': ['Museo', 'npc-abuelo', 'Guía del museo', 'Bienvenido al museo. La entrada es gratis: el arte de Naipa es de todos.'],
+  'bld-hotel': ['Hotel', 'npc-dependiente', 'Recepcionista', 'Bienvenido al hotel. Lo siento, no quedan habitaciones: los entrenadores lo han llenado todo.'],
+  'bld-dome': ['Banco de Naipa', 'npc-guardia', 'Guardia del banco', 'Esto es un banco. Aquí guardamos el dinero... y alguna carta muy, muy cara.'],
+  'bld-flat': ['Bloque de pisos', 'npc-senora', 'Portera', 'Soy la portera. En este bloque viven doce familias y veinte Pokémon. Y un Snorlax en el ático.'],
+};
 
 /** Gente de ambiente de los pueblos: [sprite, nombre, frase]. */
 const AMBIENT: [string, string, string][] = [

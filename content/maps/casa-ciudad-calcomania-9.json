@@ -1,0 +1,66 @@
+{
+ "id": "map.casa-ciudad-calcomania-9",
+ "name": "Bloque de pisos",
+ "tileSize": 16,
+ "image": "int-lab",
+ "interior": true,
+ "area": "map.ciudad-calcomania",
+ "legend": {
+  "#": "wall",
+  ".": "floor",
+  "C": "counter"
+ },
+ "solid": [
+  "wall",
+  "counter"
+ ],
+ "encounterTile": "none",
+ "encounters": "",
+ "spawn": [
+  {
+   "x": 7,
+   "y": 11
+  },
+  {
+   "x": 7,
+   "y": 11
+  }
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 12,
+   "to": "map.ciudad-calcomania",
+   "tx": 39,
+   "ty": 19
+  }
+ ],
+ "events": [
+  {
+   "type": "npc",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "sprite": "npc-senora",
+   "name": "Portera",
+   "text": "Soy la portera. En este bloque viven doce familias y veinte Pokémon. Y un Snorlax en el ático."
+  }
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#######...#####....#####",
+  "#####....#.#####.....###",
+  "#####....##.####.....###",
+  "#####.....#.####..#..###",
+  "#####.........#.###.####",
+  "#####............#..####",
+  "#####...............####",
+  "#####...............####",
+  "#######.################",
+  "########################",
+  "########################"
+ ]
+}

@@ -34,183 +34,327 @@
  "area": "map.ciudad-ilustre",
  "spawn": [
   {
-   "x": 28,
+   "x": 54,
    "y": 13
   },
   {
-   "x": 29,
+   "x": 55,
    "y": 13
   }
  ],
  "objects": [
   {
    "sprite": "bld-gym-b",
-   "x": 16,
+   "x": 42,
    "y": 2
   },
   {
    "sprite": "bld-center",
-   "x": 25,
+   "x": 51,
    "y": 8
   },
   {
    "sprite": "bld-house-orange",
-   "x": 2,
+   "x": 28,
    "y": 4
   },
   {
    "sprite": "bld-house-teal",
-   "x": 25,
+   "x": 51,
    "y": 19
   },
   {
    "sprite": "bld-house-small2",
-   "x": 3,
+   "x": 29,
    "y": 19
   },
   {
    "sprite": "deco-monument",
-   "x": 15,
+   "x": 41,
    "y": 18
   },
   {
    "sprite": "deco-board",
-   "x": 11,
+   "x": 37,
    "y": 19
   },
   {
    "sprite": "deco-board",
-   "x": 21,
+   "x": 47,
    "y": 19
   },
   {
    "sprite": "deco-table",
-   "x": 11,
+   "x": 37,
    "y": 22
   },
   {
    "sprite": "deco-table",
-   "x": 22,
+   "x": 48,
    "y": 22
   },
   {
    "sprite": "deco-lamp",
-   "x": 10,
+   "x": 36,
    "y": 16
   },
   {
    "sprite": "deco-lamp",
-   "x": 24,
+   "x": 50,
    "y": 16
   },
   {
    "sprite": "bld-house-small2",
-   "x": 3,
+   "x": 29,
    "y": 33
   },
   {
    "sprite": "bld-house-blue",
-   "x": 10,
+   "x": 36,
    "y": 31
   },
   {
    "sprite": "house-small",
-   "x": 18,
+   "x": 44,
    "y": 32
   },
   {
    "sprite": "bld-house-teal",
-   "x": 25,
+   "x": 51,
    "y": 33
+  },
+  {
+   "sprite": "bld-house-terra",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "sprite": "deco-monument",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "sprite": "bld-museum",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "sprite": "deco-lamp",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "sprite": "bld-house-teal",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "sprite": "bld-house-terra2",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 10,
+   "y": 27
+  },
+  {
+   "sprite": "bld-house-blue",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 9,
+   "y": 35
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 8,
+   "y": 39
+  },
+  {
+   "sprite": "deco-tree",
+   "x": 22,
+   "y": 35
+  },
+  {
+   "sprite": "deco-bench",
+   "x": 21,
+   "y": 39
   }
  ],
  "warps": [
   {
-   "x": 28,
+   "x": 54,
    "y": 12,
    "to": "map.centro-ciudad-ilustre",
    "tx": 6,
    "ty": 16
   },
   {
-   "x": 20,
+   "x": 46,
    "y": 11,
    "to": "map.gimnasio-ciudad-ilustre",
    "tx": 9,
    "ty": 16
   },
   {
-   "x": 6,
+   "x": 32,
    "y": 11,
    "to": "map.casa-ciudad-ilustre-1",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 27,
+   "x": 53,
    "y": 23,
    "to": "map.casa-ciudad-ilustre-2",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 5,
+   "x": 31,
    "y": 23,
    "to": "map.casa-ciudad-ilustre-3",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 5,
+   "x": 31,
    "y": 37,
    "to": "map.casa-ciudad-ilustre-4",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 12,
+   "x": 38,
    "y": 37,
    "to": "map.casa-ciudad-ilustre-5",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 19,
+   "x": 45,
    "y": 37,
    "to": "map.casa-ciudad-ilustre-6",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 27,
+   "x": 53,
    "y": 37,
    "to": "map.casa-ciudad-ilustre-7",
    "tx": 3,
    "ty": 9
   },
   {
-   "x": 33,
+   "x": 6,
+   "y": 8,
+   "to": "map.casa-ciudad-ilustre-8",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 7,
+   "y": 19,
+   "to": "map.casa-ciudad-ilustre-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 8,
+   "y": 19,
+   "to": "map.casa-ciudad-ilustre-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 9,
+   "y": 19,
+   "to": "map.casa-ciudad-ilustre-9",
+   "tx": 7,
+   "ty": 11
+  },
+  {
+   "x": 17,
+   "y": 20,
+   "to": "map.casa-ciudad-ilustre-10",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 4,
+   "y": 32,
+   "to": "map.casa-ciudad-ilustre-11",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 18,
+   "y": 32,
+   "to": "map.casa-ciudad-ilustre-12",
+   "tx": 3,
+   "ty": 9
+  },
+  {
+   "x": 59,
    "y": 15,
    "to": "map.ruta-20",
    "tx": 1,
    "ty": 13
   },
   {
-   "x": 33,
+   "x": 59,
    "y": 16,
    "to": "map.ruta-20",
    "tx": 1,
    "ty": 14
   },
   {
-   "x": 12,
+   "x": 38,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 10,
    "ty": 79
   },
   {
-   "x": 13,
+   "x": 39,
    "y": 0,
    "to": "map.calle-victoria",
    "tx": 11,
@@ -220,21 +364,124 @@
  "events": [
   {
    "type": "sign",
-   "x": 14,
+   "x": 40,
    "y": 14,
    "text": "CIUDAD ILUSTRE\nArte, firmas y ediciones de lujo."
   },
   {
    "type": "berry",
    "id": "berry.ciudad-ilustre.1",
-   "x": 8,
+   "x": 34,
    "y": 36,
    "berry": "lumberry",
    "qty": 2
   },
   {
+   "type": "berry",
+   "id": "berry.ciudad-ilustre.2",
+   "x": 11,
+   "y": 37,
+   "berry": "lumberry",
+   "qty": 2
+  },
+  {
+   "type": "item",
+   "id": "item.ciudad-ilustre.distrito1",
+   "x": 15,
+   "y": 40,
+   "item": "stardust",
+   "qty": 1,
+   "hidden": true
+  },
+  {
+   "type": "sign",
+   "x": 25,
+   "y": 20,
+   "text": "BARRIO DE LAS ARTES\nTalleres de artistas y el Museo de Arte de Naipa."
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 7,
+   "dir": "right",
+   "sprite": "npc-chica",
+   "name": "Pintora",
+   "text": "Pinto Pokémon al óleo. El que mejor posa es Smeargle... porque se pinta él solo.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 23,
+   "y": 8,
+   "dir": "left",
+   "sprite": "npc-abuelo",
+   "name": "Escultor",
+   "text": "La estatua de la plaza la hice yo. Es un Arceus. O un caballo. Depende de cómo la mires.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 7,
+   "y": 38,
+   "dir": "down",
+   "sprite": "npc-chica",
+   "name": "Pintora",
+   "text": "Pinto Pokémon al óleo. El que mejor posa es Smeargle... porque se pinta él solo.",
+   "idle": "look"
+  },
+  {
+   "type": "npc",
+   "x": 20,
+   "y": 38,
+   "dir": "down",
+   "sprite": "npc-abuelo",
+   "name": "Escultor",
+   "text": "La estatua de la plaza la hice yo. Es un Arceus. O un caballo. Depende de cómo la mires.",
+   "idle": "look"
+  },
+  {
    "type": "npc",
    "x": 11,
+   "y": 9,
+   "dir": "right",
+   "sprite": "npc-joven",
+   "name": "Estudiante de arte",
+   "text": "Las firmas de los ilustradores hacen que una carta valga el doble. ¡Yo firmo todas las mías!",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 17,
+   "y": 22,
+   "dir": "left",
+   "sprite": "npc-chica",
+   "name": "Pintora",
+   "text": "Pinto Pokémon al óleo. El que mejor posa es Smeargle... porque se pinta él solo.",
+   "walk": "LLL..RRR.."
+  },
+  {
+   "type": "npc",
+   "x": 11,
+   "y": 33,
+   "dir": "right",
+   "sprite": "npc-abuelo",
+   "name": "Escultor",
+   "text": "La estatua de la plaza la hice yo. Es un Arceus. O un caballo. Depende de cómo la mires.",
+   "walk": "RRR..LLL.."
+  },
+  {
+   "type": "npc",
+   "x": 13,
+   "y": 13,
+   "dir": "down",
+   "sprite": "npc-joven",
+   "name": "Estudiante de arte",
+   "text": "Las firmas de los ilustradores hacen que una carta valga el doble. ¡Yo firmo todas las mías!",
+   "walk": "DDD..UUU.."
+  },
+  {
+   "type": "npc",
+   "x": 37,
    "y": 14,
    "dir": "right",
    "sprite": "npc-rival",
@@ -246,7 +493,7 @@
   },
   {
    "type": "npc",
-   "x": 29,
+   "x": 55,
    "y": 18,
    "dir": "down",
    "sprite": "npc-nino",
@@ -256,7 +503,7 @@
   },
   {
    "type": "npc",
-   "x": 17,
+   "x": 43,
    "y": 17,
    "dir": "right",
    "sprite": "npc-montanero",
@@ -266,57 +513,57 @@
   }
  ],
  "flyPoint": {
-  "x": 28,
+  "x": 54,
   "y": 13
  },
  "rows": [
-  "TTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
-  "TTTT....TTTT%%............T\"\"\"\"\"TT",
-  "TT.......FFF%%.............\"\"\"\"\"TT",
-  "TT.......FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
-  "TT.......FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
-  "TTHHHHHHHHFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
-  "TTHHHHHHHHFF%%.hHHHHHHHHHh......TT",
-  "TTHHHHHHHHFF%%.hHHHHHHHHH.......TT",
-  "TTHHHHHHHHFF%%.hHHHHHHHHH.......TT",
-  "TTHHHHHHHHFF%%.hHHHHHHHHHHHHHHHHTT",
-  "TTHHHHDHHHFF%%.hHHHHDHHHHHHHHHHHTT",
-  "TT....%.....%%......%....HHHDHHHTT",
-  "TT....%.....%%......%.......%...TT",
-  "TT....%.....%%......%.......%..TTT",
-  "TT....%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
-  "TTT...%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
-  "TTT.........%%..................TT",
-  "TTT.......H:::::::::::::H.......TT",
-  "TTT.......:::::::::::::::.......TT",
-  "TT........:HH::::::::HH::......TTT",
-  "TT.HHHHH..:::::HHHH::::::HHHHHHTTT",
-  "TTTHHHHH..:::::HHHH::::::HHHHHHTTT",
-  "TTTHHDHH..:::::HHHH::::::HHDHHHTTT",
-  "TT...,,,,,,HH:::::::::HH,,,,....TT",
-  "TT\"\"\"\"\"\"..:::::::::::::::.......TT",
-  "TT\"\"\"\"\"\"..................FFFFFFTT",
-  "TT\"\"\"\"\"\"TTTT..TT..TT..TT..FFFFFFTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
-  "TTTTTTTT........,,....TTTTTTTTTTTT",
-  "TTT.............,,..............TT",
-  "TT........HHHHH.,,.............TTT",
-  "TT........HHHHH.,,HHHHH........TTT",
-  "TTTHHHHH..HHHHH.,,HHHHH..HHHHHHTTT",
-  "TTTHHHHH..HHHHH.,,HHHHHFFHHHHHHTTT",
-  "TT.HHDHHF.HHDHH.,,HDHHHFFHHDHHHTTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT%%TTTTTTTTTTTTTTTTTTTT",
+  "TTT.........TTTTTT......T.........TTTT%%............T\"\"\"\"\"TT",
+  "TT.............TTTT::::TT..........FFF%%.............\"\"\"\"\"TT",
+  "TT.HHHHHHH.....T::::::::T..........FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TT.HHHHHHH.....TH::::::HT..........FFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TTTHHHHHHH.....THHHHHHHHT...HHHHHHHHFF%%.hHHHHHHHHHh.\"\"\"\"\"TT",
+  "TTTHHHHHHHFF...:::HHHH::T...HHHHHHHHFF%%.hHHHHHHHHHh......TT",
+  "TTTHHHDHHHH....:::HHHH::T...HHHHHHHHFF%%.hHHHHHHHHH.......TT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%..HHHHHHHHFF%%.hHHHHHHHHH.......TT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%..HHHHHHHHFF%%.hHHHHHHHHHHHHHHHHTT",
+  "TT...........%%.............HHHHDHHHFF%%.hHHHHDHHHHHHHHHHHTT",
+  "TTT..........%%.................%.....%%......%....HHHDHHHTT",
+  "TTTHHHHHHHH.F%%.................%.....%%......%.......%...TT",
+  "TT.HHHHHHHH.F%%..HH.............%.....%%......%.......%..TTT",
+  "TT.HHHHHHHH.F%%..HH.............%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
+  "TT.HHHHHHHH.F%%.................%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
+  "TT.HHHHHHHH.F%%.......HH..............%%..................TT",
+  "TT.HHHHHHHH.F%%HHHHHH.HH............H:::::::::::::H.......TT",
+  "TT.HHHHDDDH.h%%HHHHHHFFFF...........:::::::::::::::.......TT",
+  "TT:::::::::H.%%HHDHHHFFFF...........:HH::::::::HH::......TTT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%...HHHHH..:::::HHHH::::::HHHHHHTTT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%...HHHHH..:::::HHHH::::::HHHHHHTTT",
+  "TTT..........%%..............HHDHH..:::::HHHH::::::HHDHHHTTT",
+  "TT.FFFF......%%..FFF...........,,,,,,HH:::::::::HH,,,,....TT",
+  "TT.FFFF......%%..FFF........\"\"\"\"\"\"..:::::::::::::::.......TT",
+  "TT...........%%.............\"\"\"\"\"\"..................FFFFFFTT",
+  "TT...........%%.............\"\"\"\"\"\"TTTT..TT..TT..TT..FFFFFFTT",
+  "TTHHHHHH.....%%.HHHHH.........TTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTHHHHHH..HH.%%.HHHHH.........TTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTHHHHHH..HH.%%.HHHHH.........TTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+  "TTHHHHHHFFFFF%%.HHHHHFFFF.....TTTT........,,....TTTTTTTTTTTT",
+  "TTHHDHHHFFFFF%%.HHDHHFFFF.................,,..............TT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%..........HHHHH.,,.............TTT",
+  "TT%%%%%%%%%%%%%%%%%%%%%%%%..........HHHHH.,,HHHHH........TTT",
+  "TTT....,............,........HHHHH..HHHHH.,,HHHHH..HHHHHHTTT",
+  "TT.....,............,........HHHHH..HHHHH.,,HHHHHFFHHHHHHTTT",
+  "TT.....,.HH.........,.HH.....HHDHHF.HHDHH.,,HDHHHFFHHDHHHTTT",
+  "TT,,,,,,,HH,,..,,,,,,,HH,...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT.....HH...........HH.....,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+  "TTT.....TTFF..........FFT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "season": "spring",
  "healPoint": {
-  "x": 28,
+  "x": 54,
   "y": 13
  }
 }
