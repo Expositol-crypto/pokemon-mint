@@ -151,43 +151,43 @@
    "x": 16,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 14,
-   "ty": 40
+   "tx": 10,
+   "ty": 52
   },
   {
    "x": 17,
    "y": 0,
    "to": "map.cueva-relieve",
-   "tx": 15,
-   "ty": 40
+   "tx": 11,
+   "ty": 52
   },
   {
    "x": 16,
    "y": 29,
    "to": "map.ruta-9",
-   "tx": 8,
+   "tx": 11,
    "ty": 1
   },
   {
    "x": 17,
    "y": 29,
    "to": "map.ruta-9",
-   "tx": 9,
+   "tx": 12,
    "ty": 1
   },
   {
    "x": 0,
    "y": 14,
    "to": "map.ruta-23",
-   "tx": 68,
-   "ty": 6
+   "tx": 89,
+   "ty": 11
   },
   {
    "x": 0,
    "y": 15,
    "to": "map.ruta-23",
-   "tx": 68,
-   "ty": 7
+   "tx": 89,
+   "ty": 12
   }
  ],
  "events": [

@@ -123,3 +123,22 @@ test('ciudades que crecen por el oeste (v7): quien guardó dentro aparece en el 
   assert.deepEqual([s.players[0].x, s.players[0].y, s.players[0].lastHeal.x], [10 + west['map.ciudad-folio'], 20, 7 + west['map.ciudad-folio']]);
   assert.equal(s.players[1].x, v6.players[1].x, 'quien está en otro mapa no se mueve');
 });
+
+test('rutas rehechas (v8): quien guardó en una ruta vuelve a su entrada, y si ya pasó por ella no tiene que repetir combates', async () => {
+  const { REDONE_V11 } = await import('../src/server/save');
+  // Son justo las rutas que salen del generador (todas menos la Ruta 1, que es a mano, y las del mar).
+  const gen = Object.keys(MAPS).filter((id) => /^map\.(ruta-\d+|cueva-relieve|calle-victoria)$/.test(id) && id !== 'map.ruta-1' && MAPS[id].encounterTile !== 'water');
+  assert.deepEqual([...REDONE_V11].sort(), gen.sort());
+  const v7 = structuredClone(fixtures.find((x) => x.f === 'v7-coop.json')!.data);
+  v7.players[0] = { ...v7.players[0], map: 'map.ruta-3', x: 3, y: 3, lastHeal: { map: 'map.ruta-9', x: 1, y: 1 } };
+  v7.flags = { ...v7.flags, 'trainer.ruta-3.paso1': true };
+  const s = migrate(v7);
+  assert.deepEqual([s.players[0].x, s.players[0].y], [MAPS['map.ruta-3'].spawn[0].x, MAPS['map.ruta-3'].spawn[0].y]);
+  assert.deepEqual([s.players[0].lastHeal.x, s.players[0].lastHeal.y], [MAPS['map.ruta-9'].spawn[0].x, MAPS['map.ruta-9'].spawn[0].y]);
+  const r3 = (MAPS['map.ruta-3'].events ?? []).filter((e) => e.type === 'trainer');
+  assert.ok(r3.length > 3 && r3.every((e) => s.flags[(e as { id: string }).id]), 'los entrenadores de la Ruta 3 cuentan como vencidos');
+  const r9 = (MAPS['map.ruta-9'].events ?? []).filter((e) => e.type === 'trainer');
+  assert.ok(r9.every((e) => !s.flags[(e as { id: string }).id]), 'los de una ruta por la que no ha pasado, no');
+  assert.equal(s.players[1].map, v7.players[1].map, 'quien está en otro sitio no se mueve');
+  assert.deepEqual([s.players[1].x, s.players[1].y], [v7.players[1].x, v7.players[1].y]);
+});

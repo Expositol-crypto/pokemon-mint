@@ -18,7 +18,9 @@
   "=": "bridge",
   "|": "fence",
   "h": "hedge",
-  "K": "reef"
+  "K": "reef",
+  "Y": "cliff",
+  "S": "stairs"
  },
  "solid": [
   "tree",
@@ -26,7 +28,8 @@
   "house",
   "fence",
   "hedge",
-  "reef"
+  "reef",
+  "cliff"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-16",
@@ -35,38 +38,38 @@
  "spawn": [
   {
    "x": 1,
-   "y": 13
+   "y": 25
   },
   {
    "x": 1,
-   "y": 14
+   "y": 26
   }
  ],
  "warps": [
   {
    "x": 0,
-   "y": 13,
+   "y": 25,
    "to": "map.ruta-7",
-   "tx": 81,
-   "ty": 21
+   "tx": 116,
+   "ty": 5
   },
   {
    "x": 0,
-   "y": 14,
+   "y": 26,
    "to": "map.ruta-7",
-   "tx": 81,
-   "ty": 22
+   "tx": 116,
+   "ty": 6
   },
   {
-   "x": 58,
-   "y": 6,
+   "x": 82,
+   "y": 12,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 25
   },
   {
-   "x": 58,
-   "y": 7,
+   "x": 82,
+   "y": 13,
    "to": "map.ciudad-voltio",
    "tx": 1,
    "ty": 26
@@ -76,161 +79,16 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-16.sendero1",
-   "x": 7,
-   "y": 16,
-   "dir": "up",
-   "sight": 4,
-   "sprite": "npc-t1",
-   "name": "Campista Samuel",
-   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
-   "defeat": "Pues sí olía a victoria... a la tuya.",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "drampa",
-     "level": 46,
-     "moves": [
-      "dragonpulse",
-      "echoedvoice",
-      "extrasensory",
-      "protect"
-     ]
-    },
-    {
-     "species": "swellow",
-     "level": 48,
-     "moves": [
-      "bravebird",
-      "endeavor",
-      "airslash",
-      "aerialace"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.1",
-   "x": 26,
-   "y": 23,
-   "dir": "up",
-   "sight": 3,
-   "sprite": "npc-t10",
-   "name": "Científico Mario",
-   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
-   "defeat": "Hipótesis refutada.",
-   "reward": 2100,
-   "team": [
-    {
-     "species": "gholdengo",
-     "level": 46,
-     "moves": [
-      "shadowball",
-      "tackle",
-      "recover",
-      "nightshade"
-     ]
-    },
-    {
-     "species": "klang",
-     "level": 46,
-     "moves": [
-      "discharge",
-      "visegrip",
-      "chargebeam",
-      "thundershock"
-     ]
-    },
-    {
-     "species": "lanturn",
-     "level": 48,
-     "moves": [
-      "discharge",
-      "bubblebeam",
-      "takedown",
-      "thunderwave"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.bosque1",
-   "x": 40,
-   "y": 8,
-   "dir": "up",
+   "x": 11,
+   "y": 24,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-montanero",
-   "name": "Montañero Adrián",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
-   "reward": 2300,
+   "sprite": "npc-joven",
+   "name": "Chica Clara",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 2100,
    "team": [
-    {
-     "species": "aggron",
-     "level": 46,
-     "moves": [
-      "ironhead",
-      "rockslide",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "perrserker",
-     "level": 47,
-     "moves": [
-      "ironhead",
-      "slash",
-      "metalburst",
-      "metalclaw"
-     ]
-    },
-    {
-     "species": "gholdengo",
-     "level": 48,
-     "moves": [
-      "shadowball",
-      "tackle",
-      "recover",
-      "nightshade"
-     ]
-    },
-    {
-     "species": "revavroom",
-     "level": 49,
-     "moves": [
-      "ironhead",
-      "poisonjab",
-      "uproar",
-      "sludge"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-16.sendero2",
-   "x": 52,
-   "y": 9,
-   "dir": "up",
-   "sight": 4,
-   "sprite": "npc-t2",
-   "name": "Joven Gael",
-   "intro": "¡Mis Pokémon son los más chulos del barrio!",
-   "defeat": "Vale, los tuyos son más chulos...",
-   "reward": 2300,
-   "team": [
-    {
-     "species": "grafaiai",
-     "level": 46,
-     "moves": [
-      "poisonjab",
-      "slash",
-      "uturn",
-      "poisonfang"
-     ]
-    },
     {
      "species": "pidgeot",
      "level": 46,
@@ -242,23 +100,23 @@
      ]
     },
     {
-     "species": "farfetchd",
-     "level": 48,
+     "species": "snorlax",
+     "level": 46,
      "moves": [
-      "bravebird",
-      "slash",
-      "poisonjab",
-      "swordsdance"
+      "bodyslam",
+      "highhorsepower",
+      "hammerarm",
+      "headbutt"
      ]
     },
     {
-     "species": "lopunny",
-     "level": 49,
+     "species": "lickilicky",
+     "level": 48,
      "moves": [
-      "headbutt",
-      "doublekick",
-      "mirrorcoat",
-      "pound"
+      "stomp",
+      "powerwhip",
+      "knockoff",
+      "slam"
      ]
     }
    ]
@@ -266,34 +124,89 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-16.paso1",
-   "x": 18,
-   "y": 22,
-   "dir": "up",
+   "x": 20,
+   "y": 12,
+   "dir": "down",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Paula",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-senora",
+   "name": "Dama Lucía",
+   "intro": "Qué día tan bonito para un combate elegante, ¿no crees?",
+   "defeat": "Oh, qué falta de elegancia por mi parte.",
    "reward": 2320,
    "team": [
     {
-     "species": "morpeko",
-     "level": 47,
+     "species": "purugly",
+     "level": 45,
      "moves": [
-      "spark",
-      "bite",
-      "bulletseed",
-      "thundershock"
+      "bodyslam",
+      "slash",
+      "fakeout",
+      "scratch"
      ]
     },
     {
-     "species": "revavroom",
+     "species": "linoone",
+     "level": 47,
+     "moves": [
+      "doubleedge",
+      "playrough",
+      "fling",
+      "takedown"
+     ]
+    },
+    {
+     "species": "ambipom",
      "level": 48,
      "moves": [
-      "ironhead",
-      "poisonjab",
-      "uproar",
-      "sludge"
+      "doublehit",
+      "fling",
+      "astonish",
+      "nastyplot"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.1",
+   "x": 25,
+   "y": 3,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "npc-t10",
+   "name": "Científico Iván",
+   "intro": "Estoy probando un nuevo método de entrenamiento.",
+   "defeat": "El método necesita mejoras.",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "galvantula",
+     "level": 46,
+     "moves": [
+      "discharge",
+      "leechlife",
+      "slash",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "emolga",
+     "level": 46,
+     "moves": [
+      "voltswitch",
+      "acrobatics",
+      "quickattack",
+      "spark"
+     ]
+    },
+    {
+     "species": "heliolisk",
+     "level": 48,
+     "moves": [
+      "thunderbolt",
+      "pound",
+      "bulldoze",
+      "thunderwave"
      ]
     }
    ]
@@ -301,39 +214,39 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-16.paso2",
-   "x": 30,
-   "y": 15,
+   "x": 36,
+   "y": 30,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-joven",
-   "name": "Chica Celia",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
+   "sprite": "npc-t10",
+   "name": "Coleccionista Celia",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
    "reward": 2320,
    "team": [
     {
-     "species": "diggersby",
-     "level": 47,
+     "species": "tauros",
+     "level": 45,
      "moves": [
-      "takedown",
-      "bulldoze",
-      "hammerarm",
-      "swordsdance"
+      "thrash",
+      "zenheadbutt",
+      "assurance",
+      "ragingbull"
      ]
     },
     {
-     "species": "arboliva",
-     "level": 47,
+     "species": "chatot",
+     "level": 46,
      "moves": [
-      "energyball",
-      "flail",
-      "mirrorcoat",
-      "leechseed"
+      "hypervoice",
+      "peck",
+      "roost",
+      "uproar"
      ]
     },
     {
      "species": "pyroar",
-     "level": 49,
+     "level": 48,
      "moves": [
       "flamethrower",
       "hypervoice",
@@ -345,45 +258,194 @@
   },
   {
    "type": "trainer",
+   "id": "trainer.ruta-16.bosque1",
+   "x": 52,
+   "y": 34,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "npc-joven",
+   "name": "Campista Hugo",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "ditto",
+     "level": 47,
+     "moves": [
+      "transform"
+     ]
+    },
+    {
+     "species": "toucannon",
+     "level": 48,
+     "moves": [
+      "beakblast",
+      "echoedvoice",
+      "bulletseed",
+      "roost"
+     ]
+    },
+    {
+     "species": "stoutland",
+     "level": 49,
+     "moves": [
+      "takedown",
+      "playrough",
+      "crunch",
+      "retaliate"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
    "id": "trainer.ruta-16.paso3",
-   "x": 46,
-   "y": 5,
+   "x": 62,
+   "y": 19,
    "dir": "down",
    "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Coleccionista Lucía",
-   "intro": "¡Te cambio una carta rara por un combate!",
-   "defeat": "Me quedo con la carta, gracias.",
+   "sprite": "npc-nino",
+   "name": "Joven Lucas",
+   "intro": "¡Mis Pokémon son los más chulos del barrio!",
+   "defeat": "Vale, los tuyos son más chulos...",
    "reward": 2320,
    "team": [
     {
-     "species": "porygonz",
+     "species": "raticate",
+     "level": 45,
+     "moves": [
+      "doubleedge",
+      "crunch",
+      "swordsdance",
+      "endeavor"
+     ]
+    },
+    {
+     "species": "arboliva",
+     "level": 46,
+     "moves": [
+      "energyball",
+      "flail",
+      "mirrorcoat",
+      "leechseed"
+     ]
+    },
+    {
+     "species": "delcatty",
      "level": 47,
      "moves": [
-      "triattack",
-      "tackle",
-      "discharge",
-      "nastyplot"
+      "fakeout"
      ]
     },
     {
-     "species": "wyrdeer",
-     "level": 48,
-     "moves": [
-      "takedown",
-      "zenheadbutt",
-      "astonish",
-      "calmmind"
-     ]
-    },
-    {
-     "species": "castform",
+     "species": "kecleon",
      "level": 49,
      "moves": [
-      "headbutt",
-      "fireblast",
-      "hydropump",
-      "blizzard"
+      "slash",
+      "shadowclaw",
+      "suckerpunch",
+      "psybeam"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.sendero2",
+   "x": 70,
+   "y": 11,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Irene",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 2300,
+   "team": [
+    {
+     "species": "dracozolt",
+     "level": 46,
+     "moves": [
+      "dragontail",
+      "thundershock",
+      "stomp",
+      "aerialace"
+     ]
+    },
+    {
+     "species": "dedenne",
+     "level": 47,
+     "moves": [
+      "playrough",
+      "discharge",
+      "snore",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "bellibolt",
+     "level": 48,
+     "moves": [
+      "discharge",
+      "suckerpunch",
+      "flail",
+      "spark"
+     ]
+    },
+    {
+     "species": "rotom",
+     "level": 49,
+     "moves": [
+      "discharge",
+      "hex",
+      "uproar",
+      "thunderwave"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-16.2",
+   "x": 26,
+   "y": 29,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Samuel",
+   "intro": "¡Las montañas me han hecho fuerte! ¡Y a mis Pokémon también!",
+   "defeat": "¡Me has dejado más plano que un valle!",
+   "reward": 2100,
+   "team": [
+    {
+     "species": "probopass",
+     "level": 46,
+     "moves": [
+      "powergem",
+      "earthpower",
+      "discharge",
+      "thunderwave"
+     ]
+    },
+    {
+     "species": "corviknight",
+     "level": 47,
+     "moves": [
+      "drillpeck",
+      "steelwing",
+      "furyattack",
+      "pluck"
+     ]
+    },
+    {
+     "species": "klang",
+     "level": 48,
+     "moves": [
+      "discharge",
+      "visegrip",
+      "zapcannon",
+      "chargebeam"
      ]
     }
    ]
@@ -392,61 +454,69 @@
    "type": "sign",
    "text": "RUTA 16\nRuta 7 · Ciudad Voltio (la línea de alta tensión)\nDificultad: ★★☆",
    "x": 1,
-   "y": 15
+   "y": 27
   },
   {
    "type": "item",
    "id": "item.ruta-16.escondido1",
    "item": "tm.psychicfangs",
    "qty": 1,
-   "x": 4,
-   "y": 22
+   "x": 6,
+   "y": 14
   },
   {
    "type": "item",
    "id": "item.ruta-16.1",
-   "item": "hyperpotion",
+   "item": "starpiece",
    "qty": 1,
-   "x": 22,
-   "y": 6
+   "x": 27,
+   "y": 30
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-16.1",
+   "berry": "passhoberry",
+   "qty": 3,
+   "x": 26,
+   "y": 31
   },
   {
    "type": "item",
    "id": "item.ruta-16.2",
-   "item": "timerball",
-   "qty": 2,
-   "x": 26,
-   "y": 13
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 22,
+   "y": 30
   },
   {
    "type": "item",
    "id": "item.ruta-16.3",
-   "item": "superrepel",
-   "qty": 2,
-   "x": 21,
-   "y": 13
+   "item": "healball",
+   "qty": 3,
+   "x": 77,
+   "y": 5
   },
   {
    "type": "item",
    "id": "item.ruta-16.4",
-   "item": "superpotion",
-   "qty": 1,
-   "x": 20,
-   "y": 15
+   "item": "ultraball",
+   "qty": 2,
+   "x": 17,
+   "y": 10
   },
   {
    "type": "heal",
    "dir": "down",
    "sprite": "npc-senora",
    "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
-   "x": 28,
+   "x": 44,
    "y": 20
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nEn la hierba alta salen Pokémon salvajes. Si no quieres combatir, busca otro camino.",
-   "x": 20,
-   "y": 19
+   "x": 22,
+   "y": 12
   },
   {
    "type": "item",
@@ -454,17 +524,25 @@
    "item": "fullheal",
    "qty": 1,
    "hidden": true,
-   "x": 28,
-   "y": 23
+   "x": 33,
+   "y": 7
   },
   {
    "type": "item",
    "id": "item.ruta-16.oculto2",
-   "item": "dawnstone",
+   "item": "waterstone",
    "qty": 1,
    "hidden": true,
-   "x": 15,
-   "y": 19
+   "x": 56,
+   "y": 13
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-16.2",
+   "berry": "occaberry",
+   "qty": 3,
+   "x": 67,
+   "y": 13
   },
   {
    "dir": "down",
@@ -475,8 +553,8 @@
    "if": {
     "flag": "quest.voltio.pila.start"
    },
-   "x": 21,
-   "y": 23
+   "x": 23,
+   "y": 4
   },
   {
    "dir": "down",
@@ -484,47 +562,492 @@
    "sprite": "npc-joven",
    "name": "Campista",
    "text": "Esta noche acampamos aquí. Con las bayas de los árboles hacemos una merienda estupenda.",
-   "x": 25,
-   "y": 23
+   "x": 72,
+   "y": 37
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TT..\"\"\"..TTT",
-  "TTTTTTTTTTTTTTTTTTTTT...\"TTTTTTTTTTTT,,\"\",,,,,,,,,,\"\"\",,,,,",
-  "TTTTTTTTTTTTTTTTTTTTT...\"TTTTTTTTTTTT,,\"\",,,,,,,,,,\"\"\",,,,,",
-  "TTTT.\"F.....TTTTTTTTTT..TTTTTTTTTTTTT,,T.TTTTTTTT..\"\"\"..TTT",
-  "TTTT.\"\".....TTTTTTTTTT..TTTTTTTTTTTTT,,T.TTTTTTTTTTT.TTTTTT",
-  "TTTT.\"\".....TTTTTTTTTT..TTTTTTTTTTTTT,,TTTTTTTTTTTTT.TTTTTT",
-  "TTTT_______.TTTTTTTTTT..TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
-  "TTT.....\"\"......TTTTTT..TTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
-  ",,,,,,,,\"\",,,,,.TTTT..\"......TTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
-  ",,,,,,,,\"\",,,,,.TTTT.TT......TTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
-  "T.T.....\"\"...,,.TTTT.TT......T.TTTTTT,,TTTTTTTTTTTTTTTTTTTT",
-  "TTTTBBT.TTTT.,,.TTTT..\",,,,,,,,,\"\"\",,,,TTTTTTTTTTTTTTTTTTTT",
-  "TTTT..T.TTTT.,,.TTTTH..,,,,,,,,,\"\"\",,,,TTTTTTTTTTTTTTTTTTTT",
-  "TTTT..TTTTTT.,,.TTTT...,,\"...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT..TTTTTT.,,.TTTT...,,\"\"..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTT..TTTTTT.,,,,,,,,,,,,\"\"..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT....TTTTT.,,,,,,,,,,,,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT....TTTTT...FTT.T.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTT.T.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT....TTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT.Hh......TTTTTTH...T......Th.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT......h...TT.TTT.T............Th.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTT",
+  "TTTT......\"h...TTH..H.T............Hh.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTTT",
+  "TTT......\"\"h........H.T.............h..TTTTTTTTTTTTTTTTTTTTTTTh.TTT\"TTTTT.....\"TTTT",
+  "TTT.\"\"...\"\"h........H...........T...h..TTTTTTTTTTT.TTTTTTT.\"\".h.TT\"\"..H....\".\"\"TTTT",
+  "TTT\"\"\"\"..\"\"h.....TT.H........FF.....h..TTTTTTTTTTT.TTTTTTT\"\"\".h.TT\"...H....\".\"\"\"TTT",
+  "TTT\"\"\"\"\"..\"h.....TT.H..TTT..TTF.....h..TTTTTTTT....TTTTTT.\"\"\".h.T...F.H...\"\"\"\"\"\"TTT",
+  "TTT\"\"\"\"\"...h........H.FTTT..TTF.....h..TTTTT\"\"\"....TTTTTT.\"\"\".h..H..F.H...\"\"\"\"\"\"TTT",
+  "TTT..\"\"....h...T....H.F....\"\"\"......h..TTTT\"\"\"\"..T.TTTT...\"\"\".h.HTT.F.....\"\"\".\"\"TTT",
+  "TTT.hhhhh..h............,,,,,,,,,,..h..TTTT\"\"\"\"..T.TTT....\"\"\".h..TT.F,,,,,\"\"\".\",,,,",
+  "TTT.h...h..h...TT..,,.,,,,,,,,,,,,..h..TTTT\"\"\"..TT.TTT...T\"\"..h..TT..,,,,,,\"\"..,,,,",
+  "TTT.h...B.\"h...TT\".,,.,,,,.\"\"\"..,,..h..TTTTT\"\".T...TT....T...\"h......,H.,,,,\"..,TTT",
+  "TTT.h...h\"\"h...TT\"\",H.,,,,..\"\"..,,..h..TT\"\"TTTTT...TT....T..TTh......,H..,,,...,TTT",
+  "TTT.hhhhh\"\"h..\"\"\"\"\",H..,,,.TTTT.,,..h..TT\"\"\"\"\"....HTTT\"..T..TTh......,H...,,\"\".,TTT",
+  "TTT......\"\"h..\"\"\"\"\",H...,,.TTTT.,,..h..TT.\"\"\"......TTT\"..T..TTh......,HH...\"\"\".,TTT",
+  "TTT.TT...\"\"h..\"TT\"\",H...,,.TTTT.,,,.h..TTTTT\"....TTTTT\"\".T..\"Th.....,,H...\"\"\"\",,TTT",
+  "TTT......\"\"h..\"\"\"\",,H...,,.TTTT.,,,.h..TTTTT.....TTTTT\"\"....\"\".....,,,H...\"\"\"\"\",TTT",
+  "TTT.......\"h...\"\"\",,H...,,.TTTT.,,,.h..TTTTT.....TTTTT\"\"......,.,,,,,,HH..\"\"\"\"\",TTT",
+  "TTT........h....\",,,H...,,.TTTT.,,,.h..TTTTTT.....TTTTT\"......,.,,,,,.H...TT\"\"\".TTT",
+  "TTT........h...,,,,\"H...,,...F..,,,.h..TTTTTT..T..TTTTT\".T....h.......H.FFTT\"\"..TTT",
+  "TTT..FF..T.h.\".,,,\"\"H...,,,,,,,,,,,.h..TTTTTT..TTTTTTTT\".T..T.h.\"\"\"...H.FF......TTT",
+  "TTT..FF.....\"\",,..\"\"H...,,,,,,,,,,,.h..TTTTTT..TTTTTTTT\".T..T.h\"\"\"\"...H.FF......TTT",
+  ",,,,,,,,,,,,,,,,...\"H.....FF.F.\"\",,.h..TTTTTT..TTTTTTTT\"\"T..T.h\"\"\"\"\"..H.FF......TTT",
+  ",,,,,,,,,,,,,,,,...HH......TT.\"\"\",,.h..TTTTT...TTTTTTTT\"\"T..T.h\"\"\"\"\"..H......T.FTTT",
+  "T.T........h\"\"\".....H.........\"\"\",,.h..TTTT....TTTTTTTT\"\"T.HT.h.T\"\"...H......T.FTTT",
+  "TTT........h\"\"\".....HH...HHHHH\"\"\",,\"h..TTT...\"TTTTTTTTT\"\"T..T.h...\"\"..H........FTTT",
+  "TTT....TT..h\"\"\"F....H....H...H.\"\",,\"h..TT...\"TTTTTTTTT\"\"\"\"....h...\"\"\".H.........TTT",
+  "TTT....TT..h\"\"FF...HH........H..\",,\"...TT..\"TTTTTTTTT\"\"\"\"\"\"...h.TT\"\"\".H.....TT.TTTT",
+  "TTT........h..FF...TH.T..H...H..\",,,,..,,..TTTTTTTTTT\"\"\"\"\"\"..Th.TT\"\"\".HH......HTTTT",
+  "TTTT.......h..FF..TTH.T..HHHHH.\"\",,,,..,,..\"\"\"\"\"...,,.\"\"\"\"\"TTTh.H.\"\"\"HH........TTTT",
+  "TTTTT......h..FF..TTH.TT.......\"\"\"\"\"h..TT.H\"\"\"\"\"...,,.\"..TTTTTh...\"\"\".H........TTTT",
+  "TTTTTT.T...h.TT.TTTTTTTTT.......\"TTTh.TTTTTTTTTTTTTT.TTTTTTTTTh.T..\"..H.......TTTTT",
+  "TTTTTTTTT..hTTTTTTTTTTTTTT.TH.TTTTTTh.TTTTTTTTTTTTTT.TTTTTTTTTh.T..\"..H.....T.TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTh.TTTTTTTTTTTTTTTTTTTTTTTTh.TT....H...TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTT....H..TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
    "x": 20,
+   "y": 5
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
    "y": 17
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 24
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 26
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 27
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 29
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 30
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 21,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 19,
+   "y": 30
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 7
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 8
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 9
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 10
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 14
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 15
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 16
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 17
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 18
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 19
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 20
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 21
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 22
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 23
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 24
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 25
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 26
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 27
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 29
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 30
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 33
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 34
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 35
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 36
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 70,
+   "y": 37
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 71,
+   "y": 17
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 71,
+   "y": 20
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 71,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 69,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 29
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 26,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 26,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 27,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 27,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 28
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 29
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 35
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 42,
+   "y": 33
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 50,
+   "y": 16
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 59,
+   "y": 27
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 64,
+   "y": 32
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 65,
+   "y": 10
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 64,
+   "y": 11
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 78,
+   "y": 31
   }
  ]
 }

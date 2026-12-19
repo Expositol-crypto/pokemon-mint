@@ -87,3 +87,8 @@ building('bld-house-terra2', 'bw', list(range(888, 896)), [0, 1, 2, 3, 4, 5, 6])
 cells('bld-dome', 'bw', 16, 929 * 32, list(range(0, 14)), list(range(0, 14)))
 building('bld-tower-round', 'bw', list(range(920, 929)), [1, 2, 3, 4])
 building('bld-block', 'bw', list(range(252, 262)), [0, 1, 2, 3, 4])
+
+# Acantilados de las rutas (versión 11): la cara de roca de una meseta del kit, en una hoja de 5 x 3 casillas.
+# Fila 0: el borde de arriba (hierba con su orilla); filas 1 y 2: la pared de roca (arriba y abajo).
+# Columnas: 0 y 4, la roca que sobresale por los lados; 1 y 3, los extremos; 2, el tramo que se repite.
+building('cliff', 'od', [169, 170, 171], [0, 1, 2, 3, 4])

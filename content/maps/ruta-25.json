@@ -18,7 +18,9 @@
   "=": "bridge",
   "|": "fence",
   "h": "hedge",
-  "K": "reef"
+  "K": "reef",
+  "Y": "cliff",
+  "S": "stairs"
  },
  "solid": [
   "tree",
@@ -26,7 +28,8 @@
   "house",
   "fence",
   "hedge",
-  "reef"
+  "reef",
+  "cliff"
  ],
  "encounterTile": "water",
  "encounters": "enc.ruta-25",
@@ -787,7 +790,7 @@
   {
    "type": "item",
    "id": "item.ruta-25.oculto2",
-   "item": "revive",
+   "item": "bigmushroom",
    "qty": 1,
    "hidden": true,
    "x": 58,
