@@ -337,28 +337,28 @@
    "y": 15,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 13
+   "ty": 28
   },
   {
    "x": 59,
    "y": 16,
    "to": "map.ruta-20",
    "tx": 1,
-   "ty": 14
+   "ty": 29
   },
   {
    "x": 38,
    "y": 0,
    "to": "map.calle-victoria",
-   "tx": 10,
-   "ty": 79
+   "tx": 16,
+   "ty": 125
   },
   {
    "x": 39,
    "y": 0,
    "to": "map.calle-victoria",
-   "tx": 11,
-   "ty": 79
+   "tx": 17,
+   "ty": 125
   }
  ],
  "events": [

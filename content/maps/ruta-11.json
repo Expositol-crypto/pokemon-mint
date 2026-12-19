@@ -18,7 +18,9 @@
   "=": "bridge",
   "|": "fence",
   "h": "hedge",
-  "K": "reef"
+  "K": "reef",
+  "Y": "cliff",
+  "S": "stairs"
  },
  "solid": [
   "tree",
@@ -26,7 +28,8 @@
   "house",
   "fence",
   "hedge",
-  "reef"
+  "reef",
+  "cliff"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-11",
@@ -34,85 +37,110 @@
  "area": "map.ruta-11",
  "spawn": [
   {
-   "x": 15,
-   "y": 53
+   "x": 10,
+   "y": 84
   },
   {
-   "x": 16,
-   "y": 53
+   "x": 11,
+   "y": 84
   }
  ],
  "warps": [
   {
-   "x": 15,
-   "y": 54,
+   "x": 10,
+   "y": 85,
    "to": "map.villa-arcilla",
    "tx": 17,
    "ty": 1
   },
   {
-   "x": 16,
-   "y": 54,
+   "x": 11,
+   "y": 85,
    "to": "map.villa-arcilla",
    "tx": 18,
    "ty": 1
   },
   {
-   "x": 24,
+   "x": 32,
    "y": 0,
    "to": "map.ruta-21",
-   "tx": 8,
-   "ty": 56
+   "tx": 30,
+   "ty": 65
   },
   {
-   "x": 25,
+   "x": 33,
    "y": 0,
    "to": "map.ruta-21",
-   "tx": 9,
-   "ty": 56
+   "tx": 31,
+   "ty": 65
   }
  ],
  "events": [
   {
    "type": "trainer",
    "id": "trainer.ruta-11.sendero1",
-   "x": 13,
-   "y": 48,
+   "x": 20,
+   "y": 73,
    "dir": "right",
-   "sight": 4,
+   "sight": 2,
    "sprite": "npc-t8",
-   "name": "Explorador Iván",
-   "intro": "¡Shhh! Estaba observando Pokémon... ¡Ahora te observo a ti!",
-   "defeat": "Lo apuntaré en mi cuaderno.",
+   "name": "Explorador Nora",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
    "reward": 3020,
    "team": [
     {
-     "species": "stunfisk",
+     "species": "swampert",
      "level": 69,
+     "moves": [
+      "earthquake",
+      "surf",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "stunfisk",
+     "level": 71,
      "moves": [
       "earthquake",
       "thunderbolt",
       "foulplay",
       "protect"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.paso1",
+   "x": 21,
+   "y": 65,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t9",
+   "name": "Científica Vera",
+   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
+   "defeat": "Debo revisar mis cálculos...",
+   "reward": 3332,
+   "team": [
     {
-     "species": "mudsdale",
+     "species": "revavroom",
      "level": 70,
      "moves": [
-      "earthquake",
-      "closecombat",
+      "spinout",
+      "gunkshot",
       "doubleedge",
       "protect"
      ]
     },
     {
-     "species": "gliscor",
+     "species": "dragalge",
      "level": 71,
      "moves": [
-      "earthquake",
-      "dualwingbeat",
-      "doubleedge",
+      "outrage",
+      "gunkshot",
+      "surf",
       "protect"
      ]
     }
@@ -121,33 +149,33 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.1",
-   "x": 2,
-   "y": 36,
-   "dir": "right",
+   "x": 37,
+   "y": 55,
+   "dir": "left",
    "sight": 3,
-   "sprite": "npc-t9",
-   "name": "Científica Vera",
-   "intro": "Mis cálculos dicen que voy a ganar. ¿Comprobamos?",
-   "defeat": "Debo revisar mis cálculos...",
+   "sprite": "npc-montanero",
+   "name": "Montañero Óscar",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
    "reward": 3020,
    "team": [
     {
-     "species": "venusaur",
-     "level": 69,
+     "species": "solrock",
+     "level": 70,
      "moves": [
-      "petaldance",
-      "sludgebomb",
-      "doubleedge",
+      "psychic",
+      "stoneedge",
+      "flareblitz",
       "protect"
      ]
     },
     {
-     "species": "gengar",
+     "species": "sudowoodo",
      "level": 71,
      "moves": [
-      "poltergeist",
-      "gunkshot",
-      "foulplay",
+      "headsmash",
+      "doubleedge",
+      "woodhammer",
       "protect"
      ]
     }
@@ -157,132 +185,42 @@
    "type": "trainer",
    "id": "trainer.ruta-11.bosque1",
    "x": 26,
-   "y": 20,
-   "dir": "left",
+   "y": 33,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-t8",
+   "sprite": "npc-t1",
    "name": "Campista Clara",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
+   "intro": "¡Huele a malvaviscos! Y a victoria. ¡La mía!",
+   "defeat": "Pues sí olía a victoria... a la tuya.",
    "reward": 3312,
    "team": [
     {
-     "species": "mudsdale",
-     "level": 69,
-     "moves": [
-      "earthquake",
-      "closecombat",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "golem",
+     "species": "sandaconda",
      "level": 70,
      "moves": [
       "earthquake",
-      "stoneedge",
-      "doubleedge",
+      "outrage",
+      "bodyslam",
       "protect"
      ]
     },
     {
      "species": "claydol",
-     "level": 72,
+     "level": 70,
      "moves": [
       "earthquake",
       "psychic",
       "icebeam",
       "protect"
      ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-11.sendero2",
-   "x": 27,
-   "y": 9,
-   "dir": "left",
-   "sight": 4,
-   "sprite": "npc-t5",
-   "name": "Montañero Mario",
-   "intro": "¡Uf, qué subida! Un combate para descansar.",
-   "defeat": "Pues no he descansado nada...",
-   "reward": 3312,
-   "team": [
-    {
-     "species": "bastiodon",
-     "level": 69,
-     "moves": [
-      "flashcannon",
-      "powergem",
-      "doubleedge",
-      "protect"
-     ]
     },
     {
-     "species": "swampert",
-     "level": 71,
-     "moves": [
-      "earthquake",
-      "surf",
-      "doubleedge",
-      "protect"
-     ]
-    },
-    {
-     "species": "armaldo",
+     "species": "dugtrio",
      "level": 72,
      "moves": [
-      "stoneedge",
-      "xscissor",
-      "superpower",
-      "protect"
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-11.paso1",
-   "x": 17,
-   "y": 43,
-   "dir": "left",
-   "sight": 2,
-   "sprite": "npc-t10",
-   "name": "Científico Óscar",
-   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
-   "defeat": "Hipótesis refutada.",
-   "reward": 3332,
-   "team": [
-    {
-     "species": "salazzle",
-     "level": 68,
-     "moves": [
-      "flareblitz",
-      "gunkshot",
+      "earthquake",
+      "doubleedge",
       "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "ariados",
-     "level": 70,
-     "moves": [
-      "sludgewave",
-      "bugbuzz",
-      "foulplay",
-      "protect"
-     ]
-    },
-    {
-     "species": "garbodor",
-     "level": 71,
-     "moves": [
-      "gunkshot",
-      "psychic",
-      "thunderbolt",
       "protect"
      ]
     }
@@ -291,23 +229,23 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-11.paso3",
-   "x": 26,
-   "y": 13,
+   "x": 18,
+   "y": 21,
    "dir": "left",
    "sight": 2,
-   "sprite": "npc-t9",
-   "name": "Científica Julia",
-   "intro": "¡Datos! ¡Necesito datos de combate!",
-   "defeat": "Datos interesantes. Muy interesantes.",
+   "sprite": "npc-t10",
+   "name": "Científico Diego",
+   "intro": "¿Sabías que las cartas holográficas conducen la electricidad? ¡Es broma! ¡Combate!",
+   "defeat": "Hipótesis refutada.",
    "reward": 3332,
    "team": [
     {
-     "species": "overqwil",
+     "species": "sneasler",
      "level": 70,
      "moves": [
+      "closecombat",
       "gunkshot",
-      "crunch",
-      "doubleedge",
+      "shadowball",
       "protect"
      ]
     },
@@ -322,12 +260,67 @@
      ]
     },
     {
-     "species": "toxapex",
+     "species": "glimmora",
      "level": 72,
      "moves": [
       "gunkshot",
-      "surf",
+      "powergem",
+      "earthpower",
+      "protect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-11.sendero2",
+   "x": 27,
+   "y": 10,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-montanero",
+   "name": "Montañero Rubén",
+   "intro": "¡Uf, qué subida! Un combate para descansar.",
+   "defeat": "Pues no he descansado nada...",
+   "reward": 3312,
+   "team": [
+    {
+     "species": "gliscor",
+     "level": 69,
+     "moves": [
+      "earthquake",
+      "dualwingbeat",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "mamoswine",
+     "level": 69,
+     "moves": [
+      "earthquake",
       "icebeam",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "bastiodon",
+     "level": 70,
+     "moves": [
+      "flashcannon",
+      "powergem",
+      "doubleedge",
+      "protect"
+     ]
+    },
+    {
+     "species": "cradily",
+     "level": 72,
+     "moves": [
+      "powerwhip",
+      "stoneedge",
+      "earthquake",
       "protect"
      ]
     }
@@ -342,8 +335,8 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 15,
-   "y": 52
+   "x": 10,
+   "y": 83
   },
   {
    "type": "npc",
@@ -354,8 +347,8 @@
    "if": {
     "not": "medal.10"
    },
-   "x": 16,
-   "y": 52
+   "x": 11,
+   "y": 83
   },
   {
    "type": "npc",
@@ -367,8 +360,8 @@
     "not": "story.calco"
    },
    "text": "Al otro lado de esta pared están las ruinas de las Cartas Origen. Y nadie entra sin saber qué busca.\nTengo un grabado que nadie sabe leer... pero dicen que tu abuela Remedios entiende la escritura antigua.\nEl Paso Arcilla, al oeste del pueblo, ya está abierto: lleva directo a Pueblo Barajas. Vuelve cuando ella lo haya leído.",
-   "x": 15,
-   "y": 52
+   "x": 10,
+   "y": 83
   },
   {
    "type": "npc",
@@ -380,94 +373,86 @@
     "not": "story.calco"
    },
    "text": "El profesor no deja pasar a nadie hasta que alguien traduzca el grabado. ¡Ve a ver a tu abuela!",
-   "x": 16,
-   "y": 52
+   "x": 11,
+   "y": 83
   },
   {
    "type": "sign",
    "text": "RUTA 11\nVilla Arcilla · Ruta 21\nDificultad: ★★☆",
-   "x": 17,
-   "y": 53
+   "x": 12,
+   "y": 84
   },
   {
    "type": "item",
    "id": "item.ruta-11.escondido1",
    "item": "tm.icywind",
    "qty": 1,
-   "x": 26,
-   "y": 38
+   "x": 30,
+   "y": 53
   },
   {
    "type": "item",
    "id": "item.ruta-11.1",
-   "item": "elixir",
-   "qty": 1,
-   "x": 12,
-   "y": 30
+   "item": "quickball",
+   "qty": 3,
+   "x": 24,
+   "y": 69
   },
   {
    "type": "item",
    "id": "item.ruta-11.2",
-   "item": "ultraball",
-   "qty": 3,
-   "x": 2,
-   "y": 39
+   "item": "hyperpotion",
+   "qty": 1,
+   "x": 33,
+   "y": 20
   },
   {
    "type": "item",
    "id": "item.ruta-11.3",
    "item": "timerball",
    "qty": 3,
-   "x": 12,
-   "y": 35
+   "x": 4,
+   "y": 19
   },
   {
    "type": "item",
    "id": "item.ruta-11.4",
-   "item": "fullrestore",
-   "qty": 1,
-   "x": 4,
-   "y": 35
+   "item": "quickball",
+   "qty": 3,
+   "x": 17,
+   "y": 36
   },
   {
    "type": "heal",
    "dir": "down",
    "sprite": "npc-senora",
    "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
-   "x": 17,
-   "y": 35
+   "x": 14,
+   "y": 37
   },
   {
    "type": "sign",
    "text": "CONSEJO DEL ENTRENADOR\nSi un Entrenador te ve, vendrá a por ti. En los pasos estrechos y en los puentes no hay forma de esquivarlo: ¡prepárate antes!",
-   "x": 14,
-   "y": 40
+   "x": 21,
+   "y": 63
   },
   {
    "type": "item",
    "id": "item.ruta-11.oculto1",
-   "item": "duskball",
-   "qty": 3,
+   "item": "elixir",
+   "qty": 1,
    "hidden": true,
-   "x": 20,
-   "y": 48
+   "x": 16,
+   "y": 25
   },
   {
    "type": "item",
    "id": "item.ruta-11.oculto2",
-   "item": "balmmushroom",
-   "qty": 3,
+   "item": "leafstone",
+   "qty": 1,
    "hidden": true,
-   "x": 21,
-   "y": 10
-  },
-  {
-   "type": "berry",
-   "id": "berry.ruta-11.1",
-   "berry": "lumberry",
-   "qty": 2,
-   "x": 16,
-   "y": 35
+   "x": 30,
+   "y": 79
   },
   {
    "dir": "down",
@@ -478,8 +463,8 @@
    "if": {
     "flag": "quest.arcilla.vasija.start"
    },
-   "x": 3,
-   "y": 40
+   "x": 6,
+   "y": 26
   },
   {
    "dir": "down",
@@ -487,72 +472,238 @@
    "sprite": "npc-senora",
    "name": "Paseante",
    "text": "Me encanta pasear por la Ruta 11. Eso sí, los entrenadores de los pasos estrechos no te dejan pasar sin luchar.",
-   "x": 20,
-   "y": 39
+   "x": 7,
+   "y": 77
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT__T.,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT.FT.,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT..T.,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTT..T.,,..TT",
-  "TTTTTTTTTTTTTTTTTTTT..T\"\"\"\".TT",
-  "TTTTTTTTTTTTTTTTTTTT....,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,.TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT\"\".TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT\"\".TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT,,TTTT",
-  "TTTTTT,,,,,,,,,,,,,,,,,,,,TTTT",
-  "TTTTTT,,,,,,,,,,,,,,,,,,,,TTTT",
-  "TTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT\"\"TTT\"\"TTTTTTTTTTTTTTTTT",
-  "TTTTTT\"\".....TTTTTTTTTTTTTTTTT",
-  "TTTTTT\"\".....TTTTTTTTTTTTTTTTT",
-  "TTTTTT,,TTT..TTTTTTTTTTTTTTTTT",
-  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTCCTTTTTTTTTTTTTTTTTTTTTT",
-  "TT....,,.............TTTTTTTTT",
-  "TT....,,.......\"\"\"\"\"\"TTTT..TTT",
-  "TT....,,,,,,,,,,,\"\"\"\"R.....TTT",
-  "TTF...,,,,,,,,,,,\"\"\".R.....TTT",
-  "TT.............,,\"\"\".TTTT..TTT",
-  "TT.............,,.H..TTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
-  "TTTTTTTTTTTTTT.,,....TTTTTTTTT",
-  "TTTTTTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
-  "TTTTTTTTTTTTTT\"\"\"\"T..TTTTTTTTT",
-  "TTTTTTTTTTTTT..,,.TF.TTTTTTTTT",
-  "TTTTTTTTTTTTT..,,.T__TTTTTTTTT",
-  "TTTTTTTTTTTTTT.,,.T..TTTTTTTTT",
-  "TTTTTTTTTTTTTT.,,....TTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,.TTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTT,,TTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTT",
+  "TTTTTTTTT............,,,,,,,,,,,,,.TTTTT",
+  "TTTTTT.......\"\"\"....,,,,...........TTTTT",
+  "TTTT........\"\"\"\"\"T.,,,,.....TTH.....TTTT",
+  "TTTTT...\"TT.\"\"\"\"\"\".,,,..............TTTT",
+  "TTTTT..\"\"TT\"\"\"\"\"\"F.,,,,,,,....TTT...TTTT",
+  "TTTTT..T\"\"\"FF\"\"TH....\"\",,,,F..TTT..TTTTT",
+  "TTTTT....FFFF........\"\"\",,,.........TTTT",
+  "TTTTT................\"\"\"\",,..........TTT",
+  "TTTTTYYYYYYYYYYYYYYYYYYYYSSYYYYYYYYYYYTT",
+  "TTTTTYYYYYYYYYYYYYYYYYYYYSSYYYYYYYYYYYTT",
+  "TTTTT.......FFFF.........,,...........TT",
+  "TTTTT.............TTT\"\"\"\"\",...TT......TT",
+  "TTTT.............HTTT\"\"\"\"\"\"...TT......TT",
+  "TTTTT..T....\"\"\"\"....\"\"\"\"\"\",...........TT",
+  "TTTT.......\"\"\"\"\",,,,,,,,,,,...........TT",
+  "TTTT......\"TT\"\"\",,,,,,,,,,,...........TT",
+  "TTTT.......TT\"\"\",,\"..................TTT",
+  "TTTTTT......\"\"\"\",,................TTTTTT",
+  "TTT...................................TT",
+  "TTTYYYYYYYYYYYYYSSYYYYYYYYYYYYYYYYYYYTTT",
+  "TTTYYYYYYYYYYYYYSSYYYYYYYYYYYYYYYYYYTTTT",
+  "TTTTTT..............\"\"\"\"\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTT..............\"\"\"\"\"\"\"\"\"\"\"TTTTTTTTT",
+  "TTTTTT......TTTTTT\"\"\"\"\"\"\".\"\"\"\"\"\".TTTTTTT",
+  "TTTTTTT\"\"\"...TTTT\"\"\"\"\"TTTT..T\"\"\"\".TTTTTT",
+  "TTTTTTTT\"\"\"....\"\"\"\"\".........\"\"\"..TTTTTT",
+  "TTTTTTTT\"\"\"....\"\"\"\"\"..............TTTTTT",
+  "TTTTTTT\"\"\"\"....\"\"\"\"\".............TTTTTTT",
+  "TTTTTTTTTTTT...TTTTT.HT.........TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT.,,TTTTTTTTTTT",
+  "TTTTTTT...T...T....TTTTT.....TTTTTTTTTTT",
+  "TTTTTTTTT.\"\"\"..........\"\"H...TTTTTTTTTTT",
+  "TTTTTTTTT.\"\"T..TT...TTTTTT\"..TTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\".TT....H\"\"T\"\".TTTTTTTTTTTT",
+  "TTTTTTTTTT\"\"\"\"\"\"\".....\"\"\"\"\".TTTTTTTTTTTT",
+  "TTTTTTTTTT.\"\"\"\"\"\"\"\"\"...\"\"\"\"\"TTTTTTTTTTTT",
+  "TTTTTTTTTT.\"\"\"\"\"\"TTTTT..\"\"\"..TTTTTTTTTTT",
+  "TTTTTTTTTT..\"\"\"\"\"\"TTTTT\".....TTTTTTTTTTT",
+  "TTTTTTTTTT..\"\"\"\"\"\"TTTTT\".....TTTTTTTTTTT",
+  "TTTTTTTTTT.......TTTTTTTT...TTTTTTTTTTTT",
+  "TTTTTTTTTT,,....TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTT..........................TTTTTTT",
+  "TTT..................................TTT",
+  "TTTYYYYYYYCCYYYYYYYYYYYYYYYYYYYYYYYYYYTT",
+  "TTTYYYYYYYCCYYYYYYYYYYYYYYYYYYYYYYYYYYTT",
+  "TTTTT....F,,,,,,,,,.................TTTT",
+  "TTT......FFF....,,,,........HHHHH.....TT",
+  "TTT.........,,,,,,,,,,,,,...H...H....TTT",
+  "TTT.........,,,,,,,,,,,,,...H...H....TTT",
+  "TTTT...TT...,,\"\"\"FF\"\"..,,.T.H...H.T..TTT",
+  "TTTTT..TT\"\"\",,\"F~~~~~F.,,.T.HHRHH.T...TT",
+  "TTTTTT\"\"\"\"\"\",,.~~~~~~~.,,.............TT",
+  "TTTTTT\"\"\"\"\"\",,\"~~~~~~~.,,..........TT.TT",
+  "TTTTTT\"\"\"\"\"\",,\"~~~~~~~.,,..........TT.TT",
+  "TTTTTTH\"\"\"\"\",,.F~~~~~..,,.............TT",
+  "TTTTTT......,,,,,,,,,,,,,..FFFFF......TT",
+  "TTTTTTFF....,,,,,,,,,,,,,..FFFFF......TT",
+  "TTTTTTTF.H...........,,,.........H..TTTT",
+  "TTTTTTTTTT............,,..T.....TTTTTTTT",
+  "TTTTTT..............................TTTT",
+  "TTTTThhhhhhhhhhhhhhhh.,,hhhhhhhhhhhTTTTT",
+  "TTTTTTTTT,,,,,,,,,,,,,,,..\"\"\"\"\"\"\"TTTTTTT",
+  "TTTTTTT..,,,.............TT\"\"\"\"\"\"\".TTTTT",
+  "TTTTTT...,,......TT......TT.TT\"\"\"T..TTTT",
+  "TTTTTTT..,,..\"\"\"...........FTT\"\"\"T\"\"TTTT",
+  "TTTTTTT..,,,,,,,,,,,,,,.T..FTT\"\"\"\"\"\"TTTT",
+  "TTTTTTT..,,,,,,,,,,,,,,......\"\"\"\"\"\"TTTTT",
+  "TTTTTTT..............,,......TH\"\"\".TTTTT",
+  "TTTTTTT..............,,......H.....TTTTT",
+  "TTTTTTTYYYYYYYYYYYYYYSSYYYYYYYYYYYYYTTTT",
+  "TTTTTTTYYYYYYYYYYYYYYSSYYYYYYYYYYYYTTTTT",
+  "TTTTTTT...........\"\"\",,\"\"\"\".......TTTTTT",
+  "TTTTTTT...........TT\",,\"\"\"...TTF.TTTTTTT",
+  "TTTTTT.........T.HTT.,,\"\"..T.TTF.TTTTTTT",
+  "TTTTTT...............,,....T......TTTTTT",
+  "TTTTT.....,,,,,,,,,,,,,.\"\"\".......TTTTTT",
+  "TTTTT.H...,,,,,,,,,,,,,\"\"\"\"\"......TTTTTT",
+  "TTTTTTTT..,,\"\"\"\"\"\"\".....\"\"\".....TTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
-   "x": 18,
-   "y": 40
+   "x": 28,
+   "y": 55
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 55
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 31,
+   "y": 55
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 32,
+   "y": 55
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 54
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 32,
+   "y": 54
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 53
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 32,
+   "y": 53
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 52
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 32,
+   "y": 52
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 28,
+   "y": 51
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 51
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 30,
+   "y": 51
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 31,
+   "y": 51
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 32,
+   "y": 51
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 17,
+   "y": 78
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 6,
+   "y": 81
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 29,
+   "y": 73
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 30,
+   "y": 72
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 9,
+   "y": 62
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 33,
+   "y": 62
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 6,
+   "y": 59
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 35
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 21,
+   "y": 37
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 21,
+   "y": 31
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 30,
+   "y": 5
   }
  ],
  "season": "autumn"

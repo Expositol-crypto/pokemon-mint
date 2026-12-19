@@ -43,7 +43,10 @@ save(tiles.crop((54, 5702, 214, 5952)), 'house-small.png')  # casa azul pequeña
 auto = G / 'Autotiles'
 save(Image.open(auto / 'Sand.png'), 'path.png')       # autotile de RPG Maker XP (3x4 casillas)
 save(Image.open(auto / 'Sea.png'), 'water.png')       # autotile animado, 8 fotogramas
-save(Image.open(auto / 'Flowers1.png'), 'flowers.png')  # 4 fotogramas
+# 4 fotogramas. El fondo (hierba de verano) se quita: así las flores van sobre la hierba de cada estación.
+fl = np.array(Image.open(auto / 'Flowers1.png').convert('RGBA'))
+fl[(fl[:, :, 0] == 112) & (fl[:, :, 1] == 200) & (fl[:, :, 2] == 160)] = 0
+save(Image.fromarray(fl), 'flowers.png')
 
 chars = G / 'Characters'
 save(Image.open(chars / 'trchar000.png'), 'hero.png')     # 4x4 fotogramas: abajo, izquierda, derecha, arriba

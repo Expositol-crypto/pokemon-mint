@@ -1,6 +1,6 @@
 {
- "contentVersion": 10,
- "saveVersion": 7,
+ "contentVersion": 11,
+ "saveVersion": 8,
  "startMap": "map.pueblo-barajas",
  "encounterRate": 0.09,
  "features": {

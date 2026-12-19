@@ -18,7 +18,9 @@
   "=": "bridge",
   "|": "fence",
   "h": "hedge",
-  "K": "reef"
+  "K": "reef",
+  "Y": "cliff",
+  "S": "stairs"
  },
  "solid": [
   "tree",
@@ -26,7 +28,8 @@
   "house",
   "fence",
   "hedge",
-  "reef"
+  "reef",
+  "cliff"
  ],
  "encounterTile": "tallgrass",
  "encounters": "enc.ruta-3",
@@ -34,38 +37,38 @@
  "area": "map.ruta-3",
  "spawn": [
   {
-   "x": 10,
+   "x": 16,
    "y": 70
   },
   {
-   "x": 11,
+   "x": 17,
    "y": 70
   }
  ],
  "warps": [
   {
-   "x": 10,
+   "x": 16,
    "y": 71,
    "to": "map.pueblo-brillo",
    "tx": 14,
    "ty": 1
   },
   {
-   "x": 11,
+   "x": 17,
    "y": 71,
    "to": "map.pueblo-brillo",
    "tx": 15,
    "ty": 1
   },
   {
-   "x": 14,
+   "x": 12,
    "y": 0,
    "to": "map.ciudad-folio",
    "tx": 40,
    "ty": 40
   },
   {
-   "x": 15,
+   "x": 13,
    "y": 0,
    "to": "map.ciudad-folio",
    "tx": 41,
@@ -76,18 +79,37 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.sendero1",
-   "x": 13,
-   "y": 66,
-   "dir": "left",
-   "sight": 4,
-   "sprite": "npc-t8",
-   "name": "Explorador Luna",
-   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
-   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "x": 21,
+   "y": 62,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-t1",
+   "name": "Campista Samuel",
+   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
+   "defeat": "Me voy a dormir pronto...",
    "reward": 1100,
    "team": [
     {
-     "species": "bramblin",
+     "species": "bayleef",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.paso1",
+   "x": 32,
+   "y": 55,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Joven Iván",
+   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
+   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "reward": 1220,
+   "team": [
+    {
+     "species": "noctowl",
      "level": 23
     }
    ]
@@ -95,18 +117,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.seto1",
-   "x": 8,
-   "y": 49,
-   "dir": "left",
+   "x": 9,
+   "y": 47,
+   "dir": "right",
    "sight": 2,
-   "sprite": "npc-t2",
-   "name": "Joven Lucas",
-   "intro": "¡Eh, tú! ¡Nuestras miradas se han cruzado! ¡Combate!",
-   "defeat": "¡Jo! ¡Y eso que llevaba toda la mañana entrenando!",
+   "sprite": "npc-senora",
+   "name": "Dama Sara",
+   "intro": "Mi sombrilla y yo te damos la bienvenida.",
+   "defeat": "Qué descortés es perder...",
    "reward": 1100,
    "team": [
     {
-     "species": "furret",
+     "species": "eldegoss",
+     "level": 22
+    },
+    {
+     "species": "eevee",
      "level": 23
     }
    ]
@@ -114,102 +140,18 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.seto2",
-   "x": 24,
-   "y": 43,
+   "x": 27,
+   "y": 41,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t1",
-   "name": "Chica Celia",
-   "intro": "¡Te estaba esperando! Bueno... esperaba a cualquiera.",
-   "defeat": "Tendré que esperar a otro.",
-   "reward": 1100,
-   "team": [
-    {
-     "species": "applin",
-     "level": 23
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-3.1",
-   "x": 26,
-   "y": 51,
-   "dir": "left",
-   "sight": 3,
-   "sprite": "npc-t3",
-   "name": "Ciclista Óscar",
-   "intro": "¡A toda velocidad! ¡No me pararás!",
-   "defeat": "Pinchazo... ¡y derrota!",
-   "reward": 1100,
-   "team": [
-    {
-     "species": "gumshoos",
-     "level": 23
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-3.lago1",
-   "x": 7,
-   "y": 31,
-   "dir": "right",
-   "sight": 4,
    "sprite": "npc-t8",
-   "name": "Campista Lucía",
-   "intro": "¡Esta noche acampo aquí! Pero antes, ¡un combate!",
-   "defeat": "Me voy a dormir pronto...",
-   "reward": 1200,
+   "name": "Explorador Nerea",
+   "intro": "¡Conozco cada rincón de esta ruta! ¡Y cada Pokémon!",
+   "defeat": "Hoy he descubierto que eres muy fuerte.",
+   "reward": 1100,
    "team": [
     {
-     "species": "watchog",
-     "level": 22
-    },
-    {
-     "species": "gumshoos",
-     "level": 24
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-3.sendero2",
-   "x": 12,
-   "y": 9,
-   "dir": "left",
-   "sight": 4,
-   "sprite": "npc-t2",
-   "name": "Cazabichos Gael",
-   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
-   "defeat": "¡Se me ha escapado el combate por la red!",
-   "reward": 1200,
-   "team": [
-    {
-     "species": "wormadam",
-     "level": 22
-    },
-    {
-     "species": "charjabug",
-     "level": 24
-    }
-   ]
-  },
-  {
-   "type": "trainer",
-   "id": "trainer.ruta-3.paso1",
-   "x": 21,
-   "y": 55,
-   "dir": "right",
-   "sight": 2,
-   "sprite": "npc-chico",
-   "name": "Coleccionista Adrián",
-   "intro": "¿Coleccionas cartas? ¡Yo tengo hasta las de primera edición!",
-   "defeat": "Al menos mis cartas siguen intactas.",
-   "reward": 1220,
-   "team": [
-    {
-     "species": "farfetchd",
+     "species": "toedscool",
      "level": 23
     }
    ]
@@ -217,18 +159,22 @@
   {
    "type": "trainer",
    "id": "trainer.ruta-3.paso2",
-   "x": 8,
+   "x": 13,
    "y": 35,
-   "dir": "right",
+   "dir": "left",
    "sight": 2,
-   "sprite": "npc-t4",
-   "name": "Dama Nerea",
-   "intro": "Mi sombrilla y yo te damos la bienvenida.",
-   "defeat": "Qué descortés es perder...",
+   "sprite": "npc-chico",
+   "name": "Coleccionista Nora",
+   "intro": "¡Te cambio una carta rara por un combate!",
+   "defeat": "Me quedo con la carta, gracias.",
    "reward": 1220,
    "team": [
     {
-     "species": "squawkabilly",
+     "species": "minccino",
+     "level": 22
+    },
+    {
+     "species": "noctowl",
      "level": 23
     }
    ]
@@ -237,36 +183,74 @@
    "type": "trainer",
    "id": "trainer.ruta-3.paso3",
    "x": 8,
-   "y": 17,
+   "y": 20,
    "dir": "right",
    "sight": 2,
-   "sprite": "npc-t6",
-   "name": "Chica Vera",
-   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
-   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "sprite": "npc-t3",
+   "name": "Ciclista Álex",
+   "intro": "¡A toda velocidad! ¡No me pararás!",
+   "defeat": "Pinchazo... ¡y derrota!",
    "reward": 1220,
    "team": [
     {
-     "species": "eevee",
-     "level": 21
-    },
-    {
      "species": "furret",
-     "level": 22
+     "level": 23
     },
     {
-     "species": "teddiursa",
+     "species": "kangaskhan",
      "level": 24
     }
    ]
   },
   {
-   "type": "berry",
-   "id": "berry.ruta-3.1",
-   "berry": "rawstberry",
-   "qty": 3,
-   "x": 24,
-   "y": 24
+   "type": "trainer",
+   "id": "trainer.ruta-3.sendero2",
+   "x": 13,
+   "y": 9,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-t6",
+   "name": "Chica Paula",
+   "intro": "¿A que mis Pokémon son monísimos? ¡Y además pelean!",
+   "defeat": "¡Qué pena! Pero sigo pensando que son monísimos.",
+   "reward": 1200,
+   "team": [
+    {
+     "species": "tranquill",
+     "level": 22
+    },
+    {
+     "species": "tandemaus",
+     "level": 23
+    },
+    {
+     "species": "sewaddle",
+     "level": 24
+    }
+   ]
+  },
+  {
+   "type": "trainer",
+   "id": "trainer.ruta-3.1",
+   "x": 22,
+   "y": 7,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "npc-chico",
+   "name": "Cazabichos Diego",
+   "intro": "¡Mi red y yo te estábamos esperando entre los árboles!",
+   "defeat": "¡Se me ha escapado el combate por la red!",
+   "reward": 1200,
+   "team": [
+    {
+     "species": "skiploom",
+     "level": 22
+    },
+    {
+     "species": "combee",
+     "level": 24
+    }
+   ]
   },
   {
    "type": "npc",
@@ -277,7 +261,7 @@
    "if": {
     "not": "medal.2"
    },
-   "x": 10,
+   "x": 16,
    "y": 69
   },
   {
@@ -289,62 +273,78 @@
    "if": {
     "not": "medal.2"
    },
-   "x": 11,
+   "x": 17,
    "y": 69
   },
   {
    "type": "sign",
    "text": "RUTA 3\nPueblo Brillo · Ciudad Folio\nDificultad: ★☆☆",
-   "x": 12,
+   "x": 18,
    "y": 70
   },
   {
    "type": "item",
    "id": "item.ruta-3.1",
-   "item": "nestball",
-   "qty": 2,
+   "item": "tinymushroom",
+   "qty": 1,
    "x": 17,
-   "y": 63
+   "y": 15
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-3.1",
+   "berry": "chestoberry",
+   "qty": 2,
+   "x": 16,
+   "y": 16
   },
   {
    "type": "item",
    "id": "item.ruta-3.2",
-   "item": "paralyzeheal",
+   "item": "potion",
    "qty": 1,
-   "x": 18,
-   "y": 14
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "berry",
+   "id": "berry.ruta-3.2",
+   "berry": "chestoberry",
+   "qty": 3,
+   "x": 20,
+   "y": 5
   },
   {
    "type": "item",
    "id": "item.ruta-3.3",
-   "item": "pokeball",
-   "qty": 5,
-   "x": 13,
-   "y": 41
+   "item": "antidote",
+   "qty": 1,
+   "x": 30,
+   "y": 60
   },
   {
    "type": "item",
    "id": "item.ruta-3.4",
    "item": "ether",
    "qty": 1,
-   "x": 26,
-   "y": 46
+   "x": 19,
+   "y": 18
   },
   {
    "type": "item",
    "id": "item.ruta-3.5",
    "item": "ether",
    "qty": 1,
-   "x": 13,
-   "y": 44
+   "x": 33,
+   "y": 58
   },
   {
    "type": "heal",
    "dir": "down",
    "sprite": "npc-senora",
    "text": "¡Hola! Se os ve cansados del viaje.\nDejad que cuide de vuestros Pokémon un ratito...",
-   "x": 20,
-   "y": 38
+   "x": 30,
+   "y": 23
   },
   {
    "type": "item",
@@ -352,33 +352,33 @@
    "item": "bottlecap",
    "qty": 1,
    "hidden": true,
-   "x": 5,
-   "y": 9
+   "x": 6,
+   "y": 60
   },
   {
    "type": "item",
    "id": "item.ruta-3.oculto2",
-   "item": "ether",
+   "item": "pearl",
    "qty": 1,
    "hidden": true,
-   "x": 13,
-   "y": 3
+   "x": 24,
+   "y": 68
   },
   {
    "type": "item",
    "id": "item.ruta-3.islote1",
    "item": "tm.thunderfang",
    "qty": 1,
-   "x": 23,
-   "y": 25
+   "x": 30,
+   "y": 30
   },
   {
    "type": "berry",
-   "id": "berry.ruta-3.2",
-   "berry": "persimberry",
+   "id": "berry.ruta-3.3",
+   "berry": "pechaberry",
    "qty": 3,
-   "x": 9,
-   "y": 44
+   "x": 24,
+   "y": 59
   },
   {
    "dir": "down",
@@ -386,8 +386,8 @@
    "sprite": "npc-chica",
    "name": "Chica",
    "text": "Los islotes de los lagos siempre guardan algo. ¡Lástima que yo no sepa nadar!",
-   "x": 22,
-   "y": 38
+   "x": 27,
+   "y": 67
   },
   {
    "type": "quest",
@@ -408,94 +408,109 @@
     "item": "netball",
     "qty": 5
    },
-   "x": 14,
-   "y": 23
+   "x": 26,
+   "y": 28
   }
  ],
  "rows": [
-  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTT,,TTTTTTTTTTTTTT",
-  "TTTTTTTT......,,.TTTTTTTTTTTTT",
-  "TTTTTTTT.,,,,,,,.TTTTTTTTTTTTT",
-  "TTTTTTTT.,,,,,,,.TTTTTTTTTTTTT",
-  "TTTTTTTT.,,..F...TTTTTTTTTTTTT",
-  "TTTTT....,,.TTTTTTTTTTTTTTTTTT",
-  "TTTTT..T.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTTT..T.,,..TTTTTTTTTTTTTTTTT",
-  "TTTTT..T.,,..TTTTTTTTTTTTTTTTT",
-  "TTTTT__T.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTTT..T\"\"\"\"TTTTT\"\"TTTTTTTTTTT",
-  "TTTTT..T\"\"\"\".......TTTTTTTTTTT",
-  "TTTTT..T\"\"\"\".......TTTTTTTTTTT",
-  "TTTTT....,,.TTTTT..TTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,.h~~~~~~~~~~~~TTTTT",
-  "TTTTTTTT.,,.h~~~~~~~~~~~~~~~TT",
-  "TTTTTTTTF,,.===~~~~~~~~~~~~~TT",
-  "TTTTTTTT.,,.h~~~~~~~~~~..~~~TT",
-  "TTTTTTTT.,,..~~~~~~~~~~..~~~TT",
-  "TTTTTTTT.,,..~~~~~~~~~~~~~~~TT",
-  "TTTTTTTT.,,.h~~~~~~~~~~~~~~~TT",
-  "TTTTTTTT.,,.h~~~~~~~~~~~~~~~TT",
-  "TTTTTTTT.,,.h~~~~~~~~~~~~~~~TT",
-  "TTTTTTTT.,,Fh~~~~~~~~~~~~~~TTT",
-  "TTTTTTT..,,.h~~~~~~~~~~~~~~~TT",
-  "TTTTTTT..,,Fh~~~~~~~~~~~~TTTTT",
-  "TTTTTTTT.,,.TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTT.,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTT",
-  "TTTTTT......\"\"\"\"..........FTTT",
-  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTTT.\"\"\"\"...\"\"\"..........TTT",
-  "TTTTTT.....................TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTT..TTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTT...TTT",
-  "TTTTTT....H....\"\"\".........TTT",
-  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTTT........F............TTT",
-  "TTTTTT....F................TTT",
-  "TTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT...TTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTT.................\"\"\"\"TTT",
-  "TTTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
-  "TTTTTT.........H......F....TTT",
-  "TTTTTTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTT.,,TTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTT.,,TTTTTT",
-  "TTTTTTTTT.............,,.TTTTT",
-  "TTTTTTTTT.,,,,,,,,,,,,,,.TTTTT",
-  "TTTTTTTTT.,,,,,,,,,,,,,,.TTTTT",
-  "TTTTTTTTT.,,...........F.TTTTT",
-  "TTTTTTTTT.,,.TTT\"\"TTTTTTTTTTTT",
-  "TTTTTTTTT\"\"\"\".....TTTTTTTTTTTT",
-  "TTTTTTTTT\"\"\"\".....TTTTTTTTTTTT",
-  "TTTTTTTTT.,,.TTT..TTTTTTTTTTTT",
-  "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTT.,,..TTTTTTTTTTTTTTTT",
-  "TTTTTTTTT.,,..TTTTTTTTTTTTTTTT",
-  "TTTTTTTTT.,,.TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,.TTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTT,,TTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT.,,,,,,,,........\"\"\"\"\"\"\"FFFFFTTTTTT",
+  "TTTT..,,,..........hhhhh\"\"\"\"\"\"FFFTTTTTTT",
+  "TT....,,...........h...h\"\"\"\"\".......TTTT",
+  "TT....,,...........h....\"\"\"\"..T.TT...TTT",
+  "TT....,,...........h...h...TT.T.TT...TTT",
+  "TT....,,,,,,,......hhhhh...TT.......TTTT",
+  "TT....,,,,,,,......................TTTTT",
+  "TTYYYYYYYYYSSYYYYYYYYYYYYYYYYYYYYYYTTTTT",
+  "TTTYYYYYYYYSSYYYYYYYYYYYYYYYYYYYYYYYTTTT",
+  "TTT..\"\"\"\"\"\"\",F......................TTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\".hhhhh................TTTT",
+  "TTTT\"\"TT\"\"\"\"\"\".h...h.....T..........TTTT",
+  "TTTT\"\"TT\"\"\"\"\"\"Fh.........T...........TTT",
+  "TTTT\"\"\"\".\"\"\",FFh...h..................TT",
+  "TTTTTT...,,,,..hhhhh.........T.......TTT",
+  "TTTTTTTT.,,...........FFFHF......TTTTTTT",
+  "TTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.,,,,,,,,.TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTT.........,,,,.....TTTTTTTTTT...TTTT",
+  "TTTT...........,,,,...................TT",
+  "TTTT..TT....T...,,,,.......F.~~~~~....TT",
+  "TTTTT.TT.....\"\"\"\",,,,......~~~~~~~~~..TT",
+  "TTTTT.TT....\"\"\"\"\"\",,,,....~~~~~~~~~~~.TT",
+  "TTTTT........\"\"\"\"\"\",,,,.F~~~~~~~~~~~~~TT",
+  "TTTT........,,,,,,,,,,,.F==~~~~~~~~~~~TT",
+  "TTT........,,,,..........~~~~~..~~~~~~TT",
+  "TTTFFFF....,,,............~~~~..~~~~~TTT",
+  "TT.........,,........TT....~~~~~~~~~TTTT",
+  "TT.........,,........TT.....F~~~~~FTTTTT",
+  "TTTT.......,,..................F.TTTTTTT",
+  "TTTT.TT....,,.....................TTTTTT",
+  "TT.................................TTTTT",
+  "TTYYYYYYYYYSSYYYYYYYYYYYYYYYYYYYYYTTTTTT",
+  "TTYYYYYYYYYSSYYYYYYYYYYYYYYYYYYYYYTTTTTT",
+  "TTTTTTTTT........\"\"\"\"\"\".............TTTT",
+  "TTTTTTT......FF.\"\"\"\"\"\"\"..............HTT",
+  "TTTTTTT......FF..\"\"\"\"\"T...............TT",
+  "TTTTTTT\".........\"\"\"\"\"................TT",
+  "TTTTTTT_____________________,,________TT",
+  "TTTTTTT\"\"\"............................TT",
+  "TTTTTT\"\"\"\".....FF................H....TT",
+  "TTTTTT\"\"FF....................\"\"\"T....TT",
+  "TTTTTT......................\"\"\"\"\"\"\"...TT",
+  "TTTTTTT....................\"\"\"\"\"\"\"\"...TT",
+  "TTTTTTT___,,__________________________TT",
+  "TTTTTT....\"\"\"\"\"..............\"\"\"\".....TT",
+  "TTTTT....\"\"\"\"\"\"\".........FFFFF........TT",
+  "TTTT......T\"\"\"\"T......................TT",
+  "TTTT............................FFFF..TT",
+  "TTTTTTTTT...........................TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.,,TTTTT",
+  "TTTTTTTTT,,,,,,,,,,,,,,,,,,,,,,,,,,.TTTT",
+  "TTTTTTT.,,,,\"\"\"\"\"\"........\"\"\"\"\"\"\"\"..TTTT",
+  "TTTTT...,,,.\"\"\"\".........TTT\"\"\"\"\"..TTTTT",
+  "TTTTT...,,...............TTT\"\"\"\"TT.TTTTT",
+  "TTTTTT..,,,,,,,,,,,,,,,,...\"\"T..TT.TTTTT",
+  "TTTTTTH.,,,,,,,,,,,,,,,,...........TTTTT",
+  "TTTTThhhhhhhhhhhhhhhh.,,hhhhhhhhhhhhTTTT",
+  "TTTTTT............,,,,,,..\"\"\"\"\".....TTTT",
+  "TTTTTT.....TTT...,,,,....\"\"\"\"\"\"\"T....TTT",
+  "TTTTTT.....TTT..,,,,..\"\"\".\"\"\"T\".T.....TT",
+  "TTTTTT..........,\"\"\".\"\"\"\"TTFFF........TT",
+  "TTTTTTTTTH...TT.\"\"\"\"\"TT\"\"TT........TTTTT",
+  "TTTTTTTTTT.....\"\"\"\"\"\"\"..........TTTTTTTT",
+  "TTTTTTTTTTTTTTTT\"\"TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,\".TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
    "sprite": "deco-boulder",
-   "x": 15,
-   "y": 52
+   "x": 9,
+   "y": 67
   },
   {
    "sprite": "deco-boulder",
-   "x": 10,
+   "x": 6,
+   "y": 61
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 33,
    "y": 44
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 37,
+   "y": 39
+  },
+  {
+   "sprite": "deco-boulder",
+   "x": 25,
+   "y": 18
   }
  ],
  "season": "spring"

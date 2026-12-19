@@ -31,15 +31,15 @@
    "x": 3,
    "y": 10,
    "to": "map.ruta-4",
-   "tx": 64,
-   "ty": 14
+   "tx": 104,
+   "ty": 28
   },
   {
    "x": 4,
    "y": 10,
    "to": "map.ruta-4",
-   "tx": 64,
-   "ty": 14
+   "tx": 104,
+   "ty": 28
   }
  ],
  "events": [
@@ -59,7 +59,7 @@
    "dir": "right",
    "sprite": "npc-montanero",
    "name": "Excursionista",
-   "text": "En el huerto de fuera crecen bayas. Puedes coger las que haya: mañana volverán a salir."
+   "text": "Hago la Ruta 4 entera cada semana. Aquí paro siempre: la señora cura a mis Pokémon y me da un té."
   }
  ],
  "rows": [

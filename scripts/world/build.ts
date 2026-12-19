@@ -29,10 +29,10 @@ interface MapOut {
 const CAPS = progression.levelCaps;
 const OUTDOOR_LEGEND = {
   '.': 'grass', ',': 'path', '"': 'tallgrass', T: 'tree', '~': 'water', F: 'flowers', _: 'ledge', H: 'house', D: 'door', B: 'bush', R: 'rock', C: 'climb', '=': 'bridge',
-  '|': 'fence', h: 'hedge', K: 'reef',
+  '|': 'fence', h: 'hedge', K: 'reef', Y: 'cliff', S: 'stairs',
 };
 // (reef: roca en el mar; se dibuja agua debajo y la roca encima, como un adorno)
-const OUTDOOR_SOLID = ['tree', 'water', 'house', 'fence', 'hedge', 'reef'];
+const OUTDOOR_SOLID = ['tree', 'water', 'house', 'fence', 'hedge', 'reef', 'cliff'];
 const GENERATED: string[] = [];
 const maps: MapOut[] = [];
 const encounters: { id: string; name: string; count: number; levels: [number, number]; slots: { species: string; weight: number }[] }[] = [];
@@ -724,8 +724,9 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   const vertical = r.side === 'N' || r.side === 'S';
   const cave = r.theme === 'cave';
   // (u, v) = (de lado a lado, distancia desde la entrada). Se dibuja en una rejilla larga y luego se recorta.
-  const Wc = 30, MAXL = 400, UMIN = 4, UMAX = Wc - 6;
   const sea = !!r.sea;
+  // En tierra, 40 de ancho (dos pantallas): campos amplios con bosque a los lados. En el mar, 30.
+  const Wc = sea ? 30 : 40, MAXL = 600, UMIN = sea ? 4 : 5, UMAX = sea ? Wc - 6 : Wc - 7;
   // En el mar, el fondo es agua y los bordes, rocas (arrecife); en tierra, árboles.
   const c = grid(Wc, MAXL, sea ? '~' : 'T');
   if (sea) for (const row of c) { row[0] = 'K'; row[Wc - 1] = 'K'; }
@@ -834,12 +835,10 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   // ---- el recorrido
   type Neck = { v0: number; v1: number; u: number };
   type Area = { kind: RouteKind; u0: number; u1: number; v0: number; v1: number };
-  type Off = { side: -1 | 1; ov: number; mouthU: number; endU: number };
   const necks: Neck[] = [];
   const areas: Area[] = [];
-  const offs: Off[] = [];
   const rivers: { bu: number; r0: number; r1: number }[] = [];
-  let u = ri(7, 15), v = 0;
+  let u = sea ? ri(7, 15) : ri(UMIN + 3, UMAX - 3), v = 0;
   const neck = (len: number) => {
     necks.push({ v0: v, v1: v + len - 1, u });
     // En el mar, el paso es un canal de 2 entre arrecifes que van de lado a lado.
@@ -848,125 +847,341 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     v += len;
   };
 
-  /** Desvío sin salida desde la columna `edge` (borde de una zona) hacia `side`, entre las filas lo y hi. */
-  const offshoot = (edge: number, side: -1 | 1, lo: number, hi: number, avoid: number[], small = false): boolean => {
-    const len = small ? ri(2, 3) : ri(3, 5);
-    const near = edge + side, far = edge + side * len, e1 = far + side, e2 = far + side * 2;
-    if (Math.min(near, e2) < 2 || Math.max(near, e2) > Wc - 3) return false;
-    const rowsOk: number[] = [];
-    for (let ov = lo + 1; ov + 2 <= hi; ov++) if (!avoid.some((a) => a >= ov - 1 && a <= ov + 2)) rowsOk.push(ov);
-    if (!rowsOk.length) return false;
-    const ov = pick(rowsOk);
-    for (let vv = ov - 1; vv <= ov + 2; vv++) for (let uu = Math.min(near, e2); uu <= Math.max(near, e2); uu++) if (at(uu, vv) !== 'T') return false;
-    box(Math.min(near, far), ov, Math.max(near, far), ov + 1, '.');
-    box(Math.min(e1, e2), ov - 1, Math.max(e1, e2), ov + 2, '.');
-    if (rnd() < 0.5) box(Math.min(e1, e2), ov + 2, Math.max(e1, e2), ov + 2, '"');
-    offs.push({ side, ov, mouthU: near, endU: e2 });
+  // ---- tierra: campos abiertos y lo que los separa (versión 11; ver docs/rutas.md)
+  // Como en los juegos: la ruta no es un pasillo entre árboles, sino una serie de campos anchos (de 25 a 35 casillas)
+  // con el borde del bosque irregular, árboles sueltos, manchas de hierba alta, flores, estanques y caminos de tierra
+  // que se separan y se vuelven a juntar. Entre un campo y otro hay algo que cruzar: un acantilado con su escalera,
+  // una fila de bordillos, un seto, una valla, una hilera de rocas o un paso entre los árboles. Ahí, en el hueco, espera
+  // el entrenador que no se puede esquivar.
+  const lb: number[] = [], rb: number[] = [];
+  const ttypes = r.trainerTypes ?? [];
+  const rocky = cave || ttypes.some((t) => ['Rock', 'Ground', 'Fighting', 'Steel'].includes(t));
+  const leafy = ttypes.some((t) => ['Bug', 'Grass', 'Poison'].includes(t));
+  const tame = !rocky && !leafy;
+  // Los acantilados miran siempre hacia abajo en pantalla: de lado a lado solo en las rutas de norte a sur.
+  const canCliff = vertical && !cave;
+  type Bar = 'trees' | 'hedge' | 'fence' | 'cliff' | 'climb' | 'ledge' | 'rocks';
+  const barRows = (k: Bar) => (k === 'cliff' || k === 'climb' || k === 'trees' ? 2 : 1);
+  // Largo de los tramos: las rutas cortas (de 3 tramos, que unen dos sitios cercanos) son más compactas; las largas
+  // y difíciles, más largas. Así hay rutas de un paseo y rutas de verdad largas.
+  const LF = (plan.length <= 3 ? 0.72 : plan.length >= 5 ? 1.1 : 1) * (r.tier === 1 ? 0.9 : r.tier === 3 ? 1.08 : 1);
+  const L = (n: number, min = 3) => Math.max(min, Math.round(n * LF));
+  /** Barrera que empieza el campo siguiente (la de un paso entre tramos que no es de árboles). */
+  let lead: { kind: Bar; role: Role; tag: string; guard: boolean } | null = null;
+
+  /**
+   * Campo abierto de `len` filas, casi de lado a lado, con el borde del bosque irregular y las esquinas redondeadas.
+   * `uIn` y `uOut` (por donde se entra y se sale) quedan siempre dentro. Si hay una barrera pendiente (`lead`),
+   * ocupa las primeras filas del campo.
+   */
+  const field = (len: number, kind: RouteKind, uIn: number, uOut: number, inset = 0): Area => {
+    const ld = lead;
+    lead = null;
+    const flat = ld ? barRows(ld.kind) + 1 : 0;
+    const v0 = v, v1 = v + len - 1 + flat;
+    const lo = 2 + inset, hi = Wc - 3 - inset;
+    let L = ri(lo, lo + 4), R = ri(hi - 4, hi);
+    let a0 = Wc, b1 = 0;
+    for (let vv = v0; vv <= v1; vv++) {
+      if (rnd() < 0.5) L = Math.max(lo, Math.min(lo + 5, L + (rnd() < 0.5 ? -1 : 1)));
+      if (rnd() < 0.5) R = Math.max(hi - 5, Math.min(hi, R + (rnd() < 0.5 ? -1 : 1)));
+      const e = Math.min(vv - v0 - flat, v1 - vv);
+      const pull = vv - v0 < flat ? 0 : e === 0 ? ri(2, 4) : e === 1 ? ri(0, 2) : 0;
+      let a = L + pull, b = R - pull;
+      if (vv - v0 < 2 + flat) { a = Math.min(a, uIn - 1); b = Math.max(b, uIn + 2); }
+      if (v1 - vv < 2) { a = Math.min(a, uOut - 1); b = Math.max(b, uOut + 2); }
+      lb[vv] = a; rb[vv] = b;
+      for (let uu = a; uu <= b; uu++) if (at(uu, vv) === 'T') set(uu, vv, '.');
+      a0 = Math.min(a0, a); b1 = Math.max(b1, b);
+    }
+    v = v1 + 1;
+    if (ld) gate(ld.kind, v0, uIn, ld.role, ld.tag, ld.guard);
+    const area: Area = { kind, u0: a0, u1: b1, v0: v0 + flat, v1 };
+    areas.push(area);
+    return area;
+  };
+  /** Las filas de un campo entre dos barreras (para repartir lo que hay en cada trozo). */
+  const part = (a: Area, v0: number, v1: number): Area => {
+    const p: Area = { ...a, v0, v1 };
+    areas.push(p);
+    return p;
+  };
+  const drop = (a: Area) => { const i = areas.indexOf(a); if (i >= 0) areas.splice(i, 1); };
+  /** Un hueco de 2 que quepa en las filas v0..v1 (lo más cerca posible de `want`). */
+  const gapIn = (v0: number, v1: number, want: number) => {
+    let lo = UMIN, hi = UMAX;
+    for (let vv = v0; vv <= v1; vv++) { if (lb[vv] !== undefined) lo = Math.max(lo, lb[vv] + 1); if (rb[vv] !== undefined) hi = Math.min(hi, rb[vv] - 2); }
+    return Math.max(lo, Math.min(hi, want));
+  };
+
+  // Caminos de tierra: de 2 de ancho; giran de golpe o en diagonal, y no pisan agua, setos ni escaleras.
+  const ROADABLE = ['.', '"', 'F', 'T'];
+  const pave = (uu: number, vv: number) => { if (ROADABLE.includes(at(uu, vv)) && !taken.has(K(uu, vv))) set(uu, vv, ','); };
+  const road = (ua: number, va: number, ub: number, vb: number) => {
+    let uu = ua;
+    const turn = vb - va <= 1 ? va : ri(va, vb - 1);
+    const diag = rnd() < 0.45;
+    for (let vv = va; vv <= vb; vv++) {
+      pave(uu, vv); pave(uu + 1, vv);
+      if (vv >= turn && uu !== ub) {
+        const s = Math.sign(ub - uu) * (diag && vv < vb ? 1 : Math.abs(ub - uu));
+        for (let x = Math.min(uu, uu + s); x <= Math.max(uu, uu + s) + 1; x++) { pave(x, vv); if (vv < vb || va === vb) pave(x, vv + 1); }
+        uu += s;
+      }
+    }
+  };
+  const roads = (pts: [number, number][]) => { for (let i = 0; i + 1 < pts.length; i++) road(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]); };
+
+  // Lo que se pone en los campos: manchas de hierba alta, flores, árboles sueltos, estanques.
+  const OPEN = ['.', '"', 'F'];
+  const blob = (cu: number, cv: number, ru: number, rv: number, ch: string, over = ['.'], rough = 0.3) => {
+    if (ch === 'F' && cave) return;
+    for (let vv = cv - rv; vv <= cv + rv; vv++) for (let uu = cu - ru; uu <= cu + ru; uu++) {
+      const d = ((uu - cu) / (ru + 0.5)) ** 2 + ((vv - cv) / (rv + 0.5)) ** 2;
+      if (d <= 1 - rnd() * rough && over.includes(at(uu, vv)) && !taken.has(K(uu, vv))) set(uu, vv, ch);
+    }
+  };
+  /** ¿Cabe aquí algo sólido sin cerrar el paso? (alrededor, a `m` casillas, todo queda libre) */
+  const roomFor = (u0: number, v0: number, w: number, h: number, m = 1) => {
+    for (let vv = v0 - m; vv < v0 + h + m; vv++) for (let uu = u0 - m; uu < u0 + w + m; uu++) {
+      if (!OPEN.includes(at(uu, vv)) || taken.has(K(uu, vv)) || watched.has(K(uu, vv))) return false;
+    }
     return true;
+  };
+  const clumps = (a: Area, n: number, sizes: [number, number][] = [[2, 2], [2, 2], [2, 2], [1, 1], [2, 1], [1, 2], [3, 2], [2, 3]]) => {
+    for (let k = 0, tries = 0; k < n && tries < n * 40; tries++) {
+      const [w, h] = pick(sizes);
+      const uu = ri(a.u0, a.u1 - w + 1), vv = ri(a.v0, a.v1 - h + 1);
+      if (!roomFor(uu, vv, w, h)) continue;
+      box(uu, vv, uu + w - 1, vv + h - 1, 'T');
+      k++;
+    }
+  };
+  /** Hierba alta (unas manchas cruzan el camino: hay que meterse) y flores en hileras. */
+  const meadow = (a: Area, grass: number, flowers: number, cross = 0, big = false) => {
+    for (let k = 0; k < grass; k++) {
+      const ru = big ? ri(3, 6) : ri(2, 4), rv = big ? ri(1, 3) : ri(1, 2);
+      blob(ri(a.u0 + 2, a.u1 - 2), ri(a.v0, a.v1), ru, rv, '"', k < cross ? ['.', ','] : ['.']);
+    }
+    if (cave) return;
+    for (let k = 0; k < flowers; k++) {
+      const fu = ri(a.u0 + 1, Math.max(a.u0 + 1, a.u1 - 5)), fv = ri(a.v0, a.v1), n = ri(2, 5), two = rnd() < 0.4;
+      for (let i = 0; i < n; i++) for (let j = 0; j <= (two ? 1 : 0); j++) if (at(fu + i, fv + j) === '.' && !taken.has(K(fu + i, fv + j))) set(fu + i, fv + j, 'F');
+    }
+  };
+  /** Estanque redondeado (sin islas sueltas), con flores en la orilla. */
+  const pond = (a: Area, ru: number, rv: number, cu?: number, cv?: number) => {
+    for (let tries = 0; tries < 30; tries++) {
+      const pu = cu ?? ri(a.u0 + ru + 1, a.u1 - ru - 1), pv = cv ?? ri(a.v0 + rv + 1, a.v1 - rv - 1);
+      if (!roomFor(pu - ru, pv - rv, 2 * ru + 1, 2 * rv + 1)) { if (cu !== undefined) return null; continue; }
+      blob(pu, pv, ru, rv, '~', OPEN, 0);
+      for (let vv = pv - rv - 1; vv <= pv + rv + 1; vv++) for (let uu = pu - ru - 1; uu <= pu + ru + 1; uu++) {
+        if (at(uu, vv) === '.' && nextTo(uu, vv, ['~']) && rnd() < 0.3 && !cave) set(uu, vv, 'F');
+      }
+      return { u: pu, v: pv, ru, rv };
+    }
+    return null;
   };
 
   /**
-   * Sendero: camino de 4 de ancho con hierba alta de lado a lado y un entrenador en la fila de árboles que lo mira
-   * entero (vista 4). A veces, un carril paralelo con un bordillo que solo se baja: atajo para la vuelta.
+   * Barrera de lado a lado en las filas vv.. (dentro de un campo): todo lo abierto pasa a ser seto, valla, rocas,
+   * bordillo, acantilado o árboles, menos un hueco de 2 en la columna gu (en el acantilado, una escalera; en la pared
+   * de escalada, roca para trepar). Al lado del hueco, alguien que lo vigila: no se puede pasar sin que te vea. En el
+   * acantilado y el bordillo espera arriba, junto a la salida del hueco; en los demás, en la propia barrera.
    */
-  const sendero = () => {
-    const run = ri(6, 9) + (r.tier === 3 ? 1 : 0);
-    const rv0 = v, rv1 = v + run - 1;
-    box(u - 1, rv0, u + 2, rv1, '.');
-    box(u, rv0, u + 1, rv1, ',');
-    areas.push({ kind: 'sendero', u0: u - 1, u1: u + 2, v0: rv0, v1: rv1 });
-    // El carril solo vale de atajo de vuelta si el bordillo se baja hacia la entrada: en las rutas que van al sur
-    // se podría usar para esquivar el combate a la ida, así que ahí no hay carril (ni en las cuevas).
-    let lane: -1 | 0 | 1 = 0;
-    if (!cave && r.side !== 'S' && run >= 7 && rnd() < 0.8) {
-      if (vertical) {
-        const L = u - 4 >= 2, R = u + 5 <= Wc - 3;
-        if (L || R) lane = L && (!R || rnd() < 0.5) ? -1 : 1;
-      } else if (u - 5 >= 2) lane = -1;
+  const gate = (kind: Bar, vv: number, gu: number, role: Role, tg: string, guard = true, obstacle?: 'B' | 'R') => {
+    const rowsN = barRows(kind);
+    const left = rnd() < 0.5;
+    const inline = kind === 'hedge' || kind === 'fence' || kind === 'rocks';
+    const gv = kind === 'cliff' || kind === 'climb' || kind === 'ledge' ? vv + rowsN : kind === 'trees' ? vv + ri(0, rowsN - 1) : vv;
+    const gu2 = left ? gu - 1 : gu + 2;
+    // (en las cuevas, la pared de escalada va en la roca de la cueva)
+    const mat = { trees: 'T', hedge: 'h', fence: '|', cliff: 'Y', climb: cave ? 'T' : 'Y', ledge: '_', rocks: 'H' }[kind];
+    for (let k = 0; k < rowsN; k++) {
+      const yy = vv + k;
+      for (let uu = 1; uu <= Wc - 2; uu++) {
+        if (uu === gu || uu === gu + 1) { set(uu, yy, kind === 'cliff' ? 'S' : kind === 'climb' ? 'C' : ','); continue; }
+        if (guard && inline && uu === gu2 && yy === gv) { set(uu, yy, '.'); continue; }
+        if (at(uu, yy) === 'T' || (kind !== 'trees' && !OPEN.includes(at(uu, yy)) && at(uu, yy) !== ',')) continue;
+        set(uu, yy, mat);
+        if (kind === 'rocks') { taken.add(K(uu, yy)); rocks.push({ u: uu, v: yy }); }
+      }
     }
-    const tside: -1 | 1 = lane ? (lane > 0 ? -1 : 1) : rnd() < 0.5 ? -1 : 1;
-    const tv = ri(rv0 + 2, rv1 - 2);
-    const g0 = ri(rv0 + 1, rv1 - 2);
-    box(u - 1, g0, u + 2, Math.min(rv1 - 1, g0 + ri(0, 2)), '"');
-    if (lane && vertical) {
-      const l0 = lane < 0 ? u - 4 : u + 4;
-      box(l0, rv0, l0 + 1, rv1, '.');
-      clear(Math.min(l0, u - 1), rv0, Math.max(l0 + 1, u + 2), rv0);
-      clear(Math.min(l0, u - 1), rv1, Math.max(l0 + 1, u + 2), rv1);
-      const vL = ri(rv0 + 2, rv1 - 2);
-      set(l0, vL, '_'); set(l0 + 1, vL, '_');
-      if (rnd() < 0.6) deco(l0 + ri(0, 1), ri(rv0 + 1, rv1 - 1), 'f');
-      areas.push({ kind: 'sendero', u0: l0, u1: l0 + 1, v0: rv0, v1: rv1 });
-    } else if (lane) {
-      // Rutas de este a oeste: un prado más alto al norte. Se entra por el final del tramo y se baja de un salto.
-      box(u - 5, rv0 + 1, u - 3, rv1, '.');
-      set(u - 2, rv1, '.');
-      for (let vv = rv0 + 1; vv < rv1; vv++) set(u - 2, vv, '_');
-      deco(ri(u - 5, u - 3), ri(rv0 + 1, rv1 - 1), 'f');
-      if (rnd() < 0.6) patch(u - 5, rv0 + 1, u - 3, rv1 - 1);
-      areas.push({ kind: 'sendero', u0: u - 5, u1: u - 3, v0: rv0 + 1, v1: rv1 });
+    // Las hileras de rocas tampoco: alguna roca suelta delante o detrás (lejos del paso).
+    if (kind === 'rocks') {
+      for (let uu = 2; uu <= Wc - 3; uu++) {
+        if (uu >= gu - 3 && uu <= gu + 4 || rnd() > 0.22) continue;
+        const yy = rnd() < 0.5 ? vv - 1 : vv + 1;
+        if (at(uu, vv) === 'H' && OPEN.includes(at(uu, yy)) && !taken.has(K(uu, yy)) && !watched.has(K(uu, yy))) boulder(uu, yy);
+      }
     }
-    addPerson({ u: tside < 0 ? u - 2 : u + 3, v: tv, face: tside < 0 ? 1 : -1, sight: 4, role: 'sendero', tag: tag('sendero'), forced: true });
-    // Desvío con un objeto, nunca por el lado del carril.
-    if (rnd() < 0.8) {
-      const sides: (-1 | 1)[] = lane ? [tside] : rnd() < 0.5 ? [-1, 1] : [1, -1];
-      for (const s of sides) if (offshoot(s < 0 ? u - 1 : u + 2, s, rv0, rv1, [tv])) break;
+    // Los cinturones de árboles no son rectos: el borde entra y sale (menos junto al paso).
+    if (kind === 'trees') {
+      for (const [y0, dy] of [[vv - 1, -1], [vv + rowsN, 1]]) {
+        let d = ri(0, 1);
+        for (let uu = 2; uu <= Wc - 3; uu++) {
+          if (rnd() < 0.35) d = Math.max(0, Math.min(2, d + (rnd() < 0.5 ? -1 : 1)));
+          if (uu >= gu - 3 && uu <= gu + 4) continue;
+          for (let k = 0; k < d; k++) {
+            const yy = y0 + dy * k;
+            if (!OPEN.includes(at(uu, yy)) || taken.has(K(uu, yy)) || watched.has(K(uu, yy))) break;
+            set(uu, yy, 'T');
+          }
+        }
+      }
     }
-    v = rv1 + 1;
-    // Curva: el camino cruza al otro lado (en S).
-    if (rnd() < 0.75) {
-      const nu = across(u, 4);
-      const lo = Math.min(u, nu) - 1, hi = Math.max(u, nu) + 2;
-      box(lo, v, hi, v + 3, '.');
-      box(u, v, u + 1, v + 2, ',');
-      box(Math.min(u, nu), v + 1, Math.max(u, nu) + 1, v + 2, ',');
-      box(nu, v + 1, nu + 1, v + 3, ',');
-      if (rnd() < 0.6) deco(ri(lo, hi), v + (rnd() < 0.5 ? 0 : 3), 'f');
-      areas.push({ kind: 'sendero', u0: lo, u1: hi, v0: v, v1: v + 3 });
-      v += 4;
-      u = nu;
-    }
+    if (obstacle) box(gu, vv + 1, gu + 1, vv + 1, obstacle);
+    if (guard) addPerson({ u: gu2, v: obstacle ? vv + 2 : gv, face: left ? 1 : -1, sight: 2, role, tag: tg, forced: true });
+    return rowsN;
+  };
+  const barKinds = (): Bar[] => {
+    const out: Bar[] = [];
+    if (canCliff) out.push('cliff', 'cliff');
+    if (!cave) out.push(tame ? 'fence' : 'hedge');
+    if (rocky) out.push('rocks');
+    return out.length ? out : ['trees'];
   };
 
-  /** Claro: zona abierta para respirar, con flores, hierba, un desvío y quizá un entrenador que se puede esquivar. */
+  /** Paso entre dos tramos: un cinturón de árboles con un camino, o una barrera al principio del tramo siguiente. */
+  const joint = (i: number) => {
+    const g0 = gateAt[i];
+    const role: Role = g0 ? 'paso' : roleAt[i];
+    const tg = role === 'paso' ? `paso${i + 1}` : role;
+    if (g0 === 'climb') { lead = { kind: 'climb', role, tag: tg, guard: false }; return; }
+    if (!g0 && rnd() < (vertical ? 0.55 : 0.25)) { lead = { kind: pick(barKinds()), role, tag: tg, guard: true }; return; }
+    const len = g0 ? 3 : ri(2, 3), v0 = v;
+    box(1, v0, Wc - 2, v0 + len - 1, 'T');
+    necks.push({ v0, v1: v0 + len - 1, u });
+    v += len;
+    gate('trees', v0, u, role, tg, true, g0 ? (g0 === 'bush' ? 'B' : 'R') : undefined);
+    if (len === 3) box(u, v0 + 2, u + 1, v0 + 2, ',');
+  };
+
+  /**
+   * Camino por el campo: dos campos separados por un acantilado con escalera (rutas de norte a sur), una valla, un
+   * seto o una hilera de rocas, con quien vigila el hueco. En las rutas de este a oeste, a veces, una terraza: un
+   * camino alto encima de un acantilado, al que se sube por una escalera y del que se baja de un salto.
+   */
+  const sendero = () => {
+    const wantTerrace = !vertical && !cave && rnd() < 0.65;
+    const nu = wantTerrace ? ri(UMIN + 8, UMAX) : rnd() < 0.7 ? across(u, 6) : clampU(u + ri(-4, 4));
+    const lenA = L(ri(6, 8), 4), lenB = wantTerrace ? Math.max(9, L(ri(12, 15))) : L(ri(7, 9) + (r.tier === 3 ? 2 : 0), 4);
+    const kinds = barKinds();
+    const mid: Bar = canCliff && rnd() < (rocky ? 0.85 : 0.6) ? 'cliff' : pick<Bar>(vertical ? [...kinds.filter((k) => k !== 'cliff'), 'trees'] : kinds);
+    const midRows = barRows(mid);
+    const a = field(lenA + midRows + lenB, 'sendero', u, nu);
+    const vb = a.v0 + lenA;
+    const gu = gapIn(vb - 1, vb + midRows, ri(Math.min(u, nu), Math.max(u, nu)));
+    drop(a);
+    const A = part(a, a.v0, vb - 1), B = part(a, vb + midRows, a.v1);
+    gate(mid, vb, gu, 'sendero', tag('sendero'));
+    roads([[u, a.v0], [gu, vb - 1]]);
+    const terrace = wantTerrace && upperTerrace(B, gu, nu);
+    if (!terrace) roads([[gu, vb + midRows], [clampU(ri(B.u0 + 3, B.u1 - 4)), Math.floor((B.v0 + B.v1) / 2)], [nu, a.v1]]);
+    else roads([[gu, vb + midRows], [nu, a.v1]]);
+    meadow(A, ri(2, 3), ri(1, 3), 1);
+    meadow(B, ri(2, 3), ri(1, 3), rnd() < 0.5 ? 1 : 0);
+    clumps(A, ri(3, 6));
+    clumps(B, ri(3, 6));
+    u = nu;
+  };
+  /**
+   * Terraza (rutas de este a oeste): un acantilado a lo largo del campo, con un camino alto por encima. Se sube por una
+   * escalera y se baja de un salto por un bordillo; arriba hay algo que coger. Los huecos de entrada y salida quedan
+   * abajo, así que no se puede saltar ningún combate.
+   */
+  const upperTerrace = (a: Area, gIn: number, gOut: number): boolean => {
+    const tu = ri(6, 8);
+    if (Math.min(gIn, gOut) < tu + 3 || a.v1 - a.v0 < 7) return false;
+    for (let vv = a.v0; vv <= a.v1; vv++) {
+      for (let uu = tu - 3; uu < tu; uu++) if (at(uu, vv) === 'T') set(uu, vv, '.');
+      set(tu, vv, 'Y'); set(tu + 1, vv, 'Y');
+      if (at(tu + 2, vv) === 'T') set(tu + 2, vv, '.');
+    }
+    const sv = ri(a.v0 + 1, a.v0 + 2);
+    box(tu, sv, tu + 1, sv + 1, 'S');
+    const lv = ri(a.v1 - 4, a.v1 - 3);
+    for (let vv = lv; vv <= lv + 2; vv++) { set(tu, vv, '.'); set(tu + 1, vv, '_'); }
+    const top: Area = { kind: 'sendero', u0: Math.max(2, tu - 4), u1: tu - 1, v0: a.v0, v1: a.v1 };
+    areas.push(top);
+    blob(tu - 2, ri(sv + 3, lv - 1), 1, ri(1, 2), '"');
+    for (let k = ri(2, 4); k > 0; k--) { const fv = ri(a.v0, a.v1); if (at(tu - 1, fv) === '.') set(tu - 1, fv, 'F'); }
+    return true;
+  };
+
+  /** Claro: un campo grande y redondo con algo en medio (estanque, arboleda, corro de rocas o jardín) y el camino rodeándolo por los dos lados. */
   const claro = () => {
-    const len = ri(6, 9);
-    const nu = across(u, 3);
-    const lo = Math.min(u, nu), hi = Math.max(u, nu) + 1;
-    const c0 = Math.max(2, lo - ri(2, 4)), c1 = Math.min(Wc - 3, hi + ri(2, 4));
-    const v0 = v, v1 = v + len - 1;
-    box(c0, v0, c1, v1, '.');
-    const mid = v0 + Math.floor(len / 2) - 1;
-    box(u, v0, u + 1, mid, ',');
-    box(lo, mid, hi, mid + 1, ',');
-    box(nu, mid, nu + 1, v1, ',');
-    for (let k = ri(2, 3); k > 0; k--) patch(c0, v0, c1, v1);
-    for (let k = ri(2, 4); k > 0; k--) deco(ri(c0, c1), ri(v0, v1), 'f');
-    if (len >= 7 && rnd() < 0.7) deco(ri(c0 + 1, c1 - 2), ri(v0 + 1, v1 - 2), 't');
-    areas.push({ kind: 'claro', u0: c0, u1: c1, v0, v1 });
-    const sides: (-1 | 1)[] = rnd() < 0.5 ? [-1, 1] : [1, -1];
-    for (const s of sides) if (offshoot(s < 0 ? c0 : c1, s, v0, v1, [])) break;
+    const len = L(ri(12, 15), 12);
+    const nu = across(u, 5);
+    const a = field(len, 'claro', u, nu);
+    const mid = Math.floor((a.v0 + a.v1) / 2);
+    const cu = Math.floor((Math.max(...range(a.v0, a.v1).map((vv) => lb[vv])) + Math.min(...range(a.v0, a.v1).map((vv) => rb[vv]))) / 2) + ri(-2, 2);
+    const piece = cave ? pick(['pond', 'grove']) : pick(['pond', 'pond', 'grove', 'rocks', 'garden']);
+    let ru = 0, rv = 0;
+    if (piece === 'pond') {
+      const p = pond(a, ri(3, 4), ri(2, 3), cu, mid);
+      if (p) { ru = p.ru; rv = p.rv; }
+    } else if (piece === 'grove') {
+      ru = ri(1, 2); rv = 1;
+      if (roomFor(cu - ru, mid - rv, 2 * ru + 2, 2 * rv + 2)) box(cu - ru, mid - rv, cu + ru + 1, mid + rv + 1, 'T'); else ru = 0;
+      if (ru) rv = 2, ru += 1;
+    } else if (piece === 'rocks' && roomFor(cu - 3, mid - 2, 7, 5)) {
+      ru = 3; rv = 2;
+      for (const [du, dv] of [[-3, 0], [3, 0], [-2, -2], [2, -2], [-2, 2], [2, 2], [0, -2], [0, 2], [-3, -1], [3, 1]]) if (rnd() < 0.85) boulder(cu + du, mid + dv);
+      blob(cu, mid, 2, 1, 'F', ['.'], 0);
+    } else if (piece === 'garden' && roomFor(cu - 3, mid - 2, 7, 5)) {
+      ru = 3; rv = 2;
+      for (let uu = cu - 3; uu <= cu + 3; uu++) { set(uu, mid - 2, 'h'); set(uu, mid + 2, 'h'); }
+      for (let vv = mid - 2; vv <= mid + 2; vv++) { set(cu - 3, vv, 'h'); set(cu + 3, vv, 'h'); }
+      box(cu - 2, mid - 1, cu + 2, mid + 1, 'F');
+      set(cu, mid - 2, '.'); set(cu, mid + 2, '.');
+      set(cu, mid, '.');
+      berry(cu, mid);
+    }
+    // El camino se abre en dos alrededor de lo que hay en medio y se vuelve a juntar.
+    if (ru) {
+      const f0 = mid - rv - 2, f1 = mid + rv + 2;
+      const wl = cu - ru - 3, wr = cu + ru + 2;
+      roads([[u, a.v0], [cu, f0]]);
+      for (const w of [wl, wr]) if (w > lb[mid] && w + 1 < rb[mid]) { road(Math.min(cu, w), f0, Math.max(cu, w), f0); road(w, f0, w, f1); road(Math.min(cu, w), f1, Math.max(cu, w), f1); }
+      roads([[cu, f1], [nu, a.v1]]);
+    } else roads([[u, a.v0], [cu, mid], [nu, a.v1]]);
+    meadow(a, ri(2, 3), ri(3, 5), 0, true);
+    clumps(a, ri(3, 5));
     // Un entrenador en el borde del claro, mirando hacia dentro (se puede rodear).
     if (rnd() < 0.75) {
-      for (let tries = 0; tries < 20; tries++) {
-        const left = rnd() < 0.5;
-        const tu = left ? c0 : c1, tv = ri(v0 + 1, v1 - 1);
-        if (!['.', '"', 'F'].includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [',']) || at(tu - (left ? 1 : -1), tv) !== 'T') continue;
+      for (let tries = 0; tries < 30; tries++) {
+        const left = rnd() < 0.5, tv = ri(a.v0 + 2, a.v1 - 2);
+        const tu = left ? lb[tv] : rb[tv];
+        if (!OPEN.includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [','])) continue;
         addPerson({ u: tu, v: tv, face: left ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
         break;
       }
     }
-    v += len;
     u = nu;
   };
 
-  /** Puente sobre un río de lado a lado (con árboles en las orillas): 2 o 3 entrenadores lo cruzan con la vista. */
+  /** Puente: un río ancho de lado a lado con la orilla de árboles; en el puente, 2 o 3 entrenadores lo cruzan con la vista. */
   const puente = () => {
-    const bu = u - ri(0, 1);
+    const bu = clampU(u + ri(-3, 3));
+    const A = field(L(ri(4, 6)), 'sendero', u, bu);
+    roads([[u, A.v0], [bu, A.v1]]);
+    pave(bu + 2, A.v1); pave(bu + 2, A.v1 - 1);
+    meadow(A, ri(1, 2), ri(1, 2));
+    clumps(A, ri(1, 3));
+    box(1, v, Wc - 2, v + 1, 'T');
     box(bu, v, bu + 2, v + 1, ',');
     const r0 = v + 2, blen = ri(7, 10) + (r.tier === 3 ? 1 : 0), r1 = r0 + blen - 1;
     box(1, r0, Wc - 2, r1, '~');
     box(bu, r0, bu + 2, r1, '=');
+    box(1, r1 + 1, Wc - 2, r1 + 2, 'T');
+    box(bu, r1 + 1, bu + 2, r1 + 2, ',');
+    // Orillas irregulares: el agua se mete en la primera fila de árboles (la segunda sigue cerrada).
+    for (let uu = 2; uu <= Wc - 3; uu++) {
+      if (Math.abs(uu - (bu + 1)) <= 3) continue;
+      if (rnd() < 0.4) set(uu, r0 - 1, '~');
+      if (rnd() < 0.4) set(uu, r1 + 1, '~');
+    }
     const k = blen >= 10 ? 3 : 2;
     const first = rnd() < 0.5;
     for (let i = 0; i < k; i++) {
@@ -975,128 +1190,147 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
       addPerson({ u: left ? bu : bu + 2, v: tr, face: left ? 1 : -1, sight: 2, role: 'puente', tag: tag('puente'), forced: true });
     }
     rivers.push({ bu, r0, r1 });
-    box(bu, r1 + 1, bu + 2, r1 + 2, ',');
     v = r1 + 3;
-    u = clampU(bu + ri(0, 1));
+    const nu = clampU(bu + ri(-6, 6));
+    const B = field(L(ri(5, 7)), 'sendero', bu, nu);
+    roads([[bu, B.v0], [nu, B.v1]]);
+    pave(bu + 2, B.v0);
+    meadow(B, ri(1, 2), ri(1, 2));
+    clumps(B, ri(1, 3));
+    u = nu;
   };
 
   /**
-   * Pradera: franjas de hierba con una fila de hierba alta de lado a lado, separadas por setos de árboles. Cada seto
-   * tiene un hueco de 2 en un extremo (alternando, en zigzag) y un entrenador al lado que lo vigila.
+   * Pradera: un campo grande partido en franjas por filas de bordillos (en las rutas que suben al norte: a la vuelta
+   * se bajan de un salto), setos, vallas o rocas. Cada fila tiene un hueco de 2, en zigzag, y alguien que lo vigila.
+   * En las franjas, mucha hierba alta y flores.
    */
   const pradera = () => {
-    // Más setos cuanto más difícil (pero sin alargar de más las rutas que ya tienen muchos tramos).
-    const hedges = r.tier === 1 ? 2 : r.tier === 2 ? ri(2, 3) : plan.length >= 4 ? 2 : 3;
-    // Anchura variable: unas praderas son más anchas (más zigzag) que otras.
-    const f0 = Math.min(u, ri(2, 6)), f1 = Math.max(u + 1, Wc - 3 - ri(0, 4));
+    const bars = r.tier === 1 ? 2 : r.tier === 2 ? ri(2, 3) : plan.length >= 4 ? 2 : 3;
+    // Qué separa cada franja: bordillos al subir al norte; al bajar al sur, escalones de acantilado; si no, de todo un poco.
+    const line: Bar = tame ? 'fence' : 'hedge';
+    const pool: Bar[] = r.side === 'N' && !cave ? ['ledge'] : cave ? ['rocks', 'trees'] : r.side === 'S' ? ['cliff', 'cliff', line, ...(rocky ? ['rocks' as Bar] : [])] : [line, 'trees', ...(rocky ? ['rocks' as Bar] : [line])];
+    const kinds: Bar[] = [];
+    for (let k = 0; k < bars; k++) { const opts = pool.filter((x) => pool.length === 1 || x !== kinds[k - 1]); kinds.push(pick(opts.length ? opts : pool)); }
+    const bands = Array.from({ length: bars + 1 }, () => L(ri(4, 6)));
     let gapLeft = u >= Wc / 2;
-    const bands: Area[] = [];
-    for (let k = 0; k <= hedges; k++) {
-      const bl = ri(3, 4), vb = v, ve = v + bl - 1;
-      box(f0, vb, f1, ve, '.');
-      const gr = ri(vb + 1, ve - 1);
-      box(f0, gr, f1, gr, '"');
-      patch(f0, vb, f1, ve);
-      if (rnd() < 0.5) patch(f0, vb, f1, ve);
-      for (let n = ri(1, 3); n > 0; n--) deco(ri(f0, f1), ri(vb, ve), 'f');
-      const band: Area = { kind: 'pradera', u0: f0, u1: f1, v0: vb, v1: ve };
-      areas.push(band);
-      bands.push(band);
-      v = ve + 1;
-      if (k < hedges) {
-        const gu = gapLeft ? f0 + ri(0, 2) : f1 - 1 - ri(0, 2);
-        box(gu, v, gu + 1, v + 1, '.');
-        addPerson({ u: gapLeft ? gu + 2 : gu - 1, v, face: gapLeft ? -1 : 1, sight: 2, role: 'seto', tag: tag('seto'), forced: true });
-        v += 2;
-        gapLeft = !gapLeft;
-      }
+    const gaps = Array.from({ length: bars }, () => { const g = gapLeft ? ri(UMIN, UMIN + 5) : ri(UMAX - 5, UMAX); gapLeft = !gapLeft; return g; });
+    const nu = gapLeft ? ri(UMIN, UMIN + 6) : ri(UMAX - 6, UMAX);
+    const a = field(bands.reduce((s, x) => s + x, 0) + kinds.reduce((s, k) => s + barRows(k), 0), 'pradera', u, nu);
+    drop(a);
+    let vv = a.v0, from = u;
+    const parts: Area[] = [];
+    // Muchas praderas no tienen camino: se cruza por la hierba (como en los juegos).
+    const paths = rnd() < 0.4;
+    const roads = (pts: [number, number][]) => { if (paths) for (let i = 0; i + 1 < pts.length; i++) road(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]); };
+    for (let k = 0; k <= bars; k++) {
+      const p = part(a, vv, vv + bands[k] - 1);
+      parts.push(p);
+      vv += bands[k];
+      if (k < bars) {
+        const rowsN = barRows(kinds[k]);
+        const gu = gapIn(vv - 1, vv + rowsN, gaps[k]);
+        roads([[from, p.v0], [gu, p.v1]]);
+        gate(kinds[k], vv, gu, 'seto', tag('seto'));
+        from = gu;
+        vv += rowsN;
+      } else roads([[from, p.v0], [nu, p.v1]]);
     }
-    // A veces, alguien más en la pradera (se puede rodear).
+    for (const p of parts) { meadow(p, ri(1, 2), ri(1, 3), 0, true); clumps(p, ri(0, 2), [[1, 1], [2, 2], [2, 1]]); }
     if (rnd() < 0.4) {
-      const b = pick(bands);
+      const p = pick(parts);
       for (let tries = 0; tries < 20; tries++) {
-        const left = rnd() < 0.5;
-        const tu = left ? f0 : f1, tv = ri(b.v0 + 1, b.v1 - 1);
-        if (!['.', '"', 'F'].includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [','])) continue;
+        const left = rnd() < 0.5, tv = ri(p.v0 + 1, p.v1 - 1);
+        const tu = left ? lb[tv] : rb[tv];
+        if (!OPEN.includes(at(tu, tv)) || !free(tu, tv) || nextTo(tu, tv, [','])) continue;
         addPerson({ u: tu, v: tv, face: left ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
         break;
       }
     }
-    // Se sale por el lado contrario al último hueco: hay que cruzar la última franja.
-    const lo = Math.max(UMIN, f0), hi = Math.min(UMAX, f1 - 1);
-    u = gapLeft ? ri(lo, lo + 3) : ri(hi - 3, hi);
-  };
-
-  /** Canal: agua entre árboles que se cruza nadando, con pescadores en la orilla que la miran de lado a lado. */
-  const canal = () => {
-    const cu = u - ri(0, 1);
-    box(cu, v, cu + 2, v, '.');
-    const len = ri(9, 12) + (r.tier === 3 ? 1 : 0);
-    const w0 = v + 1, w1 = w0 + len - 1;
-    const parts: { v0: number; v1: number; cu: number }[] = [];
-    let cu2 = cu;
-    if (len >= 11 && rnd() < 0.6) {
-      const b = ri(w0 + 4, w1 - 6);
-      cu2 = Math.max(UMIN - 1, Math.min(UMAX, cu + (cu < Wc / 2 ? 1 : -1) * ri(3, 6)));
-      box(cu, w0, cu + 2, b - 1, '~');
-      box(Math.min(cu, cu2), b, Math.max(cu, cu2) + 2, b + 2, '~');
-      box(cu2, b + 3, cu2 + 2, w1, '~');
-      parts.push({ v0: w0, v1: b - 1, cu }, { v0: b + 3, v1: w1, cu: cu2 });
-    } else {
-      box(cu, w0, cu + 2, w1, '~');
-      parts.push({ v0: w0, v1: w1, cu });
-    }
-    for (const p of parts) {
-      const fv = ri(p.v0 + 1, p.v1 - 1);
-      const left = rnd() < 0.5;
-      addPerson({ u: left ? p.cu - 1 : p.cu + 3, v: fv, face: left ? 1 : -1, sight: 3, role: 'canal', tag: tag('pescador'), forced: true });
-      // Un objeto en un entrante de la orilla de enfrente (se coge desde el agua).
-      if (rnd() < 0.6) {
-        const rowsOk = [];
-        for (let vv = p.v0; vv <= p.v1; vv++) if (Math.abs(vv - fv) >= 2) rowsOk.push(vv);
-        if (rowsOk.length) item(left ? p.cu + 3 : p.cu - 1, pick(rowsOk));
-      }
-    }
-    box(cu2, w1 + 1, cu2 + 2, w1 + 1, '.');
-    v = w1 + 2;
-    u = clampU(cu2 + ri(0, 1));
+    u = nu;
   };
 
   /**
-   * Lago: el camino bordea un lago con un seto en la orilla. Un entrenador entre los árboles de enfrente vigila el paseo (no se
-   * puede esquivar: el seto no deja llegar al agua hasta después de él). Más adelante, un hueco para echarse a nadar (con
-   * la medalla del surf) hasta un islote con algo valioso, y un embarcadero con alguien pescando al final.
+   * Canal: un lago de lado a lado que hay que cruzar nadando (con la medalla del surf). En medio, una hilera de rocas
+   * con un paso de agua de 2; en una roca plana junto al paso pesca alguien que lo vigila. Islotes con objetos.
+   */
+  const canal = () => {
+    const A = field(ri(4, 5), 'sendero', u, u);
+    roads([[u, A.v0], [u, A.v1]]);
+    meadow(A, 1, ri(1, 2));
+    const len = ri(10, 13) + (r.tier === 3 ? 1 : 0);
+    const w0 = v, w1 = v + len - 1;
+    box(1, w0, Wc - 2, w1, '~');
+    for (let uu = 2; uu <= Wc - 3; uu++) if (Math.abs(uu - u) > 2 && rnd() < 0.3 && OPEN.includes(at(uu, w0 - 1))) set(uu, w0 - 1, '~');
+    const strips = len >= 12 ? 2 : 1;
+    let cu = u;
+    for (let s = 0; s < strips; s++) {
+      const sv = w0 + Math.floor(((s + 1) * len) / (strips + 1)) - 1;
+      cu = s === 0 ? across(u, 5) : across(cu, 5);
+      // Una hilera de rocas de lado a lado con un paso de agua; en una roca plana junto al paso, alguien pescando.
+      box(1, sv, Wc - 2, sv + 1, 'K');
+      box(cu, sv, cu + 1, sv + 1, '~');
+      const left = rnd() < 0.5, fu = left ? cu - 1 : cu + 2, fv = sv + ri(0, 1);
+      set(fu, fv, '.');
+      addPerson({ u: fu, v: fv, face: left ? 1 : -1, sight: 2, role: 'canal', tag: tag('pescador'), forced: true });
+    }
+    // Islotes con algo (se llega nadando).
+    for (let n = ri(1, 2), tries = 0; n > 0 && tries < 40; tries++) {
+      const iu = ri(3, Wc - 5), iv = ri(w0 + 1, w1 - 2);
+      let ok = true;
+      for (let vv = iv - 1; vv <= iv + 2 && ok; vv++) for (let uu = iu - 1; uu <= iu + 2; uu++) if (at(uu, vv) !== '~' || watched.has(K(uu, vv))) { ok = false; break; }
+      if (!ok) continue;
+      box(iu, iv, iu + 1, iv + 1, '.');
+      item(iu, iv);
+      if (rnd() < 0.5) berry(iu + 1, iv + 1);
+      n--;
+    }
+    v = w1 + 1;
+    const nu = clampU(cu + ri(-3, 3));
+    const B = field(ri(4, 6), 'sendero', cu, nu);
+    for (let uu = 2; uu <= Wc - 3; uu++) if (rnd() < 0.3 && OPEN.includes(at(uu, B.v0)) && Math.abs(uu - cu) > 2) set(uu, B.v0, '~');
+    roads([[cu, B.v0], [nu, B.v1]]);
+    meadow(B, 1, ri(1, 2));
+    clumps(B, ri(1, 2));
+    u = nu;
+  };
+
+  /**
+   * Lago: un campo con un lago grande a un lado (playa con flores, un embarcadero con alguien pescando y un islote con
+   * algo valioso: se llega nadando) y el camino por el otro. A la entrada, un seto o una valla con quien vigila el hueco.
    */
   const lago = () => {
-    const len = ri(11, 14) + (r.tier === 3 ? 1 : 0);
-    const v0 = v, v1 = v + len - 1;
+    if (!lead) lead = { kind: cave ? 'rocks' : tame ? 'fence' : rocky ? 'rocks' : 'hedge', role: 'lago', tag: tag('lago'), guard: true };
     const right = u < Wc / 2;
-    const p0 = u - 1, p1 = u + 2;
-    box(p0, v0, p1, v1, '.');
-    box(u, v0, u + 1, v1, ',');
-    const fu = right ? p1 + 1 : p0 - 1;
-    const l0 = right ? fu + 1 : 2, l1 = right ? Wc - 3 : fu - 1;
-    for (let vv = v0 + 1; vv <= v1 - 1; vv++) {
-      const edge = vv === v0 + 1 || vv === v1 - 1 ? ri(1, 3) : rnd() < 0.35 ? 1 : 0;
-      for (let uu = l0; uu <= l1; uu++) if (!(right ? uu > l1 - edge : uu < l0 + edge)) set(uu, vv, '~');
-      set(fu, vv, 'h');
+    const nu = right ? ri(UMIN, UMIN + 6) : ri(UMAX - 6, UMAX);
+    const a = field(L(ri(13, 16), 10), 'lago', u, nu);
+    const ru = ri(6, 8), rv = Math.max(3, Math.floor((a.v1 - a.v0 - 4) / 2));
+    const cv = Math.floor((a.v0 + a.v1) / 2), cu = right ? Wc - 3 - ru + ri(0, 2) : 2 + ru - ri(0, 2);
+    for (let vv = cv - rv; vv <= cv + rv; vv++) for (let uu = cu - ru; uu <= cu + ru; uu++) {
+      if (vv < a.v0 + 1 || vv > a.v1 - 2 || uu < 1 || uu > Wc - 2) continue;
+      const d = ((uu - cu) / (ru + 0.5)) ** 2 + ((vv - cv) / (rv + 0.5)) ** 2;
+      if (d <= 1 && (OPEN.includes(at(uu, vv)) || at(uu, vv) === 'T') && !taken.has(K(uu, vv)) && !watched.has(K(uu, vv))) set(uu, vv, '~');
     }
-    for (let k = ri(1, 3); k > 0; k--) deco(ri(p0, p1), ri(v0, v1), 'f');
-    areas.push({ kind: 'lago', u0: p0, u1: p1, v0, v1 });
-    const tv = ri(v0 + 2, v0 + Math.floor(len / 2) - 1);
-    addPerson({ u: right ? p0 - 1 : p1 + 1, v: tv, face: right ? 1 : -1, sight: 4, role: 'lago', tag: tag('lago'), forced: true });
-    const bv = ri(tv + 3, v1 - 3);
-    set(fu, bv, '.'); set(fu, bv + 1, '.');
-    const rowsOk: number[] = [];
-    for (let vv = v0 + 2; vv <= v1 - 2; vv++) if (vv < bv - 1 || vv > bv + 2) rowsOk.push(vv);
-    if (rowsOk.length) {
-      const pv = pick(rowsOk), plen = ri(2, 3);
-      for (let i = 0; i <= plen; i++) set(fu + (right ? i : -i), pv, '=');
-      piers.push({ u: fu + (right ? plen : -plen), v: pv, face: right ? 1 : -1 });
+    roads([[u, a.v0], [right ? cu - ru - 4 : cu + ru + 3, cv], [nu, a.v1]]);
+    // Playa: flores y hierba corta en la orilla.
+    for (let vv = a.v0; vv <= a.v1; vv++) for (let uu = 1; uu <= Wc - 2; uu++) if (at(uu, vv) === '.' && nextTo(uu, vv, ['~']) && rnd() < 0.25 && !cave) set(uu, vv, 'F');
+    // Embarcadero: desde la orilla hacia dentro del lago, con alguien al final.
+    for (let tries = 0; tries < 30; tries++) {
+      const pv = ri(cv - rv + 1, cv + rv - 1);
+      let su = right ? cu - ru - 1 : cu + ru + 1;
+      while (at(su, pv) === '~' && su > 1 && su < Wc - 2) su += right ? -1 : 1;
+      if (!OPEN.includes(at(su, pv)) || !free(su, pv)) continue;
+      const step = right ? 1 : -1, plen = ri(2, 3);
+      let ok = true;
+      for (let i = 1; i <= plen + 1; i++) if (at(su + step * i, pv) !== '~' || at(su + step * i, pv - 1) !== '~' || at(su + step * i, pv + 1) !== '~') ok = false;
+      if (!ok) continue;
+      for (let i = 1; i <= plen; i++) set(su + step * i, pv, '=');
+      piers.push({ u: su + step * plen, v: pv, face: right ? 1 : -1 });
+      break;
     }
-    // Islote: un trozo de tierra de 2 x 2 rodeado de agua por todas partes.
-    for (let tries = 0; tries < 40; tries++) {
-      const iu = ri(Math.min(l0, l1), Math.max(l0, l1) - 1), iv = ri(v0 + 2, v1 - 3);
+    // Islote: 2 x 2 de tierra rodeado de agua.
+    for (let tries = 0; tries < 60; tries++) {
+      const iu = ri(cu - ru + 1, cu + ru - 2), iv = ri(cv - rv + 1, cv + rv - 2);
       let ok = true;
       for (let vv = iv - 1; vv <= iv + 2 && ok; vv++) for (let uu = iu - 1; uu <= iu + 2; uu++) if (at(uu, vv) !== '~') { ok = false; break; }
       if (!ok) continue;
@@ -1105,43 +1339,66 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
       if (rnd() < 0.5) berry(iu + 1, iv + 1);
       break;
     }
-    v = v1 + 1;
+    const land: Area = { kind: 'lago', u0: right ? a.u0 : cu + ru + 1, u1: right ? cu - ru - 1 : a.u1, v0: a.v0, v1: a.v1 };
+    meadow(land, ri(1, 2), ri(1, 2));
+    clumps(land, ri(2, 4));
+    u = nu;
   };
 
+  /** Sendero de bosque (2 de ancho) que serpentea de (ua, va) a (ub, vb) abriéndose paso entre los árboles, sin salir del recuadro. */
+  const trail = (ua: number, va: number, ub: number, vb: number, box0: { u0: number; u1: number; v0: number; v1: number }) => {
+    const open2 = (x: number, y: number) => {
+      for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const xx = x + dx, yy = y + dy;
+        if (xx >= box0.u0 && xx <= box0.u1 && yy >= box0.v0 && yy <= box0.v1 && at(xx, yy) === 'T') set(xx, yy, '.');
+      }
+    };
+    let uu = ua, vv = va;
+    for (let n = 0; (uu !== ub || vv !== vb) && n < 500; n++) {
+      open2(uu, vv);
+      const du = Math.sign(ub - uu), dv = Math.sign(vb - vv);
+      const r0 = rnd();
+      if (dv && (!du || r0 < 0.5)) vv += dv;
+      else if (du && r0 < 0.85) uu += du;
+      else { const w = uu + (rnd() < 0.5 ? -1 : 1); if (w >= box0.u0 && w < box0.u1) uu = w; }
+    }
+    open2(ub, vb);
+  };
   /**
-   * Bosque: un camino estrecho entre los árboles que gira varias veces, con hierba alta en el propio camino (no se
-   * puede esquivar) y claros escondidos a los lados. En un recodo acecha alguien (un Cazabichos, un Campista...).
+   * Bosque: árboles por todas partes y senderos que serpentean entre ellos, se separan y se vuelven a juntar, con
+   * claros pequeños (alguno sin salida, con algo que coger) y hierba alta. A mitad, una fila de árboles con un paso
+   * que vigila alguien (un Cazabichos, un Campista...).
    */
   const bosque = () => {
-    const turns = ri(2, 3);
-    const who = ri(0, turns - 1);
-    for (let k = 0; k < turns; k++) {
-      const run = ri(4, 6);
-      const rv0 = v, rv1 = v + run - 1;
-      box(u, rv0, u + 1, rv1, ',');
-      const g0 = ri(rv0, rv1 - 2);
-      box(u, g0, u + 1, Math.min(rv1, g0 + ri(1, 3)), '"');
-      areas.push({ kind: 'bosque', u0: u, u1: u + 1, v0: rv0, v1: rv1 });
-      let tv = -1;
-      if (k === who) {
-        const sd = rnd() < 0.5 ? -1 : 1;
-        tv = ri(rv0 + 1, rv1 - 1);
-        addPerson({ u: sd < 0 ? u - 1 : u + 2, v: tv, face: sd < 0 ? 1 : -1, sight: 2, role: 'bosque', tag: tag('bosque'), forced: true });
+    if (lead) { const e = field(1, 'bosque', u, u); drop(e); }
+    const nu = across(u, 5);
+    const len = L(ri(19, 23), 13);
+    const v0 = v, v1 = v + len - 1, lo = ri(3, 5), hi = Wc - 4 - ri(0, 2);
+    for (let vv = v0; vv <= v1; vv++) { lb[vv] = lo; rb[vv] = hi; }
+    v = v1 + 1;
+    const vb = v0 + Math.floor(len * 0.55);
+    const gu = clampU(ri(Math.max(UMIN, lo + 2), Math.min(UMAX, hi - 3)));
+    const A = { kind: 'bosque' as RouteKind, u0: lo, u1: hi, v0, v1: vb - 1 }, B = { kind: 'bosque' as RouteKind, u0: lo, u1: hi, v0: vb + 2, v1 };
+    areas.push(A, B);
+    box(gu, vb, gu + 1, vb + 1, ',');
+    // En cada mitad: el sendero principal, uno o dos que se separan y se vuelven a juntar, y claros.
+    for (const [p, from, to] of [[A, u, gu], [B, gu, nu]] as [Area, number, number][]) {
+      trail(from, p.v0, to, p.v1, p);
+      for (let k = ri(1, 2); k > 0; k--) {
+        const ua = ri(p.u0 + 1, p.u1 - 2), ub = ri(p.u0 + 1, p.u1 - 2);
+        trail(clampU(from), p.v0 + ri(0, 2), ua, ri(p.v0 + 2, p.v1 - 2), p);
+        trail(ua, ri(p.v0 + 2, p.v1 - 2), ub, p.v1 - ri(0, 2), p);
       }
-      if (rnd() < 0.75) {
-        const sides: (-1 | 1)[] = rnd() < 0.5 ? [-1, 1] : [1, -1];
-        for (const sd of sides) if (offshoot(sd < 0 ? u : u + 1, sd, rv0, rv1, tv >= 0 ? [tv] : [], true)) break;
+      for (let k = ri(2, 3); k > 0; k--) {
+        const cu = ri(p.u0 + 3, p.u1 - 3), cv = ri(p.v0 + 2, p.v1 - 2), ru = ri(2, 3), rv = Math.min(2, cv - p.v0, p.v1 - cv);
+        blob(cu, cv, ru, rv, '.', ['T'], 0.2);
+        trail(cu, cv, ri(p.u0 + 1, p.u1 - 2), rnd() < 0.5 ? p.v0 : p.v1, p);
       }
-      v = rv1 + 1;
-      if (k < turns - 1) {
-        const nu = across(u, 3);
-        box(Math.min(u, nu), v, Math.max(u, nu) + 1, v + 1, ',');
-        v += 2;
-        u = nu;
-      }
+      meadow(p, ri(4, 6), 0, 0);
     }
-    box(u, v, u + 1, v + 1, ',');
-    v += 2;
+    roads([[u, v0], [u, v0 + 1]]);
+    gate('trees', vb, gu, 'bosque', tag('bosque'));
+    u = nu;
   };
 
   /**
@@ -1149,18 +1406,18 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
    * que contar o que pedir), un huerto vallado con árboles de bayas y flores. Sin combates.
    */
   const descanso = () => {
-    const len = 14;
-    const v0 = v, v1 = v + len - 1;
+    const len = 15;
+    const a = field(len, 'descanso', u, u);
+    const v0 = a.v0, v1 = a.v1;
     const right = u < Wc / 2;
-    const c0 = right ? Math.max(2, u - 2) : 2, c1 = right ? Wc - 3 : Math.min(Wc - 3, u + 3);
-    box(c0, v0, c1, v1, '.');
-    box(u, v0, u + 1, v1, ',');
-    areas.push({ kind: 'descanso', u0: c0, u1: c1, v0, v1 });
+    roads([[u, v0], [u, v1]]);
     const pu0 = right ? u + 3 : u - 10, pv0 = v0 + 1;
+    box(pu0, pv0, pu0 + 7, pv0 + 7, '.');
     plots.push({ u0: pu0, v0: pv0 });
     for (let vv = pv0; vv <= pv0 + 7; vv++) for (let uu = pu0; uu <= pu0 + 7; uu++) taken.add(K(uu, vv));
     // Huerto: valla de 7 x 5 con la entrada hacia el camino; dentro, una fila de árboles de bayas con paso alrededor.
     const gu0 = right ? u + 3 : u - 9, gv0 = v0 + 9;
+    box(gu0 - 1, gv0 - 1, gu0 + 7, gv0 + 5, '.');
     for (let uu = gu0; uu <= gu0 + 6; uu++) { set(uu, gv0, '|'); set(uu, gv0 + 4, '|'); }
     for (let vv = gv0; vv <= gv0 + 4; vv++) { set(gu0, vv, '|'); set(gu0 + 6, vv, '|'); }
     box(gu0 + 1, gv0 + 1, gu0 + 5, gv0 + 3, '.');
@@ -1168,11 +1425,14 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
     const kinds = [pick(berries), pick(berries)];
     for (const [i, du] of [1, 3, 5].entries()) berry(gu0 + du, gv0 + 2, kinds[i % 2]);
     for (let vv = gv0 + 1; vv <= gv0 + 3; vv += 2) for (let uu = gu0 + 1; uu <= gu0 + 5; uu++) taken.add(K(uu, vv));
-    for (let k = ri(2, 4); k > 0; k--) deco(ri(c0, c1), ri(v0, v1), 'f');
+    for (let k = ri(2, 4); k > 0; k--) deco(ri(a.u0, a.u1), ri(v0, v1), 'f');
+    // Al otro lado del camino, un estanque con flores (o una arboleda).
+    const other: Area = { kind: 'descanso', u0: right ? a.u0 : u + 3, u1: right ? u - 2 : a.u1, v0, v1 };
+    if (other.u1 - other.u0 >= 8 && !pond(other, ri(2, 3), ri(2, 3))) clumps(other, ri(2, 3));
+    clumps(other, ri(1, 3));
     addThing(right ? u + 2 : u - 1, v0, { type: 'sign', text: `CASA DE DESCANSO\nPasa y descansa un rato. ¡Aquí cuidan de tus Pokémon!` });
-    v = v1 + 1;
   };
-
+  const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
   /** Islote de arena con hierba en medio (en el mar). Devuelve false si no cabe. */
   const islet = (u0: number, v0: number, w: number, h: number) => {
     for (let vv = v0 - 1; vv <= v0 + h; vv++) for (let uu = u0 - 1; uu <= u0 + w; uu++) if (at(uu, vv) !== '~' || taken.has(K(uu, vv)) || watched.has(K(uu, vv))) return false;
@@ -1288,7 +1548,7 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   plan.forEach((kind, i) => {
     if (r.deadEnd && i === plan.length - 1) { isla(true); return; }
     SECTIONS[kind]();
-    if (i < inner) neck(sea ? ri(2, 3) : gateAt[i] && gateAt[i] !== 'climb' ? 4 : ri(3, 4));
+    if (i < inner) { if (sea) neck(ri(2, 3)); else joint(i); }
   });
   if (!r.deadEnd) neck(3);
   else box(1, v, Wc - 2, v, 'K');
@@ -1301,22 +1561,12 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   }
   const n0 = necks[0], nl = necks[necks.length - 1];
 
-  // ---- los pasos entre tramos: obstáculos y quien los vigila
-  necks.slice(1, r.deadEnd ? undefined : -1).forEach((nk, i) => {
-    if (sea) {
-      // En el mar, alguien nada junto al canal entre los arrecifes y lo vigila.
-      const vv = nk.v0 + ri(0, nk.v1 - nk.v0), left = rnd() < 0.5, su = left ? nk.u - 1 : nk.u + 2;
-      set(su, vv, '~');
-      addPerson({ u: su, v: vv, face: left ? 1 : -1, sight: 2, role: 'mar', tag: tag('nadador'), forced: true });
-      return;
-    }
-    const gate = gateAt[i];
-    if (gate === 'climb') { box(nk.u, nk.v0, nk.u + 1, nk.v1, 'C'); return; }
-    if (gate) box(nk.u, nk.v0 + 1, nk.u + 1, nk.v0 + 1, gate === 'bush' ? 'B' : 'R');
-    const vv = gate ? nk.v0 + 2 : nk.v0 + ri(1, nk.v1 - nk.v0 - 1);
-    const left = rnd() < 0.5;
-    const role = gate ? 'paso' : roleAt[i];
-    addPerson({ u: left ? nk.u - 1 : nk.u + 2, v: vv, face: left ? 1 : -1, sight: 2, role, tag: role === 'paso' ? `paso${i + 1}` : role, forced: true });
+  // ---- los pasos entre tramos del mar: alguien nada junto al canal entre los arrecifes y lo vigila
+  // (en tierra, quien vigila cada paso se pone al hacerlo: ver joint)
+  if (sea) necks.slice(1, r.deadEnd ? undefined : -1).forEach((nk) => {
+    const vv = nk.v0 + ri(0, nk.v1 - nk.v0), left = rnd() < 0.5, su = left ? nk.u - 1 : nk.u + 2;
+    set(su, vv, '~');
+    addPerson({ u: su, v: vv, face: left ? 1 : -1, sight: 2, role: 'mar', tag: tag('nadador'), forced: true });
   });
 
   // ---- historia: en el paso de entrada (bloqueos y combates) y en el de salida (atajos que se abren más tarde)
@@ -1334,25 +1584,33 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   // Cartel en la entrada (en el mar no hay dónde clavarlo).
   if (!sea) addThing(n0.u + 2, 1, { type: 'sign', text: `${r.name.toUpperCase()}\n${r.flavor ?? `${r.fromName} · ${r.toName}`}\nDificultad: ${'★'.repeat(r.tier)}${'☆'.repeat(3 - r.tier)}` });
 
-  // ---- desvíos: los primeros guardan un objeto raro tras un obstáculo; los demás, un objeto (a veces vigilado)
-  const pocketKinds = [...(r.pockets ?? [])];
-  for (const o of offs) {
-    const kind = pocketKinds.shift();
-    if (kind) {
-      const ch = kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~';
-      set(o.mouthU, o.ov, ch);
-      set(o.mouthU, o.ov + 1, ch);
-      addThing(o.endU, o.ov, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
-    } else if (rnd() < 0.55) {
-      addPerson({ u: o.endU, v: o.ov, face: o.side < 0 ? 1 : -1, sight: 3, role: 'extra', tag: `${++nExtra}`, forced: false });
-      item(o.endU, o.ov - 1);
-    } else item(o.endU, o.ov);
-  }
-  // Rincones que no han cabido en un desvío. Agua: una islita en el río, a la que se llega nadando desde un
-  // embarcadero en la orilla de después del puente. Arbusto o roca: un hueco en el borde de la pradera.
-  for (const kind of pocketKinds) {
+  // ---- rincones: jardines de setos y corros de rocas (de 5 x 5, con una entrada) e islitas. Los primeros guardan
+  // un objeto raro tras un obstáculo (un arbusto que cortar, una roca que romper o agua que cruzar nadando); los demás,
+  // un objeto, a veces una baya y alguien dentro que lo guarda (combate opcional).
+  const ROOMY: RouteKind[] = ['claro', 'pradera', 'sendero', 'lago', 'descanso', 'bosque'];
+  const ring = (wall: 'h' | 'rocks', mouthCh: string): { u: number; v: number }[] | null => {
+    const cand = areas.filter((a) => ROOMY.includes(a.kind) && a.v1 - a.v0 >= 5 && a.u1 - a.u0 >= 7);
+    for (let tries = 0; tries < 150 && cand.length; tries++) {
+      const a = pick(cand);
+      const u0 = ri(a.u0, a.u1 - 4), v0 = ri(a.v0, a.v1 - 4);
+      if (!roomFor(u0, v0, 5, 5)) continue;
+      const side = ri(0, 3);
+      const mu = side < 2 ? u0 + 2 : side === 2 ? u0 : u0 + 4, mv = side < 2 ? (side === 0 ? v0 : v0 + 4) : v0 + 2;
+      for (let vv = v0; vv <= v0 + 4; vv++) for (let uu = u0; uu <= u0 + 4; uu++) {
+        if (uu === mu && vv === mv) set(uu, vv, mouthCh);
+        else if (vv > v0 && vv < v0 + 4 && uu > u0 && uu < u0 + 4) set(uu, vv, '.');
+        else if (wall === 'h') set(uu, vv, 'h');
+        else boulder(uu, vv);
+      }
+      taken.add(K(mu, mv));
+      return [{ u: u0 + 2, v: v0 + 2 }, { u: u0 + 1, v: v0 + 1 }, { u: u0 + 3, v: v0 + 1 }, { u: u0 + 1, v: v0 + 3 }, { u: u0 + 3, v: v0 + 3 }];
+    }
+    return null;
+  };
+  for (const kind of r.pockets ?? []) {
     const rv = rivers[0];
     if (kind === 'water' && rv && !rivers.some((x) => (x as { used?: boolean }).used)) {
+      // Una islita en el río, a la que se llega nadando desde la orilla de después del puente.
       (rv as { used?: boolean }).used = true;
       const right = rv.bu + 9 <= Wc - 3;
       set(right ? rv.bu + 3 : rv.bu - 1, rv.r1 + 1, '.');
@@ -1362,25 +1620,44 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
       addThing(iu, iv, { type: 'item', id: `item.${r.slug}.isla`, item: pick(rare), qty: 1 });
       continue;
     }
-    const bands = areas.filter((a) => a.kind === 'pradera' && a.v1 - a.v0 >= 2);
-    for (let tries = 0; tries < 30 && bands.length; tries++) {
-      const b = pick(bands);
-      const left = rnd() < 0.5;
-      const nu = left ? b.u0 - 1 : b.u1 + 1, ou = left ? b.u0 : b.u1, nv = ri(b.v0 + 1, b.v1 - 1);
-      if (!free(ou, nv) || !free(nu, nv) || at(nu, nv) !== 'T' || !['.', '"', 'F'].includes(at(ou, nv)) || nextTo(ou, nv, [','])) continue;
-      set(ou, nv, kind === 'bush' ? 'B' : kind === 'rock' ? 'R' : '~');
-      taken.add(K(ou, nv));
-      addThing(nu, nv, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
-      break;
+    if (kind === 'water') {
+      // Un estanque con una islita en medio.
+      const cand = areas.filter((a) => ROOMY.includes(a.kind) && a.v1 - a.v0 >= 6);
+      let done = false;
+      for (let tries = 0; tries < 20 && cand.length && !done; tries++) {
+        const p = pond(pick(cand), 3, 2);
+        if (!p) continue;
+        set(p.u, p.v, '.');
+        addThing(p.u, p.v, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
+        done = true;
+      }
+      if (!done) return 'no cabe el estanque del rincón';
+      continue;
+    }
+    const inside = ring(kind === 'rock' || cave ? 'rocks' : 'h', kind === 'bush' ? 'B' : 'R');
+    if (!inside) return 'no cabe un rincón';
+    addThing(inside[0].u, inside[0].v, { type: 'item', id: `item.${r.slug}.escondido${++nPocket}`, item: pick(rare), qty: 1 });
+  }
+  // Rincones abiertos (más en las rutas largas). Como mucho uno de cada cuatro combates es opcional.
+  const optionalOk = () => { const f = people.filter((p) => p.forced).length, o = people.length - f; return o + 1 <= (f + 1) / 3; };
+  for (let n = plan.length >= 4 ? 2 : 1; n > 0; n--) {
+    const inside = ring(rocky ? 'rocks' : 'h', '.');
+    if (!inside) break;
+    const [c0, ...corners] = inside;
+    item(c0.u, c0.v, rnd() < 0.4 ? pick(treasure) : undefined);
+    if (!cave && rnd() < 0.7) { const b = corners.splice(ri(0, corners.length - 1), 1)[0]; berry(b.u, b.v); }
+    if (rnd() < 0.55 && optionalOk()) {
+      const g = corners[ri(0, corners.length - 1)];
+      addPerson({ u: g.u, v: g.v, face: g.u < c0.u ? 1 : -1, sight: 2, role: 'extra', tag: `${++nExtra}`, forced: false });
     }
   }
 
   // ---- objetos sueltos en claros y praderas, junto a los árboles (nunca donde mira un entrenador)
-  const roomy = areas.filter((a) => ['claro', 'pradera', 'lago', 'descanso'].includes(a.kind));
+  const roomy = areas.filter((a) => ROOMY.includes(a.kind));
   const spot = (a: Area, chs: string[], tries = 40, loose = false): { u: number; v: number } | null => {
     for (let t = 0; t < tries; t++) {
       const uu = ri(a.u0, a.u1), vv = ri(a.v0, a.v1);
-      if (!chs.includes(at(uu, vv)) || !free(uu, vv) || (!loose && !nextTo(uu, vv, ['T'])) || nextTo(uu, vv, [',', '=', '_'])) continue;
+      if (!chs.includes(at(uu, vv)) || !free(uu, vv) || (!loose && !nextTo(uu, vv, ['T'])) || nextTo(uu, vv, [',', '=', '_', 'S', 'C', 'B', 'R'])) continue;
       return { u: uu, v: vv };
     }
     return null;
@@ -1437,14 +1714,16 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   if (!cave) {
     for (const a of areas) {
       if (a.kind === 'claro' && rnd() < 0.6) { const s = spot(a, ['.']); if (s) berry(s.u, s.v); }
-      if (a.kind === 'pradera' && rnd() < 0.25) { const s = spot(a, ['.']); if (s) berry(s.u, s.v); }
-      const nRocks = a.kind === 'claro' ? ri(1, 2) : a.kind === 'pradera' || a.kind === 'descanso' ? ri(0, 1) : 0;
+      if ((a.kind === 'pradera' || a.kind === 'sendero' || a.kind === 'bosque') && rnd() < 0.25) { const s = spot(a, ['.']); if (s) berry(s.u, s.v); }
+      const nRocks = (a.kind === 'claro' ? ri(1, 2) : a.kind === 'pradera' || a.kind === 'descanso' || a.kind === 'sendero' ? ri(0, 1) : 0) + (rocky ? ri(1, 2) : 0);
       for (let k = 0; k < nRocks; k++) { const s = spot(a, ['.', 'F']); if (s) boulder(s.u, s.v); }
     }
-    for (const o of offs) if (!things.some((t) => t.u === o.endU && Math.abs(t.v - o.ov) <= 1) && rnd() < 0.7) berry(o.endU, o.ov + 1);
+  } else {
+    // En las cuevas, rocas sueltas por las galerías.
+    for (const a of areas) for (let k = ri(1, 3); k > 0; k--) { const s = spot(a, ['.']); if (s) boulder(s.u, s.v); }
   }
   // Gente de la ruta: quien pasea o descansa (con algo que contar) y lo que pone la historia (misiones, regalos).
-  const roomyAll = areas.filter((a) => ['claro', 'pradera', 'descanso', 'lago', 'isla'].includes(a.kind));
+  const roomyAll = areas.filter((a) => [...ROOMY, 'isla'].includes(a.kind));
   const folk = [...(r.folk ?? [])];
   if (!cave && roomyAll.length) {
     const f = ROUTE_FOLK[[...r.slug].reduce((h, ch) => h * 31 + ch.charCodeAt(0), 7) % ROUTE_FOLK.length];
@@ -1599,12 +1878,12 @@ function layoutRoute(r: RouteDef): string | { built: BuiltRoute; commit: () => v
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (g[y][x] !== '_') continue;
     const land = g[y + 1]?.[x];
-    if (land === undefined || land === 'T' || land === '_' || m.events.some((e) => e.x === x && e.y === y + 1 && !(e.type === 'item' && e.hidden))) g[y][x] = 'T';
+    if (land === undefined || ['T', '_', 'Y', 'S', 'C', '~', '=', '|', 'h', 'H', 'K', 'B', 'R'].includes(land) || m.events.some((e) => e.x === x && e.y === y + 1 && !(e.type === 'item' && e.hidden))) g[y][x] = 'T';
   }
 
   // ---- comprobación: con todas las medallas y sin los bloqueos de historia (lo más fácil para esquivar)
   const blocking = new Set(m.events.filter((e) => !e.if && !(e.type === 'item' && e.hidden)).map((e) => `${e.x},${e.y}`));
-  const solidAt = (x: number, y: number) => x < 0 || y < 0 || x >= W || y >= H || ['T', '|', 'h', 'H', 'K'].includes(g[y][x]) || blocking.has(`${x},${y}`);
+  const solidAt = (x: number, y: number) => x < 0 || y < 0 || x >= W || y >= H || ['T', '|', 'h', 'H', 'K', 'Y'].includes(g[y][x]) || blocking.has(`${x},${y}`);
   const step = (fx: number, fy: number, x: number, y: number) => {
     if (solidAt(x, y) || solidAt(fx, fy)) return false;
     const a = g[fy][fx], b = g[y][x];

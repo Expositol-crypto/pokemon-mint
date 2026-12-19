@@ -23,7 +23,7 @@ export const FIELD_SPRITES: Record<string, string> = { bush: 'bw.obj-bush', rock
 
 /** Carga los gráficos del mundo. Llamar desde preload(). */
 export function loadWorldAssets(scene: Phaser.Scene) {
-  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave', 'fence', 'hedge', ...Object.values(GROUNDS).map((g) => g.key)]) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
+  for (const k of ['grass', 'tallgrass', 'path', 'water', 'tree', 'cave', 'fence', 'hedge', 'cliff', ...Object.values(GROUNDS).map((g) => g.key)]) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const s of ['winter', 'autumn', 'spring']) for (const k of ['grass', 'tree', 'tallgrass']) scene.load.image(`bw.${k}-${s}`, `${BASE}${k}-${s}.png`);
   for (const k of Object.keys(OBJECT_SPRITES)) scene.load.image(`bw.${k}`, `${BASE}${k}.png`);
   for (const k of ['obj-bush', 'obj-rock', 'item-balls']) scene.load.spritesheet(`bw.${k}`, `${BASE}${k}.png`, { frameWidth: 16, frameHeight: 16 });
@@ -446,17 +446,43 @@ export function drawMap(scene: Phaser.Scene, map: MapData) {
     cells(['hedge'], (x, y) => drawFenceCell(g, hedge, 'hedge', x, y, (dx, dy) => isAt(['hedge'], x + dx, y + dy, false)));
     const tall = img(scene, `bw.tallgrass${season}`);
     if (!cave) cells(['tallgrass'], (x, y) => g.drawImage(tall, x * T, y * T));
-    // Bordillos (saltos hacia abajo): un escalón de hierba con su sombra.
+    // Bordillos (saltos hacia abajo): un escalón de roca bajito, como un acantilado en pequeño.
+    const cliff = img(scene, 'bw.cliff');
     cells(['ledge'], (x, y) => {
-      const l = isAt(['ledge'], x - 1, y, false) ? 0 : 2, r = isAt(['ledge'], x + 1, y, false) ? 0 : 2;
-      const X = x * T + l, Wd = T - l - r, Y = y * T;
-      const band = (yy: number, hh: number, c: string) => { g.fillStyle = c; g.fillRect(X, Y + yy, Wd, hh); };
-      band(4, 2, '#a8f0e0');   // borde iluminado
-      band(6, 7, '#409080');   // cara del escalón
-      band(7, 1, '#60b0a0');
-      band(10, 1, '#387868');
-      band(13, 1, '#205048');  // línea de abajo
-      band(14, 2, 'rgba(16,64,56,0.4)'); // sombra en la hierba
+      const L = !isAt(['ledge'], x - 1, y, false), R = !isAt(['ledge'], x + 1, y, false);
+      const col = L ? 1 : R ? 3 : 2;
+      g.drawImage(cliff, col * T, T / 2, T, T / 2, x * T, y * T, T, T / 2);
+      g.drawImage(cliff, col * T, 2 * T + 6, T, T - 6, x * T, y * T + 6, T, T - 6);
+    });
+    // Escaleras talladas en los acantilados: peldaños de piedra con la roca a los lados.
+    cells(['stairs'], (x, y) => {
+      const X = x * T, Y = y * T;
+      g.fillStyle = '#746458'; g.fillRect(X, Y, T, T);
+      for (let k = 0; k < T; k += 4) {
+        g.fillStyle = '#d6c8b0'; g.fillRect(X, Y + k, T, 2);
+        g.fillStyle = '#ac9c88'; g.fillRect(X, Y + k + 2, T, 1);
+        g.fillStyle = '#68584c'; g.fillRect(X, Y + k + 3, T, 1);
+      }
+      g.fillStyle = '#5c3c28';
+      if (isAt(['cliff'], x - 1, y, false)) g.fillRect(X, Y, 2, T);
+      if (isAt(['cliff'], x + 1, y, false)) g.fillRect(X + T - 2, Y, 2, T);
+    });
+    // Acantilados: la pared de roca mira siempre hacia abajo (son franjas de 2 de alto) y encima queda el borde de
+    // hierba de la parte alta. En los extremos, la roca sobresale un poco por los lados.
+    const band = (x: number, y: number) => isAt(['cliff', 'stairs', 'climb'], x, y, false);
+    cells(['cliff'], (x, y) => {
+      const top = band(x, y + 1);
+      const L = !band(x - 1, y), R = !band(x + 1, y);
+      const col = L ? 1 : R ? 3 : 2, row = top ? 1 : 2;
+      const put = (c: number, r: number, cx: number, cy: number) => g.drawImage(cliff, c * T, r * T, T, T, cx * T, cy * T, T, T);
+      put(col, row, x, y);
+      if (L) put(0, row, x - 1, y);
+      if (R) put(4, row, x + 1, y);
+      if (top && !band(x, y - 1)) {
+        put(col, 0, x, y - 1);
+        if (L) put(0, 0, x - 1, y - 1);
+        if (R) put(4, 0, x + 1, y - 1);
+      }
     });
   });
 
