@@ -61,7 +61,37 @@ export default {
     const index = env.PLAYER.get(env.PLAYER.idFromName(await indexName(key)));
 
     if (path === '/api/me/rooms' && req.method === 'GET') {
-      return json({ rooms: await index.list() });
+      // En las partidas cooperativas se dice si el compañero te está esperando en su sala de espera.
+      const rooms = await index.list();
+      let checked = 0;
+      const out = await Promise.all(rooms.map(async (r) => {
+        if (r.mode !== 'coop' || !ROOM_RE.test(r.room) || checked++ >= 10) return r;
+        const who = await env.LOBBY.get(env.LOBBY.idFromName(waitName(r.room))).waiting(me).catch(() => null);
+        return who ? { ...r, waiting: who } : r;
+      }));
+      return json({ rooms: out });
+    }
+
+    // Sala de espera de una partida cooperativa guardada (sin código): solo pueden entrar sus dos jugadores. Cuando
+    // están los dos y pulsan «Listo», entran juntos.
+    const espera = path.match(/^\/api\/espera\/([a-z0-9-]+)(?:\/(ready|leave))?$/);
+    if (espera) {
+      const room = espera[1];
+      if (!ROOM_RE.test(room) || !room.startsWith('pair-')) return json({ error: 'Partida no válida.' }, 400);
+      const stub = env.LOBBY.get(env.LOBBY.idFromName(waitName(room)));
+      const action = espera[2];
+      if (!action && req.method === 'GET') return json(await stub.view(me, ''));
+      if (req.method !== 'POST') return json({ error: 'No encontrado' }, 404);
+      if (action === 'ready') return json(await stub.ready(me, !!body.ready, ''));
+      if (action === 'leave') { await stub.leave(me); return json({ ok: true }); }
+      const game = env.ROOM.get(env.ROOM.idFromName(room));
+      const info = await game.about();
+      if (!info || info.mode !== 'coop' || !info.members.includes(me)) return json({ error: 'Esta partida es de otra pareja.' }, 403);
+      // Si el compañero ya está jugando dentro, se entra directamente con él.
+      if ((await game.online()).some((id) => id !== me)) return json({ enter: room });
+      const res = await stub.wait(me, cleanName(body.name), room, info.members);
+      if ('error' in res) return json(res, 409);
+      return json(await stub.view(me, ''));
     }
 
     // Borrar una partida en solitario (lo pide el jugador desde la lista, tras confirmarlo). No se puede deshacer.
@@ -175,6 +205,9 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
+/** Nombre de la sala de espera de una partida cooperativa guardada (no choca con los códigos de 6 dígitos). */
+const waitName = (room: string) => 'espera:' + room;
+
 /** Quién es cada conexión. `index`: nombre de su lista de partidas (un hash: nunca la clave), para ponerla al día. */
 interface Attachment { playerId: string | null; index?: string }
 
@@ -212,6 +245,10 @@ export class Room extends DurableObject<Env> {
     const raw = await this.ctx.storage.get<RoomSave>('save');
     if (!raw || !Array.isArray(raw.members)) return null;
     return { mode: raw.mode, members: raw.members, savedAt: raw.savedAt, createdAt: raw.createdAt, medals: raw.medals ?? 0, settings: raw.settings ?? DEFAULT_SETTINGS };
+  }
+  /** Quién está jugando ahora mismo dentro de la partida. */
+  async online(): Promise<string[]> {
+    return [...this.onlineIds()];
   }
   /** Resumen para la lista de un miembro (al crear la partida, antes de que entre nadie). */
   async summaryFor(me: string, names: Record<string, string> = {}): Promise<RoomSummary | null> {
@@ -719,6 +756,11 @@ interface LobbyState {
   guest?: string; guestName?: string; ready: { host: boolean; guest: boolean };
   /** Lista de partidas del anfitrión (para buscar las que la pareja ya tiene). */
   hostIndex?: string;
+  /**
+   * Sala de espera de una partida que la pareja ya tiene (sin código): no se elige nada, se entra en `room` en cuanto
+   * los dos están listos. `members`: los dos únicos que pueden estar en ella.
+   */
+  direct?: boolean; members?: string[];
   /** Partidas que la pareja ya tiene juntos, y la que se juega al empezar. */
   games?: PairGame[]; room?: string;
   started?: boolean; settings?: GameSettings; seen?: { host?: boolean; guest?: boolean };
@@ -770,9 +812,36 @@ export class Lobby extends DurableObject<Env> {
     if (l && !l.started) {
       if (who === l.host) l.ready.host = ready;
       else if (who === l.guest) l.ready.guest = ready;
+      // En la sala de espera de una partida guardada, en cuanto estáis los dos listos se entra.
+      if (l.direct && l.guest && l.ready.host && l.ready.guest) l.started = true;
       await this.put(l);
     }
     return this.view(who, code);
+  }
+  /** Entra en la sala de espera de una partida guardada de la pareja (`members`). */
+  async wait(who: string, name: string, room: string, members: string[]): Promise<{ ok: true } | { error: string }> {
+    let l = await this.get();
+    // Si ya empezó y quien vuelve ya entró aquella vez, es otra espera nueva.
+    if (l?.started && (who === l.host ? l.seen?.host : l.seen?.guest)) { await this.ctx.storage.deleteAll(); l = null; }
+    if (l?.started) return { ok: true };
+    if (!l) {
+      await this.put({ host: who, hostName: name, touchedAt: Date.now(), ready: { host: false, guest: false }, room, direct: true, members });
+      return { ok: true };
+    }
+    if (!members.includes(who)) return { error: 'Esta partida es de otra pareja.' };
+    if (who === l.host) l.hostName = name;
+    else if (!l.guest || l.guest === who) { l.guest = who; l.guestName = name; l.ready.guest = false; }
+    else return { error: 'La sala ya está llena.' };
+    await this.put(l);
+    return { ok: true };
+  }
+  /** Si alguien (que no es `me`) espera en esta sala de espera, su nombre. */
+  async waiting(me: string): Promise<string | null> {
+    const l = await this.get();
+    if (!l || !l.direct || l.started) return null;
+    if (l.host !== me) return l.hostName;
+    if (l.guest && l.guest !== me) return l.guestName ?? null;
+    return null;
   }
   /** Empieza: `room` es la partida elegida (una que ya tenían o una nueva, creada con `settings`). */
   async start(room: string, settings?: GameSettings): Promise<void> {
@@ -784,6 +853,15 @@ export class Lobby extends DurableObject<Env> {
   async leave(who: string): Promise<void> {
     const l = await this.get();
     if (!l || l.started) return;
+    if (l.direct) {
+      // En la sala de espera, si sale uno se queda el otro (si queda alguien).
+      const stay = who === l.host ? (l.guest ? { id: l.guest, name: l.guestName ?? 'Compañero', ready: l.ready.guest } : null)
+        : { id: l.host, name: l.hostName, ready: l.ready.host };
+      if (!stay) { await this.ctx.storage.deleteAll(); return; }
+      if (who !== l.host && who !== l.guest) return;
+      await this.put({ host: stay.id, hostName: stay.name, touchedAt: l.touchedAt, ready: { host: stay.ready, guest: false }, room: l.room, direct: true, members: l.members });
+      return;
+    }
     if (who === l.host) { await this.ctx.storage.deleteAll(); return; }
     if (who === l.guest) await this.put({ host: l.host, hostName: l.hostName, hostIndex: l.hostIndex, touchedAt: l.touchedAt, ready: { host: false, guest: false } });
   }
@@ -791,9 +869,9 @@ export class Lobby extends DurableObject<Env> {
     const l = await this.get();
     if (!l || (who !== l.host && who !== l.guest)) return { status: 'expired' };
     const you = who === l.host ? 'host' : 'guest';
-    const phase = l.started ? 'start' : l.guest && l.ready.host && l.ready.guest ? 'choose' : 'waiting';
+    const phase = l.started ? 'start' : !l.direct && l.guest && l.ready.host && l.ready.guest ? 'choose' : 'waiting';
     const out: LobbyView = {
-      status: 'open', code, you, phase, games: l.games ?? [],
+      status: 'open', code, you, phase, games: l.games ?? [], ...(l.direct ? { direct: true } : {}),
       host: { name: l.hostName, ready: l.ready.host },
       guest: l.guest ? { name: l.guestName ?? 'Compañero', ready: l.ready.guest } : null,
       ...(l.settings ? { settings: l.settings } : {}),
