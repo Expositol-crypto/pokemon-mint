@@ -1,10 +1,14 @@
 /**
  * Pantalla de inicio: fondo oscuro con una Poké Ball y líneas de televisor, y botones grandes uno debajo de
  * otro (Individual, Multijugador, Opciones). Se maneja con flechas + Enter/Z (Esc/X para volver), con el ratón o
- * con el dedo. En Multijugador, los dos jugadores esperan en una sala; cuando los dos están listos, el anfitrión
- * elige cómo se va a jugar y entráis a la vez.
+ * con el dedo. En Individual hay varias partidas guardadas: se sigue la que quieras o se empieza otra. En
+ * Multijugador, cada partida es de una pareja: se sigue desde la lista (la partida espera a que estéis los dos) o
+ * en una sala con código, donde el anfitrión elige seguir una partida de la pareja o empezar otra.
  */
-import { NUZLOCKE_LEVELS, type Difficulty, type GameSettings, type LobbyView, type NuzlockeLevel, type RoomSummary } from '../shared/protocol';
+import { ES } from '../shared/content';
+import {
+  NUZLOCKE_LEVELS, nuzlockeLevel, type Difficulty, type GameSettings, type LobbyView, type NuzlockeLevel, type PairGame, type RoomSummary,
+} from '../shared/protocol';
 
 export interface TitleDeps {
   api: <T>(path: string, method?: 'GET' | 'POST', body?: Record<string, unknown>) => Promise<T>;
@@ -49,6 +53,21 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') 
   return e;
 };
 const fmt = (t: number) => new Date(t).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+
+/** Cómo se juega una partida, en pocas palabras. */
+const rulesText = (s?: GameSettings) => (!s ? '' : s.soulLink ? `Soul Link ${nuzlockeLevel(s).name}` : s.nuzlocke ? `Nuzlocke ${nuzlockeLevel(s).name}` : 'Normal');
+const medalsText = (n?: number) => (n == null ? '' : `${n} medalla${n === 1 ? '' : 's'}`);
+/** Línea pequeña debajo de cada partida guardada: dónde va, medallas y cuándo se guardó. */
+const gameSub = (g: { place?: string; medals?: number; savedAt: number }) => [g.place, medalsText(g.medals), `guardada ${fmt(g.savedAt)}`].filter(Boolean).join(' · ');
+/** Detalle al ponerse encima: reglas y equipo. */
+function gameHint(r: RoomSummary, extra = ''): string {
+  const team = (r.team ?? []).map((m) => `${ES.species[m.species] ?? m.species} Nv. ${m.level}`).join(', ');
+  return [rulesText(r.settings) && `Modo: ${rulesText(r.settings)}.`, team ? `Equipo: ${team}.` : r.team ? 'Aún sin Pokémon.' : '', extra]
+    .filter(Boolean).join(' ');
+}
+/** Las partidas en solitario se numeran por orden de creación (Partida 1 es la más antigua). */
+const soloNumber = (list: RoomSummary[], r: RoomSummary) =>
+  [...list].sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0)).findIndex((x) => x.room === r.room) + 1;
 
 export const NAME_KEY = 'mint.name';
 export const myName = () => (localStorage.getItem(NAME_KEY) ?? '').trim().slice(0, 12) || 'Entrenador';
@@ -244,28 +263,71 @@ export function initTitle(deps: TitleDeps) {
     };
   }
 
+  const soloGames = () => (rooms ?? []).filter((r) => r.mode === 'solo');
+
   function soloScreen(): Screen {
     if (!rooms) void loadRooms().then(() => show());
-    const solo = () => rooms?.find((r) => r.mode === 'solo');
     return {
       title: () => 'Individual',
-      info: () => el('p', 'note', solo() ? 'Sigue tu aventura donde la dejaste.'
-        : 'Una partida nueva. Primero eliges cómo quieres jugar: el modo no se puede cambiar después.'),
-      opts: () => {
-        const s = solo();
-        if (s) return [{ label: 'Continuar', sub: `Guardada ${fmt(s.savedAt)}`, go: () => void enterSolo() }, { label: 'Volver', go: back }];
-        return [
-          { label: rooms ? 'Nueva partida' : 'Cargando...', go: () => open(() => rulesScreen(false)), disabled: !rooms },
-          { label: 'Volver', go: back },
-        ];
-      },
+      info: () => el('p', 'note', !rooms ? 'Cargando tus partidas...'
+        : soloGames().length ? 'Elige una partida para seguirla o empieza otra. En cada partida nueva, lo que hay en las Poké Balls del suelo y las MT cambia.'
+          : 'Una partida nueva. Primero eliges cómo quieres jugar: el modo no se puede cambiar después.'),
+      opts: () => [
+        ...soloGames().map((r) => {
+          const n = soloNumber(soloGames(), r);
+          return { label: `Partida ${n}`, sub: gameSub(r), hint: gameHint(r), go: () => open(() => soloGameScreen(r, n)) };
+        }),
+        { label: rooms ? 'Nueva partida' : 'Cargando...', go: () => open(() => rulesScreen(false)), disabled: !rooms },
+        { label: 'Volver', go: back },
+      ],
     };
   }
 
-  /** Entra en la partida en solitario (la crea con las reglas elegidas si aún no existe). */
+  /** Una partida guardada: seguirla o borrarla. */
+  function soloGameScreen(r: RoomSummary, n: number): Screen {
+    return {
+      title: () => `Partida ${n}`,
+      info: () => {
+        const box = el('div', 'note');
+        box.append(el('p', '', gameSub(r)));
+        const hint = gameHint(r);
+        if (hint) box.append(el('p', '', hint));
+        return box;
+      },
+      opts: () => [
+        { label: 'Continuar', go: () => deps.enter(r.room) },
+        { label: 'Borrar partida', hint: 'Se borra para siempre. Antes te lo preguntamos otra vez.', go: () => open(() => deleteScreen(r, n)) },
+        { label: 'Volver', go: back },
+      ],
+    };
+  }
+
+  function deleteScreen(r: RoomSummary, n: number): Screen {
+    const del = async () => {
+      try {
+        await deps.api('/me/rooms/delete', 'POST', { room: r.room });
+        rooms = (rooms ?? []).filter((x) => x.room !== r.room);
+        stack.splice(-2, 2);
+        sel = 0;
+        show();
+        say(`Partida ${n} borrada.`);
+      } catch (e) { say((e as Error).message); }
+    };
+    return {
+      title: () => `¿Borrar la Partida ${n}?`,
+      info: () => el('p', 'note', 'Se borra para siempre, con su equipo, su Mochila y sus medallas. No se puede recuperar.'),
+      opts: () => [
+        { label: 'No, volver', go: back },
+        { label: 'Sí, borrar para siempre', go: () => void del() },
+      ],
+    };
+  }
+
+  /** Empieza una partida en solitario nueva con las reglas elegidas. */
   async function enterSolo(over: Partial<GameSettings> = {}) {
     try {
-      const { room } = await deps.api<{ room: string }>('/solo', 'POST', { name: myName(), settings: settings(over) });
+      const { room } = await deps.api<{ room: string }>('/solo', 'POST', { name: myName(), settings: settings(over), fresh: true });
+      rooms = null;
       deps.enter(room);
     } catch (e) { say((e as Error).message); }
   }
@@ -274,13 +336,15 @@ export function initTitle(deps: TitleDeps) {
     if (!rooms) void loadRooms().then(() => show());
     return {
       title: () => 'Multijugador',
-      info: () => el('p', 'note', 'Crea una sala y pásale el código a tu compañero, o entra en la suya. Si ya habéis jugado juntos, seguís vuestra partida.'),
+      info: () => el('p', 'note', 'Cada partida es solo vuestra: nadie más puede entrar en ella. Para seguir una, entrad los dos desde «Seguir con...» (la partida espera a que estéis los dos). Para jugar con alguien nuevo o empezar otra partida juntos, crea una sala.'),
       opts: () => [
-        { label: 'Crear sala', go: () => void createRoom() },
-        { label: 'Unirse a una sala', go: () => open(() => joinScreen()) },
         ...(rooms ?? []).filter((r) => r.mode === 'coop').map((r) => ({
-          label: `Seguir con ${r.partner ?? 'tu compañero'}`, sub: `Guardada ${fmt(r.savedAt)} · crea una sala y pásale el código`, go: () => void createRoom(),
+          label: `Seguir con ${r.partner ?? 'tu compañero'}`, sub: gameSub(r),
+          hint: gameHint(r, `${r.partner ?? 'Tu compañero'} tiene que entrar también en esta partida desde su lista.`),
+          go: () => deps.enter(r.room),
         })),
+        { label: 'Crear sala', hint: 'Te da un código para tu compañero. En la sala, si ya tenéis partidas juntos, eliges cuál seguir o empezáis otra.', go: () => void createRoom() },
+        { label: 'Unirse a una sala', go: () => open(() => joinScreen()) },
         { label: 'Volver', go: back },
       ],
     };
@@ -333,8 +397,8 @@ export function initTitle(deps: TitleDeps) {
         return;
       }
       if (v.phase === 'start' && v.room && !entering) { entering = true; clearInterval(pollTimer); deps.enter(v.room); return; }
-      // El anfitrión pasa a elegir cómo se juega en cuanto estáis los dos listos.
-      if (v.you === 'host' && v.phase === 'choose' && top().id !== 'rules') return open(() => rulesScreen(true));
+      // El anfitrión pasa a elegir en cuanto estáis los dos listos: qué partida seguís (si ya tenéis) o cómo se juega.
+      if (v.you === 'host' && v.phase === 'choose' && top().id !== 'rules') return open(() => (v.games?.length ? pairChoiceScreen() : rulesScreen(true)));
       if (v.phase !== 'choose' && top().id === 'rules') { stack = stack.filter((x) => x.id !== 'rules'); return show(); }
       if (JSON.stringify(v) !== before) show();
     } catch { /* se reintenta en el siguiente ciclo */ }
@@ -380,11 +444,12 @@ export function initTitle(deps: TitleDeps) {
           cards.append(c);
         }
         box.append(cards);
+        const games = v.games?.length ?? 0;
+        const together = games ? `Ya tenéis ${games === 1 ? 'una partida' : `${games} partidas`} juntos. ` : '';
         let note = !other ? 'Pásale el código a tu compañero para que entre en la sala.'
-          : v.saved ? 'Ya tenéis una partida juntos: cuando estéis los dos listos, seguiréis donde lo dejasteis.'
-            : v.you === 'host' ? 'Cuando estéis los dos listos, elegirás cómo se va a jugar.'
-              : `Cuando estéis los dos listos, ${v.host!.name} elegirá cómo se va a jugar.`;
-        if (v.phase === 'choose' && v.you === 'guest') note = `${v.host!.name} está eligiendo cómo vais a jugar...`;
+          : v.you === 'host' ? `${together}Cuando estéis los dos listos, elegirás ${games ? 'cuál seguís o si empezáis otra' : 'cómo se va a jugar'}.`
+            : `${together}Cuando estéis los dos listos, ${v.host!.name} elegirá ${games ? 'cuál seguís o si empezáis otra' : 'cómo se va a jugar'}.`;
+        if (v.phase === 'choose' && v.you === 'guest') note = `${v.host!.name} está eligiendo ${games ? 'partida' : 'cómo vais a jugar'}...`;
         if (v.phase === 'start') note = '¡A jugar!';
         box.append(el('p', 'note', note));
         return box;
@@ -421,6 +486,32 @@ export function initTitle(deps: TitleDeps) {
       lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', { name: myName(), settings: rules });
       void refreshLobby();
     } catch (e) { say((e as Error).message); }
+  }
+
+  /** Seguir una partida que la pareja ya tiene. */
+  async function continuePair(room: string) {
+    if (!lobby?.code) return;
+    try {
+      lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/start`, 'POST', { room });
+      void refreshLobby();
+    } catch (e) { say((e as Error).message); }
+  }
+
+  /** El anfitrión elige: seguir una de las partidas de la pareja o empezar otra. */
+  function pairChoiceScreen(): Screen {
+    coop = true;
+    const pairSub = (g: PairGame) => [rulesText(g.settings), gameSub(g)].filter(Boolean).join(' · ');
+    return {
+      ...wizard(),
+      title: () => '¿Qué partida jugáis?',
+      info: () => el('p', 'note', 'Seguid una de vuestras partidas o empezad otra nueva. Cada una es solo de los dos.'),
+      opts: () => [
+        ...(lobby?.games ?? []).map((g, i) => ({ label: `Seguir ${i === 0 ? 'la última' : `la partida ${i + 1}`}`, sub: pairSub(g), go: () => void continuePair(g.room) })),
+        { label: 'Nueva partida', hint: 'Una partida nueva para los dos, con otros objetos en el suelo. Las otras siguen guardadas.', go: () => open(() => rulesScreen(true)) },
+        { label: 'Volver a la sala', go: () => void setReady(false) },
+      ],
+      back: () => void setReady(false),
+    };
   }
 
   function rulesScreen(inCoop = true): Screen {
