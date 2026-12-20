@@ -125,6 +125,12 @@ al nivel de la ruta.
   para lo normal, Super Ball, Ultra Ball, Malla, Nido, Ocaso... (las Balls que se cogen salen de 2 en 2 o de 3 en 3).
   Las **MT** van en una Ball dorada: hay una por ruta, en el islote del lago o del mar (o escondida), y van de menos a
   más potentes según el nivel de la ruta (`ROUTE_TMS`). Son MT que no se venden en ninguna tienda.
+- **Cada partida, otras cosas en el suelo** (`src/shared/loot.ts`): cada partida nueva tiene su semilla y con ella
+  cada Poké Ball del suelo (también las escondidas) lleva algo distinto del mismo nivel que lo que pone el mapa (a
+  veces, del nivel siguiente), de `LOOT_TIERS`. Las MT doradas se barajan en grupos de 5 rutas de nivel parecido:
+  siguen estando todas, una vez cada una, pero en otros sitios. Los objetos de misión no cambian. El cliente y el
+  servidor usan la misma función, así que la Ball que se ve es la que se coge. Las partidas de antes no tienen
+  semilla y conservan lo de siempre.
 - **Árboles de bayas** en claros, praderas, huertos de las casas de descanso, islotes y al fondo de algunos
   desvíos. Dan fruto una vez al día (en cooperativo, para los dos). Las bayas mejoran con el nivel de la ruta.
 - **Rocas** sueltas por las zonas, como adorno (no se rompen: solo estorban); más en las rutas de montaña y en las

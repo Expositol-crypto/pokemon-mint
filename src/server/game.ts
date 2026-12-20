@@ -7,6 +7,7 @@ import {
 } from '../shared/content';
 import { Dex } from '@pkmn/sim';
 import { nuzlockeLevel, type Dir, type NuzlockeLevel, type PlayerState, type WorldView } from '../shared/protocol';
+import { lootOf } from '../shared/loot';
 import type { BattleMeta } from './battle';
 import {
   canLearnByTM, createMon, currentHp, evolve, expRatio, expYield, gainExp, healFully, isAble, itemEvolution, levelMoves, levelUp, maxHp, maxPP, toView,
@@ -19,7 +20,7 @@ export type Legend = Extract<MapEvent, { type: 'legend' }>;
 export const MAX_TEAM = 6;
 
 export function worldView(save: RoomSave): WorldView {
-  return { medals: save.medals, levelCap: levelCap(save.medals), settings: save.settings, flags: save.flags };
+  return { medals: save.medals, levelCap: levelCap(save.medals), settings: save.settings, flags: save.flags, lootSeed: save.lootSeed ?? null };
 }
 
 export function playerState(save: RoomSave, p: SavedPlayer): PlayerState {
@@ -478,10 +479,11 @@ export function interact(save: RoomSave, p: SavedPlayer, x: number, y: number): 
     case 'item': {
       if (save.flags[e.id]) return null;
       save.flags[e.id] = true;
-      // En cooperativo, los dos jugadores reciben el objeto.
-      for (const q of save.players) q.bag[e.item] = (q.bag[e.item] ?? 0) + e.qty;
+      // Lo que hay dentro depende de la partida (src/shared/loot.ts). En cooperativo, los dos lo reciben.
+      const got = lootOf(e, save.lootSeed);
+      for (const q of save.players) q.bag[got.item] = (q.bag[got.item] ?? 0) + got.qty;
       const who = save.players.length > 1 ? 'Habéis encontrado' : 'Has encontrado';
-      return { lines: [`¡${who} [[${e.qty > 1 ? `${e.qty} × ` : ''}${itemName(e.item)}]]!`], changed: true };
+      return { lines: [`¡${who} [[${got.qty > 1 ? `${got.qty} × ` : ''}${itemName(got.item)}]]!`], changed: true };
     }
     case 'trainer':
       if (save.flags[e.id]) return { lines: [e.defeat] };

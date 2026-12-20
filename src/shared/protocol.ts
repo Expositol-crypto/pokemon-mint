@@ -1,6 +1,6 @@
 // Mensajes entre cliente y servidor (sala en un Durable Object).
 // Si cambias el formato, sube PROTOCOL_VERSION: el servidor pide recargar a clientes viejos.
-export const PROTOCOL_VERSION = 15;
+export const PROTOCOL_VERSION = 16;
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export type RoomMode = 'solo' | 'coop';
@@ -35,8 +35,10 @@ export interface LobbyView {
   you?: 'host' | 'guest';
   host?: { name: string; ready: boolean };
   guest?: { name: string; ready: boolean } | null;
-  /** La pareja ya tenía partida: se sigue con sus opciones (no se elige el modo). */
-  saved?: boolean;
+  /** Partidas que la pareja ya tiene juntos: el anfitrión elige seguir una o empezar otra. */
+  games?: PairGame[];
+  /** Sala de espera de una partida guardada (sin código): se entra en cuanto los dos estáis listos. */
+  direct?: boolean;
   /** waiting: esperando a que estén los dos listos · choose: el anfitrión elige · start: ¡a jugar! (con `room`). */
   phase?: 'waiting' | 'choose' | 'start';
   room?: string;
@@ -111,6 +113,8 @@ export interface WorldView {
   levelCap: number;
   settings: GameSettings;
   flags: Record<string, boolean>;
+  /** Semilla de los objetos del suelo de esta partida (null: los de siempre). */
+  lootSeed: number | null;
 }
 
 export interface MonView {
@@ -151,7 +155,24 @@ export interface BattleView {
 }
 
 /** Una partida en la lista del jugador. room es el id de la partida (una por pareja o una en solitario). */
-export interface RoomSummary { room: string; mode: RoomMode; players: string[]; partner: string | null; lastPlayed: number; savedAt: number }
+/** Una partida en la lista de un jugador (Individual o Multijugador > Seguir...). */
+export interface RoomSummary {
+  room: string; mode: RoomMode; players: string[]; partner: string | null; lastPlayed: number; savedAt: number;
+  // Desde el protocolo 16. Las entradas que se apuntaron antes pueden no tenerlos hasta que se vuelva a jugar.
+  createdAt?: number;
+  /** Id público del compañero (cooperativo). */
+  partnerId?: string | null;
+  medals?: number;
+  /** Dónde está el jugador (nombre del mapa). */
+  place?: string;
+  settings?: GameSettings;
+  /** Su equipo, para reconocer la partida. */
+  team?: { species: string; level: number }[];
+  /** Cooperativo: nombre del compañero si te está esperando ahora en la sala de espera de esta partida. */
+  waiting?: string;
+}
+/** Una partida cooperativa de la pareja que está en la sala (para elegir cuál seguir). */
+export interface PairGame { room: string; savedAt: number; createdAt?: number; medals?: number; place?: string; settings?: GameSettings }
 
 export type BattleAction =
   | { kind: 'move'; move: number; target?: number }

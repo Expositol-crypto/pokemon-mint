@@ -2,6 +2,7 @@
 // Regla: nunca cambies el formato sin añadir aquí una migración de la versión N a N+1.
 import { GAME, MAPS, STARTERS, STARTING_BAG, STARTING_MONEY, ensureInfinite, switchOf, vialUses } from '../shared/content';
 import { DEFAULT_SETTINGS, type Dir, type GameSettings, type NuzlockeLevel, type RoomMode } from '../shared/protocol';
+import { newLootSeed } from '../shared/loot';
 import { createMon, type Mon } from './pokemon';
 
 export interface SavedPlayer {
@@ -34,6 +35,11 @@ export interface RoomSave {
   settings: GameSettings;
   /** Nuzlocke: zonas donde cada jugador ya tuvo su primer encuentro. */
   nuzlockeZones: Record<string, string[]>;
+  /**
+   * Desde la v9: semilla de los objetos del suelo (src/shared/loot.ts). Cada partida nueva tiene la suya, así que
+   * cada una tiene cosas distintas en las Poké Balls del suelo y las MT en otros sitios. null: los de siempre.
+   */
+  lootSeed: number | null;
 }
 
 export const CURRENT_SAVE_VERSION = GAME.saveVersion;
@@ -132,6 +138,9 @@ export const MIGRATIONS: Record<number, Migration> = {
       players: s.players.map((p: SavedPlayer) => ({ ...entrance(p), ...(p.lastHeal ? { lastHeal: entrance(p.lastHeal) } : {}) })),
     };
   },
+  // v8 -> v9: las partidas nuevas llevan objetos del suelo al azar (lootSeed). Las que ya existían siguen con los de
+  // siempre: a mitad de partida no cambia lo que hay en el suelo.
+  8: (s) => ({ ...s, saveVersion: 9, lootSeed: null }),
 };
 
 /** Las rutas rehechas en el contenido v11: todas las de tierra que salen del generador (la Ruta 1 es a mano) y las cuevas. */
@@ -198,6 +207,7 @@ export function newSave(mode: RoomMode, members: string[], settings: GameSetting
   return {
     saveVersion: CURRENT_SAVE_VERSION, mode, createdAt: now, savedAt: now, members, players: [], flags: {},
     medals: 0, settings: { ...settings, soulLink: mode === 'coop' && settings.soulLink }, nuzlockeZones: {},
+    lootSeed: newLootSeed(),
   };
 }
 
