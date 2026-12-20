@@ -15,7 +15,7 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 - Modo **Nuzlocke** opcional (un encuentro por zona con cláusula de duplicados, los caídos van al cementerio, Ceniza Sagrada), **Soul Link** en cooperativo y **encuentros aleatorios** sin legendarios, singulares ni pseudolegendarios.
 - Día y noche con la hora real, avance rápido (Q), teclas configurables y mando.
 - Cooperativo de 2 jugadores en Cloudflare: el creador recibe un **código de sala de 6 dígitos** y su compañero entra con él. Os veis moveros en tiempo real, el compañero se teletransporta al combate y cada uno elige solo por su Pokémon. Si uno se desconecta, la partida se pausa.
-- **Varias partidas guardadas**: en *Individual* tienes hasta 10 partidas; sigues la que quieras, empiezas otra o borras una. En *Multijugador*, cada partida es **solo de una pareja**: nadie más puede entrar en ella. Se sigue desde *Seguir con...* (la partida espera a que estéis los dos) o en una sala con código, donde el anfitrión elige qué partida de la pareja seguir o si empezáis otra (hasta 10 por pareja). Con otra persona, siempre es otra partida.
+- **Varias partidas guardadas**: en *Individual* tienes hasta 10 partidas; sigues la que quieras, empiezas otra o borras una. En *Multijugador*, cada partida es **solo de una pareja**: nadie más puede entrar en ella. Se sigue desde *Seguir con...*: los dos os encontráis en la **sala de espera** de esa partida (sin código) y, cuando estáis listos, entráis juntos (si tu compañero ya está jugando dentro, entras directamente). También se puede en una sala con código, donde el anfitrión elige qué partida de la pareja seguir o si empezáis otra (hasta 10 por pareja). Con otra persona, siempre es otra partida.
 - **Autoguardado** cada 5 minutos y al terminar cada combate. Si todos salen, la partida vuelve al último punto de guardado.
 
 ## Cómo jugar
@@ -23,7 +23,7 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 1. Abre la web del juego.
 2. Escribe tu nombre.
 3. **Individual**: elige una de tus partidas para seguirla, o *Nueva partida* (eliges Normal o Nuzlocke y la dificultad). La Profesora te da el primer Pokémon.
-   **Multijugador**: para seguir una partida con tu compañero, entrad los dos en *Seguir con...*. Para jugar con alguien nuevo o empezar otra partida juntos, pulsa *Crear sala* y pasa a tu amigo el código de 6 dígitos; tu amigo lo escribe en *Unirse a una sala*. Cada uno tiene su equipo, su Mochila y su Pokédex; las medallas son de los dos.
+   **Multijugador**: para seguir una partida con tu compañero, entrad los dos en *Seguir con...*: os encontráis en su sala de espera, pulsáis *¡Listo!* y empezáis. En la lista verás si tu compañero ya te está esperando. Para jugar con alguien nuevo o empezar otra partida juntos, pulsa *Crear sala* y pasa a tu amigo el código de 6 dígitos; tu amigo lo escribe en *Unirse a una sala*. Cada uno tiene su equipo, su Mochila y su Pokédex; las medallas son de los dos.
 5. Controles: flechas o WASD para andar (un toque gira), mantener X o Mayús para correr, Z o Espacio para hablar y aceptar, X o Esc para cancelar, Enter para el menú, Q para el avance rápido. También con mando.
 6. Tus partidas se guardan en la nube con tu código de jugador: en *Individual* y en *Multijugador* ves cada una con dónde vas, tus medallas, tu equipo y cuándo se guardó.
 

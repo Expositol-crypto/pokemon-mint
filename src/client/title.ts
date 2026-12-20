@@ -336,19 +336,28 @@ export function initTitle(deps: TitleDeps) {
     if (!rooms) void loadRooms().then(() => show());
     return {
       title: () => 'Multijugador',
-      info: () => el('p', 'note', 'Cada partida es solo vuestra: nadie más puede entrar en ella. Para seguir una, entrad los dos desde «Seguir con...» (la partida espera a que estéis los dos). Para jugar con alguien nuevo o empezar otra partida juntos, crea una sala.'),
+      info: () => el('p', 'note', 'Cada partida es solo vuestra: nadie más puede entrar en ella. Para seguir una, entrad los dos desde «Seguir con...»: os encontráis en su sala de espera. Para jugar con alguien nuevo o empezar otra partida juntos, crea una sala.'),
       opts: () => [
         ...(rooms ?? []).filter((r) => r.mode === 'coop').map((r) => ({
-          label: `Seguir con ${r.partner ?? 'tu compañero'}`, sub: gameSub(r),
-          hint: gameHint(r, `${r.partner ?? 'Tu compañero'} tiene que entrar también en esta partida desde su lista.`),
-          go: () => deps.enter(r.room),
+          label: `Seguir con ${r.partner ?? 'tu compañero'}`,
+          sub: r.waiting ? `¡${r.waiting} te está esperando! · ${gameSub(r)}` : gameSub(r),
+          hint: gameHint(r, `Entras en la sala de espera de esta partida; ${r.partner ?? 'tu compañero'} entra desde su lista y, cuando estéis los dos listos, empezáis.`),
+          go: () => void waitForGame(r),
         })),
         { label: 'Crear sala', hint: 'Te da un código para tu compañero. En la sala, si ya tenéis partidas juntos, eliges cuál seguir o empezáis otra.', go: () => void createRoom() },
         { label: 'Unirse a una sala', go: () => open(() => joinScreen()) },
         { label: 'Volver', go: back },
       ],
+      // Cada poco se mira si tu compañero te está esperando.
+      poll: async () => {
+        if (++listTick % 4) return;
+        const before = JSON.stringify(rooms);
+        await loadRooms();
+        if (JSON.stringify(rooms) !== before && top().title() === 'Multijugador') show();
+      },
     };
   }
+  let listTick = 0;
 
   function joinScreen(prefill = ''): Screen {
     let code = prefill;
@@ -357,6 +366,7 @@ export function initTitle(deps: TitleDeps) {
       if (!/^[0-9]{6}$/.test(c)) return say('El código de la sala tiene 6 dígitos.');
       try {
         lobby = await deps.api<LobbyView>(`/lobby/${c}/join`, 'POST', { name: myName() });
+        lobbyBase = `/lobby/${c}`;
         open(salaScreen, true);
       } catch (e) { say((e as Error).message); }
     };
@@ -373,20 +383,38 @@ export function initTitle(deps: TitleDeps) {
 
   // ---- la sala del cooperativo ----
   let lobby: LobbyView | null = null;
+  /** Dirección de la sala en la API: `/lobby/<código>` o `/espera/<partida>` (sala de espera de una partida guardada). */
+  let lobbyBase = '';
+  /** En la sala de espera de una partida guardada: con quién es. */
+  let waitPartner = '';
   let entering = false;
 
   async function createRoom() {
     try {
       const { code } = await deps.api<{ code: string }>('/lobby', 'POST', { name: myName() });
       lobby = await deps.api<LobbyView>(`/lobby/${code}`);
+      lobbyBase = `/lobby/${code}`;
       open(salaScreen);
     } catch (e) { say((e as Error).message); }
   }
 
-  async function refreshLobby() {
-    if (!lobby?.code) return;
+  /** Seguir una partida cooperativa: a su sala de espera (o dentro, si tu compañero ya está jugando). */
+  async function waitForGame(r: RoomSummary) {
     try {
-      const v = await deps.api<LobbyView>(`/lobby/${lobby.code}`);
+      const res = await deps.api<LobbyView & { enter?: string }>(`/espera/${r.room}`, 'POST', { name: myName() });
+      if (res.enter) { entering = true; deps.enter(res.enter); return; }
+      lobby = res;
+      lobbyBase = `/espera/${r.room}`;
+      waitPartner = r.partner ?? '';
+      open(salaScreen);
+      void refreshLobby();
+    } catch (e) { say((e as Error).message); }
+  }
+
+  async function refreshLobby() {
+    if (!lobby || !lobbyBase) return;
+    try {
+      const v = await deps.api<LobbyView>(lobbyBase);
       const before = JSON.stringify(lobby);
       lobby = v;
       if (v.status !== 'open') {
@@ -405,17 +433,18 @@ export function initTitle(deps: TitleDeps) {
   }
 
   async function leaveRoom() {
-    const code = lobby?.code;
+    const base = lobbyBase;
     lobby = null;
+    lobbyBase = '';
     dropRoom();
     show();
-    if (code) await deps.api(`/lobby/${code}/leave`, 'POST').catch(() => undefined);
+    if (base) await deps.api(`${base}/leave`, 'POST').catch(() => undefined);
   }
 
   async function setReady(ready: boolean) {
-    if (!lobby?.code) return;
+    if (!lobby || !lobbyBase) return;
     try {
-      lobby = await deps.api<LobbyView>(`/lobby/${lobby.code}/ready`, 'POST', { ready });
+      lobby = await deps.api<LobbyView>(`${lobbyBase}/ready`, 'POST', { ready });
       if (!ready) stack = stack.filter((x) => x.id !== 'rules');
       show();
       void refreshLobby();
@@ -427,23 +456,37 @@ export function initTitle(deps: TitleDeps) {
   function salaScreen(): Screen {
     return {
       id: 'sala',
-      title: () => `Sala ${spaced(lobby?.code)}`,
+      title: () => (lobby?.direct ? `Partida con ${waitPartner || 'tu compañero'}` : `Sala ${spaced(lobby?.code)}`),
       info: () => {
         const v = lobby;
         if (!v) return null;
         const other = v.you === 'host' ? v.guest : v.host;
         const box = el('div', 'sala');
-        const code = el('div', 'code');
-        code.append(el('span', '', 'Código de la sala'), el('b', '', spaced(v.code)));
-        box.append(code);
+        if (!v.direct) {
+          const code = el('div', 'code');
+          code.append(el('span', '', 'Código de la sala'), el('b', '', spaced(v.code)));
+          box.append(code);
+        }
         const cards = el('div', 'cards');
-        for (const [who, p] of [['Anfitrión', v.host], ['Invitado', v.guest]] as const) {
-          const c = el('div', 'card' + (p?.ready ? ' ready' : '') + (p && (who === 'Anfitrión') === (v.you === 'host') ? ' you' : ''));
-          c.append(el('span', 'role', who), el('b', '', p?.name ?? '· · ·'),
+        const mine = v.you === 'host' ? v.host : v.guest;
+        // En la sala de espera de una partida guardada: tú y tu compañero. En una sala con código: anfitrión e invitado.
+        const seats = v.direct
+          ? ([['Tú', mine, true], ['Tu compañero', other, false]] as const)
+          : ([['Anfitrión', v.host, v.you === 'host'], ['Invitado', v.guest, v.you === 'guest']] as const);
+        for (const [who, p, you] of seats) {
+          const c = el('div', 'card' + (p?.ready ? ' ready' : '') + (p && you ? ' you' : ''));
+          c.append(el('span', 'role', who), el('b', '', p?.name ?? (v.direct && !you && waitPartner ? waitPartner : '· · ·')),
             el('span', 'state', !p ? 'Esperando a tu compañero...' : p.ready ? '✓ ¡Listo!' : 'Preparándose...'));
           cards.append(c);
         }
         box.append(cards);
+        if (v.direct) {
+          const partner = waitPartner || 'tu compañero';
+          box.append(el('p', 'note', v.phase === 'start' ? '¡A jugar!'
+            : !other ? `Esperando a ${partner}. Dile que entre en Multijugador > «Seguir con ${myName()}».`
+              : 'Cuando estéis los dos listos, entráis juntos a la partida.'));
+          return box;
+        }
         const games = v.games?.length ?? 0;
         const together = games ? `Ya tenéis ${games === 1 ? 'una partida' : `${games} partidas`} juntos. ` : '';
         let note = !other ? 'Pásale el código a tu compañero para que entre en la sala.'
@@ -639,6 +682,7 @@ export function initTitle(deps: TitleDeps) {
     showAgain(message?: string) {
       entering = false;
       lobby = null;
+      lobbyBase = '';
       dropRoom();
       root.hidden = false;
       rooms = null;

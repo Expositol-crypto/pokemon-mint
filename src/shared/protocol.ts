@@ -37,6 +37,8 @@ export interface LobbyView {
   guest?: { name: string; ready: boolean } | null;
   /** Partidas que la pareja ya tiene juntos: el anfitrión elige seguir una o empezar otra. */
   games?: PairGame[];
+  /** Sala de espera de una partida guardada (sin código): se entra en cuanto los dos estáis listos. */
+  direct?: boolean;
   /** waiting: esperando a que estén los dos listos · choose: el anfitrión elige · start: ¡a jugar! (con `room`). */
   phase?: 'waiting' | 'choose' | 'start';
   room?: string;
@@ -166,6 +168,8 @@ export interface RoomSummary {
   settings?: GameSettings;
   /** Su equipo, para reconocer la partida. */
   team?: { species: string; level: number }[];
+  /** Cooperativo: nombre del compañero si te está esperando ahora en la sala de espera de esta partida. */
+  waiting?: string;
 }
 /** Una partida cooperativa de la pareja que está en la sala (para elegir cuál seguir). */
 export interface PairGame { room: string; savedAt: number; createdAt?: number; medals?: number; place?: string; settings?: GameSettings }
