@@ -8,6 +8,7 @@ import {
 import { createMon, currentHp, gainExp, levelEvolution } from '../src/server/pokemon';
 import { newSave, withV4Fields } from '../src/server/save';
 import { ITEMS, MAPS, SHOPS, STARTING_BAG, canEnter, levelCap, sellPrice, shopStock } from '../src/shared/content';
+import { lootOf } from '../src/shared/loot';
 
 function solo() {
   const save = newSave('solo', ['a']);
@@ -184,12 +185,24 @@ test('objetos del suelo: se recogen una vez y en cooperativo los recibe cada jug
   const a = withV4Fields({ id: 'a', name: 'Juan', starter: 'starter.planta', x: 26, y: 16, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
   const b = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 0, y: 0, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
   save.players = [a, b];
+  // Lo que hay dentro depende de la semilla de la partida: los dos reciben lo mismo.
+  const ev = (MAPS['map.pueblo-barajas'].events ?? []).find((e) => e.type === 'item' && e.x === 26 && e.y === 17) as { id: string; item: string; qty: number };
+  const got = lootOf(ev, save.lootSeed);
+  const before = { a: a.bag[got.item] ?? 0, b: b.bag[got.item] ?? 0 };
   const r = interact(save, a, 26, 17);
   assert.ok(r?.changed);
-  assert.equal(a.bag.potion, 7);
-  assert.equal(b.bag.potion, 7);
+  assert.equal(a.bag[got.item], before.a + got.qty);
+  assert.equal(b.bag[got.item], before.b + got.qty);
   assert.equal(interact(save, a, 26, 17), null);
-  assert.ok(MAPS['map.pueblo-barajas']);
+});
+
+test('objetos del suelo: en una partida de antes (sin semilla) siguen siendo los de siempre', () => {
+  const save = newSave('solo', ['a']);
+  save.lootSeed = null;
+  const a = withV4Fields({ id: 'a', name: 'Juan', starter: 'starter.planta', x: 26, y: 16, dir: 'down', map: 'map.pueblo-barajas' } as any, true);
+  save.players = [a];
+  interact(save, a, 26, 17);
+  assert.equal(a.bag.potion, 7);
 });
 
 test('Nuzlocke: el Pokémon debilitado cae y la zona queda gastada', () => {

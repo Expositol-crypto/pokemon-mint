@@ -3,6 +3,7 @@ import {
   BERRY_TREES, BRIDGE, DIRS, FIELD, GAME, LEDGE, MAPS, berryFlag, canEnter, condOk, eventPos, fieldOpen, forcedStep, groundFrame, questStart, reachEvent, tileAt, warpAt,
   type MapData, type MapEvent,
 } from '../../shared/content';
+import { lootOf } from '../../shared/loot';
 import type { Dir, PlayerInfo, ServerMsg } from '../../shared/protocol';
 import { ZOOMS, options, saveOptions } from '../options';
 import { mePlayer, session } from '../session';
@@ -325,7 +326,7 @@ export class WorldScene extends Phaser.Scene {
         this.eventObjs.set(e, g);
       } else if (e.type === 'item') {
         // La Ball del suelo: la de su tipo si es una Poké Ball, dorada si es una MT, menta si es de una misión.
-        const s = this.add.image(e.x * TS, e.y * TS, 'bw.item-balls', groundFrame(e.item)).setOrigin(0, 0).setScale(S).setDepth(py(e.y));
+        const s = this.add.image(e.x * TS, e.y * TS, 'bw.item-balls', groundFrame(lootOf(e, session.world.lootSeed).item)).setOrigin(0, 0).setScale(S).setDepth(py(e.y));
         this.eventObjs.set(e, s);
       } else if (e.type === 'berry') {
         // Árbol de bayas (16 x 32): con bayas o sin ellas (refreshEvents cambia el fotograma). Se mece un poco.

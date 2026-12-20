@@ -13,7 +13,7 @@ export const session = {
   battle: null as BattleView | null,
   savedAt: 0,
   me: null as unknown as PlayerState,
-  world: { medals: 0, levelCap: 15, settings: DEFAULT_SETTINGS, flags: {} } as WorldView,
+  world: { medals: 0, levelCap: 15, settings: DEFAULT_SETTINGS, flags: {}, lootSeed: null } as WorldView,
 };
 
 export const mePlayer = () => session.players.find((p) => p.id === session.you);

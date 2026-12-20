@@ -18,13 +18,24 @@ export const publicId = async (key: string) => 'p_' + (await sha256Hex('public:'
 /** Nombre del Durable Object con el índice de partidas del jugador. */
 export const indexName = async (key: string) => 'idx:' + (await sha256Hex('index:' + key));
 
-/** Partida de un jugador en solitario: una por jugador. */
-export const soloRoom = async (pub: string) => 'solo-' + (await sha256Hex('solo:' + pub)).slice(0, 24);
+/**
+ * Partida de un jugador en solitario. Sin `slot` es la primera, la de siempre (así se llamaba cuando solo había una);
+ * cada partida nueva lleva su propio hueco (`newSlot`).
+ */
+export const soloRoom = async (pub: string, slot?: string) => 'solo-' + (await sha256Hex(slot ? `solo:${pub}:${slot}` : 'solo:' + pub)).slice(0, 24);
 
-/** Partida cooperativa: una por pareja, sea quien sea quien cree el código. */
-export async function pairRoom(a: string, b: string): Promise<string> {
+/**
+ * Partida cooperativa de una pareja, sea quien sea quien cree el código. Sin `slot` es la primera de la pareja (la
+ * de siempre); cada partida nueva de la misma pareja lleva su hueco. Solo pueden entrar esos dos jugadores.
+ */
+export async function pairRoom(a: string, b: string, slot?: string): Promise<string> {
   const [x, y] = [a, b].sort();
-  return 'pair-' + (await sha256Hex(`pair:${x}|${y}`)).slice(0, 24);
+  return 'pair-' + (await sha256Hex(`pair:${x}|${y}` + (slot ? `:${slot}` : ''))).slice(0, 24);
+}
+
+/** Hueco para una partida nueva (al azar: nadie puede adivinar el nombre de la partida de otro). */
+export function newSlot(): string {
+  return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 /** Código de sala de 6 dígitos. */
