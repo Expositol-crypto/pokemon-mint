@@ -52,8 +52,12 @@ function rand(seed: number, key: string): () => number {
 const isBall = (id: string) => ITEMS[id]?.kind === 'ball';
 const isTm = (id: string) => ITEMS[id]?.kind === 'tm';
 
-/** Las MT del suelo, de la ruta más fácil a la más difícil. */
-const GROUND_TMS: ItemEvent[] = (() => {
+/**
+ * Las MT del suelo, de la ruta más fácil a la más difícil. Se calcula la primera vez que hace falta (no al arrancar:
+ * el Worker tiene un tiempo de arranque muy corto y ya carga todos los mapas).
+ */
+let groundTms: ItemEvent[] | null = null;
+const GROUND_TMS = (): ItemEvent[] => (groundTms ??= (() => {
   const level = (mapId: string) => ENCOUNTERS[MAPS[mapId]?.encounters]?.levels[1] ?? 0;
   const out: { e: ItemEvent; lvl: number; map: string }[] = [];
   for (const m of Object.values(MAPS)) {
@@ -61,7 +65,7 @@ const GROUND_TMS: ItemEvent[] = (() => {
   }
   out.sort((a, b) => a.lvl - b.lvl || a.map.localeCompare(b.map) || a.e.id.localeCompare(b.e.id));
   return out.map((x) => x.e);
-})();
+})());
 
 const tmCache = new Map<number, Map<string, string>>();
 /** Qué MT hay en cada Ball dorada con esta semilla (barajadas dentro de cada grupo de rutas parecidas). */
@@ -69,11 +73,12 @@ function tmsFor(seed: number): Map<string, string> {
   let got = tmCache.get(seed);
   if (got) return got;
   got = new Map();
-  const n = GROUND_TMS.length;
+  const all = GROUND_TMS();
+  const n = all.length;
   for (let start = 0; start < n; start += TM_WINDOW) {
     // El último grupo, si quedara muy corto, se junta con el anterior.
     const end = n - (start + TM_WINDOW) < 2 ? n : start + TM_WINDOW;
-    const group = GROUND_TMS.slice(start, end);
+    const group = all.slice(start, end);
     const tms = group.map((e) => e.item);
     const r = rand(seed, `tm:${start}`);
     for (let i = tms.length - 1; i > 0; i--) {
