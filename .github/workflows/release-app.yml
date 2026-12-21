@@ -36,7 +36,10 @@ jobs:
           tagName: app-v__VERSION__-${{ github.run_number }}
           releaseName: 'Pokémon Mint para Windows (versión ${{ github.run_number }})'
           releaseBody: |
-            Descarga el archivo `.exe`, ábrelo e instala. Windows puede avisar de que la app no está firmada (firmarla cuesta dinero): pulsa "Más información" y "Ejecutar de todas formas".
+            **Sin avisos de Windows:** abre https://pokemon-mint.jde220903.workers.dev en Edge o Chrome y pulsa "Instalar como app" en el menú principal. Queda instalada con su icono, se actualiza sola y usa las mismas partidas que la web.
+
+            **Con el .exe:** descarga el archivo `.exe` de abajo, ábrelo e instala. Windows enseña "Windows protegió su PC" porque la app no está firmada (firmarla cuesta dinero): pulsa "Más información" y luego "Ejecutar de todas formas".
+
             Usa las mismas partidas en la nube que la web. Para seguir una partida de la web, copia tu código de jugador desde la web y pégalo en la app.
           releaseDraft: false
           prerelease: false
