@@ -27,9 +27,13 @@ Fan game web de Pokémon, gratuito y sin ánimo de lucro, para PC. Se juega en s
 5. Controles: flechas o WASD para andar (un toque gira), mantener X o Mayús para correr, Z o Espacio para hablar y aceptar, X o Esc para cancelar, Enter para el menú, Q para el avance rápido. También con mando.
 6. Tus partidas se guardan en la nube con tu código de jugador: en *Individual* y en *Multijugador* ves cada una con dónde vas, tus medallas, tu equipo y cuándo se guardó.
 
+## Instalar el juego en el ordenador
+
+- **Desde la web (recomendado, sin avisos)**: abre la web del juego en Edge o Chrome y pulsa *Instalar como app* en el menú principal. Queda como una app con su icono en el menú Inicio y su propia ventana, se actualiza sola y usa las mismas partidas que la web (no hay que copiar el código de jugador). Si no ves el botón, instálala desde el menú del navegador: en Edge, *⋯ → Aplicaciones → Instalar este sitio como aplicación*; en Chrome, *⋮ → Transmitir, guardar y compartir → Instalar página como aplicación*.
+- **App de Windows (.exe)**: la última versión está en [Releases](https://github.com/Expositol-crypto/pokemon-mint/releases/latest). Al abrir el `.exe`, Windows enseña «Windows protegió su PC» porque la app no está firmada: firmarla cuesta dinero y no hay forma gratis de quitar ese aviso. Pulsa *Más información* y luego *Ejecutar de todas formas*. Sale otra vez con cada versión nueva.
+
 ## App de Windows y guardado en la nube
 
-- **Descarga**: la última versión está en [Releases](https://github.com/Expositol-crypto/pokemon-mint/releases/latest). Descarga el `.exe` y ejecútalo. Windows avisa de que no está firmada (firmarla cuesta dinero): *Más información → Ejecutar de todas formas*.
 - La app es el mismo juego empaquetado con [Tauri](https://tauri.app) y se conecta al mismo servidor que la web, así que podéis jugar juntos aunque uno use la app y otro el navegador.
 - **Guardado en la nube sin registro**: cada jugador tiene un *código de jugador* secreto. Las partidas se guardan en Cloudflare con ese código. Para seguir en otro dispositivo, copia el código en *Código de jugador* y pégalo en el otro. Los demás jugadores nunca ven tu código, solo un id público derivado de él.
 - Cada cambio del juego en `main` publica sola una versión nueva de la app (`.github/workflows/release-app.yml`).

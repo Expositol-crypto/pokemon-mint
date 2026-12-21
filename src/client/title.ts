@@ -6,6 +6,7 @@
  * en una sala con código, donde el anfitrión elige seguir una partida de la pareja o empezar otra.
  */
 import { ES } from '../shared/content';
+import { canInstall, install, onInstallChange } from './install';
 import {
   NUZLOCKE_LEVELS, nuzlockeLevel, type Difficulty, type GameSettings, type LobbyView, type NuzlockeLevel, type PairGame, type RoomSummary,
 } from '../shared/protocol';
@@ -230,16 +231,27 @@ export function initTitle(deps: TitleDeps) {
   $('t-badge').onclick = () => open(nameScreen);
 
   // ------------------------------------------------------------------ pantallas
+  let menu: Screen | null = null;
   function mainScreen(): Screen {
-    return {
+    return menu = {
       title: () => 'Pokémon Mint',
       opts: () => [
         { label: 'Individual', go: () => open(soloScreen), hint: 'Tu aventura tú solo, con dos Pokémon desde el principio para los combates dobles.' },
         { label: 'Multijugador', go: () => open(multiScreen), hint: 'Juega en cooperativo con un amigo, cada uno desde su ordenador o su móvil, en el mismo mundo.' },
         { label: 'Opciones', go: () => open(optionsScreen), hint: 'Tu nombre, tu código de jugador para seguir en otro dispositivo y los controles.' },
+        ...(canInstall() ? [{ label: 'Instalar como app', go: installApp, hint: 'Pon el juego en tu ordenador como una app, con su icono y su propia ventana. No hay que descargar nada, no sale el aviso de Windows y sigues con las mismas partidas.' }] : []),
       ],
     };
   }
+
+  function installApp() {
+    void install().then((ok) => {
+      show();
+      if (ok) say('¡Instalado! Se abre en su propia ventana y lo tienes en el menú Inicio.');
+    });
+  }
+  // El navegador avisa de que se puede instalar un poco después de cargar: si estás en el menú, aparece el botón.
+  onInstallChange(() => { if (top() === menu && !root.hidden) show(); });
 
   function nameScreen(): Screen {
     let v = localStorage.getItem(NAME_KEY) ?? '';
