@@ -208,7 +208,7 @@ test('objetos del suelo: en una partida de antes (sin semilla) siguen siendo los
 test('Nuzlocke: el Pokémon debilitado cae y la zona queda gastada', () => {
   const { save, p } = solo();
   save.settings.nuzlocke = true;
-  const foe = createMon('patrat', 3);
+  const foe = createMon('patrat', 3, Math.random, { shiny: false });
   const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [foe], zone: 'map.ruta-1' });
   battle.sides[0].pokemon[0].hp = 0;
   battle.sides[0].pokemon[0].fainted = true;
@@ -230,10 +230,10 @@ test('Nuzlocke: huir también gasta el encuentro, salvo duplicados y variocolore
     meta.fled = true;
     return finishBattle(save, meta, { winner: 'fled' as any, results: allyResults(battle), foeSpecies: [foe.species] });
   };
-  run(createMon('patrat', 3), 'map.ruta-2');
+  run(createMon('patrat', 3, Math.random, { shiny: false }), 'map.ruta-2');
   assert.ok(save.nuzlockeZones.a.includes('map.ruta-2'), 'huir gasta el encuentro');
   p.caught.push('lillipup');
-  run(createMon(p.team[1].species, 3), 'map.ruta-3');
+  run(createMon(p.team[1].species, 3, Math.random, { shiny: false }), 'map.ruta-3');
   assert.ok(!save.nuzlockeZones.a.includes('map.ruta-3'), 'un duplicado no cuenta');
   const shiny = createMon('patrat', 3, Math.random, { shiny: true });
   run(shiny, 'map.ruta-4');
@@ -245,7 +245,7 @@ test('Nuzlocke: si cae todo el equipo, el reto termina y se sigue en modo normal
   save.settings.nuzlocke = true;
   const boxed = createMon('patrat', 5);
   p.box.push(boxed);
-  const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [createMon('patrat', 50)], zone: 'map.ruta-1' });
+  const { battle, meta } = startBattle({ id: 't', kind: 'wild', allies: alliesFor([p]), foes: [createMon('patrat', 50, Math.random, { shiny: false })], zone: 'map.ruta-1' });
   for (const mon of battle.sides[0].pokemon) { mon.hp = 0; mon.fainted = true; }
   const lines = finishBattle(save, meta, { winner: 'wild', results: allyResults(battle), foeSpecies: ['patrat'] });
   assert.equal(save.settings.nuzlocke, false);
@@ -260,7 +260,7 @@ test('Soul Link: la pareja va a la Caja y sale de ella junto a su compañero', (
   save.mode = 'coop'; save.settings.nuzlocke = true; save.settings.soulLink = true;
   const q = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 1, y: 1, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
   save.players.push(q);
-  const a1 = createMon('patrat', 5), b1 = createMon('patrat', 5);
+  const a1 = createMon('patrat', 5, Math.random, { shiny: false }), b1 = createMon('patrat', 5, Math.random, { shiny: false });
   a1.linked = b1.uid; b1.linked = a1.uid;
   p.team.push(a1); q.team.push(b1);
   const r = toggleBox(p, a1.uid, save);
@@ -276,7 +276,7 @@ test('Soul Link: la Ceniza Sagrada devuelve a la vida a los dos de la pareja', (
   save.mode = 'coop'; save.settings.nuzlocke = true; save.settings.soulLink = true;
   const q = withV4Fields({ id: 'b', name: 'Ana', starter: 'starter.fuego', x: 1, y: 1, dir: 'down', map: 'map.pueblo-barajas' } as any, false);
   save.players.push(q);
-  const a1 = createMon('patrat', 5), b1 = createMon('patrat', 5);
+  const a1 = createMon('patrat', 5, Math.random, { shiny: false }), b1 = createMon('patrat', 5, Math.random, { shiny: false });
   a1.linked = b1.uid; b1.linked = a1.uid;
   a1.dead = b1.dead = true; a1.hp = b1.hp = 0;
   p.graveyard.push(a1); q.graveyard.push(b1);
@@ -458,7 +458,7 @@ test('Repelente y Cuerda Huida', () => {
 });
 
 test('Poké Balls especiales: cada una funciona mejor en su caso', () => {
-  const foe = (species: string, level: number) => createMon(species, level);
+  const foe = (species: string, level: number) => createMon(species, level, Math.random, { shiny: false });
   const { battle, meta } = startBattle({ id: 'b', kind: 'wild', allies: alliesFor([{ id: 'a', team: [createMon('pikachu', 40)] }]), foes: [foe('magikarp', 5)], zone: 'map.ruta-3', dex: { a: ['magikarp'] } });
   const f = battle.sides[1].active[0]!;
   assert.equal(ballMult(battle, meta, 'netball', f, 'a'), 3.5, 'Malla Ball con un Pokémon de agua');
@@ -477,7 +477,7 @@ test('objetos equipados en combate: Huevo Suerte, bayas que se gastan y Moneda A
   const a = createMon('pikachu', 8), b = createMon('pikachu', 8);
   a.item = 'luckyegg';
   p.team = [a, b];
-  const { meta } = startBattle({ id: 'b', kind: 'wild', allies: alliesFor([p]), foes: [createMon('rattata', 10)], zone: 'map.ruta-3' });
+  const { meta } = startBattle({ id: 'b', kind: 'wild', allies: alliesFor([p]), foes: [createMon('rattata', 10, Math.random, { shiny: false })], zone: 'map.ruta-3' });
   meta.participants = { x: [a.uid, b.uid] };
   awardExp(save, meta, [{ uid: 'x', species: 'rattata', level: 10 }], new Set());
   assert.ok(a.exp > b.exp, 'el que lleva el Huevo Suerte gana más experiencia');
